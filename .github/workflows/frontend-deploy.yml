@@ -1,0 +1,79 @@
+# 프런트(Vue) 테스트 → 빌드 → Cloudflare Pages 배포.
+# master에 push하면 테스트가 통과한 빌드만 운영으로 올린다. PR에서는 테스트와 빌드만 한다.
+# 프런트 파일이 바뀐 커밋에서만 돈다(백엔드만 바뀐 커밋은 Railway "Wait for CI"가 이 워크플로를 기다리지 않는다).
+name: frontend-deploy
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-deploy.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 단위 테스트
+        run: npm test
+
+      - name: 운영 빌드
+        env:
+          # Cloudflare Pages는 루트에서 서빙한다
+          VITE_BASE_PATH: /
+          # 저장소 Settings → Secrets and variables → Actions → Variables에 넣는다(비밀값 아님)
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          # 지도 키는 Secrets에 넣었어도 쓴다. 어느 쪽이든 빌드 결과에는 그대로 보이므로 리퍼러로 제한한 브라우저용 키만 넣는다
+          VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY || secrets.VITE_GOOGLE_MAPS_EMBED_KEY }}
+          VITE_GOOGLE_MAPS_JS_KEY: ${{ vars.VITE_GOOGLE_MAPS_JS_KEY || secrets.VITE_GOOGLE_MAPS_JS_KEY }}
+          VITE_GOOGLE_MAPS_MAP_ID: ${{ vars.VITE_GOOGLE_MAPS_MAP_ID || secrets.VITE_GOOGLE_MAPS_MAP_ID }}
+        run: |
+          # API 주소가 비면 빌드가 로컬 주소(127.0.0.1:8000)를 쓰므로 운영 배포를 막는다
+          if [ "${{ github.event_name }}" != "pull_request" ] && [ -z "$VITE_API_BASE_URL" ]; then
+            echo "VITE_API_BASE_URL 저장소 변수가 없습니다." >&2; exit 1
+          fi
+          # 지도 키가 비면 지도만 빠진 채 배포되므로, 배포는 하되 실행 결과 화면에 경고를 띄운다
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            [ -n "$VITE_GOOGLE_MAPS_JS_KEY" ] || echo "::warning title=지도 키 없음::VITE_GOOGLE_MAPS_JS_KEY가 비어 있어 배포 사이트의 플래너 지도가 나오지 않습니다."
+            [ -n "$VITE_GOOGLE_MAPS_EMBED_KEY" ] || echo "::warning title=지도 키 없음::VITE_GOOGLE_MAPS_EMBED_KEY가 비어 있어 배포 사이트의 장소·길찾기 지도가 나오지 않습니다."
+          fi
+          npm run build
+          echo "files: $(find dist -type f | wc -l)"
+          # Cloudflare Pages 무료 플랜: 배포당 20,000개, 파일당 25MiB
+          big=$(find dist -type f -size +25M)
+          if [ -n "$big" ]; then echo "25MiB를 넘는 파일: $big" >&2; exit 1; fi
+
+      # 빌드 결과가 미디어 포함 약 1GB라 작업 사이에 아티팩트로 넘기지 않고 같은 작업에서 올린다.
+      # Pages는 이미 올라간 파일(해시 기준)을 다시 보내지 않으므로 두 번째 배포부터는 바뀐 파일만 올라간다.
+      - name: Cloudflare Pages 배포
+        if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          workingDirectory: frontend
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'solar-atlas' }} --branch=master --commit-dirty=true

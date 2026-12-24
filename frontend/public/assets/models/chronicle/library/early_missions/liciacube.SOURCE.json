@@ -1,0 +1,123 @@
+{
+  "asset": "liciacube",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 4132,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2022/05/argomoon_and_liciacube_ops.pdf#page=27",
+    "https://www.asi.it/en/2021/11/liciacube-flies-with-dart-towards-the-asteroid-an-italian-special-envoy-to-the-deep-space/"
+  ],
+  "reference_dimensions_m": {
+    "stowed": [
+      0.239,
+      0.366,
+      0.1162
+    ],
+    "deployed_span": 0.9115
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "sequence": "Fold outer leaf first, then root wing."
+    },
+    "array_0_outer": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 180,
+      "sequence": "Fold prior to root wing; open after root wing."
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "sequence": "Fold outer leaf first, then root wing."
+    },
+    "array_1_outer": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 180,
+      "sequence": "Fold prior to root wing; open after root wing."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0_outer": {
+      "parent": "array_0",
+      "origin": [
+        -0.1839500069618225,
+        -0.00599999725818634,
+        0
+      ]
+    },
+    "array_0": {
+      "parent": "LICIACube",
+      "origin": [
+        -0.1010499969124794,
+        0.20496000349521637,
+        0
+      ]
+    },
+    "array_1_outer": {
+      "parent": "array_1",
+      "origin": [
+        0.1839500069618225,
+        -0.00599999725818634,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "LICIACube",
+      "origin": [
+        0.1010499969124794,
+        0.20496000349521637,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "LICIACube",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "LICIACube",
+      "origin": [
+        0,
+        0.44600000977516174,
+        0
+      ]
+    },
+    "LICIACube": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Flight form: silver/white body, two rigid dark solar wings, LEIA/LUKE and patch antenna. HGA node maintained at legacy pivot; fixed patch, no dish.",
+    "Estimated: exact rear patch and thruster arrangement, panel grid, hinge hardware and folding angle. Two-leaf fold approximates the stowed package. Outer folds before the root hinge; exact types of hinge are estimated."
+  ],
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

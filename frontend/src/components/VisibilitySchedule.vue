@@ -85,7 +85,7 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.schedule { margin-top: 22px; padding: 16px 18px 8px; border: 1px solid #ffffff24; border-radius: 18px; background: #0b0e16; }
+.schedule { margin-top: 22px; padding: 16px 18px 8px; border: 1px solid #ffffff24; border-radius: var(--atlas-radius-l); background: #0b0e16; }
 .schedule-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
 h2 { margin: 0; font-size: 15px; font-weight: 600; color: #fff; }
 h2 small, .hint, .where, .meta, .now { color: #8b919e; font-size: 12px; font-weight: 400; }

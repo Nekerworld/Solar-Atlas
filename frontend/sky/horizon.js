@@ -15,10 +15,20 @@ const SEGMENTS = 1440
 // 벽은 땅 아래까지 내려 틈이 없게 한다.
 const BASE_DEPTH_M = 500
 
-// 숲과 바위, 멀리 흐려지는 색(sRGB 바이트)
-const FOREST = [40, 56, 40]
-const ROCK = [88, 80, 74]
-const HAZE = [150, 165, 188]
+// 숲과 바위, 멀리 흐려지는 색(sRGB 바이트). placeHorizon에서 관측 천체별로 덮어쓸 수 있다.
+let FOREST = [40, 56, 40]
+let ROCK = [88, 80, 74]
+let HAZE = [150, 165, 188]
+
+export function setHorizonPalette(body = 'earth') {
+  if (body === 'moon') {
+    FOREST = [70, 70, 68]; ROCK = [110, 108, 104]; HAZE = [20, 22, 28]
+  } else if (body === 'mars') {
+    FOREST = [96, 48, 28]; ROCK = [150, 82, 48]; HAZE = [180, 120, 90]
+  } else {
+    FOREST = [40, 56, 40]; ROCK = [88, 80, 74]; HAZE = [150, 165, 188]
+  }
+}
 
 const toLinear = (byte) => {
   const s = byte / 255

@@ -1,0 +1,116 @@
+{
+  "asset": "Venera 13 descent assembly",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13608,
+  "references": [
+    "https://www.laspace.ru/upload/iblock/24f/wg05do81d9x51crg73qpj1fzi3sw3ttx.pdf#page=56",
+    "https://www.laspace.ru/upload/iblock/24f/wg05do81d9x51crg73qpj1fzi3sw3ttx.pdf#page=57",
+    "https://www.laspace.ru/ru/press/news/vzglyad-s-drugoy-planety-40-let-ams-venera-13/",
+    "https://www.laspace.ru/upload/iblock/ee5/gz11clc8u3ude0r31dutqyzpkm1scu5n.pdf#page=47",
+    "https://djvu.online/file/ZIvjFNCiut7Ip"
+  ],
+  "reference_dimensions_m": {
+    "shell_diameter": 2.34,
+    "shell_joint_y": 0.94,
+    "previous_surface_height": 2.0193,
+    "previous_surface_width": 2.2395,
+    "packed_chute_attachment_y": 1.935,
+    "projected_canopy_diameter_approx": 4.52
+  },
+  "articulation": {
+    "shell_top": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "translation_m": [
+        0,
+        2.45
+      ]
+    },
+    "shell_bottom": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "translation_m": [
+        0,
+        2.45
+      ]
+    },
+    "chute": {
+      "rest_scale": [
+        0,
+        0,
+        0
+      ],
+      "deployed_scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "chute": {
+      "parent": null,
+      "origin": [
+        0,
+        1.934999942779541,
+        0
+      ]
+    },
+    "attach_chute": {
+      "parent": "lander",
+      "origin": [
+        0,
+        1.934999942779541,
+        0
+      ]
+    },
+    "attach_lander": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lander": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "shell_bottom": {
+      "parent": null,
+      "origin": [
+        0,
+        0.9399999976158142,
+        0
+      ]
+    },
+    "shell_top": {
+      "parent": null,
+      "origin": [
+        0,
+        0.9399999976158142,
+        0
+      ]
+    }
+  },
+  "notes": "Separate the upper shell before revealing the recovery chute. The bottom shell translates down. Use the packed lander for entry and parachute descent. After shell and parachute separation, swap lander for the existing surface asset at attach_lander (ground datum Y=0). Hide the outgoing lander node and keep the locator's transform.",
+  "main_parachute_count": 1,
+  "modeled_braking_parachute_area_m2_approx": 24,
+  "approximations": {
+    "shell": "추정: finish, inner liner, seal segments, fasteners and top hatch. 13 shell diameter follows the existing 2.34 m entry asset.",
+    "lander": "추정: dimensions of the descent-fitted landing torus, compact instrument decks, antenna, fittings and tucked sample-drill mount. These fit inside the measured shell and preserve the existing surface asset's attachment datum.",
+    "canopy": "추정: 13 single canopy modeled with a 24 m² nominal area based on the earlier braking stage; exact area is unverified. 추정: inflated projection, silhouette, fabric hue, gore and cord count, and line lengths.",
+    "omitted": "Pilot and shell extraction stages are omitted. "
+  }
+}

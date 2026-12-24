@@ -19,10 +19,25 @@ comparisons (e.g. Earth size), but reference-only evidence cannot establish a ma
 Do not return reference bodies unless they also appear in items and meet conditions.
 Exclude contradictions, unknown properties, incompatible units/epochs and items
 failing any condition. An absent measurement is not zero or proof of absence.
-Do not infer a threshold/ranking from an incomplete set. Preserve uncertainty.
+Do not infer a threshold/ranking from an incomplete set. A condition stated as a
+multiple of the Sun (e.g. "태양보다 질량이 10배 이상") is supported by a quoted value in
+solar units (M☉, solar masses, 태양질량) that meets it; ranges count if their lower bound meets it. Preserve uncertainty.
 The reason must briefly explain WHY the item meets the conditions, supported by
 those quotes. No URLs or citation markers in reason. Do not return nonmatches.
 """
+
+DISCOVERY_TEXT = {
+    "en": ("What conditions should I search for first?", "These objects match the conditions in the sources I checked.",
+           "The sources I checked did not confirm an object meeting every condition.", " A narrower scope may reveal more results."),
+    "ja": ("まずどのような条件で探しますか？", "確認した資料では、これらの天体が条件を満たします。",
+           "すべての条件を満たす天体は、確認した資料からは見つかりませんでした。", " 範囲を絞れば、さらに調べられます。"),
+    "fr": ("Quels critères souhaitez-vous rechercher d’abord ?", "Ces objets répondent aux critères dans les sources consultées.",
+           "Les sources consultées ne confirment aucun objet répondant à tous les critères.", " Une recherche plus ciblée peut donner d’autres résultats."),
+    "de": ("Nach welchen Kriterien soll ich zuerst suchen?", "Diese Objekte erfüllen laut den geprüften Quellen die Kriterien.",
+           "Die geprüften Quellen bestätigen kein Objekt, das alle Kriterien erfüllt.", " Eine engere Suche kann weitere Ergebnisse liefern."),
+    "es": ("¿Qué condiciones quieres buscar primero?", "Según las fuentes consultadas, estos objetos cumplen las condiciones.",
+           "Las fuentes consultadas no confirman ningún objeto que cumpla todas las condiciones.", " Una búsqueda más acotada puede dar más resultados."),
+}
 
 
 def previous_discovery(history):
@@ -47,14 +62,16 @@ def metadata_candidates(store, embeddings, catalog, plan, history, limit):
     # Even small scopes use metadata similarity search first; include the rest
     # of a small scope so a weak similarity rank cannot hide a matching planet.
     vector = embeddings.embed_query(plan["search_question"])
-    where = {"item_id": {"$in": allowed}}
+    where = {"item_id": {"$in": allowed}} if len(allowed) <= 160 else (
+        {"type": {"$in": sorted(types)}} if types else None)
     found = store.profiles.query(query_embeddings=[vector], where=where,
         n_results=min(limit, len(allowed)), include=["documents", "metadatas", "distances"])
+    allowed_ids = set(allowed)
     selected = []
     seen = set()
     for key, text, meta, distance in zip(found["ids"][0], found["documents"][0],
                                        found["metadatas"][0], found["distances"][0]):
-        if (key in allowed and key not in seen and text and meta and meta.get("item_id") == key
+        if (key in allowed_ids and key not in seen and text and meta and meta.get("item_id") == key
                 and isinstance(distance, (int, float)) and math.isfinite(distance)):
             selected.append({"text": text[:2400], "metadata": meta})
             seen.add(key)
@@ -223,6 +240,19 @@ def run_discovery(*, store, embeddings, model, catalog, item_id, question, plan,
         answer = "현재 확인한 자료에서는 모든 조건을 뒷받침할 수 있는 천체를 찾지 못했어요. 조건을 조금 바꿔볼까요?"
     if state["truncated"]:
         answer += " 전체 목록을 확인한 결과는 아니에요. 범위를 좁히면 더 살펴볼 수 있어요."
+    # 검색 범위에 그 종류의 천체가 (거의) 없으면 "찾지 못했다" 대신 목록에 없다고 알려 준다.
+    # 예: 기본 색인에는 별이 태양 하나뿐이라 "태양보다 무거운 별"은 원리상 찾을 수 없다.
+    scope = set(plan["discovery"]["scope_types"])
+    if not state["cards"] and not state["missing_previous"] and scope and sum(
+            body.get("type") in scope for key, body in catalog.items() if key not in reference_ids) < 2:
+        label = "별" if scope == {"star"} else "그런 종류의 천체"
+        answer = (f"조건 검색은 아틀라스 천체 목록 안에서만 찾는데, 지금 목록에는 {label}이 거의 없어서 "
+                  "조건에 맞는 천체를 고를 수 없어요. 리겔이나 베텔게우스처럼 이름을 말해 주시면 그 천체에 대해 알려 드릴게요.")
+        state["unsupported_scope"] = True
+    if not state.get("unsupported_scope") and (text := DISCOVERY_TEXT.get(getattr(model, "answer_language", "ko"))):
+        answer = text[0 if state["missing_previous"] else 1 if state["cards"] else 2]
+        if state["truncated"]:
+            answer += text[3]
     return {"item_id": item_id, "question": question, "response_mode": "discovery",
         "answer": answer, "display_answer": answer, "coverage": "partial" if state["cards"] else "insufficient",
         "needs_clarification": state["missing_previous"], "statements": [], "sources": state["sources"],

@@ -1,5 +1,6 @@
 """Bounded stage-aware companion messages; never block the authoritative answer."""
 import re
+from contextvars import copy_context
 from threading import Event, Lock, Thread
 from time import monotonic
 
@@ -45,8 +46,7 @@ def generate_interim(data, stage, context):
             history = [{"question": turn.question[:1000],
                         "answer": turn.result.get("answer", "")[:1500]} for turn in reversed(list(turns))]
         observed = next((body["name_ko"] for body in CATALOG if body["id"] == data["item_id"]), None)
-        model = GMSJSONModel(IndexConfig.from_django().env_file, "gpt-6-luna",
-                             timeout=12, max_retries=0)
+        model = GMSJSONModel(IndexConfig.from_django().env_file, timeout=12, max_retries=0)
         result = model.json(PROMPT, {"question": data["question"], "observed_body": observed,
                                     "stage_snapshot": stage, "history": history, **context})
         message = result.get("message")
@@ -58,10 +58,23 @@ def generate_interim(data, stage, context):
         close_old_connections()
 
 
+# GMS 크레딧 절약: 대기 메시지는 모델로 만들지 않고 정해 둔 문구를 쓴다(진행 단계는 처리 과정 토글이 보여 준다).
+FIXED = {
+    "acknowledge": "질문을 확인했어요. 자료를 살펴볼게요.",
+    "explore": "가진 자료로는 부족해서 조금 더 찾아보고 있어요.",
+    "compare": "대상별 자료를 나란히 놓고 비교하고 있어요.",
+    "long_wait": "확인할 내용이 많아 조금 더 걸리고 있어요.",
+}
+
+
+def fixed_interim(data, stage, context):
+    return FIXED.get(context.get("kind"))
+
+
 class InterimMessage:
     STAGES = {"explore": "collect_wikipedia", "compare": "compare_evidence"}
 
-    def __init__(self, data, emit, *, delay=5, generate=generate_interim, clock=monotonic):
+    def __init__(self, data, emit, *, delay=5, generate=fixed_interim, clock=monotonic):
         self.data, self.emit, self.delay, self.generate = data, emit, delay, generate
         self.clock = clock
         self.started = clock()
@@ -85,7 +98,7 @@ class InterimMessage:
 
     def start(self):
         self.started = self.clock()
-        Thread(target=self._run, daemon=True, name="atlas-interim").start()
+        Thread(target=copy_context().run, args=(self._run,), daemon=True, name="atlas-interim").start()
 
     def _run(self):
         # One worker performs every generation serially; never overlap requests.

@@ -1,0 +1,56 @@
+{
+  "asset": "Mir Priroda in orbit",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13920,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/mir/mir.htm",
+    "https://www.nasa.gov/wp-content/uploads/2023/07/mirfinal.pdf#page=51",
+    "https://commons.wikimedia.org/wiki/File:Priroda_(STS-91).jpg",
+    "https://commons.wikimedia.org/wiki/File:S79e5219.jpg"
+  ],
+  "reference_dimensions_m": {
+    "port_spacing": 12.0,
+    "nominal_diameter": 4.4,
+    "historic_length": 12.0
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "port_aft": {
+      "parent": "priroda",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_fwd": {
+      "parent": "priroda",
+      "origin": [
+        0,
+        12,
+        0
+      ]
+    },
+    "travers_sar": {
+      "parent": "priroda",
+      "origin": [
+        1.3576449155807495,
+        6.599999904632568,
+        1.3576451539993286
+      ]
+    },
+    "priroda": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "No solar wings. Estimated: side and end instrument identities and placement, radiator seams and finish, and curvature, mounting angle and projection of the Travers SAR. The reflector is condensed to the assembly envelope."
+  ],
+  "model": "priroda"
+}

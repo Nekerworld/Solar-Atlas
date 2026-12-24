@@ -1,0 +1,213 @@
+{
+  "asset": "Cape LC-14, Mercury-Atlas",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8964,
+  "references": [
+    "https://www.nasa.gov/history/60-years-ago-john-glenn-the-first-american-to-orbit-the-earth-aboard-friendship-7/",
+    "https://ccspacemuseum.org/facilities/launch-complex-14/"
+  ],
+  "reference_dimensions_m": {
+    "legacy_bounds_min_xyz": [
+      -17,
+      -4.575,
+      -13.94
+    ],
+    "legacy_bounds_max_xyz": [
+      17,
+      31.615,
+      13.94
+    ],
+    "ground_y": -2.62,
+    "mesh_min_y": -4.575
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "parked_deg": 85
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "parked_deg": 85
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "parked_deg": 85
+    },
+    "service_arm_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "parked_deg": 85
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "cape_lc14",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "cape_lc14",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Flame trench floor": {
+      "parent": "cape_lc14",
+      "origin": [
+        0,
+        -4.400000095367432,
+        0
+      ]
+    },
+    "Flame trench lower bridge": {
+      "parent": "cape_lc14",
+      "origin": [
+        0,
+        -0.44999998807907104,
+        2.0199999809265137
+      ]
+    },
+    "Flame trench upper bridge": {
+      "parent": "cape_lc14",
+      "origin": [
+        0,
+        -0.44999998807907104,
+        -2.0199999809265137
+      ]
+    },
+    "Mercury access booth": {
+      "parent": "cape_lc14",
+      "origin": [
+        2.8499999046325684,
+        29.600000381469727,
+        0
+      ]
+    },
+    "Retractable work bridge": {
+      "parent": "service_arm_0",
+      "origin": [
+        -1.25,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "mercury_red_gantry",
+      "origin": [
+        -2.200000286102295,
+        8.199999809265137,
+        0
+      ]
+    },
+    "Retractable work bridge.001": {
+      "parent": "service_arm_1",
+      "origin": [
+        -1.25,
+        0,
+        0
+      ]
+    },
+    "service_arm_1": {
+      "parent": "mercury_red_gantry",
+      "origin": [
+        -2.200000286102295,
+        16.100000381469727,
+        0
+      ]
+    },
+    "Retractable work bridge.002": {
+      "parent": "service_arm_2",
+      "origin": [
+        -1.25,
+        0,
+        0
+      ]
+    },
+    "service_arm_2": {
+      "parent": "mercury_red_gantry",
+      "origin": [
+        -2.200000286102295,
+        24,
+        0
+      ]
+    },
+    "Retractable work bridge.003": {
+      "parent": "service_arm_3",
+      "origin": [
+        -1.25,
+        0,
+        0
+      ]
+    },
+    "service_arm_3": {
+      "parent": "mercury_red_gantry",
+      "origin": [
+        -2.200000286102295,
+        28.049999237060547,
+        0
+      ]
+    },
+    "mercury_red_gantry": {
+      "parent": "cape_lc14",
+      "origin": [
+        5.800000190734863,
+        0,
+        0
+      ]
+    },
+    "Sloping deflector bulkhead": {
+      "parent": "cape_lc14",
+      "origin": [
+        -1.968000054359436,
+        -2.8499999046325684,
+        0.800000011920929
+      ]
+    },
+    "Sloping deflector bulkhead.001": {
+      "parent": "cape_lc14",
+      "origin": [
+        1.968000054359436,
+        -2.8499999046325684,
+        0.800000011920929
+      ]
+    },
+    "cape_lc14": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Estimated: Mercury umbilical bay heights, framing taper, exact booth hue and cladding, service arm shape and angles, pipes and trench. Mercury-era appearance is used for the shared Atlas-Agena scene.",
+    "GLB +Y is up; attach_vehicle at (0,0,0). Ground and local coordinate orientation follow the existing asset. No surveyed azimuth applied.",
+    "All artwork is original mesh geometry. No rocket or landscape is included."
+  ]
+}

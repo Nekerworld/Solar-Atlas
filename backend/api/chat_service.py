@@ -51,13 +51,15 @@ def submit_chat(data, progress=None):
     existing = ChatTurn.objects.select_related("conversation").filter(request_id=data["request_id"]).first()
     if existing:
         _validate_replay(existing, data)
+        if existing.conversation.owner_id != data.get("owner_id"):
+            raise ChatError("conversation_not_found", "대화를 찾을 수 없습니다.", 404)
         if existing.status != ChatTurn.Status.PROCESSING:
             return turn_response(existing, replayed=True)
         conversation = existing.conversation
         service = None
     else:
         if data.get("conversation_id"):
-            conversation = Conversation.objects.filter(id=data["conversation_id"]).first()
+            conversation = Conversation.objects.filter(id=data["conversation_id"], owner_id=data.get("owner_id")).first()
             if conversation is None:
                 raise ChatError("conversation_not_found", "대화를 찾을 수 없습니다.", 404)
             if (conversation.mode != data.get("mode", "global") or
@@ -70,7 +72,8 @@ def submit_chat(data, progress=None):
         except (ValueError, OSError, ImportError, RuntimeError):
             raise ChatError("index_unavailable", "검색 저장소를 열 수 없습니다. 색인 및 설정을 확인하세요.", 503) from None
         if conversation is None:
-            conversation = Conversation.objects.create(item_id=data["item_id"], mode=data.get("mode", "global"))
+            conversation = Conversation.objects.create(item_id=data["item_id"], mode=data.get("mode", "global"),
+                                                       owner_id=data.get("owner_id"))
             created_conversation = True
 
     try:
@@ -112,7 +115,9 @@ def submit_chat(data, progress=None):
                        for t in reversed(recent)]
             try:
                 result = service.answer(data["item_id"], data["question"],
-                                        allow_external=data["allow_external"], history=history, progress=progress)
+                                        allow_external=data["allow_external"], history=history, progress=progress,
+                                        answer_language=data.get("answer_language", "ko"),
+                                        ui_mode=data.get("ui_mode", ""), skills=data.get("skills", []))
             except Exception as error:
                 # Error bodies and credentials must not be returned or stored.
                 logger.error("Chat processing failed: %s", type(error).__name__)

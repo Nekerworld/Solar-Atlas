@@ -1,0 +1,257 @@
+{
+  "asset": "Gaia deployed astrometric observatory",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10064,
+  "references": [
+    "https://www.esa.int/ESA_Multimedia/Videos/2013/06/Gaia_sunshade_deployment",
+    "https://www.esa.int/nb/articles/about-us/directorates/operations/gaia-operations",
+    "https://blogs.esa.int/gaia/2013/10/10/installing-the-gaia-sunshield/",
+    "https://www.esa.int/ESA_Multimedia/Images/2013/08/Artist_s_impression_of_Gaia4"
+  ],
+  "reference_dimensions_m": {
+    "spacecraft_diameter": 4.3,
+    "spacecraft_height": 2.3,
+    "sunshield_diameter_approx": 10,
+    "legacy_sunshield_width": 9.68026
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "phased_array_antenna": {
+      "parent": "service_module",
+      "origin": [
+        0,
+        0.07000000029802322,
+        0
+      ]
+    },
+    "service_module": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Solar array patch": {
+      "parent": "sunshield_0",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_0": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.001": {
+      "parent": "sunshield_1",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_1": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.002": {
+      "parent": "sunshield_2",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_2": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.003": {
+      "parent": "sunshield_3",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_3": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.004": {
+      "parent": "sunshield_4",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_4": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.005": {
+      "parent": "sunshield_5",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_5": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.006": {
+      "parent": "sunshield_6",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_6": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.007": {
+      "parent": "sunshield_7",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_7": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.008": {
+      "parent": "sunshield_8",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_8": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.009": {
+      "parent": "sunshield_9",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_9": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.010": {
+      "parent": "sunshield_10",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_10": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Solar array patch.011": {
+      "parent": "sunshield_11",
+      "origin": [
+        0,
+        -0.052000001072883606,
+        0
+      ]
+    },
+    "sunshield_11": {
+      "parent": "gaia",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "Telescope viewing aperture": {
+      "parent": "gaia",
+      "origin": [
+        -1.00382399559021,
+        1.5900003910064697,
+        1.167876958847046
+      ]
+    },
+    "Telescope viewing aperture.001": {
+      "parent": "gaia",
+      "origin": [
+        1.00382399559021,
+        1.5900003910064697,
+        1.167876958847046
+      ]
+    },
+    "gaia": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Deployed sunshield with twelve rigid frames and twelve flexible gores. The original center-pivot nodes are retained for identification. A separate baked asset represents the stowed spacecraft.",
+    "Estimated: tent facet and opening geometry, foil colors and seams, solar panel distribution and cell pitch, underside antenna and thruster details."
+  ]
+}

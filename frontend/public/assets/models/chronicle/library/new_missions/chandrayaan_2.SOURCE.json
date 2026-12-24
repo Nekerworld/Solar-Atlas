@@ -1,0 +1,254 @@
+{
+  "asset": "Chandrayaan-2 orbiter and Vikram (2019)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14180,
+  "references": [
+    "https://www.isro.gov.in/media_isro/pdf/GSLVMkIII_M1.pdf",
+    "https://www.isro.gov.in/chandrayan_spacecraft.html",
+    "https://www.planetary.org/space-images/chandrayaan-2-integrated",
+    "https://new1.isro.gov.in/media_isro/pdf/science/hand_book_payloads_data_and_science.pdf#page=11",
+    "https://epizodsspace.airbase.ru/bibl/inostr-yazyki/AIAA/2018/Chandrayaan-2.pdf#page=4"
+  ],
+  "reference_dimensions_m": {
+    "isro_orbiter": [
+      3.2,
+      5.8,
+      2.1
+    ],
+    "isro_vikram": [
+      2.54,
+      2,
+      1.2
+    ],
+    "vikram_stack_origin_y": 1.68,
+    "vikram_contact_local_y": 0
+  },
+  "articulation": {
+    "hga": {
+      "axis": [
+        0.0,
+        0.3387193,
+        -0.9408875
+      ],
+      "range_deg": [
+        -20,
+        20
+      ],
+      "rest_deg": 0,
+      "mode": "tracking"
+    },
+    "array_0": {
+      "axis": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "range_deg": [
+        -180,
+        180
+      ],
+      "rest_deg": 0,
+      "mode": "tracking",
+      "synchronized_with": "array_1"
+    },
+    "array_1": {
+      "axis": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "range_deg": [
+        -180,
+        180
+      ],
+      "rest_deg": 0,
+      "mode": "tracking",
+      "synchronized_with": "array_0"
+    },
+    "leg_0": {
+      "axis": [
+        0.7071068,
+        0.0,
+        0.7071068
+      ],
+      "range_deg": [
+        0,
+        82
+      ],
+      "rest_deg": 0,
+      "mode": "fold",
+      "deployed_deg": 0,
+      "retracted_deg": 82
+    },
+    "leg_1": {
+      "axis": [
+        0.7071068,
+        -0.0,
+        -0.7071068
+      ],
+      "range_deg": [
+        0,
+        82
+      ],
+      "rest_deg": 0,
+      "mode": "fold",
+      "deployed_deg": 0,
+      "retracted_deg": 82
+    },
+    "leg_2": {
+      "axis": [
+        -0.7071068,
+        -0.0,
+        -0.7071068
+      ],
+      "range_deg": [
+        0,
+        82
+      ],
+      "rest_deg": 0,
+      "mode": "fold",
+      "deployed_deg": 0,
+      "retracted_deg": 82
+    },
+    "leg_3": {
+      "axis": [
+        -0.7071068,
+        0.0,
+        0.7071068
+      ],
+      "range_deg": [
+        0,
+        82
+      ],
+      "rest_deg": 0,
+      "mode": "fold",
+      "deployed_deg": 0,
+      "retracted_deg": 82
+    },
+    "ramp_hinge": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0,
+        111.79
+      ],
+      "rest_deg": 0,
+      "mode": "deploy",
+      "stowed_deg": 0,
+      "deployed_deg": 111.79
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "orbiter",
+      "origin": [
+        -1.1100000143051147,
+        0.8199999928474426,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "orbiter",
+      "origin": [
+        -2.9100000858306885,
+        0.8199999928474426,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        1.4800000190734863,
+        0.9700000286102295
+      ]
+    },
+    "orbiter": {
+      "parent": "Chandrayaan_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lander_avionics": {
+      "parent": "vikram_2",
+      "origin": [
+        0,
+        0.6599999666213989,
+        0
+      ]
+    },
+    "leg_0": {
+      "parent": "vikram_2",
+      "origin": [
+        0.699999988079071,
+        0.46999990940093994,
+        -0.699999988079071
+      ]
+    },
+    "leg_1": {
+      "parent": "vikram_2",
+      "origin": [
+        -0.699999988079071,
+        0.46999990940093994,
+        -0.699999988079071
+      ]
+    },
+    "leg_2": {
+      "parent": "vikram_2",
+      "origin": [
+        -0.699999988079071,
+        0.46999990940093994,
+        0.699999988079071
+      ]
+    },
+    "leg_3": {
+      "parent": "vikram_2",
+      "origin": [
+        0.699999988079071,
+        0.46999990940093994,
+        0.699999988079071
+      ]
+    },
+    "ramp_hinge": {
+      "parent": "rover_ramp",
+      "origin": [
+        0,
+        0.31000006198883057,
+        0.8259999752044678
+      ]
+    },
+    "rover_ramp": {
+      "parent": "vikram_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "vikram_2": {
+      "parent": "Chandrayaan_2",
+      "origin": [
+        0,
+        1.6799999475479126,
+        0
+      ]
+    },
+    "Chandrayaan_2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Integrated assembly with legacy mating height. The deployed foot soles are at local Vikram Y=0, world stack Y=1.68. The orbiter has two panels modeled end-to-end on one side, deployed in the rest pose. The shared tracking axis is a modeling assumption. Fold the legs and stow the ramp for the launch presentation. Raise or extract Vikram before opening the ramp above other scene geometry. The leg hinges are at the four corners and the ramp is centered on the front face as shown in the Vikram photographs. Hinge dimensions, modeled ranges, the array mounting coordinates and panel dimensions, MLI seams, instrument placement, dish angle, avionics and details hidden under Vikram are estimated."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Dimorphos",
+  "source": "https://www.nature.com/articles/s41586-023-05810-5",
+  "credit": "NASA/Johns Hopkins APL DART/DRACO and Daly et al.",
+  "terms": "Original exterior meshes and vertex colors by Solar Atlas project.",
+  "surface": "Pre-impact DART target. Slightly asymmetric end profile over the observed oblate axis ratios, with embedded angular rubble, two subdued lineaments and shallow pits. Brightness and tint are illustrative estimates throughout.",
+  "changes": "Original reconstruction. +Y north or display pole; X reference axis; Z remaining equatorial axis. Volume centroid at origin and volume-equivalent radius 1.",
+  "model": "scene.glb",
+  "download": null,
+  "retrieved": null,
+  "files": [
+    {
+      "path": "scene.glb",
+      "bytes": 770452,
+      "sha256": "b6fe6a970c08c6cfe4dde92a050b2f1a43a3b1ed6219390201d8a889d8867600"
+    }
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 32000,
+  "references": [
+    "https://www.nature.com/articles/s41586-023-05810-5",
+    "https://www.nature.com/articles/s41467-024-50146-x"
+  ],
+  "reference_dimensions_m": {
+    "X": 177,
+    "Z": 174,
+    "Y": 116
+  },
+  "reference_photo": "docs/codex/chronicle-models/handoff/photos/e_bodies.jpg",
+  "unobserved_surface": "Estimates: far-side lobe outline, fracture continuation, boulder positions, pit locations and the exact positions of blocks in the DRACO image. No DART impact crater.",
+  "reconstruction_equivalent_radius_m": 73.674,
+  "nodes_local_gltf": {
+    "body_regolith": {
+      "parent": "body",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "body": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "articulation": {}
+}

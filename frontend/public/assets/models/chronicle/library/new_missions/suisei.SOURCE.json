@@ -1,0 +1,103 @@
+{
+  "asset": "Suisei, Halley cruise",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10044,
+  "references": [
+    "https://darts.isas.jaxa.jp/en/missions/suisei",
+    "https://www.isas.jaxa.jp/missions/spacecraft/past/suisei.html",
+    "https://jda.jaxa.jp/result.php?id=b68eb8c4a3189e921019554dce0ab25b",
+    "https://discovery.ucl.ac.uk/id/eprint/10107353/1/The_interaction_between_a_come.pdf#page=35"
+  ],
+  "reference_dimensions_m": {
+    "bus_diameter": 1.4,
+    "bus_height": 0.7,
+    "hga_major_diameter": 0.8
+  },
+  "articulation": {
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        0,
+        360
+      ],
+      "rest_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "low_gain_antenna": {
+      "parent": "bus",
+      "origin": [
+        0,
+        0.703000009059906,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "Suisei",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Suisei",
+      "origin": [
+        0,
+        0.800000011920929,
+        0
+      ]
+    },
+    "particle_analyzer_0": {
+      "parent": "instrument_deck",
+      "origin": [
+        0.33978044986724854,
+        -0.625,
+        -0.5658173561096191
+      ]
+    },
+    "particle_analyzer_1": {
+      "parent": "instrument_deck",
+      "origin": [
+        -0.006074338685721159,
+        -0.4450000524520874,
+        -0.659972071647644
+      ]
+    },
+    "ultraviolet_imager": {
+      "parent": "instrument_deck",
+      "origin": [
+        0.29600000381469727,
+        -0.16500002145767212,
+        0.4440000057220459
+      ]
+    },
+    "instrument_deck": {
+      "parent": "Suisei",
+      "origin": [
+        0,
+        0.9700000286102295,
+        0
+      ]
+    },
+    "Suisei": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Panels follow the spin-stabilized cylinder and are static. The export is the cruise configuration.",
+    "추정: 셀 수와 밝기, 금색 단열재 위치와 접힌 모양, 데크·바닥의 배선/배관 및 안테나 방위, 접시 각도·단축 길이·피드 치수.",
+    "추정: UVI 배플, ESP 두 센서의 외장·방위와 안테나 표면 마감. UVI는 단일 광학계로 표현."
+  ],
+  "model": "Suisei"
+}

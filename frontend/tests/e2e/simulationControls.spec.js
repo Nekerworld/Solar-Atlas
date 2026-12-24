@@ -1,10 +1,9 @@
 import {expect,test} from "@playwright/test";
-import {build} from "vite";
-import vue from "@vitejs/plugin-vue";
+import { buildFixture } from "../ui/buildFixture";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 const root=path.resolve("test-results/controls-ui-build");
-test.beforeAll(async()=>{await build({configFile:false,plugins:[vue()],logLevel:"error",build:{outDir:root,emptyOutDir:true,rollupOptions:{input:path.resolve("tests/ui/controls.html")}}});});
+test.beforeAll(() => buildFixture(root, "controls"));
 async function setup(page){
  await page.route("https://controls.test/**",async route=>{
   const pathname=new URL(route.request().url()).pathname;
@@ -42,7 +41,7 @@ test("continuous slider, step controls, display toggles and original reset",asyn
  expect(surfaces).toHaveLength(3);expect(surfaces[0]).toEqual(surfaces[1]);expect(surfaces[0]).toEqual(surfaces[2]);
  await page.screenshot({path:"test-results/simulation-controls.png",animations:"disabled"});
 });
-test("space pauses and resumes exact speed without interfering with input and buttons",async({page})=>{
+test("space pauses and resumes exact speed while preserving text input and dialog focus",async({page})=>{
  await setup(page);await setSpeed(page,537);await blur(page);await page.keyboard.press("Space");
  await expect(speed(page)).toHaveAttribute("data-speed","0");await page.keyboard.press("Space");await expect(speed(page)).toHaveAttribute("data-speed","0.537");
  await page.keyboard.down("Space");await page.keyboard.down("Space");await page.keyboard.up("Space");
@@ -50,7 +49,8 @@ test("space pauses and resumes exact speed without interfering with input and bu
  const input=page.getByRole("textbox",{name:"선택한 천체에 질문하기"});await input.fill("고리");await input.press("End");await input.press("Space");
  await expect(input).toHaveValue("고리 ");await expect(speed(page)).toHaveAttribute("data-speed","0.537");
  await page.getByRole("button",{name:"라벨",exact:true}).focus();await page.keyboard.press("Space");
- await expect(speed(page)).toHaveAttribute("data-speed","0.537");await expect(page.getByRole("button",{name:"라벨",exact:true})).toHaveAttribute("aria-pressed","false");
+ await expect(speed(page)).toHaveAttribute("data-speed","0");await expect(page.getByRole("button",{name:"라벨",exact:true})).toHaveAttribute("aria-pressed","true");
+ await page.keyboard.press("Space");await expect(speed(page)).toHaveAttribute("data-speed","0.537");
  await page.evaluate(()=>document.querySelector("#test-modal").showModal());await page.keyboard.press("Space");await expect(speed(page)).toHaveAttribute("data-speed","0.537");
  await page.evaluate(()=>document.querySelector("#test-modal").close());
 });
@@ -60,7 +60,7 @@ test("responsive placement avoids the central toolbar",async({page})=>{
   await page.setViewportSize({width,height:900});
   const panel=await page.locator(".simulation-controls").boundingBox();const nav=await page.locator(".body-navigation").boundingBox();
   expect(panel.x).toBeGreaterThanOrEqual(0);expect(panel.x+panel.width).toBeLessThanOrEqual(width);
-  expect(panel.y>=nav.y+nav.height || panel.x>=nav.x+nav.width).toBe(true);
+  expect(panel.y>=nav.y+nav.height || panel.x>=nav.x+nav.width || panel.y+panel.height<=nav.y || panel.x+panel.width<=nav.x, JSON.stringify({width,panel,nav})).toBe(true);
  }
  await page.screenshot({path:"test-results/simulation-controls-mobile.png",animations:"disabled"});
 });

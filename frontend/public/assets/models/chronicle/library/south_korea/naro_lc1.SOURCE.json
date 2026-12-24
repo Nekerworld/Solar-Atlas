@@ -1,0 +1,138 @@
+{
+  "asset": "Naro_LC1",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5072,
+  "references": [
+    "https://www.kari.re.kr/KOR/contents/58",
+    "https://www.kari.re.kr/kor/contents/56"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -8.7,
+    "vehicle_attach_y": 0,
+    "apron_surface_y": -5.55
+  },
+  "articulation": {
+    "erector": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "erected_deg": 0,
+      "lowered_deg": 87
+    },
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 74,
+      "retracted_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "Naro_LC1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "Naro_LC1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "erector": {
+      "parent": "Naro_LC1",
+      "origin": [
+        -5.800000190734863,
+        -2.2300000190734863,
+        -1.100000023841858
+      ]
+    },
+    "erector_bearings": {
+      "parent": "Naro_LC1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "Naro_LC1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "Naro_LC1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": "Naro_LC1",
+      "origin": [
+        -26,
+        -5.550000190734863,
+        24
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": "Naro_LC1",
+      "origin": [
+        25,
+        -5.550000190734863,
+        20
+      ]
+    },
+    "lightning_tower_2": {
+      "parent": "Naro_LC1",
+      "origin": [
+        -22,
+        -5.550000190734863,
+        -24
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -1.8999996185302734,
+        16.899999618530273,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "Naro_LC1",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "Naro_LC1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Photo: white erector with blue hardware and three visible yellow-white perimeter poles. Estimated: exact pole spacing/height, rear service frame and legacy walkway, blast outlet, erector dimensions and lowering range.",
+  "model": "Naro_LC1",
+  "reference_photo": "docs/codex/chronicle-models/handoff/photos/d4_in_kr.jpg",
+  "ground_y": -8.7
+}

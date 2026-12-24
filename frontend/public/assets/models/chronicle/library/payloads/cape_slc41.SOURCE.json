@@ -1,0 +1,209 @@
+{
+  "asset": "Cape SLC-41, Atlas V",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 18872,
+  "references": [
+    "https://science.nasa.gov/blogs/solar-orbiter/2020/02/08/atlas-v-rocket-solar-orbiter-spacecraft-arrive-at-launch-pad/",
+    "https://www.ulalaunch.com/docs/default-source/rockets/atlasvusersguide2010.pdf#page=305",
+    "https://www.ulalaunch.com/missions/archived-launched/atlas-v-ses-20-ses-21"
+  ],
+  "reference_dimensions_m": {
+    "legacy_bounds_min_xyz": [
+      -41,
+      -4.575,
+      -33.62
+    ],
+    "legacy_bounds_max_xyz": [
+      40.99913,
+      54.72178,
+      50
+    ],
+    "ground_y": -4.575,
+    "mesh_min_y": -4.575
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "cape_slc41",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Atlas mobile platform aft red umbilical mast": {
+      "parent": "cape_slc41",
+      "origin": [
+        -4.929999828338623,
+        13.5,
+        -4.139999866485596
+      ]
+    },
+    "Atlas mobile platform aft red umbilical mast.001": {
+      "parent": "cape_slc41",
+      "origin": [
+        4.929999828338623,
+        13.5,
+        -4.139999866485596
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "cape_slc41",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Catenary overhead lightning shield wire": {
+      "parent": "cape_slc41",
+      "origin": [
+        -9.5,
+        53.29999923706055,
+        24
+      ]
+    },
+    "Flame trench floor": {
+      "parent": "cape_slc41",
+      "origin": [
+        0,
+        -4.400000095367432,
+        0
+      ]
+    },
+    "Flame trench lower bridge": {
+      "parent": "cape_slc41",
+      "origin": [
+        0,
+        -0.44999998807907104,
+        2.0199999809265137
+      ]
+    },
+    "Flame trench upper bridge": {
+      "parent": "cape_slc41",
+      "origin": [
+        0,
+        -0.44999998807907104,
+        -2.0199999809265137
+      ]
+    },
+    "Lightning arrestor rod": {
+      "parent": "lightning_mast_0",
+      "origin": [
+        0,
+        52.70000076293945,
+        0
+      ]
+    },
+    "lightning_mast_0": {
+      "parent": "cape_slc41",
+      "origin": [
+        -24,
+        0,
+        25
+      ]
+    },
+    "Lightning arrestor rod.001": {
+      "parent": "lightning_mast_1",
+      "origin": [
+        0,
+        52.70000076293945,
+        0
+      ]
+    },
+    "lightning_mast_1": {
+      "parent": "cape_slc41",
+      "origin": [
+        34,
+        0,
+        21
+      ]
+    },
+    "Lightning arrestor rod.002": {
+      "parent": "lightning_mast_2",
+      "origin": [
+        0,
+        52.70000076293945,
+        0
+      ]
+    },
+    "lightning_mast_2": {
+      "parent": "cape_slc41",
+      "origin": [
+        34,
+        0,
+        -29
+      ]
+    },
+    "Lightning arrestor rod.003": {
+      "parent": "lightning_mast_3",
+      "origin": [
+        0,
+        52.70000076293945,
+        0
+      ]
+    },
+    "lightning_mast_3": {
+      "parent": "cape_slc41",
+      "origin": [
+        -24,
+        0,
+        -29
+      ]
+    },
+    "tower": {
+      "parent": "mobile_launch_platform",
+      "origin": [
+        9.699999809265137,
+        -0.3400000035762787,
+        0
+      ]
+    },
+    "mobile_launch_platform": {
+      "parent": "cape_slc41",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Railway approach apron": {
+      "parent": "cape_slc41",
+      "origin": [
+        0,
+        -0.3499999940395355,
+        37
+      ]
+    },
+    "Sloping deflector bulkhead": {
+      "parent": "cape_slc41",
+      "origin": [
+        -4.320000171661377,
+        -2.8499999046325684,
+        0.800000011920929
+      ]
+    },
+    "Sloping deflector bulkhead.001": {
+      "parent": "cape_slc41",
+      "origin": [
+        4.320000171661377,
+        -2.8499999046325684,
+        0.800000011920929
+      ]
+    },
+    "cape_slc41": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Estimated: transit rail gauge, platform profile, service tower details, finishes and lightning catenary routing. Mast positions and heights follow the legacy asset datum. The VIF is about 549 m south of the pad. This asset includes the near-pad rail approach.",
+    "GLB +Y is up; attach_vehicle at (0,0,0). Ground and local coordinate orientation follow the existing asset. No surveyed azimuth applied.",
+    "All artwork is original mesh geometry. No rocket or landscape is included."
+  ]
+}

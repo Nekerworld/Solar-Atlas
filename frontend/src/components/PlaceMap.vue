@@ -96,8 +96,8 @@ onMounted(() => requestUserLocation());
 .hint { margin: 0; color: #9aa3b5; font-size: 12px; line-height: 1.55; }
 .text { border: 0; background: none; padding: 0 0 0 8px; color: #fd7e14; font: inherit; cursor: pointer; }
 .text:disabled { color: #8b919e; cursor: default; }
-.frame { flex: 1; min-height: 280px; width: 100%; border: 0; border-radius: 12px; background: #11151f; }
-.empty { margin: 0; padding: 18px; border: 1px dashed #ffffff24; border-radius: 12px; color: #9aa3b5; font-size: 13px; }
+.frame { flex: 1; min-height: 280px; width: 100%; border: 0; border-radius: var(--atlas-radius-m); background: #11151f; }
+.empty { margin: 0; padding: 18px; border: 1px dashed #ffffff24; border-radius: var(--atlas-radius-m); color: #9aa3b5; font-size: 13px; }
 .open { margin: 0; font-size: 12px; }
 .open a { color: #9aa3b5; }
 </style>

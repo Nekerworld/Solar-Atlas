@@ -1,0 +1,150 @@
+{
+  "asset": "InSight entry, descent and landing",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12740,
+  "references": [
+    "https://ntrs.nasa.gov/citations/20200002812",
+    "https://www.jpl.nasa.gov/news/press_kits/insight/landing/mission/spacecraft/",
+    "https://www.jpl.nasa.gov/news/press_kits/insight/landing/facts/",
+    "https://science.nasa.gov/resource/nasas-insight-lander-in-spacecrafts-back-shell/",
+    "https://science.nasa.gov/photojournal/lowering-insights-cruise-stage-onto-back-shell/",
+    "https://science.nasa.gov/photojournal/parachute-testing-for-nasas-insight-mission/"
+  ],
+  "reference_dimensions_m": {
+    "aeroshell_diameter": 2.65,
+    "sphere_cone_half_angle_deg": 70,
+    "aeroshell_rim_y": 0.43,
+    "backshell_crown_y": 1.46,
+    "lander_mount_y": 0.508,
+    "lander_deck_diameter": 1.56,
+    "chute_nominal_diameter": 11.73,
+    "chute_inflated_outer_diameter_approx": 8.7,
+    "suspension_length_approx": 14,
+    "cruise_span": 3.4,
+    "cruise_hub_diameter": 0.95
+  },
+  "articulation": {
+    "heatshield": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "mode": "jettison"
+    },
+    "backshell": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "mode": "separate_after_heatshield"
+    },
+    "lander_stowed": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "mode": "separate_then_swap_lander"
+    },
+    "chute": {
+      "stowed_scale": [
+        0,
+        0,
+        0
+      ],
+      "deployed_scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "cruise_stage": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "mode": "jettison"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_chute": {
+      "parent": "backshell",
+      "origin": [
+        0,
+        1.0299999713897705,
+        0
+      ]
+    },
+    "backshell": {
+      "parent": null,
+      "origin": [
+        0,
+        0.4300000071525574,
+        0
+      ]
+    },
+    "bridle": {
+      "parent": "chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "chute": {
+      "parent": null,
+      "origin": [
+        0,
+        1.4600000381469727,
+        0
+      ]
+    },
+    "cruise_stage": {
+      "parent": null,
+      "origin": [
+        0,
+        1.4600000381469727,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": null,
+      "origin": [
+        0,
+        0.4300000071525574,
+        0
+      ]
+    },
+    "lander_stowed": {
+      "parent": null,
+      "origin": [
+        0,
+        0.5080000162124634,
+        0
+      ]
+    }
+  },
+  "notes": "Metres, glTF +Y up. Assembled rest pose. Independent chute root, at the attach_chute datum, ships at zero scale and deploys at unit scale. The chute's local zero is the suspension convergence point. The bridle follows chute. The lander's legs and solar wings are baked folded.",
+  "existing_interfaces": {
+    "landed_asset": "library/payloads/insight.glb",
+    "landed_ground_y": 0,
+    "landed_origin_in_edl_rest_pose_y": 0.14100000000000001,
+    "companion_asset": "library/payloads/insight_cruise.glb",
+    "companion_origin_y": 0,
+    "companion_rotation_about_x_deg": 0,
+    "overlapping_companion_cruise": "replace entire existing cruise asset"
+  },
+  "supplied_photo_references": [
+    "viking_phoenix.jpg"
+  ],
+  "approximations": {
+    "entry": "Estimated gold blanket boundaries, mount hardware and heatshield thickness. Heatshield liner is thicker than Phoenix.",
+    "cruise_stage": "Estimated underside and solar-cell layout. Hub and fixed-wing span use mission values.",
+    "lander_stowed": "Estimated folded leg and array packing, tank geometry and instrument locations. Swap to the existing lander for deployment.",
+    "chute": "Orange and white radial stripes plus separate band follow the supplied wind-tunnel photo. Estimated stripe count, projected diameter, cord length, vent and slot dimensions. Nominal chute size follows Phoenix."
+  }
+}

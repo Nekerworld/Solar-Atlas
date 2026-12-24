@@ -1,0 +1,57 @@
+{
+  "asset": "kvant",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 6104,
+  "references": [
+    "https://historycollection.jsc.nasa.gov/history/shuttle-mir/references/documents/mirhh-part3.pdf",
+    "https://www.nasa.gov/history/25-years-ago-progress-m-24-carries-first-nasa-science-to-mir/",
+    "https://nssdc.gsfc.nasa.gov/spacewarn/spx480.html",
+    "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=24",
+    "https://www.nasa.gov/history/SP-4225/mir/mir.htm"
+  ],
+  "reference_dimensions_m": {
+    "legacy_axial_port_separation": 5.8,
+    "reference_hull_diameter": 4.15
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "port_aft": {
+      "parent": "kvant",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_fwd": {
+      "parent": "kvant",
+      "origin": [
+        0,
+        5.800000190734863,
+        0
+      ]
+    },
+    "Vehicle identification": {
+      "parent": "kvant",
+      "origin": [
+        0,
+        2.2039999961853027,
+        2.2079999446868896
+      ]
+    },
+    "kvant": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Early free-standing view of the installed 1987 astrophysics module after tug separation. Later Sofora and transplanted solar arrays extend beyond the original asset envelope and are omitted.",
+    "Estimated: precise Roentgen enclosure geometry, far-side dark insulation and panel boundaries, handrails and small antenna locations."
+  ],
+  "model": "kvant"
+}

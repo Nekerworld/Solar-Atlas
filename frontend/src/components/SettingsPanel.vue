@@ -1,9 +1,11 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount } from "vue";
 import { resetUserSettings, setSimulationSpeed, toggleSimulationPause, store } from "../data/store";
+import { NEARBY_SPACE_ID } from "../data/universeCatalog";
 import { viewMode } from "../data/viewMode";
-import { adjustSpeed, speedLabel, acceptsPauseShortcut } from "../utils/simulationControls";
-const speed = computed(() => store.userSettings.timeSpeedModifier);
+import { adjustSpeed, speedLabel, timeShortcutForEvent } from "../utils/simulationControls";
+const nearby = computed(() => store.universe.spaceId === NEARBY_SPACE_ID);
+const speed = computed(() => nearby.value ? store.universe.nearbySpeed : store.userSettings.timeSpeedModifier);
 const label = computed(() => speedLabel(speed.value));
 const paused = computed(() => speed.value === 0);
 function reflectPointer(event) {
@@ -14,16 +16,18 @@ function reflectPointer(event) {
   button.style.setProperty("--glass-y",`${Math.round(event.clientY-bounds.top)}px`);
 }
 function changeSpeed(direction) { setSimulationSpeed(adjustSpeed(speed.value,direction)); }
-function pauseShortcut(event) {
+function timeShortcut(event) {
   // 태양계 화면은 지상 모드에서도 마운트된 채로 남아 있다. 여기서 스페이스바를 받으면
   // preventDefault 때문에 지상 천구의 일시정지가 무시된다.
   if (viewMode.value !== "solar") return;
-  if (!acceptsPauseShortcut(event) || document.querySelector('dialog[open], [aria-modal="true"], .application-shell[inert]')) return;
+  const shortcut = timeShortcutForEvent(event);
+  if (shortcut === undefined || document.querySelector('dialog[open], .application-shell[inert]')) return;
   event.preventDefault();
-  toggleSimulationPause();
+  if (shortcut === "pause") toggleSimulationPause();
+  else setSimulationSpeed(shortcut / 5);
 }
-onMounted(() => window.addEventListener("keydown",pauseShortcut));
-onBeforeUnmount(() => window.removeEventListener("keydown",pauseShortcut));
+onMounted(() => window.addEventListener("keydown",timeShortcut,true));
+onBeforeUnmount(() => window.removeEventListener("keydown",timeShortcut,true));
 </script>
 <template>
   <aside class="simulation-controls" aria-label="시뮬레이션 조작" @pointerdown.stop @click.stop @wheel.stop>
@@ -52,15 +56,15 @@ onBeforeUnmount(() => window.removeEventListener("keydown",pauseShortcut));
   </aside>
 </template>
 <style scoped>
-.simulation-controls { --control-radius:18px;--control-border:1px;--option-padding:7px;position:fixed;top:18px;right:20px;width:300px;max-width:calc(100vw - 40px);z-index:30;display:grid;gap:9px;color:#c1c2ce; }
+.simulation-controls { --control-radius:18px;--control-border:1px;--option-padding:7px;position:fixed;top:20px;right:20px;width:300px;max-width:calc(100vw - 40px);z-index:30;display:grid;gap:9px;color:#c1c2ce; }
 .simulation-speed-row,.simulation-display-row { display:grid;align-items:center;gap:8px;padding:9px;background:transparent;border:var(--control-border) solid #ffffff75;border-radius:var(--control-radius);backdrop-filter:blur(5px); }
 .simulation-speed-row { grid-template-columns:44px 28px minmax(0,1fr) 28px;min-height:48px; }
-.simulation-speed-status { display:grid;place-items:center;height:28px;border-radius:7px;background:#fd7e1418;color:#ffc38f;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;user-select:none; }
+.simulation-speed-status { display:grid;place-items:center;height:28px;border-radius:var(--atlas-radius-s);background:#fd7e1418;color:#ffc38f;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;user-select:none; }
 .simulation-speed-status.is-paused { background:#ffffff0b;color:#b4b7c5; }
-.speed-step { display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffff16;border-radius:7px;background:#ffffff06;color:#d7d9e2;font-size:19px;line-height:1; }
+.speed-step { display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffff16;border-radius:var(--atlas-radius-s);background:#ffffff06;color:#d7d9e2;font-size:19px;line-height:1; }
 .speed-step:hover:enabled { color:#ffc38f;background:#fd7e1418;border-color:#fd7e1440; }
 .speed-step:disabled { opacity:.3; }
-.simulation-speed-slider { appearance:none;min-width:0;width:100%;height:5px;margin:0;border-radius:5px;background:linear-gradient(to right,#fd7e14 var(--range-progress),#373a40 var(--range-progress));cursor:pointer;touch-action:pan-y; }
+.simulation-speed-slider { appearance:none;min-width:0;width:100%;height:5px;margin:0;border-radius:var(--atlas-radius-s);background:linear-gradient(to right,#fd7e14 var(--range-progress),#373a40 var(--range-progress));cursor:pointer;touch-action:pan-y; }
 .simulation-speed-slider::-webkit-slider-thumb { appearance:none;width:15px;height:15px;border:2px solid #fd7e14;background:#f3e9df;border-radius:50%; }
 .simulation-speed-slider::-moz-range-thumb { width:11px;height:11px;border:2px solid #fd7e14;background:#f3e9df;border-radius:50%; }
 .simulation-display-row { grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:var(--option-padding); }
@@ -91,6 +95,6 @@ onBeforeUnmount(() => window.removeEventListener("keydown",pauseShortcut));
   .simulation-display-row button:active,.simulation-display-row button::before { transform:none; }
 }
 .simulation-controls button:focus-visible,.simulation-speed-slider:focus-visible { outline:2px solid #fd7e14;outline-offset:3px; }
-@media(max-width:1250px) { .simulation-controls { top:174px; } }
+@media (min-width:701px) and (max-width:1230px) { .simulation-controls { top:174px; } }
 @media(max-width:700px) { .simulation-controls { top:174px;right:12px;width:270px;max-width:calc(100vw - 80px);gap:7px; }.simulation-display-row button { height:46px; } }
 </style>

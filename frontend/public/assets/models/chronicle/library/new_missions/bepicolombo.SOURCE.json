@@ -1,0 +1,174 @@
+{
+  "asset": "BepiColombo",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14884,
+  "references": [
+    "https://www.esa.int/cs/articles/about-us/directorates/science/bepicolombo/bepicolombo-factsheet",
+    "https://www.esa.int/ESA_Multimedia/Images/2017/06/Mercury_Transfer_Module_solar_wing_deployment",
+    "https://www.esa.int/ESA_Multimedia/Images/2018/03/BepiColombo_cruise_configuration2",
+    "https://www.esa.int/media/bepicolombo-exploded-view",
+    "https://www.esa.int/articles/about-us/directorates/operations/end-of-the-blue-glow-bepicolombo-turns-off-solar-electric-propulsion-for-mercury-arrival"
+  ],
+  "reference_dimensions_m": {
+    "legacy_span": 13.764,
+    "legacy_height": 3.430017,
+    "actual_cruise_span": 30,
+    "actual_stack": [
+      3.9,
+      6.3,
+      3.6
+    ],
+    "actual_mpo_wing": 7.5,
+    "actual_mtm_wing": 15
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180
+    },
+    "array_0.001": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180
+    },
+    "mpo_hga": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "min_deg": -10,
+      "max_deg": 10
+    },
+    "mtm": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "action": "separate"
+    },
+    "mio": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate"
+    },
+    "mosif": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate"
+    },
+    "mpo": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "mio": {
+      "parent": "BepiColombo",
+      "origin": [
+        0,
+        2.309999942779541,
+        0
+      ]
+    },
+    "mosif": {
+      "parent": "BepiColombo",
+      "origin": [
+        0,
+        2.309999942779541,
+        0
+      ]
+    },
+    "array_0.001": {
+      "parent": "mpo",
+      "origin": [
+        -1.059999942779541,
+        0.6100000143051147,
+        0
+      ]
+    },
+    "mpo": {
+      "parent": "BepiColombo",
+      "origin": [
+        0,
+        1.1299999952316284,
+        0
+      ]
+    },
+    "mpo_hga": {
+      "parent": "BepiColombo",
+      "origin": [
+        0,
+        2.109999895095825,
+        0.8899998068809509
+      ]
+    },
+    "array_0": {
+      "parent": "mtm",
+      "origin": [
+        -1.059999942779541,
+        0.6100000143051147,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "mtm",
+      "origin": [
+        1.059999942779541,
+        0.6100000143051147,
+        0
+      ]
+    },
+    "mtm": {
+      "parent": "BepiColombo",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "BepiColombo": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Cruise configuration. Legacy dimensions and transforms preserved; actual ESA stack and wing sizes differ. Provided photographs establish silver insulation and dark segmented cells. Unseen MLI folds, radiator fin layout, Mio equipment, shield wall thickness, thruster mounting, and antenna feed/range are approximations. Panel segments and short yokes simplified. Detach MTM downward; remove Mio upward before translating MOSIF upward. MPO extraction includes separately rooted mpo_hga."
+}

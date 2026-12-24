@@ -1,0 +1,198 @@
+{
+  "asset": "soyuz_tma_12",
+  "author": "Solar Atlas project",
+  "license": "Original meshes; no third-party mesh or texture embedded.",
+  "references": [
+    "https://www.esa.int/de/articles/the-return-home"
+  ],
+  "recovery": {
+    "heat_shield": "heat_shield",
+    "jettison_axis_gltf": [
+      0,
+      -1,
+      0
+    ],
+    "landing_engines": [
+      "landing_engine_0",
+      "landing_engine_1",
+      "landing_engine_2",
+      "landing_engine_3",
+      "landing_engine_4",
+      "landing_engine_5"
+    ],
+    "ignition_agl_m_approx": 1,
+    "notes": "Existing lower shell band detaches as the heat shield. Recessed soft-landing nozzle locations are approximated."
+  },
+  "articulation": {},
+  "triangles": 5292,
+  "added_node_origins_m": {
+    "attach_main": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        1.9500000476837158,
+        0
+      ]
+    },
+    "heat_shield": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        0.2842557430267334,
+        0
+      ]
+    },
+    "Landing engine base": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        0.2862555980682373,
+        0
+      ]
+    },
+    "Landing nozzle 1": {
+      "parent": "landing_engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Landing nozzle throat 1": {
+      "parent": "landing_engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_engine_0": {
+      "parent": "descent_module",
+      "origin": [
+        0.6013680696487427,
+        0.29625558853149414,
+        -0.3472000062465668
+      ]
+    },
+    "Landing nozzle 2": {
+      "parent": "landing_engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Landing nozzle throat 2": {
+      "parent": "landing_engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_engine_1": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        0.29625558853149414,
+        -0.6944000124931335
+      ]
+    },
+    "Landing nozzle 3": {
+      "parent": "landing_engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Landing nozzle throat 3": {
+      "parent": "landing_engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_engine_2": {
+      "parent": "descent_module",
+      "origin": [
+        -0.6013680696487427,
+        0.29625558853149414,
+        -0.3472000062465668
+      ]
+    },
+    "Landing nozzle 4": {
+      "parent": "landing_engine_3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Landing nozzle throat 4": {
+      "parent": "landing_engine_3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_engine_3": {
+      "parent": "descent_module",
+      "origin": [
+        -0.6013680696487427,
+        0.29625558853149414,
+        0.3472000062465668
+      ]
+    },
+    "Landing nozzle 5": {
+      "parent": "landing_engine_4",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Landing nozzle throat 5": {
+      "parent": "landing_engine_4",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_engine_4": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        0.29625558853149414,
+        0.6944000124931335
+      ]
+    },
+    "Landing nozzle 6": {
+      "parent": "landing_engine_5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Landing nozzle throat 6": {
+      "parent": "landing_engine_5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_engine_5": {
+      "parent": "descent_module",
+      "origin": [
+        0.6013680696487427,
+        0.29625558853149414,
+        0.3472000062465668
+      ]
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "asset": "Mars Pathfinder EDL equipment",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 6888,
+  "references": [
+    "https://www.jpl.nasa.gov/news/mars-pathfinder-concludes-primary-science-mission/",
+    "https://ntrs.nasa.gov/api/citations/20030064894/downloads/20030064894.pdf",
+    "https://ntrs.nasa.gov/api/citations/20060028185/downloads/20060028185.pdf",
+    "https://science.nasa.gov/mission/mars-pathfinder/",
+    "https://www.jpl.nasa.gov/news/mars-pathfinder-lander-and-rover-fully-integrated/"
+  ],
+  "reference_dimensions_m": {
+    "existing_lander_origin": [
+      0,
+      0,
+      0
+    ],
+    "existing_lander_foot_y": -0.2604,
+    "existing_petal_hinge_radius": 0.79,
+    "existing_backshell_exploded_origin": [
+      4,
+      0.65,
+      0
+    ],
+    "existing_backshell_exploded_crown": [
+      4,
+      1.8501,
+      0
+    ],
+    "packed_envelope_base_corner_radius_approx": 1.58,
+    "packed_envelope_height_approx": 1.18,
+    "nominal_parachute_diameter": 12.7,
+    "projected_canopy_diameter_approx": 7.924799999999999,
+    "suspension_lines_approx": 32,
+    "suspension_line_length_approx": 21.336,
+    "canopy_top_from_confluence_approx": 26.2414,
+    "lander_bridle_length": 20,
+    "airbag_groups": 4,
+    "lobes_per_group": 6,
+    "inflated_airbag_nominal_diameter": 5.8,
+    "inflated_airbag_mesh_diameter": 5.8091
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "airbags": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "airbags_deflated": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bridle": {
+      "parent": null,
+      "origin": [
+        4,
+        1.4700000286102295,
+        0
+      ]
+    },
+    "chute": {
+      "parent": null,
+      "origin": [
+        4,
+        1.850100040435791,
+        0
+      ]
+    }
+  },
+  "notes": "Match to mars_pathfinder_sojourner.glb. The legacy scene displays aeroshell at X=4 m and open lander at X=0 m. Use the existing backshell translation delta for chute and bridle when assembling the entry scene. For both airbag states use the lander origin and conceal the legacy deployed legs, open petals and rover. The legacy lander body is a simplified wider cylinder and has no matching stowed petal pose. For the packed state also conceal the legacy lander body and show the packed textile as the visible flight envelope. Both bags are alternate states.",
+  "approximations": {
+    "packed_fit": "추정: directly measured legacy hinge radius and phase origin are preserved. The packed tetrahedral flight shape is inferred from the supplied photo and is not a cover for the legacy deployed footprint.",
+    "bridle_anchor": "추정: backshell ceiling attachment Y=1.47 m in the exploded source coordinates. Y=1.8501 m is the measured parachute cover top.",
+    "airbags": "추정: MER inflated diameter, individual lobe radii, pressure-flattened shoulders, recessed fabric between groups, and seam and tendon routing. The supplied test photo shows contiguous groups of six lobes, beige fabric and dark restraints.",
+    "airbags_deflated": "추정: crease placement, local cloth thickness, folds and fastening pattern. Shape represents packed cloth before inflation.",
+    "chute": "추정: canopy fabric color, gore repetition, suspension-line count based on tunnel models, in-flight bulge and line thickness. DGB proportions follow the test report. The short canopy-to-backshell connecting rig is simplified to a direct connection at the crown.",
+    "bridle": "추정: strap cross section, swivel and lower bifurcation hardware. Fully extended from the backshell attachment in glTF −Y."
+  },
+  "supplied_photo_references": [
+    "mer_pf.jpg"
+  ],
+  "hidden_roots_default": [
+    "chute",
+    "bridle",
+    "airbags",
+    "airbags_deflated"
+  ],
+  "hidden_root_scale": [
+    0,
+    0,
+    0
+  ],
+  "active_root_scale": [
+    1,
+    1,
+    1
+  ],
+  "chute_confluence_origin_local_m": [
+    0,
+    0,
+    0
+  ],
+  "chute_direction_gltf": [
+    0,
+    1,
+    0
+  ],
+  "bridle_tip_offset_gltf_m": [
+    0,
+    -20,
+    0
+  ],
+  "bridle_attach_lander_gltf_m": [
+    0.0,
+    1.22,
+    -0.0
+  ]
+}

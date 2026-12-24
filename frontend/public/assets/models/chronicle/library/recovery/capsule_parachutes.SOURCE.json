@@ -1,0 +1,795 @@
+{
+  "asset": "Reusable capsule parachutes",
+  "notes": "Each zero-scale root is a separately cloneable canopy at the suspension-line convergence point. Use unit scale for deployment. Cord lengths and unspecified diameters are visual estimates; Vostok pilot and capsule patterns are simplified.",
+  "references": [
+    "https://www.nasa.gov/reference/orion-fun-facts/",
+    "https://www.nasa.gov/wp-content/uploads/2024/09/sp-4002.pdf#page=63",
+    "https://www.nasa.gov/wp-content/uploads/2015/04/695726main_ComingHome-ebook.pdf#page=96",
+    "https://www.faa.gov/sites/faa.gov/files/space/environmental/nepa_docs/Final_EA_and_FONSI_SpaceX_Dragon_Gulf_Landing.pdf#page=26",
+    "https://spj.science.org/doi/10.34133/2021/9898756",
+    "https://paper.people.com.cn/rmrb/images/2024-06/26/08/rmrb2024062608.pdf#page=1",
+    "https://nzdr.ru/data/media/biblio/kolxoz/P/PA/Ball%20A.J.%2C%20et%20al.%20Planetary%20landers%20and%20entry%20probes%20%28CUP%2C%202007%29%28ISBN%200521820022%29_PA_.pdf"
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original meshes; no third-party mesh or texture embedded.",
+  "parachutes": {
+    "mercury_drogue": {
+      "diameter_m": 1.83,
+      "bridle_height_m": 10.97,
+      "geometry": "ribbon",
+      "dimension_status": "Reference diameter"
+    },
+    "mercury_main": {
+      "diameter_m": 19.2,
+      "bridle_height_m": 19,
+      "geometry": "ring",
+      "dimension_status": "Reference diameter"
+    },
+    "gemini_drogue": {
+      "diameter_m": 5.49,
+      "bridle_height_m": 8,
+      "geometry": "ring",
+      "dimension_status": "Reference diameter"
+    },
+    "gemini_main": {
+      "diameter_m": 25.66,
+      "bridle_height_m": 23,
+      "geometry": "ring",
+      "dimension_status": "Reference diameter"
+    },
+    "vostok_capsule_main": {
+      "diameter_m": 18,
+      "bridle_height_m": 19,
+      "geometry": "ring",
+      "dimension_status": "Brief approximation"
+    },
+    "vostok_pilot_chute": {
+      "diameter_m": 7,
+      "bridle_height_m": 8,
+      "geometry": "ring",
+      "dimension_status": "Brief approximation"
+    },
+    "dragon_drogue": {
+      "diameter_m": 5.79,
+      "bridle_height_m": 21.95,
+      "geometry": "ribbon",
+      "dimension_status": "Reference diameter"
+    },
+    "dragon_main": {
+      "diameter_m": 35.36,
+      "bridle_height_m": 44.81,
+      "geometry": "ring",
+      "dimension_status": "Reference diameter"
+    },
+    "orion_drogue": {
+      "diameter_m": 7.01,
+      "bridle_height_m": 16,
+      "geometry": "ribbon",
+      "dimension_status": "Reference diameter"
+    },
+    "orion_main": {
+      "diameter_m": 35.36,
+      "bridle_height_m": 34,
+      "geometry": "ring",
+      "dimension_status": "Reference diameter"
+    },
+    "change_5_drogue": {
+      "nominal_area_m2": 2,
+      "diameter_m": 1.596,
+      "bridle_height_m": 3.3,
+      "geometry": "ribbon",
+      "dimension_status": "Nominal area; equivalent circular diameter"
+    },
+    "change_5_main": {
+      "nominal_area_m2": 50,
+      "diameter_m": 7.979,
+      "bridle_height_m": 8.2,
+      "geometry": "ring",
+      "dimension_status": "Nominal area; equivalent circular diameter"
+    },
+    "change_6_drogue": {
+      "nominal_area_m2": 2,
+      "diameter_m": 1.596,
+      "bridle_height_m": 3.3,
+      "geometry": "ribbon",
+      "dimension_status": "Change 5 drogue area reused as approximation"
+    },
+    "change_6_main": {
+      "nominal_area_m2": 50,
+      "diameter_m": 7.979,
+      "bridle_height_m": 8.2,
+      "geometry": "ring",
+      "dimension_status": "Nominal area; equivalent circular diameter"
+    },
+    "luna_16_pilot": {
+      "nominal_area_m2": 1.5,
+      "diameter_m": 1.382,
+      "bridle_height_m": 2.0,
+      "geometry": "ring",
+      "dimension_status": "Nominal area; equivalent circular diameter"
+    },
+    "luna_16_main": {
+      "nominal_area_m2": 4.8,
+      "diameter_m": 2.472,
+      "bridle_height_m": 3.1,
+      "geometry": "ring",
+      "dimension_status": "Nominal area; equivalent circular diameter"
+    }
+  },
+  "articulation": {},
+  "triangles": 7136,
+  "added_node_origins_m": {
+    "change_5_drogue_fabric": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_00": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_01": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_02": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_03": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_04": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_05": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_06": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_07": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_08": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_09": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_10": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue_line_11": {
+      "parent": "change_5_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_drogue": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_fabric": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_00": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_01": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_02": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_03": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_04": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_05": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_06": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_07": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_08": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_09": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_10": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main_line_11": {
+      "parent": "change_5_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_main": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_fabric": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_00": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_01": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_02": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_03": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_04": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_05": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_06": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_07": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_08": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_09": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_10": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue_line_11": {
+      "parent": "change_6_drogue",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_drogue": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_fabric": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_00": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_01": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_02": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_03": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_04": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_05": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_06": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_07": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_08": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_09": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_10": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main_line_11": {
+      "parent": "change_6_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_6_main": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_fabric": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_00": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_01": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_02": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_03": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_04": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_05": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_06": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_07": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_08": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_09": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_10": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main_line_11": {
+      "parent": "luna_16_main",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_main": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_fabric": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_00": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_01": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_02": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_03": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_04": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_05": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_06": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_07": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_08": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_09": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_10": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot_line_11": {
+      "parent": "luna_16_pilot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "luna_16_pilot": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

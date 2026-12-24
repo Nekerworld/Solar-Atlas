@@ -1,0 +1,300 @@
+{
+  "asset": "Mercury-Redstone (Freedom 7)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19720,
+  "references": [
+    "https://www.nasa.gov/history/mercury-redstone-launch-vehicle/",
+    "https://www.nasa.gov/wp-content/uploads/2023/02/SP-4201.pdf",
+    "https://ntrs.nasa.gov/api/citations/20160014630/downloads/20160014630.pdf",
+    "https://mail.enginehistory.org/Rockets/RPE04/RPE04-1.shtml",
+    "docs/codex/chronicle-models/handoff/photos/rk_redstone.jpg"
+  ],
+  "reference_dimensions_m": {
+    "height": 25.4142,
+    "body_diameter": 1.778,
+    "fin_span": 3.6576,
+    "tail_height": 2.8255
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "attach_drogue": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        2.530000686645508,
+        0
+      ]
+    },
+    "attach_main": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        2.530000686645508,
+        0
+      ]
+    },
+    "escape_tower": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_bag": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        0.4080085754394531,
+        0
+      ]
+    },
+    "mercury_capsule": {
+      "parent": "Mercury_Redstone",
+      "origin": [
+        0,
+        18.299999237060547,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Mercury_Redstone",
+      "origin": [
+        0,
+        18.299999237060547,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Mercury_Redstone",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Mercury_Redstone": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Freedom 7. Estimated tail sector colors, hidden roll-pattern count, typography azimuth, raceway, vane and lattice fittings. Original recovery geometry and local origins retained.",
+  "recovery": {
+    "parachute_bay_cover": "parachute_bay_cover",
+    "landing_bag": "landing_bag",
+    "heat_shield": "heat_shield",
+    "shield_translation_gltf_m": [
+      0,
+      -1.2192,
+      0
+    ],
+    "notes": "Lower shield while expanding bag; original recovery nodes and meshes retained."
+  },
+  "recovery_node_origins_m": {
+    "attach_drogue": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        2.530000686645508,
+        0
+      ]
+    },
+    "attach_main": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        2.530000686645508,
+        0
+      ]
+    },
+    "escape_tower": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "heat_shield": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        0.4080085754394531,
+        0
+      ]
+    },
+    "Landing bag fabric bellows": {
+      "parent": "landing_bag",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Landing bag load strap": {
+      "parent": "landing_bag",
+      "origin": [
+        0.7699999809265137,
+        0,
+        0
+      ]
+    },
+    "Landing bag load strap.001": {
+      "parent": "landing_bag",
+      "origin": [
+        0.6668395400047302,
+        0,
+        -0.38499999046325684
+      ]
+    },
+    "Landing bag load strap.002": {
+      "parent": "landing_bag",
+      "origin": [
+        0.38499999046325684,
+        0,
+        -0.6668395400047302
+      ]
+    },
+    "Landing bag load strap.003": {
+      "parent": "landing_bag",
+      "origin": [
+        0,
+        0,
+        -0.7699999809265137
+      ]
+    },
+    "Landing bag load strap.004": {
+      "parent": "landing_bag",
+      "origin": [
+        -0.38499999046325684,
+        0,
+        -0.6668395400047302
+      ]
+    },
+    "Landing bag load strap.005": {
+      "parent": "landing_bag",
+      "origin": [
+        -0.6668395400047302,
+        0,
+        -0.38499999046325684
+      ]
+    },
+    "Landing bag load strap.006": {
+      "parent": "landing_bag",
+      "origin": [
+        -0.7699999809265137,
+        0,
+        0
+      ]
+    },
+    "Landing bag load strap.007": {
+      "parent": "landing_bag",
+      "origin": [
+        -0.6668395400047302,
+        0,
+        0.38499999046325684
+      ]
+    },
+    "Landing bag load strap.008": {
+      "parent": "landing_bag",
+      "origin": [
+        -0.38499999046325684,
+        0,
+        0.6668395400047302
+      ]
+    },
+    "Landing bag load strap.009": {
+      "parent": "landing_bag",
+      "origin": [
+        0,
+        0,
+        0.7699999809265137
+      ]
+    },
+    "Landing bag load strap.010": {
+      "parent": "landing_bag",
+      "origin": [
+        0.38499999046325684,
+        0,
+        0.6668395400047302
+      ]
+    },
+    "Landing bag load strap.011": {
+      "parent": "landing_bag",
+      "origin": [
+        0.6668395400047302,
+        0,
+        0.38499999046325684
+      ]
+    },
+    "landing_bag": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        0.4080085754394531,
+        0
+      ]
+    },
+    "Mercury conical heat shield and capsule": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Open Mercury parachute well": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        2.479999542236328,
+        0
+      ]
+    },
+    "parachute_bay_cover": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        2.549947738647461,
+        0
+      ]
+    },
+    "Recovered capsule aft bulkhead": {
+      "parent": "mercury_capsule",
+      "origin": [
+        0,
+        0.4100074768066406,
+        0
+      ]
+    },
+    "mercury_capsule": {
+      "parent": "Mercury_Redstone",
+      "origin": [
+        0,
+        18.299999237060547,
+        0
+      ]
+    },
+    "Mercury_Redstone": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

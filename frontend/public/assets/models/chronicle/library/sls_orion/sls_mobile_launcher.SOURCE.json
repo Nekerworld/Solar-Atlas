@@ -1,0 +1,132 @@
+{
+  "asset": "Mobile Launcher 1 at LC-39B, Artemis I / II",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8948,
+  "references": [
+    "https://www.nasa.gov/humans-in-space/exploration-ground-systems/mobile-launcher/",
+    "https://www.nasa.gov/wp-content/uploads/2023/05/artemis-i-reference-guide-inter.pdf#page=73",
+    "https://www.nasa.gov/missions/artemis/lightning-towers-stand-tall-at-nasa-kennedys-launch-pad-39b/"
+  ],
+  "reference_dimensions_m": {
+    "height_above_pad": 115.82400000000001,
+    "base_length": 50.292,
+    "base_width": 41.148,
+    "base_height": 7.62,
+    "deck_above_pad": 14.325600000000001,
+    "exhaust_opening": [
+      10.3632,
+      19.5072
+    ],
+    "ground_y": -14.325600000000001
+  },
+  "articulation": {
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 83
+    },
+    "umbilical_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 83
+    },
+    "umbilical_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 83
+    },
+    "umbilical_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 83
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "ml_sls",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mobile_launcher_base": {
+      "parent": "ml_sls",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        70.8499984741211,
+        0
+      ]
+    },
+    "umbilical_0": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        61.099998474121094,
+        0.5499999523162842
+      ]
+    },
+    "umbilical_1": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        50.400001525878906,
+        0.9700000286102295
+      ]
+    },
+    "umbilical_2": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        35.5,
+        0.3400000333786011
+      ]
+    },
+    "tower": {
+      "parent": "ml_sls",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "ml_sls": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Attach point remains at the launcher deck. Tower placement follows the existing +X scene convention.",
+    "Estimated: exact truss subdivisions, room and conduit locations, steel finish tones, stack support and pedestal details, arm elevations for added nodes and retracted angles. The legacy crew pivot is preserved.",
+    "The attached photo's crawler and the three fixed LC-39B lightning masts are site context. This asset depicts the mobile unit on pad pedestals; no crawler, site lightning protection or deep pad flame trench."
+  ]
+}

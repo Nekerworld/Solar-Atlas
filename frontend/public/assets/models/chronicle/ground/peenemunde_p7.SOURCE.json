@@ -1,0 +1,163 @@
+{
+  "asset": "Peenemünde Prüfstand VII · October 1942",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 9472,
+  "references": [
+    "https://museum-peenemuende.de/zeitreise/raumfahrt/",
+    "https://commons.wikimedia.org/wiki/File:Peenem%C3%BCnde_aerial_reconnaissance_photo_June_23%2C_1943_%28IWM_C_4782%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Peenem%C3%BCnde_Raketenpr%C3%BCfstand_VII.jpg",
+    "https://www.vergessener-beton.de/kriegsschauplaetze/deutschland/80-peenemuende/165-pruefstand-vii-heeresversuchsanstalt-peenemuende-2011.html"
+  ],
+  "reference_dimensions_m": {
+    "earthwork_major_axis": 150,
+    "earthwork_minor_axis": 104,
+    "apron_y": -1.3,
+    "work_tower_height_above_apron": 14.85,
+    "mount_diameter": 3.16,
+    "flume_footprint": [
+      6,
+      27
+    ]
+  },
+  "articulation": {
+    "service_arm_0": {
+      "pivot_gltf_m": [
+        1.91,
+        12.73,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 86
+    },
+    "mst": {
+      "pivot_gltf_m": [
+        -10,
+        -1.141,
+        -16.3
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_m": 0,
+      "parked_m": 21
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron_buildings": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "earthworks": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flume": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "inclined_ladder": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        -10,
+        -1.1410000324249268,
+        -16.299999237060547
+      ]
+    },
+    "test_apron": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "test_tower_rails": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -0.9299999475479126,
+        14.029999732971191,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "peenemunde_p7",
+      "origin": [
+        2.8399999141693115,
+        -1.2999999523162842,
+        0
+      ]
+    },
+    "peenemunde_p7": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": {
+    "confirmed": "Elliptical earthwork, central concrete, separate water flume, rolling tower, slender tapered work tower and long inclined ladder.",
+    "terrain_estimate": "추정: crest height/profile, entrance and local concrete subdivision; photo angles are approximate and true bearing is unverified.",
+    "flume_estimate": "추정: open flume dimensions, water level, lining colour and ramp section are scene geometry. The trough is beside the launch position.",
+    "work_tower_estimate": "추정: structure colour, landing count below the clearly visible upper platform, bridge motion and hinge, and ladder foot position.",
+    "mast_and_mount_estimate": "추정: track travel, wheel gauge, enclosure panels, colours, and the conical launch table's ribbing and display-model seats.",
+    "building_estimate": "추정: ancillary building sizes, roof pitches and paint; partial site within 100 m, based on the model and reconnaissance views."
+  },
+  "supplied_reference": "v2.jpg: aerials, museum model and near-ground launch photograph",
+  "ground_y_m": -3.35,
+  "apron_y_m": -1.3,
+  "vehicle": "library/early_missions/v2_exterior.glb"
+}

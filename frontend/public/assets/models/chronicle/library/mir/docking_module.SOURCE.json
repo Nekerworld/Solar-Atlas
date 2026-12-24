@@ -1,0 +1,64 @@
+{
+  "asset": "Mir Shuttle Docking Module, STS-74 delivery",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 9424,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/mir/mir.htm",
+    "https://www.nasa.gov/history/SP-4225/sts74/photo/sts-74-photo.htm",
+    "https://ntrs.nasa.gov/citations/19970001479"
+  ],
+  "reference_dimensions_m": {
+    "port_spacing": 4.7,
+    "nominal_diameter": 2.2,
+    "historic_length": 4.7
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "port_aft": {
+      "parent": "docking_module",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_fwd": {
+      "parent": "docking_module",
+      "origin": [
+        0,
+        4.699999809265137,
+        0
+      ]
+    },
+    "stowed_solar_pack_0": {
+      "parent": "docking_module",
+      "origin": [
+        -0.7322409749031067,
+        2.1500000953674316,
+        0.7243777513504028
+      ]
+    },
+    "stowed_solar_pack_1": {
+      "parent": "docking_module",
+      "origin": [
+        0.7333937287330627,
+        2.1500000953674316,
+        -0.7232106328010559
+      ]
+    },
+    "docking_module": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "STS-74 delivery pose with two folded solar-array packs. Estimated: pack proportions and mounting, seam locations, camera and connector details. Orbiter payload-bay-only fixtures omitted.",
+    "The stowed packs can be hidden individually for a later configuration after the arrays were removed from the docking module."
+  ],
+  "model": "docking_module"
+}

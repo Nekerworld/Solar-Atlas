@@ -1,0 +1,271 @@
+{
+  "asset": "Semnan Safir pad | Omid (2009)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11884,
+  "references": [
+    "https://www.youtube.com/watch?v=7URjNyRl9Bs",
+    "https://nextspaceflight.com/launches/details/1377/",
+    "https://b14643.eu/Spacerockets/Specials/Semnan_launch-site/index.htm",
+    "https://missilethreat.csis.org/missile/safir/",
+    "user attachment 1, top-right and middle portrait panels",
+    "user attachment 2, top-right 2019 aerial panel"
+  ],
+  "reference_dimensions_m": {
+    "rocket_glb_height": 22,
+    "rocket_body_diameter": 1.25,
+    "tower_height_estimate": 25.12,
+    "platform_y_estimates": [
+      5.3,
+      10.4,
+      15.85,
+      20.6
+    ],
+    "apron_outer_diameter_estimate": 55.4,
+    "border_radial_width_estimate": 2.45,
+    "lightning_mast_heights_estimate": [
+      25.85,
+      25.35
+    ]
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_4": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_5": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_6": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_7": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "strongback": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "upright_deg": 0,
+      "lowered_deg": 90,
+      "default_deg": 90,
+      "upright_delta_from_file_deg": -90,
+      "estimated_motion": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "semnan_safir",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "circular_apron": {
+      "parent": "semnan_safir",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "erector_carrier": {
+      "parent": "semnan_safir",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "semnan_safir",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_masts": {
+      "parent": "semnan_safir",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "semnan_safir",
+      "origin": [
+        0,
+        0.23999999463558197,
+        1.7699999809265137
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        6.340000152587891,
+        1.1399999856948853
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        6.340000152587891,
+        -1.1399999856948853
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        11.4399995803833,
+        1.1399999856948853
+      ]
+    },
+    "service_arm_3": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        11.4399995803833,
+        -1.1399999856948853
+      ]
+    },
+    "service_arm_4": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        16.889999389648438,
+        1.1399999856948853
+      ]
+    },
+    "service_arm_5": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        16.889999389648438,
+        -1.1399999856948853
+      ]
+    },
+    "service_arm_6": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        21.639999389648438,
+        1.1399999856948853
+      ]
+    },
+    "service_arm_7": {
+      "parent": "tower",
+      "origin": [
+        -1.149999976158142,
+        21.639999389648438,
+        -1.1399999856948853
+      ]
+    },
+    "tower": {
+      "parent": "semnan_safir",
+      "origin": [
+        2.5799999237060547,
+        -1.0399999618530273,
+        0
+      ]
+    },
+    "semnan_safir": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "GLB +Y up; tower at +X. Use the unscaled safir hangar GLB at attach_vehicle. The mobile erector is shown lowered alongside the launcher. Retract the service leaves before liftoff. The working gantry is fixed.",
+  "ground_y_m": -1.23,
+  "apron_y_m": -1.04,
+  "estimates": {
+    "tower": "Photo-derived visual reconstruction; hidden bracing, platform splits and swings estimated.",
+    "apron": "Photo-derived colour; 2019 aerial used for outline and relative layout. Diameter, border width, 2009 coverage and exact mast positions estimated. All pad insignia omitted.",
+    "erector": "Simplified exterior silhouette with estimated carrier, hinge, size and motion; no 2009 mechanical survey or verified geographic azimuth."
+  }
+}

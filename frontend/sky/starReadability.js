@@ -177,12 +177,13 @@ function gradeMilkyComposite(c, fov) {
 }
 
 function applyMilkyGrade(material) {
+  const main = 'void main()'
   const mark = 'vec3 value = light *'
-  if (!material?.fragmentShader?.includes(mark) || material.fragmentShader.includes('uGalaxyGain')) {
+  if (!material?.fragmentShader?.includes(mark) || !material.fragmentShader.includes(main) || material.fragmentShader.includes('uGalaxyGain')) {
     return
   }
   material.uniforms.uGalaxyGain ??= {value: 0.58}
-  material.fragmentShader = material.fragmentShader.replace(
+  material.fragmentShader = material.fragmentShader.replace(main, 'uniform float uGalaxyGain;\nvoid main()').replace(
       mark,
       `float luma = max(light.r, max(light.g, light.b));
   float shaped = pow(max(luma, 0.0), 0.72);

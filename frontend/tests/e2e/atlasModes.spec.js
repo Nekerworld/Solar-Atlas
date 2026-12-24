@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { build } from "vite";
-import vue from "@vitejs/plugin-vue";
+import { buildFixture } from "../ui/buildFixture";
 import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 
 const root=path.resolve("test-results/atlas-ui-build");
-test.beforeAll(async()=>{await build({configFile:false,plugins:[vue()],logLevel:"error",build:{outDir:root,emptyOutDir:true,rollupOptions:{input:path.resolve("tests/ui/atlas.html")}}});});
+test.beforeAll(() => buildFixture(root, "atlas"));
 async function setup(page){
   await page.route("https://atlas.test/**",async route=>{
     const pathname=new URL(route.request().url()).pathname;
@@ -66,11 +65,11 @@ test("global chat, item chats, drafts and history groups remain independent",asy
   await expect(page.getByRole("textbox")).toHaveValue("통합 초안");
   await expect(page.getByText("저장된 대화 있음",{exact:true})).toBeVisible();
   await page.getByRole("button",{name:"이전 대화",exact:true}).click();
-  await expect(page.locator('[data-mode="global"]>summary')).toContainText("1개");
-  await expect(page.locator('[data-item-id="Q2"]>summary')).toContainText("지구 1개");
-  await expect(page.locator('[data-item-id="Q319"]>summary')).toContainText("목성 1개");
-  await page.locator('[data-item-id="Q319"]>summary').click();
-  await page.locator('[data-item-id="Q319"] .chat-history-entry').click();
+  await expect(page.locator('summary:has-text("통합 대화")')).toContainText("1개");
+  await expect(page.locator('summary:has-text("지구")')).toContainText("지구 1개");
+  await expect(page.locator('summary:has-text("목성")')).toContainText("목성 1개");
+  await page.locator('summary:has-text("목성")').click();
+  await page.locator('details:has(summary:text-matches("^목성")) .chat-history-entry').click();
   await expect(page.getByRole("combobox")).toHaveValue("Jupiter");
   await expect(toggle(page,"목성")).toBeChecked();
   expect(api.requests.map(p=>p.mode)).toEqual(["global","item","item"]);
@@ -90,20 +89,21 @@ test("completion after mode switch stays in its owner and marks the history grou
   await expect(page.getByText("다른 대화의 답변을 준비하고 있어요. 완료되면 질문을 보낼 수 있어요.")).toHaveCount(0);
   await expect(page.locator(".chat-final-answer")).toHaveCount(0);
   await page.getByRole("button",{name:"이전 대화",exact:true}).click();
-  await expect(page.locator('[data-mode="global"]>summary')).toContainText("답변 도착");
+  await expect(page.locator('summary:has-text("통합 대화")')).toContainText("답변 도착");
   await toggle(page,"지구").uncheck();
   await expect(page.locator(".chat-final-answer")).toContainText("대기 중 통합 질문의 답변");
   await expect(page.locator(".atlas-flight-layer")).toHaveCount(0);
 });
 
-test("new item conversations are counted only after sending and refresh starts collapsed",async({page})=>{
+test("new item conversations are counted only after sending and refresh restores the collapsed panel",async({page})=>{
   await setup(page);await toggle(page,"지구").check();
   await ask(page,"첫 지구 질문");
   await page.getByRole("button",{name:"새 대화",exact:true}).click();
   await page.getByRole("button",{name:"이전 대화",exact:true}).click();
-  await expect(page.locator('[data-item-id="Q2"]>summary')).toContainText("1개");
+  await expect(page.locator('summary:has-text("지구")')).toContainText("1개");
   await ask(page,"두 번째 지구 질문");
   await page.getByRole("textbox").fill("저장할 초안");
+  await page.getByRole("button",{name:"대화 접기",exact:true}).click();
   await page.reload();
   await expect(page.locator(".chat-answer")).toBeHidden();
   await expect(toggle(page,"지구")).toBeChecked();
@@ -111,5 +111,5 @@ test("new item conversations are counted only after sending and refresh starts c
   await page.getByRole("button",{name:/대화 펼치기/}).click();
   await expect(page.locator(".chat-final-answer")).toContainText("두 번째 지구 질문의 답변");
   await page.getByRole("button",{name:"이전 대화",exact:true}).click();
-  await expect(page.locator('[data-item-id="Q2"]>summary')).toContainText("2개");
+  await expect(page.locator('summary:has-text("지구")')).toContainText("2개");
 });

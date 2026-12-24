@@ -1,0 +1,164 @@
+{
+  "asset": "Parker Solar Probe, 2018 commissioned flight",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10276,
+  "references": [
+    "https://science.nasa.gov/mission/parker-solar-probe/",
+    "https://science.nasa.gov/blogs/parker-solar-probe/2018/06/06/power-up-solar-arrays-installed-on-nasas-mission-to-touch-the-sun/",
+    "https://escholarship.org/content/qt7tw842bh/qt7tw842bh.pdf",
+    "https://spase-metadata.org/SMWG/Observatory/ParkerSolarProbe.html"
+  ],
+  "reference_dimensions_m": {
+    "tps_diameter_approx": 2.4,
+    "tps_thickness": 0.1143,
+    "fields_whip_length": 2,
+    "magnetometer_boom_length": 3.5,
+    "hga_diameter": 0.6
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0.9999998807907104,
+        8.940696716308594e-08,
+        -0.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 70,
+      "note": "Relative to legacy rest frame; estimated thermal retraction travel."
+    },
+    "array_1": {
+      "axis": [
+        0.9999998807907104,
+        -8.940696716308594e-08,
+        -0.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 70,
+      "note": "Relative to legacy rest frame; estimated thermal retraction travel."
+    },
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -35,
+        35
+      ],
+      "note": "Estimated safe sweep about mounting bracket."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "parker",
+      "origin": [
+        -0.5546000003814697,
+        1.1480000019073486,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "parker",
+      "origin": [
+        0.5546000003814697,
+        1.1480000019073486,
+        0
+      ]
+    },
+    "wispr": {
+      "parent": "bus",
+      "origin": [
+        0,
+        0.800000011920929,
+        -0.47999998927116394
+      ]
+    },
+    "bus": {
+      "parent": "parker",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fields_antenna_0": {
+      "parent": "parker",
+      "origin": [
+        0.6434671878814697,
+        2.115000009536743,
+        -0.6434671878814697
+      ]
+    },
+    "fields_antenna_1": {
+      "parent": "parker",
+      "origin": [
+        -0.6434671878814697,
+        2.115000009536743,
+        -0.6434671878814697
+      ]
+    },
+    "fields_antenna_2": {
+      "parent": "parker",
+      "origin": [
+        -0.6434671878814697,
+        2.115000009536743,
+        0.6434671878814697
+      ]
+    },
+    "fields_antenna_3": {
+      "parent": "parker",
+      "origin": [
+        0.6434671878814697,
+        2.115000009536743,
+        0.6434671878814697
+      ]
+    },
+    "hga": {
+      "parent": "parker",
+      "origin": [
+        0,
+        0.6499999761581421,
+        0.6399999856948853
+      ]
+    },
+    "magnetometer_boom": {
+      "parent": "parker",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "solar_probe_cup": {
+      "parent": "parker",
+      "origin": [
+        0,
+        1.9500000476837158,
+        -0.8600000143051147
+      ]
+    },
+    "tps": {
+      "parent": "parker",
+      "origin": [
+        0,
+        2.2200000286102295,
+        0
+      ]
+    },
+    "parker": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "User-supplied cleanroom and flight images: black TPS rear, silver bus, black SACS radiators and white support members. Sunward ceramic coating is white.",
+    "Original bus, TPS and array pivots and rotations maintained. New deployed boom and whips enlarge overall bounds.",
+    "Estimated: exact TPS chamfer and lattice, radiator layout and coolant lines, MLI seams, instrument and harness placement, panel segmentation and cell pattern, dish gimbal and angular limits, whip azimuth and boom sensor housing shapes."
+  ]
+}

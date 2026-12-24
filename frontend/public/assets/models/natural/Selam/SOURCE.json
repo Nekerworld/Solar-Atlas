@@ -1,0 +1,52 @@
+{
+  "name": "Selam",
+  "source": "https://www.nature.com/articles/s41586-024-07378-0",
+  "credit": "NASA/Goddard/SwRI/Johns Hopkins APL Lucy imaging; Levison et al.",
+  "terms": "Original exterior meshes and vertex colors by Solar Atlas project.",
+  "surface": "Angular, unequal lobes with continuous surface at the contact and a shallow ridge on the outer lobe. The inner lobe is approximately 240 × 200 × 200 m; the outer lobe is approximately 280 × 220 × 210 m. Brightness and tint are illustrative estimates throughout.",
+  "changes": "Original reconstruction. +Y north or display pole; X reference axis; Z remaining equatorial axis. Volume centroid at origin and volume-equivalent radius 1.",
+  "model": "scene.glb",
+  "download": null,
+  "retrieved": null,
+  "files": [
+    {
+      "path": "scene.glb",
+      "bytes": 720792,
+      "sha256": "8226d2aae18db7b7bd1ce5e23a8afd937ec18aa8175ec1062829703aae620a25"
+    }
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 32000,
+  "references": [
+    "https://www.nature.com/articles/s41586-024-07378-0",
+    "https://iopscience.iop.org/article/10.3847/PSJ/ae1968"
+  ],
+  "reference_dimensions_m": {
+    "X": 500,
+    "Z": 220,
+    "Y": 210
+  },
+  "reference_photo": "docs/codex/chronicle-models/handoff/photos/e_bodies.jpg",
+  "unobserved_surface": "Estimates: combined 500 m length, neck width, offset and shadowed contact surface, individual clasts and far-side depressions.",
+  "reconstruction_equivalent_radius_m": 131.325,
+  "nodes_local_gltf": {
+    "body_regolith": {
+      "parent": "body",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "body": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "articulation": {}
+}

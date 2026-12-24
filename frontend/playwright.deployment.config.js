@@ -10,8 +10,9 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4173",
+    command: "npm run build -- --mode static --outDir .static-test && npm run preview -- --outDir .static-test --host 127.0.0.1 --port 4173",
     url: "http://127.0.0.1:4173/Solar-Atlas/",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
+    timeout: 180000,
   },
 });

@@ -15,7 +15,7 @@ function planeAngle(a, b) {
   return degrees(Math.acos(Math.min(1, Math.abs(a.dot(b)))));
 }
 function element() {
-  return { style:{}, dataset:{}, append(){}, addEventListener(){}, remove(){} };
+  return { style:{}, dataset:{}, classList:{ toggle(){}, add(){}, remove(){} }, append(){}, addEventListener(){}, remove(){} };
 }
 afterEach(() => vi.unstubAllGlobals());
 

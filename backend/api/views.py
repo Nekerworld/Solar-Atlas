@@ -7,10 +7,12 @@ from rest_framework.negotiation import DefaultContentNegotiation
 from rest_framework.renderers import JSONRenderer
 from rest_framework.views import APIView
 
+from rag.gms import use_gms_key
 from .chat_service import ChatError, submit_chat
+from config.request_owner import INVALID_TOKEN, InvalidOwner, owner_id
 from .models import Conversation
 from .serializers import (ChatRequestSerializer, ChatTurnSerializer,
-                          ConversationFilterSerializer, ConversationSerializer)
+                          ConversationFilterSerializer, ConversationSerializer, KnowledgeSearchSerializer)
 
 
 class ChatPagination(PageNumberPagination):
@@ -21,7 +23,12 @@ class ChatPagination(PageNumberPagination):
 
 @api_view(["GET"])
 def health_check(request):
-    return Response({"status": "ok", "message": "Django API가 정상 작동합니다."})
+    import os
+    from config.env_file import writable
+    from config.request_keys import status
+    keys = {**status(), "embedding": {"server": bool(os.getenv("OPENAI_EMBEDDING_KEY", "").strip())}}
+    return Response({"status": "ok", "message": "Django API가 정상 작동합니다.", "keys": keys,
+                     "env_writable": writable(request)})
 
 
 @api_view(["POST"])
@@ -29,7 +36,12 @@ def chat(request):
     serializer = ChatRequestSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
     try:
-        payload, status = submit_chat(serializer.validated_data)
+        data = {**serializer.validated_data, "owner_id": owner_id(request)}
+    except InvalidOwner:
+        return Response(INVALID_TOKEN, status=401)
+    try:
+        with use_gms_key(request.headers.get("X-Solar-LLM-Key")):
+            payload, status = submit_chat(data)
     except ChatError as error:
         return Response(error.payload, status=error.status)
     return Response(payload, status=status)
@@ -51,7 +63,12 @@ class ChatStreamView(APIView):
         from .chat_stream import stream_response
         serializer = ChatRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return stream_response(serializer.validated_data)
+        try:
+            data = {**serializer.validated_data, "owner_id": owner_id(request)}
+        except InvalidOwner:
+            return Response(INVALID_TOKEN, status=401)
+        with use_gms_key(request.headers.get("X-Solar-LLM-Key")):
+            return stream_response(data)
 
 
 chat_stream = ChatStreamView.as_view()
@@ -79,11 +96,26 @@ def celestial_objects(request):
         return Response({"error": {"code": "items_unavailable", "message": "천체 목록을 불러올 수 없습니다."}}, status=503)
 
 
+@api_view(["POST"])
+def knowledge_search(request):
+    """근거 문서 조각만 찾는다. 답변은 만들지 않는다."""
+    from .knowledge import search
+    serializer = KnowledgeSearchSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    payload, status = search(**serializer.validated_data)
+    return Response(payload, status=status)
+
+
 @api_view(["GET"])
 def conversations(request):
     filters = ConversationFilterSerializer(data=request.query_params)
     filters.is_valid(raise_exception=True)
-    queryset = Conversation.objects.all()
+    try:
+        owner = owner_id(request)
+    except InvalidOwner:
+        return Response(INVALID_TOKEN, status=401)
+    # 로그인한 계정의 대화만 보여 준다. 로그인하지 않으면 목록을 주지 않는다(대화 id를 아는 브라우저만 이어 본다).
+    queryset = Conversation.objects.filter(owner_id=owner) if owner else Conversation.objects.none()
     if filters.validated_data.get("mode"):
         queryset = queryset.filter(mode=filters.validated_data["mode"])
     if filters.validated_data.get("item_id"):
@@ -94,15 +126,26 @@ def conversations(request):
     return pagination.get_paginated_response(ConversationSerializer(page, many=True).data)
 
 
+def owned_conversation(request, conversation_id):
+    """다른 계정의 대화는 없는 대화처럼 404로 숨긴다."""
+    return get_object_or_404(Conversation, id=conversation_id, owner_id=owner_id(request))
+
+
 @api_view(["GET"])
 def conversation_detail(request, conversation_id):
-    conversation = get_object_or_404(Conversation, id=conversation_id)
+    try:
+        conversation = owned_conversation(request, conversation_id)
+    except InvalidOwner:
+        return Response(INVALID_TOKEN, status=401)
     return Response(ConversationSerializer(conversation).data)
 
 
 @api_view(["GET"])
 def conversation_turns(request, conversation_id):
-    conversation = get_object_or_404(Conversation, id=conversation_id)
+    try:
+        conversation = owned_conversation(request, conversation_id)
+    except InvalidOwner:
+        return Response(INVALID_TOKEN, status=401)
     pagination = ChatPagination()
     page = pagination.paginate_queryset(conversation.turns.all(), request)
     return pagination.get_paginated_response(ChatTurnSerializer(page, many=True).data)

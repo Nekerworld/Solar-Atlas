@@ -60,9 +60,9 @@ class ChromaStore:
 
     @staticmethod
     def delete_obsolete(collection, existing, records, batch_size):
-        # A seed re-index must not erase documents gathered by chat requests.
+        # A seed re-index must not erase documents gathered by chat requests or added by rag.namu_index.
         stale = sorted(key for key in set(existing) - {r.id for r in records}
-                       if (existing[key] or {}).get("origin") != "question")
+                       if (existing[key] or {}).get("origin") not in {"question", "namuwiki"})
         for start in range(0, len(stale), batch_size):
             collection.delete(ids=stale[start:start + batch_size])
         return len(stale)

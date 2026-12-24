@@ -1,0 +1,228 @@
+{
+  "asset": "ksc_lc39a_falcon",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 18608,
+  "references": [
+    "User supplied lc39a_falcon.jpg (Demo-2, CRS-25, dusk silhouette, crew arm closeup)",
+    "User supplied slc40_falcon.jpg, right image (2016 LC-39A transporter erector white panels and white lattice)",
+    "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf",
+    "https://www.nasa.gov/commercial-crew-program-press-kit/",
+    "https://ntrs.nasa.gov/api/citations/19940018776/downloads/19940018776.pdf",
+    "https://www3.nasa.gov/centers/kennedy/pdf/167394main_BuildingKSC-08.pdf",
+    "https://ntrs.nasa.gov/api/citations/19950018159/downloads/19950018159.pdf",
+    "https://www.nasa.gov/blogs/kennedy/2020/04/07/nasa-spacex-team-up-for-emergency-egress-exercise/",
+    "https://www.nasa.gov/blogs/spacestation/2020/11/15/spacex-crew-1-astronauts-arrive-at-the-launch-site/",
+    "Local ground/lc39b-shuttle.glb and library/falcon/falcon_{heavy,9_demo2}.glb"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -16.2,
+    "hardstand_y": -3.4,
+    "pad_half_width": 53.55,
+    "pad_half_length": 48.5,
+    "flame_trench_width": 17.6784,
+    "flame_trench_depth": 12.8,
+    "flame_trench_model_length": 97,
+    "approach_angle_deg": 5,
+    "fss_width": 12.192,
+    "fss_roof_y": 69.5,
+    "lightning_tip_y": 85.65,
+    "strongback_length": 64.8,
+    "crew_arm_hinge_y": 62.1,
+    "crew_arm_span": 16.72,
+    "support_arm_hinge_y": 56.25,
+    "side_lattice_column_top_y": 34.8,
+    "side_lattice_column_width": 3.1
+  },
+  "articulation": {
+    "strongback": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 20,
+      "range_deg": [
+        0,
+        20
+      ],
+      "note": "Estimated launch throwback angle; 0 upright, +20 away toward -GLTF Z."
+    },
+    "support_arm_0": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 70,
+      "range_deg": [
+        0,
+        70
+      ],
+      "note": "Estimated release angle. Open before strongback throwback."
+    },
+    "support_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 70,
+      "range_deg": [
+        0,
+        70
+      ],
+      "note": "Estimated release angle. Open before strongback throwback."
+    },
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90,
+      "range_deg": [
+        0,
+        90
+      ],
+      "note": "Estimated swing toward +GLTF Z; hide entire node for pre-arm Heavy demo."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        0,
+        -16.200000762939453,
+        0
+      ]
+    },
+    "ground_equipment": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        0,
+        -3.4000000953674316,
+        0
+      ]
+    },
+    "heavy_mounts": {
+      "parent": "launch_mount",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pad": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        0,
+        -3.4000000953674316,
+        0
+      ]
+    },
+    "side_lattice_column": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        16.850000381469727,
+        -3.4000000953674316,
+        3
+      ]
+    },
+    "support_arm_0": {
+      "parent": "strongback",
+      "origin": [
+        -1.5,
+        58.45000076293945,
+        1.9000000953674316
+      ]
+    },
+    "support_arm_1": {
+      "parent": "strongback",
+      "origin": [
+        1.5,
+        58.45000076293945,
+        1.9000000953674316
+      ]
+    },
+    "strongback": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        0,
+        -2.200000047683716,
+        -5.25
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -7.799999237060547,
+        65.5,
+        -3
+      ]
+    },
+    "crew_access_landing": {
+      "parent": "tower",
+      "origin": [
+        -7.799999237060547,
+        65.5,
+        -3
+      ]
+    },
+    "tower": {
+      "parent": "ksc_lc39a_falcon",
+      "origin": [
+        26.5,
+        -3.4000000953674316,
+        3
+      ]
+    },
+    "ksc_lc39a_falcon": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Photo-matched Falcon-era silhouette. Estimated roof and hinge offsets, screen slots, tower interior, mast finish, strongback service shoes and plumbing, paired support jaws and adjacent side lattice column dimensions and placement, hold-down pads, deflector geometry, utilities, ramp location and truncated extent. Ground floor/skirt follows legacy LC39B extent, with documented 58-ft trench liner. Heavy side mount pads may be hidden for single core. No imported mesh or texture.",
+  "ground_y": -16.2,
+  "visibility": {
+    "falcon-heavy-demo": {
+      "hide": [
+        "crew_access_arm",
+        "crew_access_landing"
+      ]
+    },
+    "crew-dragon-demo2": {
+      "hide": [
+        "heavy_mounts"
+      ]
+    }
+  },
+  "compatible_vehicles": [
+    "library/falcon/falcon_heavy.glb",
+    "library/falcon/falcon_9_demo2.glb"
+  ]
+}

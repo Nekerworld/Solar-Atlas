@@ -1,0 +1,76 @@
+{
+  "asset": "icube_q",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5484,
+  "references": [
+    "https://www.nanosats.eu/sat/icube-q",
+    "https://news.sjtu.edu.cn/mtjj/20240504/196965.html",
+    "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10529860/content.html"
+  ],
+  "reference_dimensions_m": {
+    "body_approx": [
+      0.23,
+      0.37,
+      0.115
+    ]
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 85
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 85
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "icube_q",
+      "origin": [
+        -0.12300000339746475,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "icube_q",
+      "origin": [
+        0.12300000339746475,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "instrument_deck": {
+      "parent": "icube_q",
+      "origin": [
+        0,
+        0.18299999833106995,
+        0
+      ]
+    },
+    "icube_q": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Gold wrinkled MLI and two blue planar solar wings per supplied illustration. Estimated exact bus dimensions, wing span and hinge axis, antenna and camera placement, rear surfaces and foil seams."
+  ],
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

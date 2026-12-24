@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { directionName, locateSkyObject, SKY_OBJECTS, searchSkyObjects } from "../../src/data/skyCatalog";
+import { constellationFrame, directionName, locateSkyObject, SKY_OBJECTS, searchSkyObjects, skyConstellationMembers } from "../../src/data/skyCatalog";
 import { clampSpeedStep, SKY_SPEEDS } from "../../src/utils/skySpeed";
 import { sunAltitudeDeg } from "../../src/utils/visibility";
 
@@ -15,6 +15,18 @@ describe("천구 탐색 목록", () => {
       expect(at.altitude).toBeGreaterThanOrEqual(-90);
       expect(at.altitude).toBeLessThanOrEqual(90);
     }
+  });
+  it("fits constellation members within a viewport and retains their Universe targets", () => {
+    const orion = skyConstellationMembers("Orion");
+    expect(orion.find(member => member.hip === 27989)?.universeId).toBe("star:hip:27989");
+    expect(skyConstellationMembers("Canis Major").find(member => member.hip === 32349)?.universeId).toMatch(/^system:tenpc:/);
+    const wide = constellationFrame(orion, site, 16 / 9);
+    const narrow = constellationFrame(orion, site, 9 / 16);
+    expect(wide.fov).toBeGreaterThan(8);
+    expect(narrow.fov).toBeGreaterThanOrEqual(wide.fov);
+    expect(narrow.fov).toBeLessThanOrEqual(100);
+    expect(narrow.azimuth).toBe(wide.azimuth);
+    expect(narrow.altitude).toBe(wide.altitude);
   });
   it("태양 고도가 플래너의 계산과 같다", () => {
     const sun = SKY_OBJECTS.find((object) => object.id === "sun");

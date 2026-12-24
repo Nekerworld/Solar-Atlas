@@ -1,0 +1,87 @@
+{
+  "asset": "Giotto, Halley flyby",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14572,
+  "references": [
+    "https://www.esa.int/esapub/achievements/Sc72s4.pdf#page=12",
+    "https://archives.esac.esa.int/psa/ftp/GIOTTO/JPA/GIO-C-JPA-4-DDR-HALLEY-MERGE-V1.0/DOCUMENT/GIOTTO.PDF#page=14"
+  ],
+  "reference_dimensions_m": {
+    "bus_diameter": 1.867,
+    "overall_height": 2.848,
+    "hga_effective_diameter": 1.47,
+    "shield_spacing": 0.23,
+    "front_shield_aluminium_thickness": 0.001
+  },
+  "articulation": {
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        0,
+        360
+      ],
+      "rest_deg": 0,
+      "cant_deg": 44.3
+    }
+  },
+  "nodes_local_gltf_m": {
+    "magnetometer": {
+      "parent": "antenna_tripod",
+      "origin": [
+        0,
+        1.2899999618530273,
+        0
+      ]
+    },
+    "antenna_tripod": {
+      "parent": "bus",
+      "origin": [
+        0,
+        1.4700000286102295,
+        0
+      ]
+    },
+    "dust_shield": {
+      "parent": "bus",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "Giotto",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Giotto",
+      "origin": [
+        0,
+        1.2799999713897705,
+        0
+      ]
+    },
+    "Giotto": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Flight state with cylindrical solar sleeve installed and kick-motor shield closed. The white front sheet and the Kevlar rear sheet are separate. The HGA is canted 44.3 deg and despun in azimuth.",
+    "추정: 삼각 지지대의 꺾이는 위치 및 단면, 은색·금색 단열재 배치, 계기 베이와 센서의 정확한 방위, 태양전지 셀 수 및 반사면 곡률. 갈라진 노즐 실드와 배선은 단순화."
+  ],
+  "model": "Giotto"
+}

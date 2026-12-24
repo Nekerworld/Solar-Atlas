@@ -1,0 +1,148 @@
+{
+  "asset": "Phoenix entry, descent and landing",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13256,
+  "references": [
+    "https://ntrs.nasa.gov/api/citations/20080033126/downloads/20080033126.pdf",
+    "https://www.jpl.nasa.gov/news/press_kits/phoenix-launch-presskit.pdf#page=31",
+    "https://science.nasa.gov/photojournal/preparing-the-phoenix-lander-for-mars/",
+    "https://science.nasa.gov/photojournal/testing-phoenix-mars-lander-parachute-in-idaho/"
+  ],
+  "reference_dimensions_m": {
+    "aeroshell_diameter": 2.65,
+    "sphere_cone_half_angle_deg": 70,
+    "aeroshell_rim_y": 0.43,
+    "backshell_crown_y": 1.46,
+    "lander_mount_y": 0.508,
+    "lander_deck_diameter": 1.5,
+    "chute_nominal_diameter": 11.73,
+    "chute_inflated_outer_diameter_approx": 8.7,
+    "suspension_length_approx": 14,
+    "cruise_span": 3.744,
+    "cruise_hub_diameter": 1.06
+  },
+  "articulation": {
+    "heatshield": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "mode": "jettison"
+    },
+    "backshell": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "mode": "separate_after_heatshield"
+    },
+    "lander_stowed": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "mode": "separate_then_swap_lander"
+    },
+    "chute": {
+      "stowed_scale": [
+        0,
+        0,
+        0
+      ],
+      "deployed_scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "cruise_stage": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "mode": "jettison"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_chute": {
+      "parent": "backshell",
+      "origin": [
+        0,
+        1.0299999713897705,
+        0
+      ]
+    },
+    "backshell": {
+      "parent": null,
+      "origin": [
+        0,
+        0.4300000071525574,
+        0
+      ]
+    },
+    "bridle": {
+      "parent": "chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "chute": {
+      "parent": null,
+      "origin": [
+        0,
+        1.4600000381469727,
+        0
+      ]
+    },
+    "cruise_stage": {
+      "parent": null,
+      "origin": [
+        0,
+        1.4600000381469727,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": null,
+      "origin": [
+        0,
+        0.4300000071525574,
+        0
+      ]
+    },
+    "lander_stowed": {
+      "parent": null,
+      "origin": [
+        0,
+        0.5080000162124634,
+        0
+      ]
+    }
+  },
+  "notes": "Metres, glTF +Y up. Assembled rest pose. Independent chute root, at the attach_chute datum, ships at zero scale and deploys at unit scale. The chute's local zero is the suspension convergence point. The bridle follows chute. The lander's legs and solar wings are baked folded.",
+  "existing_interfaces": {
+    "landed_asset": "library/payloads/phoenix.glb",
+    "landed_ground_y": 0,
+    "landed_origin_in_edl_rest_pose_y": 0.14100000000000001,
+    "companion_asset": "library/payloads/phoenix_cruise.glb",
+    "companion_origin_y": 0,
+    "companion_rotation_about_x_deg": 0,
+    "overlapping_companion_cruise": "replace entire existing cruise asset"
+  },
+  "supplied_photo_references": [
+    "viking_phoenix.jpg"
+  ],
+  "approximations": {
+    "entry": "Estimated blanket boundaries, mount hardware and shell thickness. Clearances suit the flight envelope recorded from the existing assets.",
+    "cruise_stage": "Estimated hub, underside and solar-cell layout. Width 3.744 m matches the existing cruise asset; launch press kit gives 3.6 m.",
+    "lander_stowed": "Estimated folded leg and array packing, tank geometry and instrument locations from visible side of the supplied photo. Swap to the existing lander for deployment.",
+    "chute": "Estimated orange/off-white flight layout and plain band, projected diameter, cord length, gore count, vent and slot dimensions."
+  }
+}

@@ -1,0 +1,31 @@
+/* Constellation 전용 다크 테마. 3D 앱과 같은 문서에 섞이지 않도록 .constellation-page 아래에서만 쓴다. */
+html.constellation-page {
+  --c-bg: #000;
+  --c-surface: #0b0d12;
+  --c-elevated: #151821;
+  --c-border: #262a35;
+  --c-text: #f2f4f8;
+  --c-muted: #8b93a3;
+  --c-accent: #7aa7ff;
+  --c-like: #ff4f6d;
+  background: var(--c-bg);
+  color-scheme: dark;
+}
+html.constellation-page body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: 14px/1.45 "Space Grotesk", "Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html.constellation-page a { color: inherit; text-decoration: none; }
+html.constellation-page button { font: inherit; color: inherit; }
+
+/* 3D 화면 위로 열리고 닫힐 때: 본문은 살짝 떠오르고, 닫을 때는 하늘 속으로 들어가듯 커지며 사라진다 */
+.page-cover-enter-active { transition: opacity 260ms ease-out; }
+.page-cover-leave-active { transition: opacity 240ms ease-in, transform 240ms ease-in; pointer-events: none; }
+.page-cover-enter-active .c-stage { transition: transform 320ms cubic-bezier(.22,.68,.24,1); }
+.page-cover-enter-from { opacity: 0; }
+.page-cover-enter-from .c-stage { transform: translateY(18px); }
+.page-cover-leave-to { opacity: 0; transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .page-cover-enter-from .c-stage, .page-cover-leave-to { transform: none; }
+}

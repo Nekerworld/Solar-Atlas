@@ -1,3 +1,5 @@
+import { validChatItemId } from "./chatIdentifiers";
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const validId = value => typeof value === "string" && UUID.test(value);
 export function parseHistory(value) {
@@ -9,15 +11,16 @@ export function parseHistory(value) {
     const clean = entries.filter(entry => !seen.has(entry.key) && seen.add(entry.key)).map(entry => ({
       key:entry.key, conversationId:entry.conversationId || null, title:entry.title.slice(0,100),
       itemId:typeof entry.itemId === "string" ? entry.itemId : "",
-      mode:entry.mode === "item" && /^Q[1-9][0-9]*$/.test(entry.itemId) ? "item" : "global",
+      mode:entry.mode === "item" && validChatItemId(entry.itemId) ? "item" : "global",
       unread:entry.unread === true,
+      pinned:entry.pinned === true,
       updatedAt:typeof entry.updatedAt === "string" ? entry.updatedAt : "",
       hiddenRequests:Array.isArray(entry.hiddenRequests) ? entry.hiddenRequests.filter(validId) : [],
       pending:validPending(entry.pending) ? entry.pending : null,
     }));
     const result = {entries:clean, active:clean.some(entry=>entry.key===data.active) ? data.active : null};
     if (data?.version === 2) {
-      const validScope = key => key === "global" || /^item:Q[1-9][0-9]*$/.test(key);
+      const validScope = key => key === "global" || (key.startsWith("item:") && validChatItemId(key.slice(5)));
       result.mode = data.mode === "item" ? "item" : "global";
       result.scopes = Object.fromEntries(Object.entries(data.scopes || {}).filter(([key,value]) => validScope(key) &&
         (value === null || clean.some(entry => entry.key === value && (entry.mode === "item" ? `item:${entry.itemId}` : "global") === key))));

@@ -1,0 +1,267 @@
+{
+  "asset": "Wenchang LC101 | Long March 5 and 5B",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19500,
+  "references": [
+    "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6810502/content.html",
+    "https://files.sciengine.com/pdfs/2096-9287/9584745ABE6F48B7A0E12E90AAF58FA1.pdf#page=7",
+    "https://chinaspacereport.wordpress.com/facilities/wenchang/",
+    "https://www.thepaper.cn/newsDetail_forward_8314806",
+    "https://www.xinhuanet.com/politics/2020-07/23/c_1126273718.htm"
+  ],
+  "reference_dimensions_m": {
+    "scene_ground_y": -4.575,
+    "attach_vehicle_y": 0,
+    "legacy_envelope_xyz": [
+      83.998352,
+      105.575,
+      68.88
+    ],
+    "model_envelope_xyz": [
+      83.998352,
+      105.575,
+      68.88
+    ],
+    "published_cz5_vehicle_height": 57,
+    "rollout_rail_gauge": 20,
+    "model_apron_y": -3.1,
+    "model_mobile_umbilical_mast_height": 55.02,
+    "published_mobile_platform_including_tower_height_approx": 70
+  },
+  "articulation": {
+    "umbilical_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "umbilical_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "umbilical_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "umbilical_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "umbilical_4": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "umbilical_5": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_platform_0": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        16,
+        1.399999976158142
+      ]
+    },
+    "service_platform_1": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        26,
+        1.399999976158142
+      ]
+    },
+    "service_platform_2": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        38,
+        1.399999976158142
+      ]
+    },
+    "service_platform_3": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        49,
+        1.399999976158142
+      ]
+    },
+    "service_platform_4": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        61,
+        1.399999976158142
+      ]
+    },
+    "fixed_service_tower": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        13.100000381469727,
+        0,
+        -2.5
+      ]
+    },
+    "lightning_mast_0": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        -25,
+        0,
+        22
+      ]
+    },
+    "lightning_mast_1": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        27,
+        0,
+        27
+      ]
+    },
+    "lightning_mast_2": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        -26,
+        0,
+        -25
+      ]
+    },
+    "lightning_mast_3": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        28,
+        0,
+        -26
+      ]
+    },
+    "umbilical_0": {
+      "parent": "mobile_umbilical_mast",
+      "origin": [
+        1.4900002479553223,
+        4,
+        0.2800000011920929
+      ]
+    },
+    "umbilical_1": {
+      "parent": "mobile_umbilical_mast",
+      "origin": [
+        1.4900002479553223,
+        11.600000381469727,
+        0.2800000011920929
+      ]
+    },
+    "umbilical_2": {
+      "parent": "mobile_umbilical_mast",
+      "origin": [
+        1.4900002479553223,
+        27.600000381469727,
+        0.2800000011920929
+      ]
+    },
+    "umbilical_3": {
+      "parent": "mobile_umbilical_mast",
+      "origin": [
+        1.4900002479553223,
+        30.5,
+        0.2800000011920929
+      ]
+    },
+    "umbilical_4": {
+      "parent": "mobile_umbilical_mast",
+      "origin": [
+        1.4900002479553223,
+        37.400001525878906,
+        0.2800000011920929
+      ]
+    },
+    "umbilical_5": {
+      "parent": "mobile_umbilical_mast",
+      "origin": [
+        1.4900002479553223,
+        45.20000076293945,
+        0.2800000011920929
+      ]
+    },
+    "mobile_umbilical_mast": {
+      "parent": "mobile_launch_platform",
+      "origin": [
+        -9.350000381469727,
+        0,
+        0
+      ]
+    },
+    "mobile_launch_platform": {
+      "parent": "wenchang_cz5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wenchang_cz5": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": {
+    "mobile_mast_height": "Photo-based estimate of 55.02 m above the vehicle datum, 96.5% of the 57 m CZ-5 height. The collage shows a similar relative top height. The 70 m figure describes the combined platform and tower; the separate mast dimension was not confirmed. The compressed platform base keeps the inherited scene datum.",
+    "mobile_platform": "Yellow exterior, dark mast with yellow markings and red arms follow the rollout photo. Stripe count, concealed trucks and platform section are estimates.",
+    "arms": "Six arms follow the facility account; only the upper four are distinctly visible in the collage. The two lower positions, hinge directions, clearances and limits are estimates.",
+    "fixed_tower": "A separate fixed tower and four lightning rods follow the pad references. Heights, deck level details and footprint use the existing scene envelope.",
+    "ground": "Concrete joints, flame-channel cross-section and exterior stair/pipe omissions are simplified."
+  },
+  "photo_reference": "d4_a5_slc41_misc.jpg",
+  "axis_convention": "glTF +Y up. Original vehicle datum and scene orientation; geographic azimuth unverified."
+}

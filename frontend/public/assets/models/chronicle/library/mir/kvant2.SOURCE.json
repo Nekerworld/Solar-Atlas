@@ -1,0 +1,100 @@
+{
+  "asset": "kvant2",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12848,
+  "references": [
+    "https://historycollection.jsc.nasa.gov/history/shuttle-mir/references/documents/mirhh-part3.pdf",
+    "https://www.nasa.gov/history/25-years-ago-progress-m-24-carries-first-nasa-science-to-mir/",
+    "https://nssdc.gsfc.nasa.gov/spacewarn/spx480.html",
+    "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=24",
+    "https://www.nasa.gov/history/SP-4225/mir/mir.htm"
+  ],
+  "reference_dimensions_m": {
+    "legacy_axial_port_separation": 13.73,
+    "reference_hull_diameter": 4.35,
+    "legacy_deployed_span": 26.0004
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "space": "node-local glTF",
+      "nominal_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180,
+      "motion": "Longitudinal tracking of an already extended wing"
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "space": "node-local glTF",
+      "nominal_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180,
+      "motion": "Longitudinal tracking of an already extended wing"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "kvant2",
+      "origin": [
+        2.174999952316284,
+        9.061800003051758,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "kvant2",
+      "origin": [
+        -2.174999952316284,
+        9.061800003051758,
+        0
+      ]
+    },
+    "port_aft": {
+      "parent": "kvant2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_fwd": {
+      "parent": "kvant2",
+      "origin": [
+        0,
+        13.729999542236328,
+        0
+      ]
+    },
+    "Vehicle identification": {
+      "parent": "kvant2",
+      "origin": [
+        0,
+        5.217400074005127,
+        2.2079999446868896
+      ]
+    },
+    "kvant2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Installed 1989 configuration with the two extended wings and outer EVA hatch. port_fwd retains the previous attachment transform.",
+    "Estimated: EVA hatch latches, folded Lyappa routing, far-side insulation, grid count, optical equipment and radiator ribs.",
+    "NASA Spacewarn 480 lists 11.9 m. The original 13.73 m attachment separation is retained and NASA's Shuttle-Mir summary gives about 13.7 m."
+  ],
+  "model": "kvant2"
+}

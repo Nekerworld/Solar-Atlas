@@ -1,0 +1,385 @@
+{
+  "asset": "Proton-K / Block D planetary launcher",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 38408,
+  "references": [
+    "https://bis-space.com/shop/wp-content/uploads/2021/05/2000.53.197.pdf#page=2",
+    "https://sma.nasa.gov/LaunchVehicle/assets/proton-kd.pdf",
+    "https://astronautix.com/p/proton-kd-1.html",
+    "https://space.skyrocket.de/doc_lau_det/proton-k_blok-d-1.htm",
+    "https://space.skyrocket.de/doc_stage/blok-d.htm",
+    "https://www.flickr.com/photos/nasacommons/19308918319/",
+    "https://www.nasa.gov/international-space-station/zvezda-service-module/",
+    "https://epizodsspace.airbase.ru/bibl/orbitalnaya-komp-mir/orbit-komp-mr-2001.pdf#page=64",
+    "https://www.academia.edu/112563192/The_Proton_Launcher_History_and_Developments"
+  ],
+  "reference_dimensions_m": {
+    "overall_length": 58.2,
+    "nozzle_exit": -0.14,
+    "nose_tip": 58.06,
+    "core_diameter": 4.1,
+    "stage2_joint": 20.2,
+    "stage3_joint": 34.2,
+    "stage4_joint": 40.7,
+    "fairing_seat": 40.7,
+    "fairing_max_diameter": 4.44,
+    "lower_casing_diameter_reference": 3.7,
+    "lower_casing_length_reference": 3.996,
+    "payload_mount": 47.02,
+    "payload_test_diameter": 3,
+    "payload_test_height": 5,
+    "variant_D1_height_reference": 57
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.62,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        2.05,
+        40.7,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.62,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        -2.05,
+        40.7,
+        0
+      ]
+    },
+    "stage1": {
+      "type": "axial_separation",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "stage2": {
+      "type": "axial_separation",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "stage3": {
+      "type": "axial_separation",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "stage4": {
+      "type": "axial_separation",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_0": {
+      "parent": "Proton_K",
+      "origin": [
+        1.9975767135620117,
+        0,
+        -1.9975767135620117
+      ]
+    },
+    "attach_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_1": {
+      "parent": "Proton_K",
+      "origin": [
+        -0.7311637997627258,
+        0,
+        -2.7287404537200928
+      ]
+    },
+    "attach_booster_2": {
+      "parent": "booster_2",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_2": {
+      "parent": "booster_2",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_2": {
+      "parent": "Proton_K",
+      "origin": [
+        -2.7287404537200928,
+        0,
+        -0.7311637997627258
+      ]
+    },
+    "attach_booster_3": {
+      "parent": "booster_3",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_3": {
+      "parent": "booster_3",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_3": {
+      "parent": "Proton_K",
+      "origin": [
+        -1.9975767135620117,
+        0,
+        1.9975767135620117
+      ]
+    },
+    "attach_booster_4": {
+      "parent": "booster_4",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_4": {
+      "parent": "booster_4",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_4": {
+      "parent": "Proton_K",
+      "origin": [
+        0.7311637997627258,
+        0,
+        2.7287404537200928
+      ]
+    },
+    "attach_booster_5": {
+      "parent": "booster_5",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_5": {
+      "parent": "booster_5",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_5": {
+      "parent": "Proton_K",
+      "origin": [
+        2.7287404537200928,
+        0,
+        0.7311637997627258
+      ]
+    },
+    "fairing_L": {
+      "parent": "Proton_K",
+      "origin": [
+        2.049999952316284,
+        40.70000076293945,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": "Proton_K",
+      "origin": [
+        -2.049999952316284,
+        40.70000076293945,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        47.02000045776367,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        1.0045000314712524,
+        -0.5500011444091797,
+        0
+      ]
+    },
+    "engine_s1_1": {
+      "parent": "stage2",
+      "origin": [
+        -0.5022500157356262,
+        -0.5500011444091797,
+        -0.8699225187301636
+      ]
+    },
+    "engine_s1_2": {
+      "parent": "stage2",
+      "origin": [
+        -0.5022500157356262,
+        -0.5500011444091797,
+        0.8699225187301636
+      ]
+    },
+    "engine_s1_3": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -0.5500011444091797,
+        1.0045000314712524
+      ]
+    },
+    "stage2": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        20.200000762939453,
+        0
+      ]
+    },
+    "engine_s2_0": {
+      "parent": "stage3",
+      "origin": [
+        0,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "vernier_s2": {
+      "parent": "stage3",
+      "origin": [
+        0,
+        0.029998779296875,
+        0
+      ]
+    },
+    "stage3": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        34.20000076293945,
+        0
+      ]
+    },
+    "engine_s3_0": {
+      "parent": "stage4",
+      "origin": [
+        0,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "stage4": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        40.70000076293945,
+        0
+      ]
+    },
+    "Proton_K": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Common visual for Luna 16, Lunokhod 1, Mars 3, Venera 9 and 13, and Vega 1. Stage1 and booster_0…5 (integral tanks and engines) separate together. engine_s0_0 is a legacy empty without a central nozzle.",
+    "The actual Block D casing was discarded separately from the payload fairing. The cylindrical casing and wider payload fairing are modeled as a single pair of hollow halves for the application's release animation.",
+    "Estimated: fit of the shared 58.2 m height to these missions, cover/ogive contour and seams, internal Block D proportions and finish, tank supports, adapters, nozzle profile, and variant panel placement."
+  ]
+}

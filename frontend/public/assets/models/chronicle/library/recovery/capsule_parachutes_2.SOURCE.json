@@ -1,0 +1,101 @@
+{
+  "asset": "Soyuz and Shenzhou capsule parachutes",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 34736,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2023/06/expedition12-presskit.pdf#page=41",
+    "https://ntrs.nasa.gov/api/citations/19780025197/downloads/19780025197.pdf#page=3",
+    "https://www.rostec.ru/media/news/parashyutnye-sistemy-tekhnodinamiki-pomogut-gagarinu-vernutsya-na-zemlyu/",
+    "https://www.esa.int/ESA_Multimedia/Images/2016/06/Landing_of_the_Soyuz_TMA-19M_spacecraft3",
+    "https://www.flickr.com/photos/nasa2explore/53639339992",
+    "https://www.cnsa.gov.cn/n6758968/n6758973/c6772248/content.html",
+    "https://www.cmse.gov.cn/kpjy/htzs/xtfc/202006/t20200605_46699.html",
+    "https://www.cast.cn/3g/news/7710",
+    "https://www.cast.cn/news/7580",
+    "https://paper.people.com.cn/rmrbhwb/html/2013-06/27/content_1260077.htm",
+    "https://news.sina.com.cn/c/2003-11-23/04122190344.shtml"
+  ],
+  "reference_dimensions_m": {
+    "soyuz_drogue": {
+      "nominal_cloth_area_m2": 24,
+      "canopy_max_diameter_m_approx": 4.7,
+      "skirt_height_m_approx": 8.488,
+      "canopy_rise_m_approx": 2.05,
+      "suspension_line_length_m": 5.2,
+      "suspension_lines": 16,
+      "riser_length_m_approx": 3.8
+    },
+    "soyuz_main": {
+      "nominal_cloth_area_m2": 1000,
+      "canopy_max_diameter_m_approx": 27.2,
+      "skirt_height_m_approx": 46.678,
+      "canopy_rise_m_approx": 12.5,
+      "suspension_line_length_m": 44.0,
+      "suspension_lines": 64,
+      "riser_length_m_approx": 4.8
+    },
+    "shenzhou_drogue": {
+      "nominal_cloth_area_m2": 25,
+      "canopy_max_diameter_m_approx": 5.0,
+      "skirt_height_m_approx": 8.895,
+      "canopy_rise_m_approx": 2.4,
+      "suspension_line_length_m": 9.2,
+      "suspension_lines": 16
+    },
+    "shenzhou_main": {
+      "nominal_cloth_area_m2": 1200,
+      "canopy_max_diameter_m_approx": 30.4,
+      "skirt_height_m_approx": 47.759,
+      "canopy_rise_m_approx": 10.7,
+      "suspension_line_length_m": 50.0,
+      "suspension_lines": 96
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "shenzhou_drogue": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "shenzhou_main": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "soyuz_drogue": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "soyuz_main": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Each scene root is independently cloneable. The capsule attachment is at its origin and the inflated canopy is on glTF +Y. Soyuz risers run from the origin to the shroud-line convergence point. The shipped zero scale hides all roots. Meshes show the inflated state with no reefing, pilot chutes or reserve canopies.",
+  "approximations": {
+    "soyuz_drogue": "NASA Expedition 12 uses 24 m² for the primary drogue. An early Soyuz translation gives 14 m² and Rostec gives 16 m² for the TMA reserve-system drogue. User-supplied descent photos show predominantly orange fabric, one white band, an apex vent, and a single line below the shroud-line fan. 추정: inflated dimensions, full band and vent dimensions, cord count and length, and full riser length beyond the frame.",
+    "soyuz_main": "Nominal cloth area is 1000 m². ESA TMA-19M and NASA MS-24 descent photography document the orange/white scheme. User-supplied descent photos establish the broad white skirt, band proportions, dome silhouette and short riser below the shroud-line fan. 추정: crown fabric beyond the visible angle, inflated dimensions, gore and cord counts, absolute cord and riser dimensions.",
+    "shenzhou_drogue": "Public landing descriptions identify this as the drogue extracted by the pilot chutes. 추정: 25 m² provisional sizing, inflated dimensions, ribbon and vent layout, colors, cord count and length.",
+    "shenzhou_main": "Nominal cloth area is 1200 m². CAST and CMSE document 96 suspension lines at 50 m. Shenzhou 3/10/15 sources document red/white. A 2003 exhibition account for Shenzhou 5 also names blue. 추정: the full band boundaries and crown pattern, the Shenzhou 5 in-flight color layout, inflated dimensions, vent and slot positions, and cord width. Visible ringsail openings stand in for the much finer full-scale panel construction."
+  },
+  "supplied_photo_references": [
+    "soyuz_chute_wide.jpg",
+    "soyuz_chute_zoom.jpg"
+  ]
+}

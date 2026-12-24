@@ -1,0 +1,339 @@
+{
+  "asset": "Proton-K (8K82K), three-stage station launcher",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 37228,
+  "references": [
+    "https://www.flickr.com/photos/nasacommons/19308918319/",
+    "https://www.nasa.gov/international-space-station/zvezda-service-module/",
+    "https://epizodsspace.airbase.ru/bibl/orbitalnaya-komp-mir/orbit-komp-mr-2001.pdf#page=64",
+    "https://www.academia.edu/112563192/The_Proton_Launcher_History_and_Developments"
+  ],
+  "reference_dimensions_m": {
+    "overall_length": 57.2,
+    "core_diameter": 4.1,
+    "fairing_diameter_estimated": 4.62,
+    "stage2_joint": 20.2,
+    "stage3_joint": 34.2,
+    "fairing_seat": 40.7,
+    "nozzle_exit": -0.14,
+    "nose_tip": 57.06,
+    "fairing_inner_barrel_radius": 2.248,
+    "fairing_inner_nose_tip": 56.89,
+    "payload_mount": 40.910000000000004
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.6197243913529,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        2.05,
+        40.7,
+        0
+      ],
+      "app_pivot_gltf_m": [
+        2.335,
+        40.7,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.6197243913529,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        -2.05,
+        40.7,
+        0
+      ],
+      "app_pivot_gltf_m": [
+        -2.335,
+        40.7,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_0": {
+      "parent": "Proton_K",
+      "origin": [
+        1.9975767135620117,
+        0,
+        -1.9975767135620117
+      ]
+    },
+    "attach_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_1": {
+      "parent": "Proton_K",
+      "origin": [
+        -0.7311637997627258,
+        0,
+        -2.7287404537200928
+      ]
+    },
+    "attach_booster_2": {
+      "parent": "booster_2",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_2": {
+      "parent": "booster_2",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_2": {
+      "parent": "Proton_K",
+      "origin": [
+        -2.7287404537200928,
+        0,
+        -0.7311637997627258
+      ]
+    },
+    "attach_booster_3": {
+      "parent": "booster_3",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_3": {
+      "parent": "booster_3",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_3": {
+      "parent": "Proton_K",
+      "origin": [
+        -1.9975767135620117,
+        0,
+        1.9975767135620117
+      ]
+    },
+    "attach_booster_4": {
+      "parent": "booster_4",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_4": {
+      "parent": "booster_4",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_4": {
+      "parent": "Proton_K",
+      "origin": [
+        0.7311637997627258,
+        0,
+        2.7287404537200928
+      ]
+    },
+    "attach_booster_5": {
+      "parent": "booster_5",
+      "origin": [
+        0,
+        13.987500190734863,
+        0
+      ]
+    },
+    "engine_booster_5": {
+      "parent": "booster_5",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_5": {
+      "parent": "Proton_K",
+      "origin": [
+        2.7287404537200928,
+        0,
+        0.7311637997627258
+      ]
+    },
+    "fairing_L": {
+      "parent": "Proton_K",
+      "origin": [
+        2.049999952316284,
+        40.70000076293945,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": "Proton_K",
+      "origin": [
+        -2.049999952316284,
+        40.70000076293945,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        40.90999984741211,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        1.0045000314712524,
+        -0.5500011444091797,
+        0
+      ]
+    },
+    "engine_s1_1": {
+      "parent": "stage2",
+      "origin": [
+        -0.5022500157356262,
+        -0.5500011444091797,
+        -0.8699225187301636
+      ]
+    },
+    "engine_s1_2": {
+      "parent": "stage2",
+      "origin": [
+        -0.5022500157356262,
+        -0.5500011444091797,
+        0.8699225187301636
+      ]
+    },
+    "engine_s1_3": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -0.5500011444091797,
+        1.0045000314712524
+      ]
+    },
+    "stage2": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        20.200000762939453,
+        0
+      ]
+    },
+    "engine_s2_0": {
+      "parent": "stage3",
+      "origin": [
+        0,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "vernier_s2": {
+      "parent": "stage3",
+      "origin": [
+        0,
+        0.029998779296875,
+        0
+      ]
+    },
+    "stage3": {
+      "parent": "Proton_K",
+      "origin": [
+        0,
+        34.20000076293945,
+        0
+      ]
+    },
+    "Proton_K": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Common station configuration for Salyut, Mir and ISS Zarya/Zvezda. The white and gray finish uses Zvezda as the visual baseline, with markings omitted. Zarya flew with a dark fairing.",
+    "The six booster_* nodes are integral first-stage tanks and engines. Separate them with stage1. engine_s0_0 is a legacy empty at the first-stage datum and has no nozzle. Stage 2 preserves the three legacy marker locations; nozzle mesh centers form a four-engine cluster and are the references for rendering plumes.",
+    "The payload node is a mount for an external mission asset. Both fairing halves start on the third-stage seat, in the closed pose. Stage separations are axial. The application can derive each fairing's outward direction from its signed X pivot.",
+    "Estimated: variant-specific fairing contours and apportionment of the overall 57.2 m length, gray paint boundaries and unseen sides, panel and conduit locations, interstage bracing patterns, nozzle profiles, and fairing inner skin. The fairing diameter is a shared visual envelope adjusted for the baked station modules. Station module meshes and lettering are omitted."
+  ]
+}

@@ -68,9 +68,10 @@ describe("individual visibility under hidden categories",()=>{
 describe("initial visibility and saved user view",()=>{
   it("starts with Sun, planets, other moons, Pluto and regions when no settings exist",()=>{
     const all=flatten(api.solarSystemData.real);
-    const expected=all.filter(body=>body.name==="Sun" || body.category==="planet" || body.name==="Pluto"
+    // 기본 표시 프리셋: 나중에 대량 추가한 바깥 소위성은 숨기고, 대표 왜행성(명왕성·세레스·세드나)은 보인다
+    const expected=all.filter(body=>body.name==="Sun" || body.category==="planet" || ["Pluto","Ceres","Sedna"].includes(body.name)
       || ["AsteroidBelt","KuiperBelt","OortCloud"].includes(body.name)
-      || (body.category==="moon" && !["Hiiaka","Namaka"].includes(body.name))).map(body=>body.name).sort();
+      || (body.category==="moon" && !body.addedOuterMoon && !["Hiiaka","Namaka"].includes(body.name))).map(body=>body.name).sort();
     expect(all.filter(body=>shown(body.name)).map(body=>body.name).sort()).toEqual(expected);
     expect(shown("Charon")).toBe(true);
     for (const name of ["AsteroidBelt","KuiperBelt","OortCloud"]) expect(shown(name),name).toBe(true);

@@ -1,0 +1,200 @@
+{
+  "asset": "James Webb Space Telescope, orbit-deployed",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14868,
+  "references": [
+    "https://science.nasa.gov/mission/webb/fact-sheet/",
+    "https://science.nasa.gov/mission/webb/webbs-mirrors/",
+    "https://science.nasa.gov/mission/webb/webbs-backplane/",
+    "https://science.nasa.gov/mission/webb/deployment/",
+    "https://science.nasa.gov/mission/webb/webbs-sunshield/",
+    "https://science.nasa.gov/asset/webb/webbs-5-layer-sunshield/",
+    "https://www.nasa.gov/solar-system/nasas-webb-powerhouse-solar-array-reconnects-to-the-telescope/",
+    "https://ntrs.nasa.gov/citations/20200001556",
+    "https://www.esa.int/ESA_Multimedia/Images/2021/12/Webb_placed_on_top_of_Ariane_511"
+  ],
+  "reference_dimensions_m": {
+    "primary_nominal_diameter": 6.5,
+    "segment_flat_to_flat": 1.32,
+    "largest_sunshield_length": 21.197,
+    "largest_sunshield_width": 14.162,
+    "launch_height": 10.661,
+    "launch_width": 4.472,
+    "solar_array_length_approx": 6
+  },
+  "articulation": {
+    "mirror_wing_L": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "retracted_deg": 90,
+      "deployed_deg": 0,
+      "mode": "swap_snapshot"
+    },
+    "mirror_wing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "retracted_deg": -90,
+      "deployed_deg": 0,
+      "mode": "swap_snapshot"
+    },
+    "secondary_mirror_support": {
+      "mode": "swap_snapshot"
+    },
+    "sunshield_0..4": {
+      "mode": "swap_snapshot"
+    },
+    "solar_panel_C": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 90,
+      "deployed_deg": 0,
+      "mode": "existing_application_root_sweep"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "hga": {
+      "parent": "bus",
+      "origin": [
+        1.3799999952316284,
+        0.7300000190734863,
+        0.5199999809265137
+      ]
+    },
+    "bus": {
+      "parent": "webb",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mirror_wing_L": {
+      "parent": "primary_mirror",
+      "origin": [
+        -1.7400000095367432,
+        0,
+        0
+      ]
+    },
+    "mirror_wing_R": {
+      "parent": "primary_mirror",
+      "origin": [
+        1.7400000095367432,
+        0,
+        0
+      ]
+    },
+    "primary_mirror": {
+      "parent": "webb",
+      "origin": [
+        0,
+        5.380000114440918,
+        0
+      ]
+    },
+    "secondary_mirror": {
+      "parent": "secondary_mirror_support",
+      "origin": [
+        0,
+        0.039999961853027344,
+        6.599999904632568
+      ]
+    },
+    "secondary_mirror_support": {
+      "parent": "webb",
+      "origin": [
+        0,
+        5.380000114440918,
+        0
+      ]
+    },
+    "solar_panel_C": {
+      "parent": "solar_array",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "solar_array": {
+      "parent": "webb",
+      "origin": [
+        0,
+        1.1399999856948853,
+        -1.0399999618530273
+      ]
+    },
+    "sunshield_0": {
+      "parent": "sunshield_mount",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sunshield_1": {
+      "parent": "sunshield_mount",
+      "origin": [
+        0,
+        0.16000008583068848,
+        0
+      ]
+    },
+    "sunshield_2": {
+      "parent": "sunshield_mount",
+      "origin": [
+        0,
+        0.3200000524520874,
+        0
+      ]
+    },
+    "sunshield_3": {
+      "parent": "sunshield_mount",
+      "origin": [
+        0,
+        0.48000001907348633,
+        0
+      ]
+    },
+    "sunshield_4": {
+      "parent": "sunshield_mount",
+      "origin": [
+        0,
+        0.6400001049041748,
+        0
+      ]
+    },
+    "sunshield_mount": {
+      "parent": "webb",
+      "origin": [
+        0,
+        1.2999999523162842,
+        0
+      ]
+    },
+    "webb": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Exterior geometry made from scratch using the supplied mirror, backplane and separated five-layer test assembly photographs and the NASA/ESA references. Interface origin and legacy GLB node frames retained.",
+    "Estimated geometry: mirror sag, rear truss and mounts, secondary support joints and stowed dish offset, bus/ISIM cover placement and seams, radiator and antenna brackets and finishes, sizes and gaps of individual membranes, central opening and tensioning fittings, split aft boom, pallet shapes, folds, and deployment fittings. Membrane and foil creasing, optical chamfers and array cell dimensions are visual approximations.",
+    "The separate launch GLB has an accordion stack. The existing application only rotates the deployed panel root, so its rigid playback envelope is larger than the true stowed accordion stack. The primary wings, secondary tripod and five shield nodes are paired poses for the application's node swaps.",
+    "Stowed physical envelope follows the NASA engineering drawing (the legacy mesh had a smaller envelope). The metre scale, +Y axis and original node origins are retained. The launch interface is at Y=0."
+  ]
+}

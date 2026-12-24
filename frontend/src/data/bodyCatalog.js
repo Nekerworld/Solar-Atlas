@@ -44,15 +44,27 @@ export function decorateBodyCatalog(body, parent = null) {
 export function flattenBodies(body) {
   return [body, ...body.satellites.flatMap(flattenBodies)];
 }
-// First visit: Sun, planets, moons except Haumea's pair, Pluto, and the three regions.
-// Other bodies remain available in the picker and can be enabled individually.
-export function createDefaultBodyVisibility(root) {
-  return Object.fromEntries(flattenBodies(root).filter(body=>body.name!=="Sun").map(body=>[
-    body.name, body.category==="planet" || body.name==="Pluto"
-      || ["AsteroidBelt","KuiperBelt","OortCloud"].includes(body.name)
-      || (body.category==="moon" && !["Hiiaka","Namaka"].includes(body.name)),
-  ]));
+// New Jupiter and Saturn moons are opt-in through the picker and visibility presets.
+export function isNewGiantMoon(body) {
+  return body.addedOuterMoon && (body.parentName === "Jupiter" || body.parentName === "Saturn");
 }
+
+export const VISIBILITY_PRESETS = [
+  { id: "major", label: "주요 위성만 표시", includes: body => body.category === "planet" || body.category === "region" || body.isMajorMoon },
+  { id: "default", label: "기본 표시", includes: body => body.category === "planet" || body.category === "region"
+    || ["Pluto", "Ceres", "Sedna"].includes(body.name)
+    || (body.category === "moon" && !body.addedOuterMoon && !["Hiiaka", "Namaka"].includes(body.name)) },
+  { id: "moons", label: "전체 위성 표시", includes: body => body.category === "planet" || body.category === "region" || body.category === "moon" },
+  { id: "all", label: "전체 천체 표시 (느림)", includes: () => true },
+];
+
+export function createDefaultBodyVisibility(root) {
+  const preset = VISIBILITY_PRESETS.find(({ id }) => id === "default");
+  return Object.fromEntries(flattenBodies(root)
+    .filter(body => body.name !== "Sun")
+    .map(body => [body.name, preset.includes(body)]));
+}
+
 export function isBodyVisible(body, visibility, individual = {}) {
   // Sun stays visible even if an older saved individual override hides it.
   if (body.name === "Sun") return true;

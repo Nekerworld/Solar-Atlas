@@ -1,0 +1,108 @@
+{
+  "asset": "kristall",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14096,
+  "references": [
+    "https://historycollection.jsc.nasa.gov/history/shuttle-mir/references/documents/mirhh-part3.pdf",
+    "https://www.nasa.gov/history/25-years-ago-progress-m-24-carries-first-nasa-science-to-mir/",
+    "https://nssdc.gsfc.nasa.gov/spacewarn/spx480.html",
+    "https://ntrs.nasa.gov/api/citations/19990019365/downloads/19990019365.pdf#page=24",
+    "https://www.nasa.gov/history/SP-4225/mir/mir.htm"
+  ],
+  "reference_dimensions_m": {
+    "legacy_axial_port_separation": 11.9,
+    "reference_hull_diameter": 4.35,
+    "legacy_deployed_span": 26.0004
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "space": "node-local glTF",
+      "nominal_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180,
+      "motion": "Longitudinal tracking of an already extended wing"
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "space": "node-local glTF",
+      "nominal_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180,
+      "motion": "Longitudinal tracking of an already extended wing"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "kristall",
+      "origin": [
+        2.174999952316284,
+        7.854000091552734,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "kristall",
+      "origin": [
+        -2.174999952316284,
+        7.854000091552734,
+        0
+      ]
+    },
+    "port_aft": {
+      "parent": "kristall",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_fwd": {
+      "parent": "kristall",
+      "origin": [
+        0,
+        11.899999618530273,
+        0
+      ]
+    },
+    "Telescope dish": {
+      "parent": "kristall",
+      "origin": [
+        0,
+        3.927000045776367,
+        1.600000023841858
+      ]
+    },
+    "Vehicle identification": {
+      "parent": "kristall",
+      "origin": [
+        0,
+        4.521999835968018,
+        2.2079999446868896
+      ]
+    },
+    "kristall": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Paired extended wings represent the initial installed configuration. A second, radial APAS-89 flange is visible near the outer axial flange.",
+    "Estimated: radial APAS clocking in the asset frame, optical head form and offset, exact MLI seams, folded Lyappa geometry and array cell count.",
+    "Kept the 11.9 m legacy port separation and approximately 26 m span in place of the NASA Heritage 13.73 m length and up to 36 m span."
+  ],
+  "model": "kristall"
+}

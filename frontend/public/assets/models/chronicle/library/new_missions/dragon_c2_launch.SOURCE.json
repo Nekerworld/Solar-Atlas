@@ -1,0 +1,109 @@
+{
+  "asset": "Dragon C2 launch",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7422,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2015/06/649910main_cots2_presskit_051412.pdf",
+    "https://www.nasa.gov/news-release/spacex-launches-nasa-demonstration-mission-to-space-station/"
+  ],
+  "reference_dimensions_m": {
+    "capsule_diameter": 3.66,
+    "capsule_height": 4.4,
+    "trunk_height": 2.8,
+    "extended_span": 16.5,
+    "legacy_model_diameter": 3.7,
+    "legacy_launch_height": 6.06,
+    "legacy_orbit_height": 5.16,
+    "legacy_array_span": 12.324
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "grapple_fixture": {
+      "parent": "capsule",
+      "origin": [
+        1.2000000476837158,
+        1.1100001335144043,
+        0
+      ]
+    },
+    "nose_cap": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        2.879999876022339,
+        0
+      ]
+    },
+    "port_berth": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        2.879999876022339,
+        0
+      ]
+    },
+    "capsule": {
+      "parent": "dragon_c2",
+      "origin": [
+        0,
+        2.2799999713897705,
+        0
+      ]
+    },
+    "array_0": {
+      "parent": "trunk",
+      "origin": [
+        -1.7000000476837158,
+        0.8999999761581421,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "trunk",
+      "origin": [
+        1.7000000476837158,
+        0.8999999761581421,
+        0
+      ]
+    },
+    "array_cover_0": {
+      "parent": "trunk",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "array_cover_1": {
+      "parent": "trunk",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "trunk": {
+      "parent": "dragon_c2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "dragon_c2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "COTS 2 first generation Dragon. Four rigid panels per wing, launch version with nose cap and array covers.",
+    "Estimated individual panel dimensions, thruster and seam locations, open trunk interior and cover contour.",
+    "Launch folded arrays and caps are separate meshes for jettison or state swap; deployed file has full tracking rotations.",
+    "Legacy model envelopes retained for existing assembly; published COTS 2 capsule/trunk heights and array span differ."
+  ]
+}

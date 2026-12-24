@@ -1,0 +1,49 @@
+{
+  "asset": "stars_ao",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 1930,
+  "references": [
+    "https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu2/059/shiryo/__icsFiles/afieldfile/2018/08/15/1408165_5.pdf#page=7"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      0.1248816,
+      0.1597412,
+      0.1029987
+    ],
+    "model_envelope_xyz": [
+      0.1226263,
+      0.159128,
+      0.10335
+    ],
+    "published": {
+      "launch_body_xyz": [
+        0.106,
+        0.122,
+        0.1
+      ]
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "instrument_deck": {
+      "parent": "stars_ao",
+      "origin": [
+        0,
+        0.05649999901652336,
+        0
+      ]
+    },
+    "stars_ao": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "JAXA drawing: 106×100×122 mm, dark face cells, grey rails, camera opening and green corner fittings. Estimated optical diameter, whip and exact cells, rear finish.",
+  "photo_reference": null
+}

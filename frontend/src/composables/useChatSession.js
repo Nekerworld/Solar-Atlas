@@ -1,19 +1,24 @@
 import { computed, onBeforeUnmount, onMounted, reactive, shallowRef, watch } from "vue";
-import { CHAT_STORAGE_KEY, ChatError, loadConversation, loadConversationTurns, sendChat } from "../api/chat";
+import { chatStorageKey, ChatError, loadConversation, loadConversationTurns, sendChat } from "../api/chat";
 import { parseHistory, mergeTurns, validId } from "../api/chatHistory";
 import { presentAnswer } from "../api/answerPresentation";
+import { validChatItemId as validItem } from "../api/chatIdentifiers";
+import { parseQuestion } from "../api/chatAttachment";
 
-const validItem = id => /^Q[1-9][0-9]*$/.test(id || "");
 const scopeKey = (mode, id) => mode === "item" ? `item:${id}` : "global";
 function makeView(mode="global", itemId="", activeKey=null) {
   return reactive({mode,scopeItem:itemId,activeKey,draft:"",turns:[],page:1,hasOlder:false,
     restoring:false,olderLoading:false,historyError:"",missing:false,loaded:false});
 }
 
-export function useChatSession(observedBody, onUpdate = () => {}) {
+// unified: 천체별/통합 범위를 나누지 않는다. 새 대화는 늘 통합(global)이고, 보고 있는 천체는 질문마다 item_id로만 붙는다.
+// 예전에 만든 천체 전용(item) 대화는 목록에서 열면 그 모드 그대로 이어 쓴다.
+export function useChatSession(observedBody, onUpdate = () => {}, { unified = false } = {}) {
   const current=shallowRef(makeView());
   const scopeViews=new Map([["global",current.value]]), entryViews=new Map(), controllers=new Set();
   let disposed=false,ready=false,savedScopes={},savedDrafts={};
+  // 이 대화창이 만들어질 때의 계정에 묶는다. 계정이 바뀌면 App이 대화창을 새로 만든다.
+  const storageKey=chatStorageKey();
   const state=reactive({entries:[],expanded:false,historyOpen:false,pending:false,storageError:""});
   // Expose the existing UI contract, backed by independently owned view state.
   for(const field of ["mode","scopeItem","activeKey","draft","turns","page","hasOlder","restoring","olderLoading","historyError","missing"])
@@ -29,17 +34,20 @@ export function useChatSession(observedBody, onUpdate = () => {}) {
     const scopes={...savedScopes},drafts={...savedDrafts};
     for(const [key,view] of scopeViews){scopes[key]=view.activeKey;drafts[key]=view.draft;}
     try {
-      localStorage.setItem(CHAT_STORAGE_KEY,JSON.stringify({version:2,mode:state.mode,active:state.activeKey,entries:state.entries,scopes,drafts}));
+      localStorage.setItem(storageKey,JSON.stringify({version:2,mode:state.mode,active:state.activeKey,entries:state.entries,scopes,drafts}));
       state.storageError="";
     } catch {state.storageError="대화 목록을 이 브라우저에 저장하지 못했어요. 새로고침하면 목록이 유지되지 않을 수 있어요.";}
   }
   function remember(entry){entry.updatedAt=new Date().toISOString();state.entries.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));persist();}
   function notify(view,force=false){if(!disposed && current.value===view)onUpdate(force);}
   function markRead(){if(active.value?.unread){active.value.unread=false;persist();}}
-  function presentation(result){return {...presentAnswer(result),warnings:Array.isArray(result.warnings)?result.warnings:[]};}
+  function presentation(result){return {...presentAnswer(result),warnings:Array.isArray(result.warnings)?result.warnings:[],
+    // 처리 과정(답변 위 토글): 백엔드가 기록한 단계와 쓴 스킬
+    steps:Array.isArray(result.steps)?result.steps.filter(step=>step && typeof step.label==="string").slice(0,24):[],
+    skillsUsed:Array.isArray(result.skills_used)?result.skills_used.filter(skill=>skill && typeof skill.label==="string"):[]};}
   function fromTurn(turn,entry,fallbackItem){
     const itemId=turn.observed_item_id ?? fallbackItem ?? entry.itemId;
-    return {key:turn.id,requestId:turn.request_id,question:turn.question,createdAt:turn.created_at,itemId,observation:"",
+    return {key:turn.id,requestId:turn.request_id,question:turn.question,createdAt:turn.created_at,finishedAt:turn.finished_at || null,itemId,observation:"",
       state:turn.status==="completed"?"completed":turn.status==="processing"?"interrupted":"error",
       answer:turn.status==="completed"?presentation(turn.result || {}):null,
       error:turn.status==="processing"?"이전 요청의 답변 상태를 확인해주세요.":"이 질문의 답변을 완료하지 못했어요.",
@@ -132,19 +140,46 @@ export function useChatSession(observedBody, onUpdate = () => {}) {
     } catch(error){if(error.name!=="AbortError")view.historyError=error.message;}
     finally{view.olderLoading=false;controllers.delete(controller);}
   }
+  // 이 질문과 그 뒤 대화를 목록에서 걷어낸다(서버 기록은 남고, 다시 불러와도 숨겨진다).
+  function rewind(row){
+    const view=current.value,entry=active.value,index=view.turns.indexOf(row);
+    if(blocked.value || index<0 || !entry)return false;
+    const removed=view.turns.slice(index);
+    for(const item of removed)if(!entry.hiddenRequests.includes(item.requestId))entry.hiddenRequests.push(item.requestId);
+    if(entry.pending && removed.some(item=>item.requestId===entry.pending.payload.request_id))entry.pending=null;
+    view.turns=view.turns.slice(0,index);
+    remember(entry);notify(view,true);
+    return true;
+  }
   function newConversation(){
     if(blocked.value)return;
-    const view=makeView(state.mode,state.scopeItem);view.loaded=true;
+    const view=unified?makeView():makeView(state.mode,state.scopeItem);view.loaded=true;
     bind(view,true);
   }
-  async function submit(retryRow=null){
+  // 목록 항목 조작(이 브라우저에 저장된 목록만 바꾼다)
+  function pinEntry(key){const entry=state.entries.find(e=>e.key===key);if(!entry)return;entry.pinned=!entry.pinned;persist();}
+  function renameEntry(key,title){
+    const entry=state.entries.find(e=>e.key===key),clean=String(title||"").trim().slice(0,80);
+    if(!entry || !clean)return false;entry.title=clean;persist();return true;
+  }
+  function deleteEntry(key){
+    const entry=state.entries.find(e=>e.key===key);
+    if(!entry || entry.pending || (state.activeKey===key && blocked.value))return false;
+    if(state.activeKey===key)newConversation();
+    state.entries=state.entries.filter(e=>e.key!==key);
+    entryViews.delete(key);
+    for(const view of scopeViews.values())if(view.activeKey===key)view.activeKey=null;
+    for(const scope of Object.keys(savedScopes))if(savedScopes[scope]===key)savedScopes[scope]=null;
+    persist();return true;
+  }
+  async function submit(retryRow=null,extra={}){
     if(blocked.value || state.missing || (!retryRow && !canSend.value))return;
     const view=current.value;
     let row=retryRow,entry=active.value;
     if(!row){
       const selected=observedBody.value,question=view.draft.trim();
       if(!entry){
-        const record={key:crypto.randomUUID(),conversationId:null,title:question.slice(0,80),mode:view.mode,
+        const record={key:crypto.randomUUID(),conversationId:null,title:parseQuestion(question).question.slice(0,80),mode:view.mode,
           itemId:view.mode==="item"?view.scopeItem:selected.id,updatedAt:new Date().toISOString(),hiddenRequests:[],pending:null,unread:false};
         state.entries.unshift(record);view.activeKey=record.key;entry=active.value;entryViews.set(entry.key,view);
       }
@@ -152,7 +187,7 @@ export function useChatSession(observedBody, onUpdate = () => {}) {
       view.turns.push({key:crypto.randomUUID(),requestId:crypto.randomUUID(),question,createdAt:new Date().toISOString(),
         itemId,observation:selected.name,answer:null,error:"",retrySame:false});
       row=view.turns.at(-1);
-      row.payload={item_id:itemId,mode:entry.mode,question,conversation_id:entry.conversationId,request_id:row.requestId,allow_external:true};
+      row.payload={item_id:itemId,mode:entry.mode,question,conversation_id:entry.conversationId,request_id:row.requestId,allow_external:true,skills:Array.isArray(extra.skills)?extra.skills:[]};
       view.draft="";
     } else {
       if(!view.turns.includes(row) || !entry)return;
@@ -160,7 +195,7 @@ export function useChatSession(observedBody, onUpdate = () => {}) {
         row.payload={...row.payload,mode:entry.mode,request_id:row.requestId,conversation_id:entry.conversationId};}
     }
     view.loaded=true;state.expanded=true;state.historyOpen=false;state.pending=true;entry.unread=false;
-    row.state="pending";row.error="";row.interims=[];
+    row.state="pending";row.error="";row.interims=[];row.statuses=[];
     row.progress="질문을 접수하고 있어요…";
     entry.pending={payload:{...row.payload},createdAt:row.createdAt,observation:row.observation,retrySame:true};
     remember(entry);notify(view,true);
@@ -170,14 +205,17 @@ export function useChatSession(observedBody, onUpdate = () => {}) {
         if(disposed || row.state!=="pending")return;
         if(event.stage==="interim"){
           if(!row.interims.some(item=>item.kind===event.kind || item.message===event.message))row.interims.push({kind:event.kind,message:event.message});
-        }else row.progress=event.message;
+        }else{
+          row.progress=event.message;
+          if(event.stage && row.statuses.at(-1)?.stage!==event.stage)row.statuses.push({stage:event.stage,message:event.message});
+        }
         notify(view,false);
       });
       if(disposed)return;
       if(result.item_id!==row.payload.item_id || typeof result.answer!=="string" || result.status!=="completed" ||
           !validId(result.conversation_id) || (entry.mode==="item" && result.mode!=="item"))
         throw new ChatError("답변 정보를 읽지 못했어요. 다시 확인해주세요.",{retryable:true});
-      entry.conversationId=result.conversation_id;row.answer=presentation(result);row.state="completed";row.retrySame=false;entry.pending=null;
+      entry.conversationId=result.conversation_id;row.answer=presentation(result);row.finishedAt=new Date().toISOString();row.state="completed";row.retrySame=false;entry.pending=null;
       entry.unread=current.value!==view || !state.expanded;
       remember(entry);notify(view,false);
     } catch(error){
@@ -189,18 +227,19 @@ export function useChatSession(observedBody, onUpdate = () => {}) {
       remember(entry);notify(view,false);
     } finally{state.pending=false;controllers.delete(controller);}
   }
-  watch(()=>observedBody.value.id,id=>{if(ready && state.mode==="item" && validItem(id) && id!==state.scopeItem)activateScope("item",id);});
+  watch(()=>observedBody.value.id,id=>{if(ready && !unified && state.mode==="item" && validItem(id) && id!==state.scopeItem)activateScope("item",id);});
   watch(()=>[state.draft,state.mode,state.scopeItem],persist);
   onMounted(async()=>{
     let saved;
-    try{saved=parseHistory(localStorage.getItem(CHAT_STORAGE_KEY));}catch{saved={entries:[],active:null};}
+    try{saved=parseHistory(localStorage.getItem(storageKey));}catch{saved={entries:[],active:null};}
     state.entries=saved.entries;savedScopes=saved.scopes || {};savedDrafts=saved.drafts || {};
     if(!saved.scopes && saved.active)savedScopes.global=saved.active;
     // Remove the initial placeholder so first load can select persisted history.
     scopeViews.clear();ready=true;
-    await activateScope(saved.mode==="item" && validItem(observedBody.value.id)?"item":"global",saved.mode==="item"?observedBody.value.id:"");
+    if(unified)await activateScope("global");
+    else await activateScope(saved.mode==="item" && validItem(observedBody.value.id)?"item":"global",saved.mode==="item"?observedBody.value.id:"");
     persist();
   });
   onBeforeUnmount(()=>{persist();disposed=true;for(const controller of controllers)controller.abort();});
-  return {state,active,blocked,currentPending,unresolved,canSend,submit,restore,loadOlder,newConversation,switchMode,openItem,markRead};
+  return {state,active,blocked,currentPending,unresolved,canSend,submit,restore,loadOlder,newConversation,switchMode,openItem,markRead,rewind,pinEntry,renameEntry,deleteEntry};
 }

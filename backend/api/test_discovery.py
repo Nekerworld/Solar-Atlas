@@ -123,7 +123,7 @@ class DiscoveryTests(unittest.TestCase):
         with patch("rag.scoped_retrieval.catalog_for",return_value=CATALOG), patch("rag.model_routing.RoutedModel"), \
              patch("rag.agent_policy.plan_request",return_value=plan()), patch("rag.discovery.run_discovery",return_value={"cards":[]}) as discovery, \
              patch("rag.unified_graph.run_unified_graph") as normal:
-            self.assertEqual(service.answer("Q2","조건 질문"),{"cards":[]})
+            self.assertEqual(service.answer("Q2","조건 질문")["cards"],[])
             discovery.assert_called_once();normal.assert_not_called()
 
     def test_reference_evidence_can_support_comparison_but_not_replace_candidate(self):

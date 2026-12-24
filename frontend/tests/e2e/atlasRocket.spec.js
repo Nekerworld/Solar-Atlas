@@ -1,15 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { build } from "vite";
-import vue from "@vitejs/plugin-vue";
+import { buildFixture } from "../ui/buildFixture";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve("test-results/atlas-ui-build");
-test.beforeAll(async () => {
-  await build({ configFile: false, plugins: [vue()], logLevel: "error", build: {
-    outDir: root, emptyOutDir: true, rollupOptions: { input: path.resolve("tests/ui/atlas.html") },
-  } });
-});
+test.beforeAll(() => buildFixture(root, "atlas"));
 test.beforeEach(async ({ page }) => {
   await page.route("https://atlas.test/**", async route => {
     const pathname = new URL(route.request().url()).pathname;

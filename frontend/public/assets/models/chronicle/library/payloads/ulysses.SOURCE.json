@@ -1,0 +1,125 @@
+{
+  "asset": "Ulysses",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7276,
+  "references": [
+    "https://www.esa.int/esapub/achievements/Sc72s5.pdf#page=8"
+  ],
+  "reference_dimensions_m": {
+    "hga_diameter": 1.65,
+    "radial_boom": 5.55,
+    "axial_boom": 7.5,
+    "dipole_span": 72.5,
+    "legacy_extent": [
+      7.835218,
+      8.86275,
+      72.500004
+    ]
+  },
+  "articulation": {
+    "hga": {
+      "action": "fixed"
+    },
+    "rtg": {
+      "action": "fixed"
+    },
+    "thruster": {
+      "action": "fixed"
+    },
+    "thruster.001": {
+      "action": "fixed"
+    },
+    "axial_boom": {
+      "action": "deployed_visibility",
+      "deployment": "reel or extension; deployed rigid geometry"
+    },
+    "science_boom": {
+      "action": "deployed_visibility",
+      "deployment": "reel or extension; deployed rigid geometry"
+    },
+    "wire_boom_0": {
+      "action": "deployed_visibility",
+      "deployment": "reel or extension; deployed rigid geometry"
+    },
+    "wire_boom_1": {
+      "action": "deployed_visibility",
+      "deployment": "reel or extension; deployed rigid geometry"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "axial_boom": {
+      "parent": "ulysses",
+      "origin": [
+        0.4699999988079071,
+        -0.20000000298023224,
+        -0.08999998867511749
+      ]
+    },
+    "hga": {
+      "parent": "ulysses",
+      "origin": [
+        0,
+        0.6100000143051147,
+        0.03999995440244675
+      ]
+    },
+    "rtg": {
+      "parent": "ulysses",
+      "origin": [
+        -0.6700000166893005,
+        0.4099999964237213,
+        -0.1600000262260437
+      ]
+    },
+    "science_boom": {
+      "parent": "ulysses",
+      "origin": [
+        0.7599999904632568,
+        0.27000001072883606,
+        -0.18000000715255737
+      ]
+    },
+    "thruster": {
+      "parent": "ulysses",
+      "origin": [
+        -0.6299999952316284,
+        0.11000003665685654,
+        0.5
+      ]
+    },
+    "thruster.001": {
+      "parent": "ulysses",
+      "origin": [
+        0.6299999952316284,
+        0.11000003665685654,
+        0.5
+      ]
+    },
+    "wire_boom_0": {
+      "parent": "ulysses",
+      "origin": [
+        0,
+        0.49000000953674316,
+        0
+      ]
+    },
+    "wire_boom_1": {
+      "parent": "ulysses",
+      "origin": [
+        0,
+        0.49000000953674316,
+        0
+      ]
+    },
+    "ulysses": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Ulysses deployed, spin-stabilised spacecraft with fixed high gain antenna. Supplied photographs establish brown reflector, gold foil, dark blue-grey finned RTG and thin booms. Foil fold distribution, gold patch locations, instrument housings/wiring, RTG mounting and nozzle details are approximations. Retain old boom pivots and tip-to-tip span. Boom deployment mechanisms represented in deployed geometry; visibility can be switched for launch, no rigid hinge motion assumed."
+}

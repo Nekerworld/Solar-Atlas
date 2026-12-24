@@ -1,16 +1,17 @@
-// 천구 엔진을 sky-static/ 에 번들한다 (npm run build:sky).
+// 천구 엔진을 public/sky/ 에 번들한다 (npm run build:sky).
 //
 // 천구 엔진 저장소를 이 저장소와 나란히 clone해 두고, 거기서 `yarn install`을 한 번 해 둔다.
 // 위치는 기본 ../web (이 저장소 루트 기준), 다르면 SKY_ENGINE_SRC 환경변수로 지정한다.
 // 산출물(번들 + 텍스처·별 목록 같은 데이터)은 저장소에 커밋하지 않는다.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { extendSurfaceCatalog } from "./extendSurfaceCatalog.mjs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const source = resolve(process.env.SKY_ENGINE_SRC || join(here, "..", "..", "..", "web"));
-const out = resolve(here, "..", "sky-static");
+const out = resolve(here, "..", "public", "sky");
 
 if (!existsSync(join(source, "js", "Celestiary.js")) || !existsSync(join(source, "node_modules"))) {
   console.error(`천구 엔진 소스를 찾지 못했습니다: ${source}\nclone한 뒤 그 폴더에서 yarn install을 하고, 경로가 다르면 SKY_ENGINE_SRC를 지정하세요.`);
@@ -58,6 +59,8 @@ const SOURCE_PATCHES = [
   // 5) 달은 지상 관측자에서 약 220 반지름 떨어져 있어, 시야를 좁혀 달에 다가가면(유효 거리 30 반지름 미만) 이름표가 숨는다.
   //    위성(달)은 가까이서도 이름표를 유지한다.
   { filter: /[\\/]js[\\/]scene[\\/]Planet\.js$/, from: "const labelTooNearDist = surfaceRadius * 3e1", to: "const labelTooNearDist = isMoon ? surfaceRadius * 1e-2 : surfaceRadius * 3e1" },
+  // 6) 낮음 품질(ground.html?lite=1)에서는 대표 별(faves) 이름만 그린다. 이름표 시트가 수백 MB를 차지한다.
+  { filter: /[\\/]js[\\/]scene[\\/]Stars\.js$/, from: "    this.catalog.starByHip.forEach((star, hipId) => {\n      // The Sun has its body's name.", to: "    if (!/[?&]lite=1/.test(globalThis.location?.search ?? '')) this.catalog.starByHip.forEach((star, hipId) => {\n      // The Sun has its body's name." },
 ];
 const appliedPatches = new Set();
 const groundPatches = {
@@ -82,6 +85,15 @@ const groundPatches = {
     }
   },
 };
+
+// Reapply Atlas labels to the engine's current coordinates and display tiers.
+const placeLabels = new Map();
+for (const body of ["mercury", "venus"]) {
+  const file = join(out, "data", body, "places.json");
+  if (!existsSync(file)) continue;
+  const { places } = JSON.parse(readFileSync(file, "utf8"));
+  placeLabels.set(body, new Map(places.filter(place => place.en).map(place => [place.en, place.n])));
+}
 
 removeTree(out);
 mkdirSync(out, { recursive: true });
@@ -109,9 +121,22 @@ if (appliedPatches.size !== new Set(SOURCE_PATCHES.map((patch) => patch.filter.s
 for (const dir of ["data", "large", "textures", "images"]) {
   if (existsSync(join(source, "public", dir))) copyTree(join(source, "public", dir), join(out, dir));
 }
+for (const [body, labels] of placeLabels) {
+  const file = join(out, "data", body, "places.json");
+  if (!existsSync(file) || !labels.size) continue;
+  const data = JSON.parse(readFileSync(file, "utf8"));
+  for (const place of data.places) {
+    const english = place.en ?? place.n;
+    if (!labels.has(english)) continue;
+    place.en = english;
+    place.n = labels.get(english);
+  }
+  writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+}
 
 // 별 셰이더는 천구 엔진 빌드가 js/shaders를 사이트 루트에 복사해 서빙한다.
 copyTree(join(source, "js", "shaders"), join(out, "shaders"));
+extendSurfaceCatalog(join(out, "data", "bodies.json"));
 
 writeFileSync(join(out, "ground.html"), `<!doctype html>
 <html lang="ko">

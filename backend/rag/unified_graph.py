@@ -5,6 +5,7 @@ from typing import TypedDict
 
 from .agent_policy import plan_request, decide_evidence, conversational_result
 from .answering import generate_answer
+from .answer_depth import answer_depth
 from .search_context import retrieve_context, prioritize_collected
 from .presentation import present_result
 from .comparison_review import review_comparison
@@ -26,15 +27,21 @@ class State(TypedDict, total=False):
     trace: list
     steps: list
     decision_count: int
+    archive_only: bool
 
 
 @timed("atlas.total")
 def run_unified_graph(store, embeddings, model, catalog, item_id, question, *,
-                      candidates=12, max_evidence=8, history=None, collector=None, progress=None, plan=None):
+                      candidates=12, max_evidence=8, history=None, collector=None, progress=None, plan=None,
+                      api_chunks=(), archive_first=False):
     from django.conf import settings
     from langgraph.graph import END, START, StateGraph
     if not question.strip() or not 1 <= candidates <= 20 or not 1 <= max_evidence <= 12:
         raise ValueError("Invalid question or retrieval limits")
+    depth = answer_depth(question)
+    if depth == "overview":
+        # 개요 질문은 여러 주제를 덮어야 하니 후보와 근거를 넓게 잡는다.
+        candidates, max_evidence = max(candidates, 20), 12
     context = plan or plan_request(model, catalog, item_id, question, history)
     if context["action"] != "retrieve":
         return conversational_result(context, item_id, question)
@@ -52,6 +59,12 @@ def run_unified_graph(store, embeddings, model, catalog, item_id, question, *,
                 and state["decision_count"] < max_decisions and monotonic() < deadline)
 
     def retrieve(state):
+        if api_chunks and archive_first and state["archive_only"]:
+            steps = step(state, "retrieve_direct_sources")
+            return {"steps": steps, "retrieval": {
+                "item_id": item_id, "question": question, "profiles": [], "chunks": list(api_chunks),
+                "profile": {"text": "", "metadata": {}}, "indexed_chunks": 0,
+            }}
         steps = step(state, "retrieve_global")
         search_context = dict(context)
         if state["attempts"]:
@@ -63,6 +76,9 @@ def run_unified_graph(store, embeddings, model, catalog, item_id, question, *,
         documents = [doc for attempt in state["attempts"] for doc in attempt.get("documents", [])]
         if documents:
             retrieval = prioritize_collected(retrieval, store, embeddings, documents, search_context["search_question"])
+        if api_chunks:
+            retrieval["chunks"] = [*api_chunks, *retrieval["chunks"]]
+        retrieval["answer_depth"] = depth
         retrieval["question"] = question
         return {"retrieval": retrieval, "steps": steps}
 
@@ -87,6 +103,11 @@ def run_unified_graph(store, embeddings, model, catalog, item_id, question, *,
 
     def route(state):
         decision = state["decision"]
+        if (api_chunks and archive_first and state["archive_only"]
+                and decision["action"] != "clarify"
+                and decision["selection"]["coverage"] != "sufficient"
+                and monotonic() < deadline):
+            return "enable_local"
         if decision["action"] == "search" and decision["queries"] and can_search(state):
             return "collect"
         if decision["action"] in {"clarify", "stop"}:
@@ -96,6 +117,9 @@ def run_unified_graph(store, embeddings, model, catalog, item_id, question, *,
         if state["decision_count"] < max_decisions and monotonic() < deadline:
             return "repair"
         return "compose" if decision["selection"]["evidence"] else "finish"
+
+    def enable_local(state):
+        return {"archive_only": False}
 
     def repair(state):
         feedback = {"code": "invalid_or_duplicate_tool_request" if state["decision"]["action"] == "search" else "missing_valid_evidence",
@@ -118,7 +142,7 @@ def run_unified_graph(store, embeddings, model, catalog, item_id, question, *,
             escalate(model, "incomplete_evidence")
         steps = step(state, "generate_answer")
         result = generate_answer(state["retrieval"], state["decision"]["selection"], stage_model(model, "compose"),
-            guidance={"assessment": state["decision"]["assessment"], "original_question": question,
+            progress=progress, guidance={"attached_images": (plan or {}).get("attached_images", 0),"assessment": state["decision"]["assessment"], "original_question": question,
                       "history": (history or [])[-4:], "observed_body": catalog.get(item_id),
                       "resolved_subjects": [catalog[key] for key in context["target_ids"] if key in catalog]})
         if context.get("requires_comparison") and result.get("statements"):
@@ -152,21 +176,24 @@ def run_unified_graph(store, embeddings, model, catalog, item_id, question, *,
 
     builder = StateGraph(State)
     for name, fn in {"retrieve": retrieve, "assess": assess, "repair": repair, "collect": collect,
-                     "compose": compose, "repair_answer": repair_answer, "finish": finish}.items():
+                     "compose": compose, "repair_answer": repair_answer, "finish": finish,
+                     "enable_local": enable_local}.items():
         builder.add_node(name, timed("node." + name)(fn))
     builder.add_edge(START, "retrieve")
     builder.add_edge("retrieve", "assess")
     builder.add_conditional_edges("assess", route)
     builder.add_edge("repair", "assess")
     builder.add_edge("collect", "retrieve")
+    builder.add_edge("enable_local", "retrieve")
     builder.add_conditional_edges("compose", after_compose)
     builder.add_edge("repair_answer", "assess")
     builder.add_edge("finish", END)
-    state = builder.compile().invoke({"attempts": [], "feedback": [], "trace": [], "steps": [], "decision_count": 0},
+    state = builder.compile().invoke({"attempts": [], "feedback": [], "trace": [], "steps": [], "decision_count": 0,
+                                       "archive_only": bool(api_chunks and archive_first)},
                                      config={"recursion_limit": 28})
     last = state["attempts"][-1] if state["attempts"] else {"status": "not_needed" if collector else "disabled"}
     collection = {**last, "attempts": state["attempts"]}
-    result = present_result(state["result"], collection)
+    result = present_result(state["result"], collection, getattr(model, "answer_language", "ko"))
     if result.get("limit_reply"):
         result["display_answer"] = result.pop("limit_reply")
     result["answer"] = result["display_answer"]

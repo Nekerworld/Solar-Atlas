@@ -1,0 +1,75 @@
+{
+  "asset": "milani",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 4196,
+  "references": [
+    "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/shoebox-sized-milani-cubesat-joining-hera-asteroid-mission%20",
+    "https://media.esa.int/global/public/common/misc/2026/11/hera-media-kit-nov-2026-1794864022.pdf"
+  ],
+  "reference_dimensions_m": {
+    "body": [
+      0.23,
+      0.37,
+      0.1
+    ]
+  },
+  "articulation": {
+    "solar_paddle_left": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 85
+    },
+    "solar_paddle_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 85
+    }
+  },
+  "nodes_local_gltf_m": {
+    "instrument_deck": {
+      "parent": "milani",
+      "origin": [
+        0,
+        0.18299999833106995,
+        0
+      ]
+    },
+    "solar_paddle_1": {
+      "parent": "milani",
+      "origin": [
+        0.11977999657392502,
+        -0.062219999730587006,
+        0
+      ]
+    },
+    "solar_paddle_left": {
+      "parent": "milani",
+      "origin": [
+        -0.11977999657392502,
+        -0.062219999730587006,
+        0
+      ]
+    },
+    "milani": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Two broad dark panel wings as flight hardware photograph, added missing left wing. Estimated panel cell and hinge layout, ASPECT/VISTA arrangement, rear surfacing. Single rigid-wing folding clearance approximation."
+  ],
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

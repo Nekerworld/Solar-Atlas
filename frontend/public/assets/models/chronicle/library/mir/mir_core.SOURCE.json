@@ -1,0 +1,129 @@
+{
+  "asset": "mir_core",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14634,
+  "references": [
+    "https://historycollection.jsc.nasa.gov/history/shuttle-mir/references/documents/mirhh-part3.pdf",
+    "https://www.nasa.gov/history/25-years-ago-progress-m-24-carries-first-nasa-science-to-mir/",
+    "https://nssdc.gsfc.nasa.gov/spacewarn/spx480.html"
+  ],
+  "reference_dimensions_m": {
+    "legacy_axial_port_separation": 13.13,
+    "reference_hull_diameter": 4.2,
+    "legacy_deployed_span": 20.6262
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "space": "node-local glTF",
+      "nominal_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180,
+      "motion": "Longitudinal tracking of an already extended wing"
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "space": "node-local glTF",
+      "nominal_deg": 0,
+      "min_deg": -180,
+      "max_deg": 180,
+      "motion": "Longitudinal tracking of an already extended wing"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "mir_core",
+      "origin": [
+        2.075000047683716,
+        8.665800094604492,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "mir_core",
+      "origin": [
+        -2.075000047683716,
+        8.665800094604492,
+        0
+      ]
+    },
+    "Communications dish": {
+      "parent": "mir_core",
+      "origin": [
+        1.3799999952316284,
+        2.200000047683716,
+        -0.550000011920929
+      ]
+    },
+    "port_aft": {
+      "parent": "mir_core",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_fwd": {
+      "parent": "mir_core",
+      "origin": [
+        0,
+        13.130000114440918,
+        0
+      ]
+    },
+    "port_nadir": {
+      "parent": "mir_core",
+      "origin": [
+        0,
+        12.680000305175781,
+        1.1399999856948853
+      ]
+    },
+    "port_port": {
+      "parent": "mir_core",
+      "origin": [
+        -1.1399999856948853,
+        12.680000305175781,
+        0
+      ]
+    },
+    "port_stbd": {
+      "parent": "mir_core",
+      "origin": [
+        1.1399999856948853,
+        12.680000305175781,
+        0
+      ]
+    },
+    "port_zenith": {
+      "parent": "mir_core",
+      "origin": [
+        0,
+        12.680000305175781,
+        -1.1399999856948853
+      ]
+    },
+    "mir_core": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Early base block with its original pair of main arrays. The later dorsal wing is omitted.",
+    "Estimated: far-side blanket segmentation, radiator rib pattern, antenna mast lengths and positions, exact handrail and instrument positions, solar cell count."
+  ],
+  "model": "mir_core"
+}

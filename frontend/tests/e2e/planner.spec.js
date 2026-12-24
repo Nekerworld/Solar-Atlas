@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-// 실제 production build를 정적 서버 없이 라우트 가로채기로 서빙하고, 플래너 API(8001)는 대표 응답으로 대체한다.
+// 실제 production build를 정적 서버 없이 라우트 가로채기로 서빙하고, 플래너 API(8000 /api/planner)는 대표 응답으로 대체한다.
 // 실행: npm run build -- --base=/ 후 npx playwright test tests/e2e/planner.spec.js
-const PLANNER = "http://127.0.0.1:8001";
+const PLANNER = "http://127.0.0.1:8000/api/planner";
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-headers": "*",
@@ -70,13 +70,13 @@ async function mockPlanner(page, { messageBody, delayMs = 0 }) {
     const { pathname } = new URL(request.url());
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
     const json = (body) => route.fulfill({ status: 200, headers: CORS, contentType: "application/json", body: JSON.stringify(body) });
-    if (pathname === "/api/conversations" && request.method() === "POST") return json({ id: "c1" });
-    if (pathname === "/api/conversations/c1/messages") {
+    if (pathname === "/api/planner/conversations" && request.method() === "POST") return json({ id: "c1" });
+    if (pathname === "/api/planner/conversations/c1/messages") {
       if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs));
       return json(messageBody);
     }
-    if (pathname === "/api/conversations/c1/events") return json({ session_id: "c1", events: messageBody === PLAN_RESPONSE ? EVENTS : [] });
-    if (pathname === "/api/plans") return json({ items: [] });
+    if (pathname === "/api/planner/conversations/c1/events") return json({ session_id: "c1", events: messageBody === PLAN_RESPONSE ? EVENTS : [] });
+    if (pathname === "/api/planner/plans") return json({ items: [] });
     return json({});
   });
 }

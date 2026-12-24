@@ -60,9 +60,10 @@ describe("Spacecraft model integration", () => {
       function all(body) { return [body,...body.satellites.flatMap(all)]; }
       const models = all(data).filter(body=>body.modelSrc && body.category === "artifact");
       expect(models.map(body=>body.name).sort()).toEqual(
-        ["ISS","Tiangong","Hubble","JamesWebb","Juno","Voyager1","Voyager2","NewHorizons"].sort());
-      expect(all(data).find(body=>body.name==="Tiangong").modelSrc).toBe("/assets/models/community/tiangong/scene.gltf");
-      expect(new Set(models.map(body=>body.modelSrc)).size).toBe(7);
+        ["ISS","Tiangong","Hubble","JamesWebb","Juno","Voyager1","Voyager2","NewHorizons","Pioneer10","Pioneer11"].sort());
+      expect(all(data).find(body=>body.name==="Tiangong").modelSrc).toBe("/assets/models/community/tiangong/tiangong.glb");
+      // 파이오니어 10·11호는 같은 모델을 쓴다
+      expect(new Set(models.map(body=>body.modelSrc)).size).toBe(8);
       expect(models.find(body=>body.name==="ISS").modelSrc).toBe("/assets/models/community/iss/scene.gltf");
     }
   });

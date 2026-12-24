@@ -1,0 +1,63 @@
+{
+  "asset": "ift5_starship_superheavy_recovery",
+  "author": "Solar Atlas project",
+  "license": "Original meshes; no third-party mesh or texture embedded.",
+  "recovery": {
+    "stage": "stage2",
+    "flap_hinges": {
+      "flap_0": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "origin_stage2_m": [
+          -4.36,
+          3,
+          0
+        ],
+        "mesh_hinge_span_m": 9.2
+      },
+      "flap_1": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "origin_stage2_m": [
+          4.36,
+          3,
+          0
+        ],
+        "mesh_hinge_span_m": 9.2
+      },
+      "flap_2": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "origin_stage2_m": [
+          -4.36,
+          35.5,
+          0
+        ],
+        "mesh_hinge_span_m": 5.1
+      },
+      "flap_3": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "origin_stage2_m": [
+          4.36,
+          35.5,
+          0
+        ],
+        "mesh_hinge_span_m": 5.1
+      }
+    },
+    "notes": "At rest the modeled flap roots lie on the inner flap edges. For reentry animate their local Y axes; actual flight deflection ranges are not specified. IFT-5 ocean splashdown needs no landing gear additions."
+  }
+}

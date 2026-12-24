@@ -1,0 +1,270 @@
+{
+  "asset": "SLC-17 Delta II launch pad",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19662,
+  "references": [
+    {
+      "title": "HAER FL-8-5, Pad B launcher, mast and mobile service structure, pp. 57–64",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/fl/fl0400/fl0457/data/fl0457data.pdf#page=58"
+    },
+    {
+      "title": "NASA/TM-2013-217910, flame trenches at LC 17A/B",
+      "url": "https://ntrs.nasa.gov/api/citations/20130014277/downloads/20130014277.pdf#page=42"
+    },
+    {
+      "title": "Boeing Delta II Payload Planners Guide, section 2",
+      "url": "https://snebulos.mit.edu/projects/reference/launch_vehicles/Delta/DeltaIIPayloadPlannersGuide2007.pdf#page=39"
+    },
+    {
+      "title": "NASA/George Shelton, THEMIS at 17B during MST rollback",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_II_7925-10C_on_pad_17B.jpg"
+    },
+    {
+      "title": "NASA/KSC, Genesis at 17A after MST rollback",
+      "url": "https://nasa.getarchive.net/media/ksc01padig253-989113"
+    },
+    {
+      "title": "NASA/KSC, GLAST departing 17B",
+      "url": "https://www.nasa.gov/image-article/glast-thunders-aloft/"
+    }
+  ],
+  "reference_dimensions_m": {
+    "surrounding_ground_y": -9.63,
+    "launch_deck_y": -1.0956,
+    "attach_vehicle_y": 0,
+    "launcher_building_length": 17.98,
+    "launch_deck_width": 15.24,
+    "deck_above_grade": 8.5344,
+    "model_vehicle_tip_y": 39,
+    "fixed_tower_roof_y": 35.7,
+    "lightning_tip_y": 43.7,
+    "tower_offset_x": 5.75,
+    "rail_gauge": 17.6784,
+    "mst_main_roof_above_grade": 49.555,
+    "actual_mst_rollback_approx": 121.92,
+    "modeled_mst_rollback": 70,
+    "main_flame_duct_outer_width": 10.0584,
+    "deck_exhaust_opening_width": 5.6
+  },
+  "articulation": {
+    "service_arm_0": {
+      "type": "rotation_from_deployed",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "default_deg": 90
+    },
+    "service_arm_1": {
+      "type": "rotation_from_deployed",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "default_deg": 90
+    },
+    "umbilical_0": {
+      "type": "rotation_from_deployed",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "default_deg": 90
+    },
+    "umbilical_1": {
+      "type": "rotation_from_deployed",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "default_deg": 90
+    },
+    "umbilical_2": {
+      "type": "rotation_from_deployed",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "default_deg": 90
+    },
+    "umbilical_3": {
+      "type": "rotation_from_deployed",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90,
+      "default_deg": 90
+    },
+    "mst": {
+      "type": "translation_from_parked",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "parked_m": 0,
+      "service_m": 70.0,
+      "default_m": 0
+    },
+    "support_arm_0": {
+      "type": "translation_from_seated",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "seated_m": 0,
+      "retracted_m": 0.46,
+      "default_m": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_duct": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "floodlights": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_deck": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "parent": "launch_mount",
+      "origin": [
+        2.819999933242798,
+        -0.9056000113487244,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": null,
+      "origin": [
+        -70,
+        -9.630000114440918,
+        0
+      ]
+    },
+    "railway": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -1.130000114440918,
+        17.195600509643555,
+        -0.11999998986721039
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -1.130000114440918,
+        30.4955997467041,
+        -0.11999998986721039
+      ]
+    },
+    "umbilical_0": {
+      "parent": "tower",
+      "origin": [
+        -1.130000114440918,
+        17.195600509643555,
+        -0.11999998986721039
+      ]
+    },
+    "umbilical_1": {
+      "parent": "tower",
+      "origin": [
+        -1.130000114440918,
+        25.195600509643555,
+        -0.11999998986721039
+      ]
+    },
+    "umbilical_2": {
+      "parent": "tower",
+      "origin": [
+        -1.130000114440918,
+        30.4955997467041,
+        -0.11999998986721039
+      ]
+    },
+    "umbilical_3": {
+      "parent": "tower",
+      "origin": [
+        -1.130000114440918,
+        35.59560012817383,
+        -0.11999998986721039
+      ]
+    },
+    "tower": {
+      "parent": null,
+      "origin": [
+        5.75,
+        -1.0956000089645386,
+        -0.20000000298023224
+      ]
+    }
+  },
+  "notes": [
+    "Single representative post-1997 Pad 17B exterior for both pads. The enclosed main outlet and two auxiliary ducts follow 17B. The real 17A main trench was open.",
+    "Vehicle at the attach_vehicle origin, scale 1, no axis correction. Core datum is Y=0. GEM nozzles project below the datum. The fixed tower is on model +X. The HAER describes the actual mast at the deck's southeast corner, the main exhaust east and rollaway northwest; the model layout does not encode a compass azimuth.",
+    "GLAST montage vertical pixel rows (tip/base/FUT roof/mast tip) about 67/400/98/25, MAP about 492/783/510–515/453–457. Fixed tower roof and lightning rod heights, mast and front panel widths, cladding seams, rear platforms and ladder/utility details are visual estimates.",
+    "Service arms and cables export disconnected at +90 degrees about local +Y. Set local angle to 0 for the connected pose. The cable sag, pad fittings, walkways and parked poses are visual approximations. Retract support_arm_0 before shifting the vehicle upward.",
+    "The mobile structure uses the 58 ft rail gauge and a photo-based teal C-frame appearance. Frames, deck levels, closed side rooms, ventilation ducts and roof details are approximated. Rollback is shortened from about 400 ft to 70 m to fit this asset.",
+    "The cantilevered deck, deck opening, six support shoes, piping, stair flights, refractory curve, auxiliary duct runs, rail aprons and floodlights are simplified exterior geometry. Return stairs and auxiliary outlets fit inside the MST rail gauge. Agency and mission sign positions use blank plates. Vehicle marks are supplied by the vehicle asset."
+  ]
+}

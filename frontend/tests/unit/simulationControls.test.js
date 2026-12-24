@@ -35,7 +35,7 @@ describe("pause and reset state",()=>{
   api.store.userSettings.showLabels=false;api.store.userSettings.showOrbitPaths=false;
   api.resetUserSettings();expect(api.store.userSettings.timeSpeedModifier).toBe(.25);
   expect(api.store.userSettings.actualScale).toBe(false);expect(api.store.userSettings.showLabels).toBe(true);
-  expect(api.store.userSettings.showOrbitPaths).toBe(true);expect(api.store.userSettings.focusedBody).toBe("Mars");
+  expect(api.store.userSettings.showOrbitPaths).toBe(true);expect(api.store.userSettings.focusedBody).toBe("Earth");
   api.toggleSimulationPause();api.toggleSimulationPause();expect(api.store.userSettings.timeSpeedModifier).toBe(.25);
  });
 });

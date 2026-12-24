@@ -1,0 +1,125 @@
+{
+  "asset": "Hammaguir Brigitte | Diamant A / Astérix, 1965",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7676,
+  "references": [
+    "https://epizodsspace.airbase.ru/bibl/inostr-yazyki/iaa/2001/Moulin_A-1_The_First_French_Satellite.pdf#page=23",
+    "https://cnes.fr/actualites/y-60-ans-lavenement-de-france-spatiale-diamant-asterix",
+    "https://fr.scribd.com/document/538068958/005251813",
+    "https://centrespatialguyanais.cnes.fr/index.php/en/diamant"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_glb_height_from_stage1_origin": 18.95,
+    "vehicle_nominal_first_stage_diameter": 1.4,
+    "apron_y": -1.42,
+    "runtime_ground_y": -1.65,
+    "mount_top_y": 0,
+    "mst_height_estimate": 21.6,
+    "mst_rail_gauge_estimate": 4.8,
+    "mast_top_y_estimate": 10.95
+  },
+  "articulation": {
+    "mst": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "service_m": 0,
+      "parked_m": 18.0,
+      "default_m": 18.0,
+      "origin_reference": "parked rail contact center",
+      "service_offset_from_file_m": [
+        18.0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 87,
+      "default_deg": 0,
+      "pivot_gltf_m": [
+        1.67,
+        8.96,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "hammaguir_brigitte",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "hammaguir_brigitte",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "hammaguir_brigitte",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "hammaguir_brigitte",
+      "origin": [
+        -22.600000381469727,
+        -1.2599999904632568,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -0.2700001001358032,
+        10.380000114440918,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "hammaguir_brigitte",
+      "origin": [
+        1.940000057220459,
+        -1.4199999570846558,
+        0
+      ]
+    },
+    "hammaguir_brigitte": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Place the launcher at attach_vehicle without rotation or offset. Nozzle tips pass into the open ring below Y=0. Fixed mast +X. Parked tower on -X. No hide nodes. Retract the umbilical before liftoff. Model azimuth not surveyed. Independent erection hardware is not established by the references.",
+  "launcher_glb": "launchers/hangar/diamant_a.glb",
+  "ground_y_m": -1.65,
+  "apron_y_m": -1.42,
+  "estimates": {
+    "civil": "추정 — 콘크리트 구획, 줄눈, 레일 폭과 길이. 평탄한 사막 부지를 표현.",
+    "mount": "추정 — 발사 받침의 네 다리, 상단 개구부, 강재 색과 받침 높이. 접촉 링은 GLB에 맞춤.",
+    "tower_and_arm": "추정 — 마스트 격자 폭·높이·색, 연결선 한 개와 그 높이, 경첩과 회전량.",
+    "mst": "추정 — 레일식 개방 격자탑 실루엣. 높이·폭·작업층·상단 형태·색·이동거리.",
+    "service_cabinets": "추정 — 전원 설비 외함의 위치·색상·형상."
+  },
+  "supplied_reference": null
+}

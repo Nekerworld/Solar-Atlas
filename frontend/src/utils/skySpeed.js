@@ -6,7 +6,7 @@ export const SKY_SPEEDS = [
   { label: "1분/초", name: "1초에 1분", factor: 60 },
   { label: "10분/초", name: "1초에 10분", factor: 600 },
   { label: "1시간/초", name: "1초에 1시간", factor: 3600 },
-  { label: "1일/초", name: "1초에 1일", factor: 86400 },
+  { label: "24시간/초", name: "1초에 24시간", factor: 86400 },
 ];
 
 /** @returns {number} 단계 번호를 범위 안으로 맞춘 값 */

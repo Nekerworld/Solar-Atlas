@@ -1,0 +1,64 @@
+{
+  "asset": "Tianwen-1 / Zhurong disk-gap-band parachute",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5752,
+  "references": [
+    "https://doi.org/10.34133/2022/9805457",
+    "https://www.cnsa.gov.cn/n6758823/n6758838/c6812290/content.html",
+    "https://htfhyyg.spacejournal.cn/cn/article/pdf/preview/10.3969/j.issn.1009-8518.2022.03.002.pdf#page=2",
+    "https://dds.sciengine.com/cfs/files/pdfs/1674-7259/30993F6BD3E4441084EEB7B6418F9F17.pdf#page=10"
+  ],
+  "reference_dimensions_m": {
+    "entry_diameter": 3.408,
+    "entry_attachment_y": 1.9201,
+    "nominal_diameter": 15.96,
+    "vent_diameter": 1.12,
+    "flat_disk_diameter": 11.53,
+    "nominal_gap": 0.69,
+    "nominal_band": 1.94,
+    "suspension_line_length": 27.15,
+    "riser_length": 4.0,
+    "bridle_length": 1.5,
+    "inflated_max_diameter_approx": 12.72
+  },
+  "articulation": {
+    "chute": {
+      "rest_scale": [
+        0,
+        0,
+        0
+      ],
+      "deployed_scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_chute": {
+      "parent": null,
+      "origin": [
+        0,
+        1.9200999736785889,
+        0
+      ]
+    },
+    "chute": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Align the standalone chute root with attach_chute in entry-model coordinates. The (+Y) riser/bridle starts at the local zero convergence datum, as in the recovery library. The shroud fan starts 5.5 m above it. Exported chute is hidden by zero root scale.",
+  "nominal_area_m2": 200,
+  "approximations": {
+    "canopy": "추정: inflated projection, rise, scallop amplitude, and exact number of gores.",
+    "paint": "추정: flight textile hues, number and phase of colored sectors, blue tape placement. Alternating red and off-white with local blue trim follows the drop-test photo.",
+    "suspension": "추정: shroud count and line thickness, swivel shape, and a single central bridle."
+  }
+}

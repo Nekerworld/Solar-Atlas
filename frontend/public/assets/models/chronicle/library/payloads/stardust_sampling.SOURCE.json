@@ -1,0 +1,112 @@
+{
+  "asset": "Stardust Wild 2 sampling spacecraft",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10208,
+  "references": [
+    "https://science.nasa.gov/photojournal/stardust-spacecraft-artists-concept/",
+    "https://www.jpl.nasa.gov/news/press_kits/stardustflyby.pdf#page=29",
+    "https://www.jpl.nasa.gov/news/press_kits/Stardust-NExT-PressKit.pdf#page=4",
+    "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=SDU-C-NAVCAM-3-RDR-WILD2-V3.0",
+    "https://discovery.larc.nasa.gov/discovery/PDF_FILES/Discovery1.pdf#page=3",
+    "https://ntrs.nasa.gov/api/citations/20080013470/downloads/20080013470.pdf"
+  ],
+  "reference_dimensions_m": {
+    "bus": [
+      1.71,
+      0.66,
+      0.66
+    ],
+    "array_span": 4.8,
+    "high_gain_dish": 0.6,
+    "capsule_diameter": 0.811,
+    "capsule_height": 0.499
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "aerogel_collector": {
+      "parent": "stardust",
+      "origin": [
+        -1.1519999504089355,
+        0.37700000405311584,
+        0
+      ]
+    },
+    "array_bumper_0": {
+      "parent": "array_0",
+      "origin": [
+        0.8700000047683716,
+        0.009000003337860107,
+        0.7019999027252197
+      ]
+    },
+    "array_0": {
+      "parent": "stardust",
+      "origin": [
+        0,
+        0.515999972820282,
+        0.3580000102519989
+      ]
+    },
+    "array_bumper_1": {
+      "parent": "array_1",
+      "origin": [
+        0.8700000047683716,
+        0.009000003337860107,
+        -0.7019999027252197
+      ]
+    },
+    "array_1": {
+      "parent": "stardust",
+      "origin": [
+        0,
+        0.515999972820282,
+        -0.3580000102519989
+      ]
+    },
+    "whipple_shield": {
+      "parent": "bus",
+      "origin": [
+        0.9589999914169312,
+        0.33000001311302185,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "stardust",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "stardust",
+      "origin": [
+        0.5049999952316284,
+        0.6660000085830688,
+        0
+      ]
+    },
+    "return_capsule": {
+      "parent": "stardust",
+      "origin": [
+        -0.9010000228881836,
+        0.3310000002384186,
+        0
+      ]
+    },
+    "stardust": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Long axis runs toward the three Whipple bumpers. The deployed arrays and dish are fixed.",
+    "Sampling asset is a baked pose. Estimated: hinge pose, collector linkage and tray cell pitch, wing bumper limits, panel color and avionics placement."
+  ]
+}

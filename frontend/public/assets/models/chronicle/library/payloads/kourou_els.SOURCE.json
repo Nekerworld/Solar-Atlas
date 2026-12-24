@@ -1,0 +1,262 @@
+{
+  "asset": "kourou_els",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19020,
+  "references": [
+    "https://www.esa.int/ESA_Multimedia/Images/2010/11/Soyuz_launch_site3",
+    "https://www.esa.int/ESA_Multimedia/Images/2011/03/Soyuz_launch_site15",
+    "https://www.esa.int/ESA_Multimedia/Images/2011/05/Soyuz_launch_pad_and_support_arms",
+    "https://www.esa.int/ESA_Multimedia/Images/2009/06/Soyuz_launch_pad"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -4.575,
+    "attach_vehicle_y": 0,
+    "apron_y": -1.68,
+    "mobile_gantry_height": 52,
+    "model_gantry_parked_x": 65,
+    "reference_gantry_park_distance": 80,
+    "model_exhaust_opening_diameter": 10.76
+  },
+  "articulation": {
+    "support_arm_0": {
+      "axis": [
+        -0.7071067811865475,
+        0,
+        -0.7071067811865475
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "current_app_fallback": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "closed_deg": 0,
+        "open_deg": 77.4
+      }
+    },
+    "support_arm_1": {
+      "axis": [
+        -0.7071067811865475,
+        0,
+        0.7071067811865475
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "current_app_fallback": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "closed_deg": 0,
+        "open_deg": 77.4
+      }
+    },
+    "support_arm_2": {
+      "axis": [
+        0.7071067811865475,
+        0,
+        0.7071067811865475
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "current_app_fallback": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "closed_deg": 0,
+        "open_deg": 77.4
+      }
+    },
+    "support_arm_3": {
+      "axis": [
+        0.7071067811865475,
+        0,
+        -0.7071067811865475
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "current_app_fallback": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "closed_deg": 0,
+        "open_deg": 77.4
+      }
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "kourou_els",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cable_mast_0": {
+      "parent": "kourou_els",
+      "origin": [
+        -10.149999618530273,
+        -0.6000000238418579,
+        2.950000047683716
+      ]
+    },
+    "cable_mast_1": {
+      "parent": "kourou_els",
+      "origin": [
+        -10.149999618530273,
+        -0.6000000238418579,
+        -2.950000047683716
+      ]
+    },
+    "concrete_apron": {
+      "parent": "kourou_els",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hinge_bearing_0": {
+      "parent": "kourou_els",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hinge_bearing_1": {
+      "parent": "kourou_els",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hinge_bearing_2": {
+      "parent": "kourou_els",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hinge_bearing_3": {
+      "parent": "kourou_els",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_deck": {
+      "parent": "kourou_els",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_mast_0": {
+      "parent": "kourou_els",
+      "origin": [
+        -39,
+        -1.6799999475479126,
+        31
+      ]
+    },
+    "lightning_mast_1": {
+      "parent": "kourou_els",
+      "origin": [
+        37,
+        -1.6799999475479126,
+        31
+      ]
+    },
+    "lightning_mast_2": {
+      "parent": "kourou_els",
+      "origin": [
+        -39,
+        -1.6799999475479126,
+        -31
+      ]
+    },
+    "lightning_mast_3": {
+      "parent": "kourou_els",
+      "origin": [
+        37,
+        -1.6799999475479126,
+        -31
+      ]
+    },
+    "weather_roof": {
+      "parent": "parked_mobile_gantry",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "parked_mobile_gantry": {
+      "parent": "kourou_els",
+      "origin": [
+        65,
+        0,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "parent": "kourou_els",
+      "origin": [
+        4.985103130340576,
+        -0.11999999731779099,
+        -4.985103130340576
+      ]
+    },
+    "support_arm_1": {
+      "parent": "kourou_els",
+      "origin": [
+        -4.985103130340576,
+        -0.11999999731779099,
+        -4.985103130340576
+      ]
+    },
+    "support_arm_2": {
+      "parent": "kourou_els",
+      "origin": [
+        -4.985103130340576,
+        -0.11999999731779099,
+        4.985103130340576
+      ]
+    },
+    "support_arm_3": {
+      "parent": "kourou_els",
+      "origin": [
+        4.985103130340576,
+        -0.11999999731779099,
+        4.985103130340576
+      ]
+    },
+    "kourou_els": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "2011-era ESA dry-run photos inform the blue tulip steel, paired cable masts, four lattice protection towers, and curved beige/green gantry. The legacy shallow flame pit and nominal 65 m parked centre are retained; ESA reports an 80 m parking distance.",
+    "Estimated: lattice mast dimensions and spacing, arm profiles and travel, umbilical mast positions/heads, and steel/concrete finish. Gallery and deep flame pit are compressed to the legacy scene depth. The modeled tulip heads leave extra clearance for the app's vertical-axis fallback.",
+    "Tulip structure adapted from gagarin_start.py with the original Kourou pivot coordinates. Cable masts and parked gantry are static. SOURCE records the tangential hinge axes and the current generic application's vertical-axis fallback."
+  ]
+}

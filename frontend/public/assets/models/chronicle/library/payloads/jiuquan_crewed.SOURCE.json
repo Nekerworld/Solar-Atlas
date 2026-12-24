@@ -1,0 +1,192 @@
+{
+  "asset": "Jiuquan crewed launch pad | Shenzhou 5, Shenzhou 7 and Tiangong 1",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 18156,
+  "references": [
+    "https://www.cmse.gov.cn/fxrw/szwh/jchg_193/200809/t20080918_23560.html",
+    "https://www.cmse.gov.cn/kpjy/htzs/gbtg/201509/t20150911_37346.html",
+    "https://www.cmse.gov.cn/zhuanti/Shenzhou10/show.php%40itemid%3D28"
+  ],
+  "reference_dimensions_m": {
+    "scene_ground_y": -4.575,
+    "attach_vehicle_y": 0,
+    "legacy_envelope_xyz": [
+      65.99958000000001,
+      75.745158,
+      54.12
+    ],
+    "model_envelope_xyz": [
+      65.99958000000001,
+      107.035,
+      54.12
+    ],
+    "published_tower_with_arrestor_height": 105.52,
+    "published_arrestor_height": 16.0,
+    "model_apron_y": -3.06,
+    "model_tower_base_y": -3.06,
+    "model_tower_roof_y": 86.46,
+    "model_lightning_tip_y": 102.46,
+    "model_tower_height": 105.52
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "service_arm_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "jiuquan_crewed",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "jiuquan_crewed",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        5.099999904632568,
+        1.399999976158142
+      ]
+    },
+    "service_arm_1": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        14,
+        1.399999976158142
+      ]
+    },
+    "service_arm_2": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        26.200000762939453,
+        1.399999976158142
+      ]
+    },
+    "service_arm_3": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        39.099998474121094,
+        1.399999976158142
+      ]
+    },
+    "service_platform_0": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        14,
+        1.399999976158142
+      ]
+    },
+    "service_platform_1": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        24,
+        1.399999976158142
+      ]
+    },
+    "service_platform_2": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        35,
+        1.399999976158142
+      ]
+    },
+    "service_platform_3": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        46,
+        1.399999976158142
+      ]
+    },
+    "service_platform_4": {
+      "parent": "fixed_service_tower",
+      "origin": [
+        -4.100000381469727,
+        54,
+        1.399999976158142
+      ]
+    },
+    "fixed_service_tower": {
+      "parent": "jiuquan_crewed",
+      "origin": [
+        10.100000381469727,
+        0,
+        -2.5
+      ]
+    },
+    "mobile_launch_platform": {
+      "parent": "jiuquan_crewed",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "jiuquan_crewed": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": {
+    "height": "Review revision: tower height is 105.52 m from the local apron at Y=-3.06, including the 16 m lightning arrestor. The global minimum Y=-4.575 includes the flame trench. Original rocket datum and service-arm heights are preserved.",
+    "tower": "Blue steel and exposed decks follow the Shenzhou photos. Exact aloft platform spacing, stair, elevator and retreat side are estimates.",
+    "arms": "Four groups and thirteen work levels follow CMSE. Grouping, pivots, clearances and limits are estimates.",
+    "ground": "Two open outlets represent the asymmetric exhaust system in simplified form. Slope, lining, rail and truck details are estimates."
+  },
+  "photo_reference": "d4_jp_cn_ela2.jpg",
+  "axis_convention": "glTF +Y up. Original vehicle datum and scene orientation; geographic azimuth unverified."
+}

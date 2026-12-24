@@ -1,0 +1,82 @@
+{
+  "asset": "Venera_9_Lander surface configuration",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10742,
+  "references": [
+    "https://iki.cosmos.ru/sites/default/files/publications/2015booklet_iki50.pdf#page=48",
+    "https://www.scribd.com/document/769915257/Thomas-Lund-Springer-Praxis-Books-Spacecraft-That-Explored-The-Inner-Planets-Venus-and-Mercury-Springer-Praxis-2023",
+    "https://file.scirp.org/Html/7-4500130_29456.htm"
+  ],
+  "reference_dimensions_m": {
+    "landing_ring_diameter": 2,
+    "overall_height_approx": 2.0193,
+    "aerobrake_diameter": 2.1,
+    "camera_window_height": 0.82
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "aerobrake": {
+      "parent": "surface_lander",
+      "origin": [
+        0,
+        1.3700000047683716,
+        0
+      ]
+    },
+    "camera_0": {
+      "parent": "surface_lander",
+      "origin": [
+        0.2395000010728836,
+        0.8199999928474426,
+        0.4148261547088623
+      ]
+    },
+    "camera_1": {
+      "parent": "surface_lander",
+      "origin": [
+        -0.2395000010728836,
+        0.8199999928474426,
+        -0.4148261547088623
+      ]
+    },
+    "impact_ring": {
+      "parent": "surface_lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "upper_antenna": {
+      "parent": "surface_lander",
+      "origin": [
+        0,
+        1.4900000095367432,
+        0
+      ]
+    },
+    "surface_lander": {
+      "parent": "Venera_9_Lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Venera_9_Lander": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Ground contact: glTF y=0 at impact ring. Fixed aerodynamic brake and helical antenna. Camera caps have already separated.",
+    "추정: 착륙 고리 지름과 전고는 기존 파일 기준. 지주 간격, 둥근 압력용기의 외부 단열재 주름, 실링과 하부 계기 세부는 근사.",
+    "추정: 베네라 13 제동판 지름, 고리 톱니 개수, 샘플러 외함 색·정확한 방위, 드릴 이동거리. 베네라 9는 첨부 모형의 색과 실루엣을 사용."
+  ],
+  "model": "Venera_9_Lander"
+}

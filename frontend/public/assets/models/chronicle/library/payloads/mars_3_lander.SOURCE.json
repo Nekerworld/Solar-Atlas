@@ -1,0 +1,155 @@
+{
+  "asset": "Mars 3 deployed lander and PROP-M",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 9988,
+  "references": [
+    "https://www.lpi.usra.edu/vexag/russian_plan_miss.pdf#page=71",
+    "https://www.jpl.nasa.gov/images/pia16920-could-this-be-the-mars-soviet-3-lander/"
+  ],
+  "reference_dimensions_m": {
+    "capsule_diameter": 1.074,
+    "nominal_entry_capsule_diameter": 1.2,
+    "petal_hinge_radius": 0.51,
+    "petal_hinge_y": 0.163
+  },
+  "articulation": {
+    "petal_hinge_0": {
+      "axis": [
+        0.0,
+        0,
+        -1.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -100,
+      "legacy_parent": "petal_0"
+    },
+    "petal_hinge_1": {
+      "axis": [
+        1.0,
+        0,
+        -0.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -100,
+      "legacy_parent": "petal_1"
+    },
+    "petal_hinge_2": {
+      "axis": [
+        -0.0,
+        0,
+        1.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -100,
+      "legacy_parent": "petal_2"
+    },
+    "petal_hinge_3": {
+      "axis": [
+        -1.0,
+        0,
+        -0.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -100,
+      "legacy_parent": "petal_3"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "petal_hinge_0": {
+      "parent": "petal_0",
+      "origin": [
+        0.5099999904632568,
+        -0.2770000100135803,
+        0
+      ]
+    },
+    "petal_0": {
+      "parent": "petal_lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "petal_hinge_1": {
+      "parent": "petal_1",
+      "origin": [
+        -0.5099999308586121,
+        -0.2770000398159027,
+        0
+      ]
+    },
+    "petal_1": {
+      "parent": "petal_lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "petal_hinge_2": {
+      "parent": "petal_2",
+      "origin": [
+        0.5099999904632568,
+        -0.2770000100135803,
+        0
+      ]
+    },
+    "petal_2": {
+      "parent": "petal_lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "petal_hinge_3": {
+      "parent": "petal_3",
+      "origin": [
+        -0.5099999308586121,
+        -0.27699998021125793,
+        0
+      ]
+    },
+    "petal_3": {
+      "parent": "petal_lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "petal_lander": {
+      "parent": "mars_3_surface",
+      "origin": [
+        0,
+        0.4399999976158142,
+        0
+      ]
+    },
+    "prop_m": {
+      "parent": "mars_3_surface",
+      "origin": [
+        0.949999988079071,
+        0.09000000357627869,
+        0.6899999976158142
+      ]
+    },
+    "mars_3_surface": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Surface sphere, four curved petals, dark top instruments and antenna rods follow supplied photo. Matches C6 descent capsule profile and hinge geometry.",
+    "Legacy central petal pivots retained; animate child hinges relative to deployed pose. Exact equipment, panel stiffeners, antenna angles, PROP-M skis and tether are estimated."
+  ],
+  "supplied_photo_references": [
+    "d2_viking.jpg"
+  ]
+}

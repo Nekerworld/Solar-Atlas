@@ -1,0 +1,86 @@
+{
+  "model": "Voskhod_3KD",
+  "triangles": 8908,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4408pt2.pdf#page=422",
+    "https://sma.nasa.gov/SignificantIncidents/assets/spaceflight-mission-report_-voskhod-2.pdf#page=2"
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "notes": "Exterior reference model. Fine fittings and markings are simplified.",
+  "recovery": {
+    "detach_node": "return_capsule",
+    "discard_before_reentry": [
+      "airlock"
+    ],
+    "plume": "landing_rocket_plume",
+    "notes": "Braking rocket on the parachute lines. Sling offset is a visualization estimate; align with the current riser during descent."
+  },
+  "articulation": {},
+  "added_node_origins_m": {
+    "Exterior detail - 0014 - Multilayer insulation stitching": {
+      "parent": "Conical instrument compartment",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0012 - Canopy and membrane seams": {
+      "parent": "Volga inflated fabric",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_main": {
+      "parent": "return_capsule",
+      "origin": [
+        0,
+        1.1499998569488525,
+        0
+      ]
+    },
+    "landing_rocket_plume": {
+      "parent": "landing_rocket_sling",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "landing_rocket_sling": {
+      "parent": "return_capsule",
+      "origin": [
+        0,
+        3.6499998569488525,
+        0
+      ]
+    },
+    "Exterior detail - 0015 - Aperture bezel and optical hardware": {
+      "parent": "Docking flange and dark hatch",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0029 - Thermal protection and panel seams": {
+      "parent": "Spherical return capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "return_capsule": {
+      "parent": "voskhod",
+      "origin": [
+        0,
+        1.2599999904632568,
+        0
+      ]
+    }
+  }
+}

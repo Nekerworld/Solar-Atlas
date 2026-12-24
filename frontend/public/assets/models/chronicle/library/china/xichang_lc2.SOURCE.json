@@ -1,0 +1,168 @@
+{
+  "asset": "Xichang LC2 | Chang'e 1, 3 and 4",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 17384,
+  "references": [
+    "https://www.cnsa.gov.cn/n6758968/n6758972/c6798547/content.html",
+    "https://www.massline.org/PekingReview/PR1990/PR1990-30.pdf#page=7",
+    "https://www.thespacereview.com/article/2473/1",
+    "https://chinaspacereport.wordpress.com/facilities/xichang/"
+  ],
+  "reference_dimensions_m": {
+    "scene_ground_y": -8.7,
+    "attach_vehicle_y": 0,
+    "legacy_envelope_xyz": [
+      59.000434999999996,
+      86.758365,
+      69.62
+    ],
+    "published_fixed_tower_height": 74,
+    "published_mobile_tower_height": 97,
+    "model_apron_y": -5.25
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90
+    },
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "Xichang_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "Xichang_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_table": {
+      "parent": "Xichang_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_mast_0": {
+      "parent": "Xichang_LC2",
+      "origin": [
+        -20,
+        -5.25,
+        22
+      ]
+    },
+    "lightning_mast_1": {
+      "parent": "Xichang_LC2",
+      "origin": [
+        23,
+        -5.25,
+        24
+      ]
+    },
+    "mst": {
+      "parent": "Xichang_LC2",
+      "origin": [
+        22.299999237060547,
+        -5.25,
+        -20
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        50.70000076293945,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        12,
+        0
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        26,
+        0
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        38,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "Xichang_LC2",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "Xichang_LC2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": {
+    "height": "Existing scene envelope retained. The 1990 report gives 74 m fixed and 97 m mobile.",
+    "mobile_tower": "Cladding profile, seams and open service end follow the supplied panorama. Rollback distance, exact footprint and wheel trucks are estimates. Parked pose only.",
+    "arms": "Platform levels, connections and angular limits are estimated from the photographs.",
+    "ground": "Apron plan, flame channel and lightning mast number, locations, color bands and heights are estimates."
+  },
+  "photo_reference": "d4_jp_cn_ela2.jpg",
+  "axis_convention": "glTF +Y up. Original vehicle datum and scene orientation; geographic azimuth unverified."
+}

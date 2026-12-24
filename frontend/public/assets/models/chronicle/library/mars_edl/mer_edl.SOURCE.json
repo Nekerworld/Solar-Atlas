@@ -1,0 +1,228 @@
+{
+  "asset": "Mars Exploration Rover entry, descent and landing",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14976,
+  "references": [
+    "https://www.jpl.nasa.gov/news/press_kits/merlandings.pdf",
+    "https://ntrs.nasa.gov/api/citations/20040095912/downloads/20040095912.pdf",
+    "https://ntrs.nasa.gov/api/citations/20030064894/downloads/20030064894.pdf",
+    "https://ntrs.nasa.gov/api/citations/20060028185/downloads/20060028185.pdf",
+    "https://www.jpl.nasa.gov/news/how-to-land-softly-on-a-hard-planet/",
+    "https://science.nasa.gov/resource/mars-exploration-rovers-rover-1-in-cruise-stage/",
+    "https://www.jpl.nasa.gov/images/pia04852-air-bag-installation/",
+    "https://www.jpl.nasa.gov/images/pia07224-opportunitys-heat-shield-in-color-sol-335/"
+  ],
+  "reference_dimensions_m": {
+    "entry_diameter": 2.65,
+    "cruise_vehicle_height_approx": 1.6,
+    "closed_lander_base_circumradius_approx": 1.105,
+    "closed_lander_height_approx": 0.85,
+    "landing_ground_y": 0,
+    "deployed_rover_existing_bounds_min": [
+      -1.13,
+      -0.0165,
+      -0.8615
+    ],
+    "deployed_rover_existing_bounds_max": [
+      1.13,
+      1.655,
+      1.225
+    ],
+    "nominal_parachute_diameter": 14.1,
+    "projected_canopy_diameter_approx": 9.234153599999999,
+    "suspension_lines_approx": 32,
+    "suspension_line_length_approx": 23.688,
+    "canopy_top_from_confluence_approx": 28.5722,
+    "lander_bridle_length": 20,
+    "airbag_groups": 4,
+    "lobes_per_group": 6,
+    "inflated_airbag_nominal_diameter": 5.45,
+    "inflated_airbag_mesh_diameter": 5.4575
+  },
+  "articulation": {
+    "petal_0": {
+      "axis": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 123.023868
+    },
+    "petal_1": {
+      "axis": [
+        -0.5,
+        0.0,
+        -0.866025
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 123.023868
+    },
+    "petal_2": {
+      "axis": [
+        -0.5,
+        0.0,
+        0.866025
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 123.023868
+    }
+  },
+  "nodes_local_gltf_m": {
+    "airbags": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "airbags_deflated": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "backshell": {
+      "parent": null,
+      "origin": [
+        0,
+        0.054999999701976776,
+        0
+      ]
+    },
+    "bridle": {
+      "parent": null,
+      "origin": [
+        0,
+        0.9199999570846558,
+        0
+      ]
+    },
+    "chute": {
+      "parent": null,
+      "origin": [
+        0,
+        1.087999939918518,
+        0
+      ]
+    },
+    "cruise_stage": {
+      "parent": null,
+      "origin": [
+        0,
+        0.9800000190734863,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": null,
+      "origin": [
+        0,
+        0.054999999701976776,
+        0
+      ]
+    },
+    "attach_rover": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.09850000590085983,
+        0
+      ]
+    },
+    "petal_0": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.04500000923871994,
+        0.5525000095367432
+      ]
+    },
+    "petal_1": {
+      "parent": "lander",
+      "origin": [
+        0.4784790277481079,
+        0.04500000923871994,
+        -0.2762500047683716
+      ]
+    },
+    "petal_2": {
+      "parent": "lander",
+      "origin": [
+        -0.4784790277481079,
+        0.04500000923871994,
+        -0.2762500047683716
+      ]
+    },
+    "rover_stowed": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.0820000097155571,
+        0
+      ]
+    },
+    "lander": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Default MER pose is cruise with folded petals, rover and packed airbags. Petals open about the published glTF axis in lander coordinates, adding the angle to the rest quaternion. Keep the lander, packed or inflated bags, and separated bridle tip aligned using lander coordinates. The deployed rover assets share the same zero anchor. At rover handoff hide rover_stowed. attach_rover corrects the measured wheel minimum on the base plate. On the ground use Y=0.0165 for the deployed rover origin.",
+  "approximations": {
+    "cruise_stage": "추정: sector count and internal bay layouts, panel grid and rear thruster cluster dimensions. Frame and central ring follow supplied views.",
+    "backshell": "추정: TPS cream shade, equipment openings, cover and antenna details, RAD/TIRS fittings and bracket dimensions.",
+    "heatshield": "추정: original TPS color zoning, wall thickness, machined contours, underside details and separation mechanism sizes.",
+    "lander_petals": "추정: hinge dimensions, flight clearances, triangular panel tapers, internal dark decks, aprons, mounts and foot support details.",
+    "rover_stowed": "추정: exact solar wing shape, angles and exposed cell backing, wheel stowage positions, belly hardware and mast restraint. Six wheels and gold folded surfaces follow supplied photos.",
+    "airbags": "추정: MER inflated diameter, individual lobe radii, pressure-flattened shoulders, recessed fabric between groups, and seam and tendon routing. The supplied test photo shows contiguous groups of six lobes, beige fabric and dark restraints.",
+    "airbags_deflated": "추정: crease placement, local cloth thickness, folds and fastening pattern. Shape represents packed cloth before inflation.",
+    "chute": "추정: canopy fabric color, gore repetition, suspension-line count based on tunnel models, in-flight bulge and line thickness. DGB proportions follow the test report. The short canopy-to-backshell connecting rig is simplified to a direct connection at the crown.",
+    "bridle": "추정: strap cross section, swivel and lower bifurcation hardware. Fully extended from the backshell attachment in glTF −Y."
+  },
+  "supplied_photo_references": [
+    "mer_pf.jpg"
+  ],
+  "hidden_roots_default": [
+    "chute",
+    "bridle",
+    "airbags"
+  ],
+  "hidden_root_scale": [
+    0,
+    0,
+    0
+  ],
+  "active_root_scale": [
+    1,
+    1,
+    1
+  ],
+  "chute_confluence_origin_local_m": [
+    0,
+    0,
+    0
+  ],
+  "chute_direction_gltf": [
+    0,
+    1,
+    0
+  ],
+  "bridle_tip_offset_gltf_m": [
+    0,
+    -20,
+    0
+  ],
+  "bridle_attach_lander_gltf_m": [
+    0.0,
+    0.895,
+    -0.0
+  ]
+}

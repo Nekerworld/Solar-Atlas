@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { compassName, skyPhase, sunAltitudeDeg, visibilityWindows, VISIBILITY_RULES } from "../../src/utils/visibility";
 
@@ -37,6 +38,22 @@ describe("visibility", () => {
     expect(windows.length).toBeGreaterThan(3);
     expect(windows.some((window) => window.recommended)).toBe(true);
     expect(windows.every((window) => window.moonFraction === null)).toBe(true);
+  });
+
+  it("계획을 판정하는 서버와 기준이 같다", () => {
+    const server = JSON.parse(readFileSync(new URL("../../../backend/planner/visibility_rules.json", import.meta.url), "utf-8"));
+    expect(VISIBILITY_RULES).toEqual(Object.fromEntries(Object.entries(server).map(([id, rule]) => [id, {
+      minAltitude: rule.min_altitude_deg, maxSunAltitude: rule.max_sun_altitude_deg, minMinutes: rule.min_window_minutes,
+      fullDark: rule.full_dark_deg, moonSensitivity: rule.moon_sensitivity,
+    }])));
+  });
+
+  it("서버가 받지 않는 짧은 구간은 보여 주지 않는다", () => {
+    for (const bodyId of ["mercury", "venus", "saturn"]) {
+      const windows = visibilityWindows({ bodyId, ...SEOUL, from: FROM, days: 90 });
+      expect(windows.length).toBeGreaterThan(0);
+      expect(windows.every(window => window.ongoing || window.end - window.start >= VISIBILITY_RULES[bodyId].minMinutes * 60000)).toBe(true);
+    }
   });
 
   it("알 수 없는 천체나 좌표는 빈 목록이다", () => {

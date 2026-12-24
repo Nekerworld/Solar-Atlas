@@ -1,0 +1,303 @@
+{
+  "asset": "Baikonur Proton launch pad (Sites 81 / 200)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19932,
+  "references": [
+    "https://www.ilslaunch.com/wp-content/uploads/pdf/PMPG%20Section%206.pdf#page=27",
+    "https://russianspaceweb.com/iss-sm-preparation.html",
+    "https://commons.wikimedia.org/wiki/File:Proton_rocket_launch.jpg",
+    "https://www.russianspaceweb.com/baikonur_proton_tech.html"
+  ],
+  "reference_dimensions_m": {
+    "mst_width": 30.4,
+    "mst_depth": 30.515,
+    "mst_height_from_rail": 77.44,
+    "flame_duct_depth_approx": 8,
+    "apron_grade_model_y": -1.55,
+    "runtime_ground_model_y": -9.55,
+    "attach_vehicle_model_y": 0,
+    "table_throat_diameter_model": 8.06,
+    "mst_travel_model": 72.0,
+    "lightning_height_from_apron_estimate": [
+      62,
+      65
+    ],
+    "floodlight_height_from_apron_estimate": [
+      28,
+      30
+    ]
+  },
+  "articulation": {
+    "mst": {
+      "type": "translation",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "launch_m": 0,
+      "service_m": -72.0,
+      "range_m": [
+        -72.0,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "type": "translation",
+      "axis": [
+        0.7071067811865476,
+        0,
+        -0.7071067811865476
+      ],
+      "secured_m": 0,
+      "released_m": 0.72,
+      "range_m": [
+        0,
+        0.72
+      ]
+    },
+    "support_arm_1": {
+      "type": "translation",
+      "axis": [
+        -0.25881904510252085,
+        0,
+        -0.9659258262890683
+      ],
+      "secured_m": 0,
+      "released_m": 0.72,
+      "range_m": [
+        0,
+        0.72
+      ]
+    },
+    "support_arm_2": {
+      "type": "translation",
+      "axis": [
+        -0.9659258262890682,
+        0,
+        -0.258819045102521
+      ],
+      "secured_m": 0,
+      "released_m": 0.72,
+      "range_m": [
+        0,
+        0.72
+      ]
+    },
+    "support_arm_3": {
+      "type": "translation",
+      "axis": [
+        -0.7071067811865477,
+        0,
+        0.7071067811865475
+      ],
+      "secured_m": 0,
+      "released_m": 0.72,
+      "range_m": [
+        0,
+        0.72
+      ]
+    },
+    "support_arm_4": {
+      "type": "translation",
+      "axis": [
+        0.2588190451025203,
+        0,
+        0.9659258262890684
+      ],
+      "secured_m": 0,
+      "released_m": 0.72,
+      "range_m": [
+        0,
+        0.72
+      ]
+    },
+    "support_arm_5": {
+      "type": "translation",
+      "axis": [
+        0.9659258262890683,
+        0,
+        0.2588190451025207
+      ],
+      "secured_m": 0,
+      "released_m": 0.72,
+      "range_m": [
+        0,
+        0.72
+      ]
+    },
+    "umbilical_0": {
+      "type": "translation",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "standby_m": 0,
+      "withdrawn_m": 0.64,
+      "range_m": [
+        0,
+        0.64
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        -1.5499999523162842,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_ducts": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        -9.550000190734863,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "parent": "launch_table",
+      "origin": [
+        3.3941125869750977,
+        -0.6800000071525574,
+        -3.3941125869750977
+      ]
+    },
+    "support_arm_1": {
+      "parent": "launch_table",
+      "origin": [
+        -1.2423313856124878,
+        -0.6800000071525574,
+        -4.636444091796875
+      ]
+    },
+    "support_arm_2": {
+      "parent": "launch_table",
+      "origin": [
+        -4.636444091796875,
+        -0.6800000071525574,
+        -1.2423313856124878
+      ]
+    },
+    "support_arm_3": {
+      "parent": "launch_table",
+      "origin": [
+        -3.3941125869750977,
+        -0.6800000071525574,
+        3.3941125869750977
+      ]
+    },
+    "support_arm_4": {
+      "parent": "launch_table",
+      "origin": [
+        1.2423313856124878,
+        -0.6800000071525574,
+        4.636444091796875
+      ]
+    },
+    "support_arm_5": {
+      "parent": "launch_table",
+      "origin": [
+        4.636444091796875,
+        -0.6800000071525574,
+        1.2423313856124878
+      ]
+    },
+    "launch_table": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lighting": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        -1.5499999523162842,
+        0
+      ]
+    },
+    "lightning": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        -1.5499999523162842,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "baikonur_proton",
+      "origin": [
+        72,
+        -1.309999942779541,
+        0
+      ]
+    },
+    "mst_track": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        -1.309999942779541,
+        0
+      ]
+    },
+    "perimeter_railing": {
+      "parent": "baikonur_proton",
+      "origin": [
+        0,
+        -1.5499999523162842,
+        0
+      ]
+    },
+    "umbilical_0": {
+      "parent": "tower",
+      "origin": [
+        -0.4499998092651367,
+        1.8899999856948853,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "baikonur_proton",
+      "origin": [
+        6.099999904632568,
+        -1.5499999523162842,
+        0
+      ]
+    },
+    "baikonur_proton": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Site 81 Pad 23 circa July 2000 as a representative exterior for Sites 81/200. Default: MST parked; supports at rest under the vehicle. +X points toward parked MST. Duct mouths open on both glTF Z sides. Apply no offset to Proton-K at attach_vehicle.",
+  "ground_y_m": -9.55,
+  "apron_y_m": -1.55,
+  "photo_review_reference": "User attachment proton_pad.jpg, upper right and lower left panels.",
+  "estimated_or_simplified": {
+    "launch_table": "추정: 콘크리트 링과 상판 지름·단차·도색, 개구와 받침·장착부의 치수는 기존 Proton-K 메시의 발과 노즐에 맞췄다.",
+    "vault_and_flame_ducts": "추정: 약 8 m 깊이를 사용했다. 지하 설비 내부는 생략했다. 6개 경로는 양측으로 3개씩 분기하고, 구획·경사·내화 라이너·외부 출구 형상은 근사했다.",
+    "mst": "추정: 2009 ILS 도면의 전체 치수를 2000년 형태의 척도로 사용했다. 승강기·트러스·발판·차폐판·도색·보기의 세부 외형과 레일 간격 추정. 플랫폼의 접이식 연장판은 생략. 반경 약 100 m 이내에 탑이 보이도록 약 340 m 철수를 72 m로 압축했다.",
+    "support_arms": "추정: 6개 받침의 형상·옅은 적갈색 도장·미끄럼 철수량은 시각적 근사이며 실제 철수 기구의 운동을 복제하지 않는다.",
+    "fixed_tower": "추정: 고정 케이블 마스트의 높이·배치·구조·적갈색 도장, 분리 커넥터의 형상과 이동량. 실제 하부 전기 연결판은 단순화했다.",
+    "lighting_lightning_apron": "추정: 피뢰탑과 조명탑의 수·위치·높이·도색·등기구, 콘크리트 앞마당과 제방·해치·철로의 범위와 외형. 실제 방위 미적용."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "asset": "acrimsat",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5528,
+  "references": [
+    "https://www.jpl.nasa.gov/news/press_kits/acrimsat.pdf#page=20",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v8-tables.pdf?emrc=4f078b#page=91"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      1.904,
+      0.7379956,
+      1.0846134
+    ],
+    "model_envelope_xyz": [
+      1.8932002,
+      0.737,
+      1.8932002
+    ],
+    "published": {
+      "body_diameter": 0.775,
+      "height": 0.66,
+      "span": 1.78
+    }
+  },
+  "articulation": {
+    "power_wing_-1_-1": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0,
+      "tracking_deg": [
+        -45,
+        45
+      ]
+    },
+    "power_wing_-1_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0,
+      "tracking_deg": [
+        -45,
+        45
+      ]
+    },
+    "power_wing_1_-1": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0,
+      "tracking_deg": [
+        -45,
+        45
+      ]
+    },
+    "power_wing_1_1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0,
+      "tracking_deg": [
+        -45,
+        45
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "power_wing_1_1": {
+      "parent": "acrimsat",
+      "origin": [
+        0.30000001192092896,
+        -0.03999999910593033,
+        -0.1850000023841858
+      ]
+    },
+    "power_wing_1_-1": {
+      "parent": "acrimsat",
+      "origin": [
+        0.30000001192092896,
+        -0.03999999910593033,
+        0.1850000023841858
+      ]
+    },
+    "power_wing_-1_1": {
+      "parent": "acrimsat",
+      "origin": [
+        -0.30000001192092896,
+        -0.03999999910593033,
+        -0.1850000023841858
+      ]
+    },
+    "power_wing_-1_-1": {
+      "parent": "acrimsat",
+      "origin": [
+        -0.30000001192092896,
+        -0.03999999910593033,
+        0.1850000023841858
+      ]
+    },
+    "acrimsat": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Photo: octagonal grey deck, three cavity openings and four blue panel wings. NASA 0.775×0.66 m bus, 1.78 m span; legacy scale kept. Estimated hinge offsets, cell count and underside. Tracking range estimated.",
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

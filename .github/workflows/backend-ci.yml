@@ -1,0 +1,92 @@
+# 백엔드(Django) 테스트. Railway의 "Wait for CI"가 이 워크플로가 통과한 커밋만 배포한다.
+# 키는 쓰지 않는다: 외부 API를 부르는 테스트(live_api)는 빠지고, 나머지는 가짜 응답으로 돈다.
+name: backend-ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      # 운영과 같은 Postgres에서도 마이그레이션과 테스트가 도는지 본다
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: solar
+          POSTGRES_PASSWORD: solar
+          POSTGRES_DB: solar
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U solar"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, postgres]
+    steps:
+      - uses: actions/checkout@v4
+
+      # 도감 DB(codex.sqlite3, Git LFS)는 커뮤니티 테스트에 필요하다.
+      # LFS 대역폭을 아끼려고 객체를 캐시하고, 캐시에 없을 때만 받는다.
+      - name: LFS 객체 목록
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-ids
+      - uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-ids') }}
+      - name: LFS 받기
+        run: git lfs pull
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-deploy.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 의존성 설치
+        run: pip install -r requirements.txt -r requirements-deploy.txt
+
+      - name: Django 테스트
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgres://solar:solar@localhost:5432/solar' || '' }}
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          python manage.py test
+
+      - name: 플래너 pytest
+        if: matrix.database == 'sqlite'
+        working-directory: backend
+        run: python -m pytest -q
+
+      - name: 운영 설정 점검
+        if: matrix.database == 'sqlite'
+        working-directory: backend
+        env:
+          DJANGO_SECRET_KEY: ci-only-not-a-real-secret-0123456789abcdefghijklmnopqrstuvwxyz
+          DJANGO_ALLOWED_HOSTS: example.up.railway.app
+        run: |
+          python manage.py collectstatic --noinput
+          python manage.py check --deploy --fail-level ERROR
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 운영 이미지 빌드
+        run: docker build -t solar-atlas-backend .

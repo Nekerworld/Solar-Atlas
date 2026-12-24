@@ -1,0 +1,149 @@
+{
+  "asset": "Dawn",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11984,
+  "references": [
+    "https://science.nasa.gov/mission/dawn/technology/spacecraft/",
+    "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/",
+    "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.dawn&version=1.2"
+  ],
+  "reference_dimensions_m": {
+    "bus": [
+      1.64,
+      1.77,
+      1.27
+    ],
+    "hga_diameter": 1.52,
+    "actual_span": 19.7,
+    "actual_wing": [
+      8.3,
+      2.3
+    ],
+    "legacy_span": 19.711222,
+    "legacy_wing_width": 1.08
+  },
+  "articulation": {
+    "ion_engine_0": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min_deg": -8,
+      "max_deg": 8,
+      "deployed_deg": 0
+    },
+    "ion_engine_1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min_deg": -8,
+      "max_deg": 8,
+      "deployed_deg": 0
+    },
+    "ion_engine_2": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min_deg": -8,
+      "max_deg": 8,
+      "deployed_deg": 0
+    },
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min_deg": -180,
+      "max_deg": 180,
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min_deg": -180,
+      "max_deg": 180,
+      "deployed_deg": 0
+    },
+    "hga": {
+      "action": "fixed",
+      "diameter_m": 1.52
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "dawn",
+      "origin": [
+        -0.770799994468689,
+        0.9855999946594238,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "dawn",
+      "origin": [
+        0.770799994468689,
+        0.9855999946594238,
+        0
+      ]
+    },
+    "ion_engine_0": {
+      "parent": "bus",
+      "origin": [
+        -0.38999998569488525,
+        0.20499999821186066,
+        0.28999999165534973
+      ]
+    },
+    "ion_engine_1": {
+      "parent": "bus",
+      "origin": [
+        0.38999998569488525,
+        0.20499999821186066,
+        0.28999999165534973
+      ]
+    },
+    "ion_engine_2": {
+      "parent": "bus",
+      "origin": [
+        0,
+        0.20499999821186066,
+        -0.36000001430511475
+      ]
+    },
+    "bus": {
+      "parent": "dawn",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "dawn",
+      "origin": [
+        0,
+        1.840000033378601,
+        0
+      ]
+    },
+    "dawn": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "In-flight exterior. Legacy span, narrow wing width and node pivots retained. Black reflector, white radiators and lower thrusters from supplied photograph, three thrusters and fixed HGA from NASA. Thruster arrangement, gimbal range, rear radiator panel seams, fittings, gold foil positions and cell grid count are approximated. Array articulation describes solar tracking in the deployed configuration."
+}

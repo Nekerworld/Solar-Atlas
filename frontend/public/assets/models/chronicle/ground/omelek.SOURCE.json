@@ -1,0 +1,179 @@
+{
+  "asset": "Omelek Island · Falcon 1 Flight 4",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8964,
+  "references": [
+    "https://spacex.explorist.io/documents/2008-09-flight-4-launch-updates",
+    "https://commons.wikimedia.org/wiki/File:Falcon_1_Flight_4_launch.jpg",
+    "https://spaceflightnow.com/falcon/f1/prelaunch.html"
+  ],
+  "reference_dimensions_m": {
+    "pad": [
+      18.25,
+      21.3
+    ],
+    "deck_y": -1.03,
+    "grass_y": -1.29,
+    "strongback_top_y": 16.97,
+    "tent": [
+      16.7,
+      8.7,
+      5.28
+    ]
+  },
+  "articulation": {
+    "strongback": {
+      "pivot_gltf_m": [
+        2.06,
+        -0.3,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "upright_deg": 0,
+      "launch_clear_deg": 14,
+      "horizontal_deg": 88
+    },
+    "service_arm_0": {
+      "pivot_gltf_m": [
+        1.37,
+        4.19,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 83,
+      "parent": "strongback"
+    },
+    "service_arm_1": {
+      "pivot_gltf_m": [
+        1.18,
+        14.61,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 83,
+      "parent": "strongback"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "omelek",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "erector_base": {
+      "parent": "omelek",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "grass_apron": {
+      "parent": "omelek",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "omelek",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pad": {
+      "parent": "omelek",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "palms": {
+      "parent": "omelek",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "strongback",
+      "origin": [
+        -0.6899999380111694,
+        4.490000247955322,
+        0
+      ]
+    },
+    "service_arm_1": {
+      "parent": "strongback",
+      "origin": [
+        -0.8799999952316284,
+        14.90999984741211,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "omelek",
+      "origin": [
+        2.059999942779541,
+        -0.30000001192092896,
+        0
+      ]
+    },
+    "support_yard": {
+      "parent": "omelek",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "omelek",
+      "origin": [
+        4.75,
+        -1.0299999713897705,
+        -3.8299999237060547
+      ]
+    },
+    "omelek": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": {
+    "confirmed": "Small light concrete apron in tropical grass; tapered off-white lattice erector, separate slender mast, cables, fabric shelter and containers.",
+    "erector_estimate": "추정: member widths, back face bracing, lower hinge and angles including the display launch-clear tilt and folded position.",
+    "arm_and_mast_estimate": "추정: number and elevations of physical service forks, latches and swing angles; photographs show cable attachment zones but do not show their hardware or full cable paths.",
+    "pad_estimate": "추정: mounting ring, support feet, apron dimensions/joints and sight-line orientation, container count/paint, tent size and exact palm locations. Only the immediate pad clearing is represented."
+  },
+  "supplied_reference": "omelek_misc.jpg (launch and oblique aerial); mahia_omelek.jpg (Falcon 1 night close-up and webcast at lower centre/right)",
+  "ground_y_m": -1.45,
+  "vehicle": "launchers/hangar/falcon_1.glb"
+}

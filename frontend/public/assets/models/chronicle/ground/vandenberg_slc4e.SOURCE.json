@@ -1,0 +1,296 @@
+{
+  "asset": "Vandenberg SLC-4E, Falcon 9 DART (2021)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 17016,
+  "references": [
+    "User-supplied slc4e.jpg (2016 upper-left and 2017 center-right) and slc4e_wide.jpg (bottom panorama)",
+    "https://images.nasa.gov/details/NHQ202111230001",
+    "https://science.nasa.gov/blogs/dart/2021/11/23/nasas-dart-mission-will-launch-on-a-spacex-falcon-9-rocket/",
+    "https://www.spacex.com/vehicles/falcon-9/fairing",
+    "https://spaceflightnow.com/2017/12/11/spacex-to-restore-upgraded-launch-pad-to-service-with-tuesday-cargo-flight/"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_height": 70,
+    "vehicle_diameter": 3.7,
+    "strongback_top_above_vehicle_origin_estimated": 62.4,
+    "strongback_base_width_estimated": 6.7,
+    "strongback_base_depth_estimated": 5.8,
+    "strongback_mid_width_estimated": 3.3,
+    "lightning_mast_height_estimated": 72,
+    "flame_trench_width_estimated": 9.6,
+    "flame_trench_floor": -8.8,
+    "ground_height": -8.8,
+    "site_grade": -3.9,
+    "mount_opening_diameter": 4.56
+  },
+  "articulation": {
+    "support_arm_0": {
+      "type": "translation",
+      "axis": [
+        0.7071067811865476,
+        0,
+        -0.7071067811865476
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "note": "Approximate radial release, modeled with nozzle clearance."
+    },
+    "support_arm_1": {
+      "type": "translation",
+      "axis": [
+        -0.7071067811865475,
+        0,
+        -0.7071067811865476
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "note": "Approximate radial release, modeled with nozzle clearance."
+    },
+    "support_arm_2": {
+      "type": "translation",
+      "axis": [
+        -0.7071067811865477,
+        0,
+        0.7071067811865475
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "note": "Approximate radial release, modeled with nozzle clearance."
+    },
+    "support_arm_3": {
+      "type": "translation",
+      "axis": [
+        0.7071067811865474,
+        0,
+        0.7071067811865477
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "note": "Approximate radial release, modeled with nozzle clearance."
+    },
+    "umbilical_0": {
+      "type": "rotation",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "engaged_deg": 0,
+      "released_deg": -75,
+      "note": "Approximate folding bridge."
+    },
+    "umbilical_1": {
+      "type": "rotation",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "engaged_deg": 0,
+      "released_deg": -75,
+      "note": "Approximate folding bridge."
+    },
+    "umbilical_2": {
+      "type": "rotation",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "engaged_deg": 0,
+      "released_deg": -75,
+      "note": "Approximate folding bridge."
+    },
+    "support_arm_4": {
+      "type": "rotation",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "engaged_deg": 0,
+      "released_deg": 90,
+      "note": "Approximate split shoulder clamp release."
+    },
+    "support_arm_5": {
+      "type": "rotation",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "engaged_deg": 0,
+      "released_deg": 90,
+      "note": "Approximate split shoulder clamp release."
+    },
+    "strongback": {
+      "type": "rotation",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "engaged_deg": 0,
+      "released_deg": 20,
+      "range_deg": [
+        0,
+        20
+      ],
+      "note": "Positive tilt toward +X, about base hinge. DART-specific angle is estimated (older SLC-4E leanback)."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "vandenberg_slc4e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "facilities": {
+      "parent": "vandenberg_slc4e",
+      "origin": [
+        0,
+        -3.9000000953674316,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "vandenberg_slc4e",
+      "origin": [
+        0,
+        -8.800000190734863,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "parent": "launch_table",
+      "origin": [
+        2.1566755771636963,
+        -0.4699999988079071,
+        -2.1566755771636963
+      ]
+    },
+    "support_arm_1": {
+      "parent": "launch_table",
+      "origin": [
+        -2.1566755771636963,
+        -0.4699999988079071,
+        -2.1566755771636963
+      ]
+    },
+    "support_arm_2": {
+      "parent": "launch_table",
+      "origin": [
+        -2.1566755771636963,
+        -0.4699999988079071,
+        2.1566755771636963
+      ]
+    },
+    "support_arm_3": {
+      "parent": "launch_table",
+      "origin": [
+        2.1566755771636963,
+        -0.4699999988079071,
+        2.1566755771636963
+      ]
+    },
+    "launch_table": {
+      "parent": "vandenberg_slc4e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning": {
+      "parent": "vandenberg_slc4e",
+      "origin": [
+        0,
+        -3.9000000953674316,
+        0
+      ]
+    },
+    "site": {
+      "parent": "vandenberg_slc4e",
+      "origin": [
+        0,
+        -3.9000000953674316,
+        0
+      ]
+    },
+    "support_arm_4": {
+      "parent": "strongback",
+      "origin": [
+        -3.4700000286102295,
+        55.04999923706055,
+        2.130000114440918
+      ]
+    },
+    "support_arm_5": {
+      "parent": "strongback",
+      "origin": [
+        -3.4700000286102295,
+        55.04999923706055,
+        -2.130000114440918
+      ]
+    },
+    "umbilical_0": {
+      "parent": "strongback",
+      "origin": [
+        -3.3499999046325684,
+        40.54999923706055,
+        0
+      ]
+    },
+    "umbilical_1": {
+      "parent": "strongback",
+      "origin": [
+        -3.3499999046325684,
+        51.25,
+        0
+      ]
+    },
+    "umbilical_2": {
+      "parent": "strongback",
+      "origin": [
+        -3.3499999046325684,
+        62.54999923706055,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "tower",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "vandenberg_slc4e",
+      "origin": [
+        6.5,
+        -1.5499999523162842,
+        0
+      ]
+    },
+    "vandenberg_slc4e": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Attach vehicle at (0,0,0); DART launcher bakedMissionAssets falcon_9. Its nozzle geometry extends to Y=-0.52 m.",
+    "Blender Z -> glTF Y; tower is +X. Actual geographic azimuth and trench bearing are unverified.",
+    "White lattice, lower widening and bifurcated feet were modeled from the two supplied Falcon photographs. Rear depth, member dimensions, actuation, arm counts/attachment details and exact station heights are estimates.",
+    "Trench cross-section, mount and hold downs, hydraulic details, site plan, mast height/location and storage tank size/count, pipework and sheds are estimated from limited photographic coverage.",
+    "No buried foundations. The terrain meets the visible bottom of the trench at glTF Y=-8.8 m; paved grade is -3.9 m."
+  ]
+}

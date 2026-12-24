@@ -1,0 +1,108 @@
+{
+  "asset": "juventas",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5420,
+  "references": [
+    "https://www.esa.int/Space_Safety/Hera/Radar_journey_to_centre_of_Hera_s_asteroid_with_Juventas_CubeSat",
+    "https://media.esa.int/global/public/common/misc/2026/11/hera-media-kit-nov-2026-1794864022.pdf"
+  ],
+  "reference_dimensions_m": {
+    "body": [
+      0.23,
+      0.37,
+      0.1
+    ],
+    "radar_antenna_length": 1.5
+  },
+  "articulation": {
+    "solar_paddle_-1": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 85
+    },
+    "solar_paddle_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 85
+    }
+  },
+  "nodes_local_gltf_m": {
+    "instrument_deck": {
+      "parent": "juventas",
+      "origin": [
+        0,
+        0.18299999833106995,
+        0
+      ]
+    },
+    "radar_0": {
+      "parent": "juventas",
+      "origin": [
+        0.10199999809265137,
+        0.14499999582767487,
+        0
+      ]
+    },
+    "radar_1": {
+      "parent": "juventas",
+      "origin": [
+        -0.10199999809265137,
+        0.14499999582767487,
+        0
+      ]
+    },
+    "radar_2": {
+      "parent": "juventas",
+      "origin": [
+        0,
+        0.14499999582767487,
+        -0.04800000041723251
+      ]
+    },
+    "radar_3": {
+      "parent": "juventas",
+      "origin": [
+        0,
+        0.14499999582767487,
+        0.04800000041723251
+      ]
+    },
+    "solar_paddle_1": {
+      "parent": "juventas",
+      "origin": [
+        0.11977999657392502,
+        -0.062219999730587006,
+        0
+      ]
+    },
+    "solar_paddle_-1": {
+      "parent": "juventas",
+      "origin": [
+        -0.11977999657392502,
+        -0.062219999730587006,
+        0
+      ]
+    },
+    "juventas": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Two arrays, four 1.5 m JuRa antennas deployed. Antennas represented fixed in deployed state; can be hidden by node for stowed scenes. Estimated: exact boom mounts and directions, grid, cold gas thruster detail, deck instrument layout and rear finishes."
+  ],
+  "photo_reference": null
+}

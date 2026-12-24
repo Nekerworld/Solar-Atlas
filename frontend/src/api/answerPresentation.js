@@ -9,7 +9,7 @@ export function safeSourceUrl(value) {
 }
 
 export function presentAnswer(result) {
-  const sources = (Array.isArray(result.sources) ? result.sources : []).filter(source => source && safeSourceUrl(source.url));
+  const sources = (Array.isArray(result.sources) ? result.sources : []).filter(source => source && (safeSourceUrl(source.url) || source.kind === "calculation"));
   const sourceById = new Map();
   for (const source of sources) {
     if (typeof source.evidence_id === "string" && !sourceById.has(source.evidence_id)) sourceById.set(source.evidence_id, source);
@@ -51,7 +51,8 @@ export function presentAnswer(result) {
     cursor = 0;
     for (const span of spans) {
       if (span.start > cursor) parts.push({ text: answer.slice(cursor, span.start), citations: [] });
-      parts.push({ text: span.statement.text, citations: cite(Array.isArray(span.statement.evidence_ids) ? span.statement.evidence_ids : []) });
+      const section = typeof span.statement.section === "string" && span.statement.section.trim() ? span.statement.section.trim() : undefined;
+      parts.push({ text: span.statement.text, citations: cite(Array.isArray(span.statement.evidence_ids) ? span.statement.evidence_ids : []), ...(section ? { section } : {}) });
       cursor = span.end;
     }
     if (cursor < answer.length) parts.push({ text: answer.slice(cursor), citations: [] });
@@ -65,10 +66,16 @@ export function presentAnswer(result) {
     }
     parts.push({ text: answer.slice(cursor), citations: [] });
   }
+  // 개요 답변의 사실 표: 서버가 근거 ID를 검증한 항목만 받는다. 번호는 본문 인용 다음으로 이어진다.
+  const facts = (Array.isArray(result.facts) ? result.facts : []).flatMap(fact => {
+    if (!fact || typeof fact.label !== "string" || !fact.label.trim() || typeof fact.value !== "string" || !fact.value.trim()) return [];
+    const citations = cite(Array.isArray(fact.evidence_ids) ? fact.evidence_ids : []);
+    return citations.length ? [{ label: fact.label.trim(), value: fact.value.trim(), citations }] : [];
+  });
   const cards = [];
   const seenItems = new Set();
   if (result.response_mode === "discovery") for (const card of Array.isArray(result.cards) ? result.cards : []) {
-    if (!card || !/^Q[1-9][0-9]*$/.test(card.item_id || "") || seenItems.has(card.item_id)
+    if (!card || !validChatItemId(card.item_id) || seenItems.has(card.item_id)
         || typeof card.name !== "string" || !card.name.trim() || typeof card.reason !== "string" || !card.reason.trim()) continue;
     const citations = cite(Array.isArray(card.evidence_ids) ? card.evidence_ids : []);
     if (!citations.length) continue;
@@ -80,6 +87,16 @@ export function presentAnswer(result) {
   const displayedSources = numbered ? [...numbers.keys()].map(id => sourceById.get(id)) : hasExplicitMapping ? [] : sources;
   const groups = new Map();
   for (const source of displayedSources) {
+    // 코드 계산 근거: 링크 대신 계산식을 보여 준다
+    if (source.kind === "calculation") {
+      if (!groups.has("calculation")) groups.set("calculation", { key: "calculation", url: "", title: "아틀라스 계산 (코드 실행)", wiki: false,
+        calculation: true, sections: [], quotes: [], count: 0, translated: false, originalPassages: [], evidence: [] });
+      const group = groups.get("calculation");
+      group.count += 1;
+      if (numbers.has(source.evidence_id)) group.evidence.push({ evidenceId: source.evidence_id, number: numbers.get(source.evidence_id),
+        section: source.section || "", quote: source.quote || "", kind: "calculation" });
+      continue;
+    }
     const href = safeSourceUrl(source.url);
     if (!href) continue;
     const url = new URL(href);
@@ -110,8 +127,12 @@ export function presentAnswer(result) {
   }
   // Plain text remains available for body mentions and existing consumers.
   answer = parts.map(part => part.text).join("");
-  return { answer, parts, cards, documents: [...groups.values()], evidenceCount: displayedSources.length,
-    noSources: !displayedSources.length && !["conversation", "clarification"].includes(result.response_mode)
+  const images = (Array.isArray(result.images) ? result.images : []).filter(image => image && safeSourceUrl(image.url)
+    && /^https:\/\/images-assets\.nasa\.gov\//.test(image.thumb || "")).slice(0, 6);
+  return { answer, parts, facts, cards, images, clarification: result.response_mode === "clarification" || Boolean(result.needs_clarification), documents: [...groups.values()], evidenceCount: displayedSources.length,
+    noSources: !displayedSources.length && !["conversation", "clarification", "app_guide"].includes(result.response_mode)
       && !result.needs_clarification };
 
 }
+import { validChatItemId } from "./chatIdentifiers";
+

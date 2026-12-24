@@ -1,0 +1,300 @@
+{
+  "model": "Orion_ESM",
+  "triangles": 10232,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2022/03/sls-reference-guide-2022-v2-508-0.pdf",
+    "https://www.nasa.gov/reference/crew-module/"
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "notes": "Exterior reference model. Fine fittings and markings are simplified.",
+  "recovery": {
+    "forward_bay_cover": "forward_bay_cover",
+    "show_cover_for_reentry": true,
+    "drogue": "attach_drogue",
+    "main": "attach_main",
+    "uprighting_bags": [
+      "uprighting_bag_0",
+      "uprighting_bag_1",
+      "uprighting_bag_2",
+      "uprighting_bag_3",
+      "uprighting_bag_4"
+    ],
+    "notes": "Forward cover is hidden in the default exposed-docking-port pose. Enable at the start of recovery and detach before drogue opening. Bag positions and dimensions are visually approximated."
+  },
+  "articulation": {},
+  "added_node_origins_m": {
+    "attach_drogue": {
+      "parent": "cm",
+      "origin": [
+        0,
+        3.510000228881836,
+        0
+      ]
+    },
+    "attach_main": {
+      "parent": "cm",
+      "origin": [
+        0,
+        3.510000228881836,
+        0
+      ]
+    },
+    "Bay cover fastener": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        1.1349999904632568,
+        0.14499998092651367,
+        0
+      ]
+    },
+    "Bay cover fastener.001": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        0.8025661706924438,
+        0.14499998092651367,
+        -0.8025661706924438
+      ]
+    },
+    "Bay cover fastener.002": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        0,
+        0.14499998092651367,
+        -1.1349999904632568
+      ]
+    },
+    "Bay cover fastener.003": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        -0.8025661706924438,
+        0.14499998092651367,
+        -0.8025661706924438
+      ]
+    },
+    "Bay cover fastener.004": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        -1.1349999904632568,
+        0.14499998092651367,
+        0
+      ]
+    },
+    "Bay cover fastener.005": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        -0.8025661706924438,
+        0.14499998092651367,
+        0.8025661706924438
+      ]
+    },
+    "Bay cover fastener.006": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        0,
+        0.14499998092651367,
+        1.1349999904632568
+      ]
+    },
+    "Bay cover fastener.007": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        0.8025661706924438,
+        0.14499998092651367,
+        0.8025661706924438
+      ]
+    },
+    "Orion detachable forward bay shell": {
+      "parent": "forward_bay_cover",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "forward_bay_cover": {
+      "parent": "cm",
+      "origin": [
+        0,
+        3.2699999809265137,
+        0
+      ]
+    },
+    "Exterior detail - 0001 - Thermal protection and panel seams": {
+      "parent": "Orion heat shield and capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0002 - Aperture bezel and optical hardware": {
+      "parent": "Docking flange and dark hatch",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Orion orange helium bag": {
+      "parent": "uprighting_bag_0",
+      "origin": [
+        0,
+        0.570000171661377,
+        0
+      ]
+    },
+    "Uprighting bag retention tether": {
+      "parent": "uprighting_bag_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "uprighting_bag_0": {
+      "parent": "cm",
+      "origin": [
+        0.8299999833106995,
+        3.319000244140625,
+        0
+      ]
+    },
+    "Orion orange helium bag.001": {
+      "parent": "uprighting_bag_1",
+      "origin": [
+        0,
+        0.570000171661377,
+        0
+      ]
+    },
+    "Uprighting bag retention tether.001": {
+      "parent": "uprighting_bag_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "uprighting_bag_1": {
+      "parent": "cm",
+      "origin": [
+        0.25648409128189087,
+        3.319000244140625,
+        -0.7893769145011902
+      ]
+    },
+    "Orion orange helium bag.002": {
+      "parent": "uprighting_bag_2",
+      "origin": [
+        0,
+        0.570000171661377,
+        0
+      ]
+    },
+    "Uprighting bag retention tether.002": {
+      "parent": "uprighting_bag_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "uprighting_bag_2": {
+      "parent": "cm",
+      "origin": [
+        -0.671484112739563,
+        3.319000244140625,
+        -0.4878617525100708
+      ]
+    },
+    "Orion orange helium bag.003": {
+      "parent": "uprighting_bag_3",
+      "origin": [
+        0,
+        0.570000171661377,
+        0
+      ]
+    },
+    "Uprighting bag retention tether.003": {
+      "parent": "uprighting_bag_3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "uprighting_bag_3": {
+      "parent": "cm",
+      "origin": [
+        -0.671484112739563,
+        3.319000244140625,
+        0.4878617525100708
+      ]
+    },
+    "Orion orange helium bag.004": {
+      "parent": "uprighting_bag_4",
+      "origin": [
+        0,
+        0.570000171661377,
+        0
+      ]
+    },
+    "Uprighting bag retention tether.004": {
+      "parent": "uprighting_bag_4",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "uprighting_bag_4": {
+      "parent": "cm",
+      "origin": [
+        0.25648409128189087,
+        3.319000244140625,
+        0.7893769145011902
+      ]
+    },
+    "Exterior detail - 0024 - Photovoltaic collector rails": {
+      "parent": "Photovoltaic blanket",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0034 - Photovoltaic collector rails": {
+      "parent": "Photovoltaic blanket.001",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0044 - Photovoltaic collector rails": {
+      "parent": "Photovoltaic blanket.002",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0054 - Photovoltaic collector rails": {
+      "parent": "Photovoltaic blanket.003",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0059 - Nozzle lip and weld seam": {
+      "parent": "Nozzle bell",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

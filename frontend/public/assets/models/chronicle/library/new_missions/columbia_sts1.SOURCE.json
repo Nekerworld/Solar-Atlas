@@ -1,0 +1,1649 @@
+{
+  "model": "Columbia_STS1",
+  "triangles": 42422,
+  "references": [
+    "https://www.nasa.gov/mission/sts-1/",
+    "https://sma.nasa.gov/SignificantIncidents/assets/space-shuttle-missions-summary.pdf#page=135",
+    "https://chandra.harvard.edu/graphics/press/fl/flpresskit.pdf",
+    "https://www.nasa.gov/wp-content/uploads/2024/12/space-shuttle-orbiter-drawings.pdf",
+    "https://www.nasa.gov/reference/the-space-shuttle/",
+    "https://www.nasa.gov/centers-and-facilities/langley/the-aeronautics-of-the-space-shuttle/",
+    "https://commons.wikimedia.org/wiki/Category:Space_Shuttle_Orbital_Maneuvering_System",
+    "https://commons.wikimedia.org/wiki/File:STS-1_Pre-Launch_-_GPN-2000-000648.jpg",
+    "https://commons.wikimedia.org/wiki/File:Columbia_Launch.jpg"
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "notes": "Chronicle metre-scale exterior reference. Small fittings and authored presentation states are approximations. Added landing gear, overlay doors, body flap and drag chute. Gear placement and travel are exterior approximations. STS-1: drag chute unused. Reshaped faceted aft fuselage profile, fixed transom and body-flap hinge, and added engine surrounds and nozzle hoops. Aft detail is a visual reconstruction from supplied shuttle photographs. Blunt rounded nose, forward raised flight deck with six framed windows, and dark nose cap shaped from supplied shuttle reference. Existing body length and articulation transforms are preserved. Aft bulkhead, engine bells, OMS fairings, wing airfoil, gear wells, and tail refined using Discovery drawings. Rig keeps original semantic node names. Deployed wheel contact plane and orbiter envelope retained; scale, minor detail, and marking locations remain approximations. Second orthographic review: flattened keel, wheel-well-aware wing roots, swept fin tip, buried engine mounts and blended OMS saddles. Station and junction details are visual approximations. Built by scripts/blender/chronicle/shuttle.py. Metres, glTF +Y forward, +Z dorsal. Stack origin at SRB base height. Doors closed, gear folded. Swing doors before gear. Open wells are cut through the lower skins. Panel colours are assigned to the skin instead of overlapping sheets. Well profiles, door returns, hatch, linkage clearances, lettering positions and TPS boundaries are approximations. Individual tiles and textile stitching are omitted. White painted tank, black wing gloves, flag to port and USA to starboard follow launch photographs. Text positions are estimated.",
+  "articulation": {
+    "wheel_nose_L": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "wheel_nose_R": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "gear_nose": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 90,
+      "note": "Forward trunnion. Deployed tire contact plane is glTF local Z = -3.98 m."
+    },
+    "gear_door_nose_L": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "gear_door_nose_R": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "wheel_main_L0": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "wheel_main_L1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "gear_main_L": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 90,
+      "note": "Forward trunnion. Deployed tire contact plane is glTF local Z = -3.98 m."
+    },
+    "gear_door_main_L": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "wheel_main_R0": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "wheel_main_R1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "gear_main_R": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 90,
+      "note": "Forward trunnion. Deployed tire contact plane is glTF local Z = -3.98 m."
+    },
+    "gear_door_main_R": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "body_flap": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 22,
+      "note": "Forward transverse hinge. Deflection shown is a landing pose."
+    },
+    "elevon_L_hinge": {
+      "axis": [
+        -0.999317,
+        0.036959,
+        -0.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 20,
+      "note": "Visible leading edge; child rest offset preserves existing local and world transforms."
+    },
+    "rudder_L_hinge": {
+      "axis": [
+        0,
+        -0.378,
+        0.926
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -45
+    },
+    "elevon_R_hinge": {
+      "axis": [
+        0.999317,
+        0.036959,
+        -0.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 20,
+      "note": "Visible leading edge; child rest offset preserves existing local and world transforms."
+    },
+    "rudder_R_hinge": {
+      "axis": [
+        0,
+        -0.378,
+        0.926
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 45
+    },
+    "bay_door_L": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -100
+    },
+    "bay_door_R": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 100
+    },
+    "drag_chute": {
+      "retracted_scale": 0,
+      "deployed_scale": 0,
+      "note": "Empty compatibility rig only."
+    }
+  },
+  "added_node_origins_m": {
+    "body_flap": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        2.3400001525878906,
+        -1.9500000476837158
+      ]
+    },
+    "drag_chute_fabric": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_00": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_01": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_02": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_03": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_04": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_05": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_06": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_07": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_08": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_09": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_10": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_line_11": {
+      "parent": "drag_chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        3.020000457763672,
+        1.440000057220459
+      ]
+    },
+    "drag_chute_stowed": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        3.2200002670288086,
+        1.440000057220459
+      ]
+    },
+    "gear_door_main_L": {
+      "parent": "orbiter",
+      "origin": [
+        -4.139999866485596,
+        12,
+        -0.1899999976158142
+      ]
+    },
+    "gear_door_main_R": {
+      "parent": "orbiter",
+      "origin": [
+        4.139999866485596,
+        12,
+        -0.1899999976158142
+      ]
+    },
+    "gear_door_nose_L": {
+      "parent": "orbiter",
+      "origin": [
+        -0.5899999737739563,
+        29.899999618530273,
+        -1.8372877836227417
+      ]
+    },
+    "gear_door_nose_R": {
+      "parent": "orbiter",
+      "origin": [
+        0.5899999737739563,
+        29.899999618530273,
+        -1.8372615575790405
+      ]
+    },
+    "axle_main_L": {
+      "parent": "gear_main_L",
+      "origin": [
+        -0.309999942779541,
+        -4.034000396728516,
+        -0.040000081062316895
+      ]
+    },
+    "brace_main_L": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -0.1700000762939453,
+        0.5
+      ]
+    },
+    "oleo_main_L": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -2.2590389251708984,
+        -0.020000100135803223
+      ]
+    },
+    "strut_main_L": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wheel_main_L0_hub": {
+      "parent": "wheel_main_L0",
+      "origin": [
+        -0.11299991607666016,
+        0,
+        0
+      ]
+    },
+    "wheel_main_L0_tire": {
+      "parent": "wheel_main_L0",
+      "origin": [
+        -0.10500001907348633,
+        0,
+        0
+      ]
+    },
+    "wheel_main_L0": {
+      "parent": "gear_main_L",
+      "origin": [
+        -0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "wheel_main_L1_hub": {
+      "parent": "wheel_main_L1",
+      "origin": [
+        -0.11299991607666016,
+        0,
+        0
+      ]
+    },
+    "wheel_main_L1_tire": {
+      "parent": "wheel_main_L1",
+      "origin": [
+        -0.10500001907348633,
+        0,
+        0
+      ]
+    },
+    "wheel_main_L1": {
+      "parent": "gear_main_L",
+      "origin": [
+        0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "gear_main_L": {
+      "parent": "orbiter",
+      "origin": [
+        -3.450000047683716,
+        12,
+        -0.03500000014901161
+      ]
+    },
+    "axle_main_R": {
+      "parent": "gear_main_R",
+      "origin": [
+        -0.309999942779541,
+        -4.034000396728516,
+        -0.040000081062316895
+      ]
+    },
+    "brace_main_R": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -0.1700000762939453,
+        0.5
+      ]
+    },
+    "oleo_main_R": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -2.2590389251708984,
+        -0.020000100135803223
+      ]
+    },
+    "strut_main_R": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wheel_main_R0_hub": {
+      "parent": "wheel_main_R0",
+      "origin": [
+        -0.11299991607666016,
+        0,
+        0
+      ]
+    },
+    "wheel_main_R0_tire": {
+      "parent": "wheel_main_R0",
+      "origin": [
+        -0.10500001907348633,
+        0,
+        0
+      ]
+    },
+    "wheel_main_R0": {
+      "parent": "gear_main_R",
+      "origin": [
+        -0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "wheel_main_R1_hub": {
+      "parent": "wheel_main_R1",
+      "origin": [
+        -0.11299991607666016,
+        0,
+        0
+      ]
+    },
+    "wheel_main_R1_tire": {
+      "parent": "wheel_main_R1",
+      "origin": [
+        -0.10500001907348633,
+        0,
+        0
+      ]
+    },
+    "wheel_main_R1": {
+      "parent": "gear_main_R",
+      "origin": [
+        0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "gear_main_R": {
+      "parent": "orbiter",
+      "origin": [
+        3.450000047683716,
+        12,
+        -0.03500000014901161
+      ]
+    },
+    "axle_nose": {
+      "parent": "gear_nose",
+      "origin": [
+        -0.27000001072883606,
+        -2.4153289794921875,
+        -0.040000081062316895
+      ]
+    },
+    "brace_nose": {
+      "parent": "gear_nose",
+      "origin": [
+        0,
+        -0.1699981689453125,
+        0.5
+      ]
+    },
+    "oleo_nose": {
+      "parent": "gear_nose",
+      "origin": [
+        0,
+        -1.3525848388671875,
+        -0.019999980926513672
+      ]
+    },
+    "strut_nose": {
+      "parent": "gear_nose",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wheel_nose_L_hub": {
+      "parent": "wheel_nose_L",
+      "origin": [
+        -0.11300000548362732,
+        0,
+        0
+      ]
+    },
+    "wheel_nose_L_tire": {
+      "parent": "wheel_nose_L",
+      "origin": [
+        -0.10499998927116394,
+        0,
+        0
+      ]
+    },
+    "wheel_nose_L": {
+      "parent": "gear_nose",
+      "origin": [
+        -0.27000001072883606,
+        -2.4153289794921875,
+        -0.040000081062316895
+      ]
+    },
+    "wheel_nose_R_hub": {
+      "parent": "wheel_nose_R",
+      "origin": [
+        -0.11300000548362732,
+        0,
+        0
+      ]
+    },
+    "wheel_nose_R_tire": {
+      "parent": "wheel_nose_R",
+      "origin": [
+        -0.10499998927116394,
+        0,
+        0
+      ]
+    },
+    "wheel_nose_R": {
+      "parent": "gear_nose",
+      "origin": [
+        0.27000001072883606,
+        -2.4153289794921875,
+        -0.040000081062316895
+      ]
+    },
+    "gear_nose": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        29.899999618530273,
+        -1.1582720279693604
+      ]
+    },
+    "rudder_L_hinge_rest_offset": {
+      "parent": "rudder_L_hinge",
+      "origin": [
+        0,
+        -5.180000305175781,
+        -0.949999988079071
+      ]
+    },
+    "rudder_L_hinge": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "rudder_R_hinge_rest_offset": {
+      "parent": "rudder_R_hinge",
+      "origin": [
+        0,
+        -5.180000305175781,
+        -0.949999988079071
+      ]
+    },
+    "rudder_R_hinge": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "elevon_L_hinge_rest_offset": {
+      "parent": "elevon_L_hinge",
+      "origin": [
+        4.519999980926514,
+        -6.020000457763672,
+        -0.04500000178813934
+      ]
+    },
+    "elevon_L_hinge": {
+      "parent": "wing_L",
+      "origin": [
+        -4.519999980926514,
+        6.020000457763672,
+        0.04500000178813934
+      ]
+    },
+    "elevon_R_hinge_rest_offset": {
+      "parent": "elevon_R_hinge",
+      "origin": [
+        -4.519999980926514,
+        -6.020000457763672,
+        -0.04500000178813934
+      ]
+    },
+    "elevon_R_hinge": {
+      "parent": "wing_R",
+      "origin": [
+        4.519999980926514,
+        6.020000457763672,
+        0.04500000178813934
+      ]
+    },
+    "Aft lower transom and fixed flap sill": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Body flap hinge barrel": {
+      "parent": "orbiter",
+      "origin": [
+        -2.940000057220459,
+        2.3400001525878906,
+        -1.9500000476837158
+      ]
+    },
+    "Body flap hinge barrel.001": {
+      "parent": "orbiter",
+      "origin": [
+        -1.7300000190734863,
+        2.3400001525878906,
+        -1.9500000476837158
+      ]
+    },
+    "Body flap hinge barrel.002": {
+      "parent": "orbiter",
+      "origin": [
+        -0.550000011920929,
+        2.3400001525878906,
+        -1.9500000476837158
+      ]
+    },
+    "Body flap hinge barrel.003": {
+      "parent": "orbiter",
+      "origin": [
+        0.6299999952316284,
+        2.3400001525878906,
+        -1.9500000476837158
+      ]
+    },
+    "Body flap hinge barrel.004": {
+      "parent": "orbiter",
+      "origin": [
+        1.8200000524520874,
+        2.3400001525878906,
+        -1.9500000476837158
+      ]
+    },
+    "Body flap hinge end bracket": {
+      "parent": "orbiter",
+      "origin": [
+        -2.819999933242798,
+        2.4700002670288086,
+        -1.7799999713897705
+      ]
+    },
+    "Body flap hinge end bracket.001": {
+      "parent": "orbiter",
+      "origin": [
+        2.819999933242798,
+        2.4700002670288086,
+        -1.7799999713897705
+      ]
+    },
+    "Nozzle exterior hoop": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.001": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.002": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.003": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.004": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.005": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.006": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.007": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.008": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.009": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.010": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.011": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.012": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.013": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.014": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.015": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.016": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.017": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.018": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.019": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nozzle exterior hoop.020": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Main engine gimbal collar": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0.7200000286102295
+      ]
+    },
+    "Main engine gimbal collar.001": {
+      "parent": "orbiter",
+      "origin": [
+        -0.9599999785423279,
+        0,
+        -0.7200000286102295
+      ]
+    },
+    "Main engine gimbal collar.002": {
+      "parent": "orbiter",
+      "origin": [
+        0.9599999785423279,
+        0,
+        -0.7200000286102295
+      ]
+    },
+    "OMS nozzle surround": {
+      "parent": "orbiter",
+      "origin": [
+        -1.7000000476837158,
+        0,
+        1.6100000143051147
+      ]
+    },
+    "OMS nozzle surround.001": {
+      "parent": "orbiter",
+      "origin": [
+        1.7000000476837158,
+        0,
+        1.6100000143051147
+      ]
+    },
+    "Recessed nozzle throat shadow": {
+      "parent": "engine_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Recessed nozzle throat shadow.001": {
+      "parent": "engine_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Recessed nozzle throat shadow.002": {
+      "parent": "engine_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Drag brace lower link": {
+      "parent": "gear_main_L",
+      "origin": [
+        -0.15000009536743164,
+        -1.351999282836914,
+        -0.3319999575614929
+      ]
+    },
+    "Drag brace lower link.001": {
+      "parent": "gear_main_L",
+      "origin": [
+        0.15000009536743164,
+        -1.351999282836914,
+        -0.3319999575614929
+      ]
+    },
+    "Drag brace upper link": {
+      "parent": "gear_main_L",
+      "origin": [
+        -0.26999998092651367,
+        -0.1399993896484375,
+        -0.4415976405143738
+      ]
+    },
+    "Drag brace upper link.001": {
+      "parent": "gear_main_L",
+      "origin": [
+        0.26999998092651367,
+        -0.1399993896484375,
+        -0.4415976405143738
+      ]
+    },
+    "Oleo piston": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -1.8251991271972656,
+        -0.1762000322341919
+      ]
+    },
+    "Oleo upper cylinder": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Torque link lower": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -2.1632003784179688,
+        0.10079991817474365
+      ]
+    },
+    "Torque link upper": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -1.554800033569336,
+        -0.04879998788237572
+      ]
+    },
+    "Transverse axle": {
+      "parent": "gear_main_L",
+      "origin": [
+        -0.309999942779541,
+        -3.3799991607666016,
+        -0.32000017166137695
+      ]
+    },
+    "Drag brace lower link.002": {
+      "parent": "gear_main_R",
+      "origin": [
+        -0.15000009536743164,
+        -1.351999282836914,
+        -0.3319999575614929
+      ]
+    },
+    "Drag brace lower link.003": {
+      "parent": "gear_main_R",
+      "origin": [
+        0.15000009536743164,
+        -1.351999282836914,
+        -0.3319999575614929
+      ]
+    },
+    "Drag brace upper link.002": {
+      "parent": "gear_main_R",
+      "origin": [
+        -0.26999998092651367,
+        -0.1399993896484375,
+        -0.4415976405143738
+      ]
+    },
+    "Drag brace upper link.003": {
+      "parent": "gear_main_R",
+      "origin": [
+        0.26999998092651367,
+        -0.1399993896484375,
+        -0.4415976405143738
+      ]
+    },
+    "Oleo piston.001": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -1.8251991271972656,
+        -0.1762000322341919
+      ]
+    },
+    "Oleo upper cylinder.001": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Torque link lower.001": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -2.1632003784179688,
+        0.10079991817474365
+      ]
+    },
+    "Torque link upper.001": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -1.554800033569336,
+        -0.04879998788237572
+      ]
+    },
+    "Transverse axle.001": {
+      "parent": "gear_main_R",
+      "origin": [
+        -0.309999942779541,
+        -3.3799991607666016,
+        -0.32000017166137695
+      ]
+    },
+    "Drag brace lower link.004": {
+      "parent": "gear_nose",
+      "origin": [
+        -0.15000000596046448,
+        -0.9661293029785156,
+        -0.2200000286102295
+      ]
+    },
+    "Drag brace lower link.005": {
+      "parent": "gear_nose",
+      "origin": [
+        0.15000000596046448,
+        -0.9661293029785156,
+        -0.2200000286102295
+      ]
+    },
+    "Drag brace upper link.004": {
+      "parent": "gear_nose",
+      "origin": [
+        -0.27000001072883606,
+        -0.1399993896484375,
+        -0.43000006675720215
+      ]
+    },
+    "Drag brace upper link.005": {
+      "parent": "gear_nose",
+      "origin": [
+        0.27000001072883606,
+        -0.1399993896484375,
+        -0.43000006675720215
+      ]
+    },
+    "Oleo piston.002": {
+      "parent": "gear_nose",
+      "origin": [
+        0,
+        -1.3042755126953125,
+        -0.02499997615814209
+      ]
+    },
+    "Oleo upper cylinder.002": {
+      "parent": "gear_nose",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Torque link lower.002": {
+      "parent": "gear_nose",
+      "origin": [
+        0,
+        -1.5458106994628906,
+        0.2799999713897705
+      ]
+    },
+    "Torque link upper.002": {
+      "parent": "gear_nose",
+      "origin": [
+        0,
+        -1.1110496520996094,
+        0.08000004291534424
+      ]
+    },
+    "Transverse axle.002": {
+      "parent": "gear_nose",
+      "origin": [
+        -0.27000001072883606,
+        -2.4153289794921875,
+        -0.040000081062316895
+      ]
+    },
+    "Main landing gear trunnion": {
+      "parent": "orbiter",
+      "origin": [
+        -3.450000047683716,
+        12,
+        0.014999999664723873
+      ]
+    },
+    "Main landing gear trunnion.001": {
+      "parent": "orbiter",
+      "origin": [
+        3.450000047683716,
+        12,
+        0.014999999664723873
+      ]
+    },
+    "OMS/RCS recessed port": {
+      "parent": "orbiter",
+      "origin": [
+        -2.4200000762939453,
+        3.0799999237060547,
+        1.409999966621399
+      ]
+    },
+    "OMS/RCS recessed port.001": {
+      "parent": "orbiter",
+      "origin": [
+        -2.549999952316284,
+        3.0799999237060547,
+        1.2000000476837158
+      ]
+    },
+    "OMS/RCS recessed port.002": {
+      "parent": "orbiter",
+      "origin": [
+        -2.680000066757202,
+        3.0799999237060547,
+        0.9900000095367432
+      ]
+    },
+    "OMS/RCS recessed port.003": {
+      "parent": "orbiter",
+      "origin": [
+        2.4200000762939453,
+        3.0799999237060547,
+        1.409999966621399
+      ]
+    },
+    "OMS/RCS recessed port.004": {
+      "parent": "orbiter",
+      "origin": [
+        2.549999952316284,
+        3.0799999237060547,
+        1.2000000476837158
+      ]
+    },
+    "OMS/RCS recessed port.005": {
+      "parent": "orbiter",
+      "origin": [
+        2.680000066757202,
+        3.0799999237060547,
+        0.9900000095367432
+      ]
+    },
+    "Vertical tail root fillet": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Inboard elevon panel": {
+      "parent": "elevon_L",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Inboard elevon panel.001": {
+      "parent": "elevon_R",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Blended wing root L": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Blended wing root R": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "OMS to aft fuselage fairing L": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "OMS to aft fuselage fairing R": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_pad": {
+      "parent": "Columbia_STS1",
+      "origin": [
+        0,
+        0,
+        -7.119999885559082
+      ]
+    },
+    "attach_et_aft": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        3.9000000953674316,
+        -1.8550001382827759
+      ]
+    },
+    "attach_et_forward.001": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        29,
+        -1.8550001382827759
+      ]
+    },
+    "engine_srb": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "booster_0": {
+      "parent": "Columbia_STS1",
+      "origin": [
+        -6.130000114440918,
+        0,
+        -7.119999885559082
+      ]
+    },
+    "attach_et_aft.001": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        3.9000000953674316,
+        -1.8550001382827759
+      ]
+    },
+    "attach_et_forward.002": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        29,
+        -1.8550001382827759
+      ]
+    },
+    "engine_srb.001": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "booster_1": {
+      "parent": "Columbia_STS1",
+      "origin": [
+        6.130000114440918,
+        0,
+        -7.119999885559082
+      ]
+    },
+    "attach_srb_L_aft": {
+      "parent": "et",
+      "origin": [
+        -4.119999885559082,
+        4.720000267028809,
+        0
+      ]
+    },
+    "attach_srb_L_forward": {
+      "parent": "et",
+      "origin": [
+        -4.119999885559082,
+        25.10000228881836,
+        0
+      ]
+    },
+    "attach_srb_R_aft": {
+      "parent": "et",
+      "origin": [
+        4.119999885559082,
+        4.720000267028809,
+        0
+      ]
+    },
+    "attach_srb_R_forward": {
+      "parent": "et",
+      "origin": [
+        4.119999885559082,
+        25.10000228881836,
+        0
+      ]
+    },
+    "et": {
+      "parent": "Columbia_STS1",
+      "origin": [
+        0,
+        9.050000190734863,
+        -7.119999885559082
+      ]
+    },
+    "attach_et_aft_L": {
+      "parent": "orbiter",
+      "origin": [
+        -1.659999966621399,
+        4.619999885559082,
+        -1.559999942779541
+      ]
+    },
+    "attach_et_aft_R": {
+      "parent": "orbiter",
+      "origin": [
+        1.659999966621399,
+        4.619999885559082,
+        -1.559999942779541
+      ]
+    },
+    "attach_et_forward": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        27.719999313354492,
+        -2
+      ]
+    },
+    "attach_payload": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        17.964000701904297,
+        0.3400000035762787
+      ]
+    },
+    "bay_door_L": {
+      "parent": "orbiter",
+      "origin": [
+        -2.315000057220459,
+        8.819999694824219,
+        0.3400000035762787
+      ]
+    },
+    "bay_door_R": {
+      "parent": "orbiter",
+      "origin": [
+        2.315000057220459,
+        8.819999694824219,
+        0.3400000035762787
+      ]
+    },
+    "engine_0": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0.9800000190734863
+      ]
+    },
+    "engine_1": {
+      "parent": "orbiter",
+      "origin": [
+        -1.3899999856948853,
+        0,
+        -1.2400000095367432
+      ]
+    },
+    "engine_2": {
+      "parent": "orbiter",
+      "origin": [
+        1.3899999856948853,
+        0,
+        -1.2400000095367432
+      ]
+    },
+    "engine_oms_L": {
+      "parent": "orbiter",
+      "origin": [
+        -1.7000000476837158,
+        2.1999998092651367,
+        1.6100000143051147
+      ]
+    },
+    "engine_oms_R": {
+      "parent": "orbiter",
+      "origin": [
+        1.7000000476837158,
+        2.1999998092651367,
+        1.6100000143051147
+      ]
+    },
+    "payload": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        17.964000701904297,
+        0.3400000035762787
+      ]
+    },
+    "rudder_L": {
+      "parent": "rudder_L_hinge_rest_offset",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "rudder_R": {
+      "parent": "rudder_R_hinge_rest_offset",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "elevon_L": {
+      "parent": "elevon_L_hinge_rest_offset",
+      "origin": [
+        0,
+        5.960000038146973,
+        0
+      ]
+    },
+    "wing_L": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "elevon_R": {
+      "parent": "elevon_R_hinge_rest_offset",
+      "origin": [
+        0,
+        5.960000038146973,
+        0
+      ]
+    },
+    "wing_R": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "orbiter": {
+      "parent": "Columbia_STS1",
+      "origin": [
+        0,
+        8.100000381469727,
+        0
+      ]
+    }
+  },
+  "shuttle_geometry_review": {
+    "moved_rig_nodes": [
+      "engine_0",
+      "engine_1",
+      "engine_2",
+      "gear_door_main_L",
+      "gear_door_main_R",
+      "gear_main_L",
+      "gear_main_R",
+      "wheel_main_L0",
+      "wheel_main_L1",
+      "wheel_main_R0",
+      "wheel_main_R1"
+    ],
+    "source": "Discovery overview, elevations and top/bottom plans; exterior approximation for the four represented shuttles."
+  },
+  "integration": {
+    "orbiter_origin_m": [
+      0,
+      8.1,
+      0
+    ],
+    "stack_height_m": 55.9892,
+    "gear_wells": [
+      "nose_gear_well",
+      "main_gear_well_l",
+      "main_gear_well_r"
+    ],
+    "overlay_correction": "Skip liftOverlays. Cockpit black thermal surround and Tank foam seam primitives carry extras.lifted.",
+    "rudder": "split_rudder_skin_l and _r are fitted and carry their own tile border. Skip fitShuttleRudder and the runtime tile strips."
+  },
+  "markings": {
+    "name": "Baked: hull_name_l, hull_name_r and starboard_name (starboard_usa on STS-1).",
+    "early": [
+      "Orbiter port wing painted flag canton",
+      "Orbiter port wing painted flag stripes",
+      "Orbiter port wing painted flag stars"
+    ],
+    "late": [],
+    "default": "early",
+    "configuration": "Early layout only."
+  }
+}

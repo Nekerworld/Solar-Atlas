@@ -1,0 +1,156 @@
+{
+  "asset": "Viking 1/2 orbiter deployed",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13432,
+  "references": [
+    "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=106",
+    "https://science.nasa.gov/mission/viking/spacecraft-and-science/"
+  ],
+  "reference_dimensions_m": {
+    "solar_span": 9.84,
+    "published_solar_span": 9.7,
+    "bus_diameter": 2.5,
+    "published_attachment_height": 3.29,
+    "propulsion_cover_base_diameter_approx": 2.18,
+    "propulsion_cover_tip_diameter_approx": 0.98,
+    "propulsion_cover_height_approx": 1.24,
+    "display_height": 2.37
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        -0.0,
+        0.997559,
+        0.069829
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0.0,
+        0.997559,
+        0.069829
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_2": {
+      "axis": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_3": {
+      "axis": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Viking_Orbiter",
+      "origin": [
+        -1.1514999866485596,
+        0.6607999801635742,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Viking_Orbiter",
+      "origin": [
+        1.1514999866485596,
+        0.6607999801635742,
+        0
+      ]
+    },
+    "array_2": {
+      "parent": "Viking_Orbiter",
+      "origin": [
+        0,
+        0.33000001311302185,
+        1.1514999866485596
+      ]
+    },
+    "array_3": {
+      "parent": "Viking_Orbiter",
+      "origin": [
+        0,
+        0.33000001311302185,
+        -1.1514999866485596
+      ]
+    },
+    "scan_platform": {
+      "parent": "bus",
+      "origin": [
+        0.6505382657051086,
+        0.20999999344348907,
+        0.6505382657051086
+      ]
+    },
+    "bus": {
+      "parent": "Viking_Orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Viking_Orbiter",
+      "origin": [
+        0,
+        1.2599999904632568,
+        0
+      ]
+    },
+    "Viking_Orbiter": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Two rigid panels per wing; estimated panel grid, underside, equipment bays and antenna mounting details.",
+    "A white tapered propulsion blanket, US flag and exposed main nozzle follow the supplied photos; blanket dimensions, crease pattern and flag size and placement are estimated.",
+    "Legacy mating plane Y=0 and solar span retained. The display height increased from 1.770138 m to 2.37 m."
+  ],
+  "supplied_photo_references": [
+    "d2_viking.jpg"
+  ]
+}

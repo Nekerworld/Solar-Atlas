@@ -1,0 +1,305 @@
+{
+  "asset": "Sriharikota_SLP",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 18608,
+  "references": [
+    "https://www.isro.gov.in/media_isro/pdf/ResourcesPdf/SpaceIndia/publication%289%29.pdf#page=9",
+    "https://www.isro.gov.in/launchservices.html",
+    "https://www.isro.gov.in/Chandrayaan3_Details.html"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -8.7,
+    "vehicle_attach_y": 0,
+    "apron_surface_y": -5.45,
+    "umbilical_tower_height": 70,
+    "umbilical_tower_width": 10,
+    "mobile_pedestal_width": 19.5,
+    "mobile_pedestal_length": 19.5,
+    "lightning_tower_height": 120
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": -45,
+      "retracted_deg": 0
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 45,
+      "retracted_deg": 0
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": -45,
+      "retracted_deg": 0
+    },
+    "service_arm_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 45,
+      "retracted_deg": 0
+    },
+    "service_arm_4": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": -45,
+      "retracted_deg": 0
+    },
+    "service_arm_5": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 45,
+      "retracted_deg": 0
+    },
+    "service_arm_6": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": -45,
+      "retracted_deg": 0
+    },
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 45,
+      "retracted_deg": 0
+    },
+    "service_arm_8": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": -45,
+      "retracted_deg": 0
+    },
+    "service_arm_9": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 45,
+      "retracted_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_catenary": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        -53,
+        -5.449999809265137,
+        50
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        50,
+        -5.449999809265137,
+        49
+      ]
+    },
+    "lightning_tower_2": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        51,
+        -5.449999809265137,
+        -50
+      ]
+    },
+    "lightning_tower_3": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        -51,
+        -5.449999809265137,
+        -51
+      ]
+    },
+    "mobile_launch_pedestal": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pedestal_railway": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        47.45000076293945,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        8,
+        3.5
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        8,
+        -3.5
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        27,
+        3.5
+      ]
+    },
+    "service_arm_3": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        27,
+        -3.5
+      ]
+    },
+    "service_arm_4": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        39,
+        3.5
+      ]
+    },
+    "service_arm_5": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        39,
+        -3.5
+      ]
+    },
+    "service_arm_6": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        47.45000076293945,
+        3.5
+      ]
+    },
+    "service_arm_8": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        56,
+        3.5
+      ]
+    },
+    "service_arm_9": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        56,
+        -3.5
+      ]
+    },
+    "tower": {
+      "parent": "Sriharikota_SLP",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "Sriharikota_SLP": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Photo: dark pipe tower, paired platforms open to both sides, white railway pedestal, four tapered lightning towers. Estimated: arm levels, hinge sizes, angular limits, trench section and direction, mast footprint and paint sequence, span and sag of cables. The articulated SLP range is a partial ramp approach from launch pose, as the final docking geometry is unconfirmed.",
+  "model": "Sriharikota_SLP",
+  "reference_photo": "docs/codex/chronicle-models/handoff/photos/d4_in_kr.jpg",
+  "ground_y": -8.7
+}

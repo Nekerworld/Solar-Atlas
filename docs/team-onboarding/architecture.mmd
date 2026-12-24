@@ -1,0 +1,56 @@
+flowchart TB
+  U(["사용자 조작<br/>모드 휠 · 카드 버튼 · 검색"])
+  BOOT["bootstrap.js → main.js → App.vue<br/>시작 때 clusters 카탈로그 로드"]
+  MODE["모드 전환 상태<br/>viewMode.js · store.js · handoff.js"]
+  VIEWS["모드 뷰 7개 (Vue)<br/>modePreparation.js가 지연 import"]
+  SCENES["Three.js 장면<br/>뷰 마운트 때 생성 · GLB 로드"]
+
+  AAPI["Atlas :8000<br/>/api/atlas/catalog · chronicle · records"]
+  CHAT["Atlas :8000<br/>/api/chat/stream/ · /api/knowledge/search/"]
+  PAPI["Planner :8000 · Asteria<br/>/api/planner/ 대화 · 계획"]
+  SKY["Planner :8000<br/>/api/planner/sky/*"]
+
+  DJ[("backend/db.sqlite3<br/>카탈로그 · 크로니클 · 발견 기록 · 대화")]
+  CH[("Chroma 색인")]
+  PS[("db.sqlite3 planner_* 테이블")]
+
+  subgraph EXT["선택 외부 서비스 — 키·네트워크 없으면 그 기능만 실패 또는 폴백"]
+    GMS["GMS LLM · 임베딩"]
+    WIKI["Wikipedia · NASA Exoplanet"]
+    JEV["JEV · OpenRouter"]
+    GOOG["Google Places · Maps"]
+    WX["Open-Meteo"]
+    JPL["JPL Horizons"]
+  end
+
+  U --> MODE
+  BOOT --> MODE
+  MODE --> VIEWS --> SCENES
+  BOOT -->|catalog| AAPI
+  VIEWS -->|Chronicle · 발견 기록| AAPI
+  VIEWS -->|Atlas 대화| CHAT
+  VIEWS -->|Planner| PAPI
+  VIEWS -->|Planetarium 소천체| SKY
+  AAPI --> DJ
+  CHAT --> DJ
+  CHAT --> CH
+  PAPI --> PS
+  PAPI -.->|search_knowledge 함수 호출| CHAT
+  CHAT -.-> GMS
+  CHAT -.-> WIKI
+  CHAT -.-> JEV
+  PAPI -.-> GMS
+  PAPI -.-> JEV
+  PAPI -.-> GOOG
+  PAPI -.-> WX
+  PAPI -.-> JPL
+  SKY -.-> JPL
+
+  classDef fe fill:#e8f0ff,stroke:#4b6cb7,color:#111
+  classDef be fill:#fff4e0,stroke:#c98a1b,color:#111
+  classDef db fill:#eef7ee,stroke:#3d8b3d,color:#111
+  classDef ext fill:#f5f5f5,stroke:#888,color:#111,stroke-dasharray:4 3
+  class U,BOOT,MODE,VIEWS,SCENES fe
+  class AAPI,CHAT,PAPI,SKY be
+  class DJ,CH,PS db
+  class GMS,WIKI,JEV,GOOG,WX,JPL ext

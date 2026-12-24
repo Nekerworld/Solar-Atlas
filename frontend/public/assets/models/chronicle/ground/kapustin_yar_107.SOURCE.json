@@ -1,0 +1,167 @@
+{
+  "asset": "Kapustin Yar 107/2 — Aryabhata (1975)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11960,
+  "references": [
+    "https://new1.isro.gov.in/ISRO_EN/aryabhata_1.html",
+    "https://epizodyspace.ru/bibl/inostr-yazyki/iaa/2012/Prisniakov_et_al_Kovtunenko_and_India.pdf#page=18",
+    "https://orbitcodex.com/facilities/pad/107",
+    "https://russianspaceweb.com/cosmos3.html",
+    "https://www.ohb-cosmos.de/ohb-launch-missions.html"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -2.5,
+    "mount_seating_y": -0.001,
+    "hardstand_y": -2.13,
+    "paired_asset_height": 32.4,
+    "mst_height_above_grade_approx": 37.77,
+    "mst_roof_dimensions_approx": [
+      12.31,
+      10.48
+    ],
+    "mst_carriage_dimensions_approx": [
+      13.64,
+      10.44
+    ],
+    "mast_height_above_grade_approx": 25.2,
+    "lightning_tower_heights_above_grade_approx": [
+      35.44,
+      33.64
+    ]
+  },
+  "articulation": {
+    "mst": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "working_distance_m": 0,
+      "parked_distance_m": 15
+    },
+    "strongback": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "default_deg": 0,
+      "lowered_deg": 90
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "engaged_deg": 0,
+      "open_deg": -80
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "engaged_deg": 0,
+      "open_deg": 80
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        -6.900000095367432,
+        -2.5,
+        -17.100000381469727
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        22.5,
+        -2.5,
+        15.199999809265137
+      ]
+    },
+    "mst": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        14.300000190734863,
+        -2.0799999237060547,
+        0
+      ]
+    },
+    "pad_deck": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        -2.0399999618530273,
+        -0.8700000047683716,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -0.31999993324279785,
+        7.930000305175781,
+        0.15000000596046448
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -0.31999993324279785,
+        22.779998779296875,
+        -0.15000000596046448
+      ]
+    },
+    "tower": {
+      "parent": "kapustin_yar_107",
+      "origin": [
+        2.5,
+        -2.130000114440918,
+        0
+      ]
+    },
+    "kapustin_yar_107": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "추정: 107/2 고유 정비탑 도색, 단별 발판 돌출과 치수, 후면 승강부, 발판 높이·개수, 철수 거리 및 방위. 첨부 플레세츠크 중앙 사진의 캡/본체 폭과 하부 차대를 비례 기준으로 삼았다. 차대는 지붕보다 길고 발판이 여러 높이에서 돌출된다.",
+    "추정: 지상 받침과 계단, 마스트 높이, 두 연결팔의 수·각도·높이, 기립 장치 끝단 및 피뢰탑 두 기의 상대 배치·높이. 사진의 받침대와 탑 형식에서 추정했으며 107/2 실측값은 없다.",
+    "발사체는 설치 원점에서 수직 기본 자세다. 발사 연출에서는 팔을 열고 기립 장치를 낮춘다. 발사대의 이동식 정비탑은 +X를 따라 철수하는 표현이다."
+  ],
+  "reference_photos": "User composite, middle-center to bottom. Plesetsk analogue for tower, cradle and raised/lowered arrangements. Aryabhata archive fig. 18–16/17 supports transport and vertical launch."
+}

@@ -1,0 +1,33 @@
+{
+  "asset": "mascot",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5290,
+  "references": [
+    "https://www.dlr.de/en/images/2018/4/asteroid-lander-mascot",
+    "https://www.hayabusa2.jaxa.jp/topics/20181002_MSC/",
+    "https://elib.dlr.de/204273/1/IAC2020_B4_8_5_DLR_Chand.pdf#page=3"
+  ],
+  "reference_dimensions_m": {
+    "body": [
+      0.3,
+      0.2,
+      0.3
+    ]
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "mascot": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Hopping lander with orange polyimide, dark sides and light top, no wheels/legs or photovoltaic arrays. Ground Y=0. Estimated: blanket seams, camera and radiometer layout, instrument aperture housings, base pads and rear surfaces."
+  ],
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

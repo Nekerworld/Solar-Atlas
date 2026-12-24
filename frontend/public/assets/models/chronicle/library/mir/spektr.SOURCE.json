@@ -1,0 +1,137 @@
+{
+  "asset": "Mir Spektr, nominal deployed arrays",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14964,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/mir/mir.htm",
+    "https://www.nasa.gov/wp-content/uploads/2023/07/mirfinal.pdf#page=22",
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mir-summaries/mir23/interviews.htm"
+  ],
+  "reference_dimensions_m": {
+    "port_spacing": 13.0,
+    "nominal_diameter": 4.4,
+    "historic_length": 14.4
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "tracking_deg": [
+        -180,
+        180
+      ]
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "tracking_deg": [
+        -180,
+        180
+      ]
+    },
+    "array_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "tracking_deg": [
+        -180,
+        180
+      ]
+    },
+    "array_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "tracking_deg": [
+        -180,
+        180
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "spektr",
+      "origin": [
+        2.174999952316284,
+        8.579999923706055,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "spektr",
+      "origin": [
+        0,
+        8.579999923706055,
+        -2.174999952316284
+      ]
+    },
+    "array_2": {
+      "parent": "spektr",
+      "origin": [
+        -2.174999952316284,
+        10.65999984741211,
+        0
+      ]
+    },
+    "array_3": {
+      "parent": "spektr",
+      "origin": [
+        0,
+        10.65999984741211,
+        2.174999952316284
+      ]
+    },
+    "lyappa": {
+      "parent": "spektr",
+      "origin": [
+        -1.1200001239776611,
+        0.9399999976158142,
+        0.8099998831748962
+      ]
+    },
+    "port_aft": {
+      "parent": "spektr",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_fwd": {
+      "parent": "spektr",
+      "origin": [
+        0,
+        13,
+        0
+      ]
+    },
+    "spektr": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Historic dimensions are 14.4 × 4.4 m. The 13 m port-to-port datum and deployed wing reach inherit the assembled Mir scene.",
+    "Estimated: blanket seams and folds, radiator and instrument positions, Lyappa parked shape, cell and hinge counts, wing sweep and tracking limits."
+  ],
+  "model": "spektr"
+}

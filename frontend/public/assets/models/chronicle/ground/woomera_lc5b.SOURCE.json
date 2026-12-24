@@ -1,0 +1,125 @@
+{
+  "asset": "Woomera LA-5B | Black Arrow R3 / Prospero, 1971",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 6070,
+  "references": [
+    "https://aventure-des-fusees-europa.blog4ever.com/articles/the-woomera-range-in-1962",
+    "https://journal.sciencemuseum.ac.uk/article/black-arrow-r4-the-object-behind-the-screen/",
+    "https://assets.publishing.service.gov.uk/media/5a7e17dfe5274a2e8ab45cc2/space-uk-issue-34.pdf#page=28",
+    "https://space.skyrocket.de/doc_lau_det/black_arrow.htm"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_glb_height_from_stage1_origin": 13.04,
+    "vehicle_nominal_first_stage_diameter": 2.0,
+    "apron_y": -2.45,
+    "runtime_ground_y": -6.65,
+    "mount_top_y": 0,
+    "mst_height_estimate": 15.4,
+    "mst_rail_gauge_estimate": 3.4,
+    "mast_top_y_estimate": 10.33
+  },
+  "articulation": {
+    "mst": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "service_m": 0,
+      "parked_m": 14.0,
+      "default_m": 14.0,
+      "origin_reference": "parked rail contact center",
+      "service_offset_from_file_m": [
+        14.0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 88,
+      "default_deg": 0,
+      "pivot_gltf_m": [
+        2.64,
+        9.54,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "woomera_lc5b",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "woomera_lc5b",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "woomera_lc5b",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "woomera_lc5b",
+      "origin": [
+        -18,
+        -2.2899999618530273,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        0.3400001525878906,
+        11.989999771118164,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "woomera_lc5b",
+      "origin": [
+        2.299999952316284,
+        -2.450000047683716,
+        0
+      ]
+    },
+    "woomera_lc5b": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Place the launcher at attach_vehicle without rotation or offset. Nozzle tips pass into the open ring below Y=0. Fixed mast +X. Parked tower on -X. No hide nodes. Retract the umbilical before liftoff. Model azimuth not surveyed. Independent erection hardware is not established by the references.",
+  "launcher_glb": "launchers/hangar/black_arrow.glb",
+  "ground_y_m": -6.65,
+  "apron_y_m": -2.45,
+  "estimates": {
+    "civil": "추정 — 절벽 윤곽·단차, 콘크리트 범위, 낮은 화염 통로와 난간.",
+    "mount": "추정 — 전시 사진에서 격자 받침 폭·높이 및 밝은 도색을 참고. 접촉 링과 발판 상세는 GLB에 맞춤. 전시 원판 제외.",
+    "tower_and_arm": "추정 — 전시 사진의 마스트 높이·완만한 기울기·밝은 도색 및 상부 연결선 하나를 참고. 실물 접속 높이, 암의 경첩과 회전량 미확인.",
+    "mst": "추정 — LA-5 계열의 레일식 정비탑을 반영. LA-5B 1971년 프레임 폭·상단 폭·작업층·색·이동거리.",
+    "service_cabinets": "추정 — 전원 설비 외함의 위치·색상·형상."
+  },
+  "supplied_reference": "User attachment, lower-left Black Arrow display model; no exhibit pedestal included."
+}

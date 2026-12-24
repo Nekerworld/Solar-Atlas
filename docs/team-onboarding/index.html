@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Atlas 팀 온보딩</title>
+<style>
+  :root {
+    --ink: #1b1f27; --muted: #5b6372; --line: #dfe3ea; --bg: #f7f8fb; --card: #fff;
+    --accent: #2f5bd3; --accent-soft: #e8eeff; --warn: #a15c00; --warn-soft: #fff3e0;
+    --ok: #1d7a3a; --ok-soft: #e6f5ea; --code: #f0f2f6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; font-size: 16px; }
+  header.hero { background: #0d1220; color: #e9edf7; padding: 44px 24px 34px; }
+  header.hero .wrap { max-width: 1080px; margin: 0 auto; }
+  header.hero h1 { margin: 0 0 6px; font-size: 32px; letter-spacing: -0.5px; }
+  header.hero .meta { color: #9aa6c3; font-size: 14px; }
+  header.hero p.lead { font-size: 17px; max-width: 880px; margin: 18px 0 0; color: #d6dcef; }
+  header.hero a { color: #9fc0ff; }
+  .route { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; max-width: 980px; }
+  .route a { display: block; background: #1a2135; border: 1px solid #2d3754; border-radius: 10px; padding: 12px 14px; color: #e9edf7; text-decoration: none; }
+  .route a b { display: block; color: #ffd27a; font-size: 13px; letter-spacing: .3px; }
+  .route a span { font-size: 15px; }
+  .layout { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin: 28px 0; }
+  nav.toc h2 { margin: 0 0 8px; font-size: 16px; border: 0; padding: 0; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  nav.toc ol ol { columns: 1; font-size: 14px; }
+  h2 { font-size: 25px; margin: 56px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); letter-spacing: -0.3px; }
+  h2 small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+  h3 { font-size: 19px; margin: 34px 0 8px; }
+  h4 { font-size: 16px; margin: 22px 0 6px; }
+  p { margin: 8px 0 12px; }
+  a { color: var(--accent); }
+  code { font-family: Consolas, "D2Coding", monospace; font-size: 0.88em; background: var(--code); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  pre { background: #11151f; color: #dfe6f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; background: var(--card); font-size: 14.5px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #eef1f6; font-weight: 600; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; vertical-align: 1px; }
+  .b-browser { background: var(--ok-soft); color: var(--ok); border: 1px solid #b6e0c2; }
+  .b-code { background: var(--accent-soft); color: var(--accent); border: 1px solid #c4d2fb; }
+  .b-none { background: var(--warn-soft); color: var(--warn); border: 1px solid #f3cf9c; }
+  .note { background: var(--card); border-left: 4px solid var(--accent); padding: 10px 14px; margin: 14px 0; border-radius: 0 8px 8px 0; }
+  .note.tip { border-left-color: #2f9e44; background: #f3fbf5; }
+  .lead-quote { font-size: 18px; font-weight: 600; border-left: 4px solid var(--accent); padding: 8px 16px; margin: 16px 0; }
+  kbd { font: 12px/1 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; background: #fff; }
+  ol.cycle li { margin: 6px 0; }
+  .note.warn { border-left-color: var(--warn); background: #fffaf2; }
+  .goal { background: var(--accent-soft); border: 1px solid #c4d2fb; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+  figure { margin: 18px 0 26px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure a.zoom { display: block; }
+  figcaption { padding: 10px 14px 12px; font-size: 14.5px; border-top: 1px solid var(--line); }
+  figcaption .t { font-weight: 700; display: block; margin-bottom: 4px; }
+  figcaption dl { display: grid; grid-template-columns: 64px 1fr; gap: 2px 8px; margin: 0; }
+  figcaption dt { color: var(--muted); font-size: 13px; padding-top: 1px; }
+  figcaption dd { margin: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid2 figure { margin: 0 0 8px; }
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps > li { position: relative; padding-left: 40px; margin: 10px 0; }
+  .steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  ul.check { list-style: none; padding-left: 4px; }
+  ul.check li { padding-left: 28px; position: relative; margin: 6px 0; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border: 2px solid #8a94a8; border-radius: 4px; background: #fff; }
+  .label { font-family: inherit; background: #fff7d6; border: 1px solid #ecd98a; padding: 0 6px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 14px 0; }
+  details > summary { cursor: pointer; font-weight: 700; }
+  details[open] > summary { margin-bottom: 8px; }
+  .recipe { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 18px 10px; margin: 16px 0; }
+  .recipe h4 { margin-top: 14px; }
+  .arch { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .arch img { width: 100%; min-width: 1700px; height: auto; display: block; }
+  footer.record { margin-top: 64px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-size: 14.5px; }
+  footer.record h2 { margin-top: 0; font-size: 19px; }
+  .flowline { font-size: 15px; background: var(--card); border: 1px dashed #b9c2d3; border-radius: 8px; padding: 8px 12px; }
+  .mode-index { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 8px; }
+  .mode-index a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; text-decoration: none; color: var(--ink); }
+  .mode-index a b { display: block; font-size: 15px; } .mode-index a span { font-size: 13px; color: var(--muted); }
+  section.mode { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 22px 14px; margin: 26px 0; }
+  section.mode > h3 { margin-top: 18px; font-size: 21px; } section.mode > h3 code { font-size: 14px; vertical-align: 2px; }
+  section.mode figure.hero { margin-top: 10px; }
+  .mode-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; }
+  .mode-body h4 { margin: 14px 0 4px; font-size: 15px; color: #2b3242; }
+  .mode-body p, .mode-body li { font-size: 15px; }
+  ol.parts { padding-left: 22px; margin: 4px 0; } ol.parts li { margin: 3px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .grid3 figure { margin: 8px 0; }
+  figcaption > .t + * { margin-top: 0; }
+  @media (max-width: 760px) { .mode-body, .grid3, .mode-index { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { nav.toc ol { columns: 1; } .grid2, .route, .mode-body, .grid3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Solar Atlas 팀 온보딩</h1>
+    <div class="meta">새로 합류한 팀원용 인수인계 문서 · 웹 개발은 알지만 이 저장소는 처음인 분 기준 · 기준 <code style="background:#1d2436;color:#cfd8ee">master</code> @ <code style="background:#1d2436;color:#cfd8ee">cf3be3c</code>, 2026-12-09</div>
+    <p class="lead">
+      Solar Atlas는 한 웹 페이지 안에서 일곱 <b>모드</b>를 오가며 우주를 보는 Vue 3 + Three.js 앱입니다.
+      어느 모드에서 고른 천체나 임무가 다음 모드로 <b>넘어가는 방식</b>을 이해하면 코드 대부분이 읽힙니다.
+      먼저 2장에서 일곱 모드가 각각 어떤 화면인지 캡처로 익히고, 앱을 띄운 뒤 두 흐름을 직접 따라가 보세요.
+      흐름 ①은 <a href="#lab-observe">천체 고르기 → 그 천체 표면에서 하늘 보기 → 관측 계획</a>,
+      흐름 ②는 <a href="#lab-history">천체·지명 → 탐사 역사(Chronicle)</a>입니다.
+    </p>
+    <div class="route">
+      <a href="#modes"><b>첫 30분</b><span>일곱 모드 이해하기, 실행, 두 흐름 따라 하기 (2~4장)</span></a>
+      <a href="#product"><b>첫날</b><span>제품 원칙과 일하는 방식, 코드 지도, 데이터 출처 (5~6장)</span></a>
+      <a href="#recipes"><b>작업 시작 전</b><span>작업 레시피, 접점, 함정, 남은 일 (7~10장)</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#overview">한눈에 보기</a>
+      <ol><li><a href="#glossary">용어집</a></li></ol></li>
+    <li><a href="#modes">일곱 모드 이해하기</a>
+      <ol><li><a href="#mode-universe">Universe</a> · <a href="#mode-ground">Planetarium</a> · <a href="#mode-planner">Planner</a> · <a href="#mode-odyssey">Odyssey</a></li><li><a href="#mode-genesis">Genesis</a> · <a href="#mode-sandbox">Sandbox</a> · <a href="#mode-chronicle">Chronicle</a> · <a href="#mode-shared">공통</a></li></ol></li>
+    <li><a href="#run">첫날 실행</a></li>
+    <li><a href="#labs">따라 하기: 두 흐름</a>
+      <ol><li><a href="#lab-observe">실습 1 · 관측 흐름</a></li><li><a href="#lab-history">실습 2 · 탐사 역사 흐름</a></li></ol></li>
+    <li><a href="#product">제품 원칙과 일하는 방식</a>
+      <ol><li><a href="#goals">목표와 의도</a></li><li><a href="#design">디자인 원칙</a></li><li><a href="#philosophy">디자인 철학</a></li><li><a href="#writing">글과 표기 원칙</a></li><li><a href="#workflow">개발 방식</a></li><li><a href="#content">콘텐츠 구성</a></li><li><a href="#truth">과학 데이터와 연출 구분</a></li><li><a href="#eggs">이스터에그</a></li></ol></li>
+    <li><a href="#map">코드 지도와 구조</a>
+      <ol><li><a href="#where">어디를 보면 되는가</a></li><li><a href="#boot">시작과 모드 준비</a></li><li><a href="#diagram">아키텍처</a></li><li><a href="#data">데이터가 화면까지 오는 길</a></li><li><a href="#ai">Atlas와 Asteria</a></li><li><a href="#static">정적 배포</a></li></ol></li>
+    <li><a href="#recipes">자주 하는 작업 레시피</a></li>
+    <li><a href="#interfaces">두 사람이 함께 바꿔야 할 접점</a></li>
+    <li><a href="#pitfalls">알아 둘 함정</a></li>
+    <li><a href="#status">현재 상태와 넘겨받는 일</a></li>
+    <li><a href="#tests">테스트</a></li>
+    <li><a href="#record">문서 기준</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="overview">1. 한눈에 보기</h2>
+<p>처음 열면 항상 3D 태양계(Universe)가 뜹니다. 왼쪽 아래 <b>모드 휠</b>로 다른 모드에 들어갑니다.
+천체를 누르면 <b>카드</b>가 열리고, 카드의 버튼(<span class="label">플래너로</span>, <span class="label">여기서 비행</span>, <span class="label">최초 탐사 순간 …</span> 등)이 다른 모드로 가는 입구 역할을 합니다.
+오른쪽 아래 세 버튼(♫ · 도감 · 설정)은 모든 모드에 공통입니다.</p>
+<p>서버는 셋입니다.</p>
+<table>
+  <tr><th>서버</th><th>포트</th><th>맡는 일</th><th>코드</th></tr>
+  <tr><td>프런트엔드 (Vue 3 + Vite)</td><td>5173 · <code>/Solar-Atlas/</code></td><td>모든 화면과 3D 장면</td><td><code>frontend/</code></td></tr>
+  <tr><td>백엔드 (Django + DRF)</td><td>8000</td><td>천체 카탈로그, 크로니클 임무, 발견 기록, Atlas RAG 대화, 지식 검색, 커뮤니티(<code>/api/v1/</code>)</td><td><code>backend/</code></td></tr>
+  <tr><td>Planner (같은 Django 서버의 앱, LangGraph)</td><td>8000 <code>/api/planner/</code></td><td>Asteria 관측 비서, 관측 계획 저장, 천구 소천체 위치(Horizons 대리 호출)</td><td><code>backend/planner/</code></td></tr>
+</table>
+<p class="note warn" style="margin-top:0">루트 <code>README.md</code>는 예전 3화면 구성(3D 태양계, 지상 천구, 관측 플래너) 시절 그대로이고, 맨 위에 “수정 금지!! 개발 완료 후 한꺼번에 수정 예정임”이라고 적혀 있습니다. 화면 구성은 이 문서를 기준으로 보세요. README는 건드리지 마세요.</p>
+
+<p>일곱 모드는 다음 <a href="#modes">2장</a>에서 화면과 함께 하나씩 소개합니다. 모드 목록의 기준은 <code>frontend/src/components/ModeSwitch.vue</code>입니다. Atlas 대화창은 Universe · Planetarium · Chronicle에서만 나옵니다(<code>App.vue</code>). F8을 누르면 캡처용으로 UI를 숨깁니다.</p>
+
+<h3 id="glossary">용어집</h3>
+<table>
+  <tr><th style="width:22%">용어</th><th>뜻</th></tr>
+  <tr><td>모드 / 뷰</td><td>위 일곱 화면. 지금 모드는 <code>data/viewMode.js</code>의 <code>viewMode</code>, 전환은 <code>setView()</code>입니다.</td></tr>
+  <tr><td>카드 (callout)</td><td>천체나 지명을 누르면 열리는 작은 패널. <code>SolarBodyCallout.vue</code>(천체), <code>PlaceMissionCallout.vue</code>(지명)</td></tr>
+  <tr><td>핸드오프</td><td>한 모드에서 고른 값을 다음 모드에 넘기는 것. <code>plannerContext</code>, <code>chronicleTarget</code>, <code>genesisTarget</code> 같은 반응형 상태에 값을 넣고 모드를 바꿉니다(<code>viewMode.js</code>, <code>data/handoff.js</code>, <code>data/modeLinks.js</code>).</td></tr>
+  <tr><td>카탈로그</td><td>성단·외계행성·근방 항성·표면 지명 데이터. 원본은 <code>catalog/sqlite/*.json</code>이고 Atlas DB로 시드됩니다.</td></tr>
+  <tr><td>시드 (seed)</td><td>원본 파일을 Django DB(<code>backend/db.sqlite3</code>)에 넣는 관리 명령. <code>seed_atlas</code>, <code>seed_chronicle</code></td></tr>
+  <tr><td>임무 / 챕터</td><td>Chronicle의 단위. 임무 하나에 챕터 여러 개(발사, 순항, 착륙 …)가 있고, 원본은 <code>data/chronicle/history.js</code>입니다.</td></tr>
+  <tr><td><code>highlight</code> / <code>missionId</code> / <code>eventId</code></td><td>Chronicle로 갈 때 넘기는 값. 목록에서 강조만 할지, 임무를 바로 열지, 특정 챕터부터 열지를 정합니다(<a href="#lab-history">실습 2</a>).</td></tr>
+  <tr><td>탐사 스케일 / 실제 크기</td><td>Universe의 두 크기 기준. 기본값은 보기 좋게 과장한 크기이고, 설정의 “실제 크기”를 켜면 실제 비율이 됩니다.</td></tr>
+  <tr><td>도감 (Codex)</td><td>천체 백과. 오른쪽 아래 책 아이콘으로 엽니다. 내용은 번들 JSON이라 서버가 없어도 열립니다.</td></tr>
+  <tr><td>Atlas / Asteria</td><td>Atlas는 천체 지식 RAG 대화(:8000), Asteria는 관측 계획 비서(:8000 <code>/api/planner/</code>)입니다.</td></tr>
+  <tr><td>JEV</td><td>OpenRouter의 분기 판단 모델. 키가 있을 때만 일부 분기에 쓰고, 없으면 규칙으로 대신합니다.</td></tr>
+  <tr><td>정적 빌드</td><td><code>vite build --mode static</code>. 백엔드 없이 GitHub Pages에 올리는 판으로, 서버 기능이 빠집니다(<a href="#static">6.6</a>).</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="modes">2. 일곱 모드 이해하기 <small>실습 전에 각 모드가 무엇을 위한 화면인지 먼저 봅니다</small></h2>
+<p>Solar Atlas의 모드는 같은 우주를 <b>서로 다른 관점</b>으로 봅니다.
+Universe는 지도, Planetarium은 망원경 없이 올려다본 하늘, Planner는 관측 일정표, Odyssey는 조종석, Genesis는 다큐멘터리, Sandbox는 실험실, Chronicle은 역사 기록관입니다.
+모드마다 <b>컨셉 → 화면 구성 → 할 수 있는 것 → 다른 모드와의 연결 → 코드 시작점</b> 순서로 정리했습니다. 화면 구성의 번호는 대표 캡처 속 위치 순서입니다.</p>
+
+<div class="mode-index">
+  <a href="#mode-universe"><b>Universe</b><span>우주 지도</span></a>
+  <a href="#mode-ground"><b>Planetarium</b><span>올려다본 하늘</span></a>
+  <a href="#mode-planner"><b>Planner</b><span>관측 일정표</span></a>
+  <a href="#mode-odyssey"><b>Odyssey</b><span>조종석</span></a>
+  <a href="#mode-genesis"><b>Genesis</b><span>우주 다큐멘터리</span></a>
+  <a href="#mode-sandbox"><b>Sandbox</b><span>중력 실험실</span></a>
+  <a href="#mode-chronicle"><b>Chronicle</b><span>탐사 역사 기록관</span></a>
+  <a href="#mode-shared"><b>공통</b><span>도감 · Atlas · 음악</span></a>
+</div>
+
+<!-- Universe -->
+<section class="mode" id="mode-universe">
+  <h3>Universe <code>solar</code> — 우주 지도이자 모든 모드의 출발점</h3>
+  <figure class="hero"><a class="zoom" href="screenshots/mode-universe-start.jpg"><img src="screenshots/mode-universe-start.jpg" alt="Universe 시작 화면: 태양계 3D와 분류 필터, 대화창, 모드 휠"></a>
+    <figcaption><span class="t">앱을 열면 항상 보이는 화면</span>태양과 행성 궤도가 3D로 펼쳐져 있고, 천체 이름 라벨이 떠 있습니다. 위쪽 필터와 검색, 아래 Atlas 대화창, 왼쪽 아래 모드 휠이 기본 배치입니다.</figcaption></figure>
+  <div class="mode-body">
+    <div>
+      <h4>컨셉</h4>
+      <p>우주를 지도처럼 펼쳐 놓고 돌아다니는 모드입니다. 태양계 3D 모형에서 시작해, 줌을 끝까지 빼면 근방 항성계 → 오리온자리–백조자리 팔 → 우리은하 → 국부은하군으로 이어집니다.
+      천체를 하나 고르면 그 천체로 <b>다음에 할 수 있는 일</b>(하늘 관측, 관측 계획, 비행, 탐사 역사, 도감)이 카드에 모입니다. 그래서 Universe는 나머지 모드로 가는 허브 역할을 합니다.</p>
+      <h4>화면 구성</h4>
+      <ol class="parts">
+        <li>위 가운데: 분류 필터(태양 · 행성 · 위성 · 혜성 · 인공물 · 왜소행성 · 영역 · 표시 프리셋)와 <span class="label">전체 천체 검색</span></li>
+        <li>오른쪽 위: 시간 배속 슬라이더(x2 등)와 <span class="label">라벨</span> <span class="label">궤도</span> <span class="label">실제 크기</span> <span class="label">리셋</span></li>
+        <li>왼쪽 세로: 줌 컨트롤. 끝까지 내리면 성간 우주로 나갑니다.</li>
+        <li>가운데: 천체를 누르면 열리는 카드</li>
+        <li>아래: Atlas 대화창. 선택한 천체에 대해 질문합니다.</li>
+        <li>왼쪽 아래 모드 휠, 오른쪽 아래 ♫ · 도감 · 설정</li>
+      </ol>
+    </div>
+    <div>
+      <h4>할 수 있는 것</h4>
+      <ul>
+        <li>천체 검색, 이동, 확대</li>
+        <li>행성 표면의 지명 라벨(예: 화성 <span class="label">큐리오시티 착륙지</span>)을 눌러 그곳의 탐사 임무 보기</li>
+        <li>보기 좋은 <b>탐사 스케일</b>과 실제 비율의 <b>실제 크기</b> 전환</li>
+        <li>인공물(보이저, 제임스 웹 등) 표시 켜기. 처음에는 꺼져 있습니다.</li>
+        <li>성간 우주에서 근방 항성계로 들어가기</li>
+      </ul>
+      <h4>다른 모드와의 연결</h4>
+      <p>카드 버튼 → <span class="label">천구에서 보기</span>·휠로 Planetarium, <span class="label">플래너로</span> Planner, <span class="label">여기서 비행</span> Odyssey, <span class="label">최초 탐사 순간 …</span> Chronicle, <span class="label">도감에서 보기</span> 도감</p>
+      <h4>코드 시작점</h4>
+      <p><code>App.vue</code>, <code>scene/solarScene.js</code>, <code>components/SolarBodyCallout.vue</code>, <code>components/BodyPicker.vue</code>, <code>components/ZoomControl.vue</code>, <code>data/astronomicalBodyData.js</code></p>
+    </div>
+  </div>
+  <div class="grid3">
+    <figure><a class="zoom" href="screenshots/universe-exploration-scale.jpg"><img src="screenshots/universe-exploration-scale.jpg" alt="탐사 스케일의 태양"></a>
+      <figcaption><span class="t">탐사 스케일 (기본)</span>행성 크기와 간격을 과장해 한 화면에 담습니다.</figcaption></figure>
+    <figure><a class="zoom" href="screenshots/universe-actual-scale.jpg"><img src="screenshots/universe-actual-scale.jpg" alt="실제 크기의 태양"></a>
+      <figcaption><span class="t">실제 크기</span>같은 태양을 실제 반지름 696,350 km로 그립니다. 거리감이 크게 달라집니다.</figcaption></figure>
+    <figure><a class="zoom" href="screenshots/universe-interstellar.jpg"><img src="screenshots/universe-interstellar.jpg" alt="성간 우주"></a>
+      <figcaption><span class="t">성간 우주</span>위쪽 경로가 “우리은하 › 근방 항성계 › 태양계”로 바뀝니다.</figcaption></figure>
+  </div>
+</section>
+
+<!-- Planetarium -->
+<section class="mode" id="mode-ground">
+  <h3>Planetarium <code>ground</code> — 그 자리에 서서 올려다본 하늘</h3>
+  <figure class="hero"><a class="zoom" href="screenshots/flow-a2-planetarium-mars-surface.jpg"><img src="screenshots/flow-a2-planetarium-mars-surface.jpg" alt="Planetarium 화면: 시각 카드, 표시 필터, 별자리 선, 시간 막대"></a>
+    <figcaption><span class="t">화성 표면에서 본 하늘</span>평소에는 지구에서 본 하늘이 나옵니다. 이 캡처는 Universe에서 화성을 고른 뒤 들어와, 관측자가 화성 표면에 서 있는 상태입니다. 별자리 선과 이름, 왼쪽 위 시각 카드, 아래 시간 막대가 보입니다.</figcaption></figure>
+  <div class="mode-body">
+    <div>
+      <h4>컨셉</h4>
+      <p>특정 장소와 시각에서 <b>실제로 하늘이 어떻게 보이는지</b> 보여 주는 천구입니다. 기본 관측자는 지구(내 위치, 권한이 없으면 서울)입니다. Universe에서 다른 천체를 골라 들어오면 그 천체 표면에 서게 되며, 행성과 위성 등 26곳을 지원합니다.
+      시각을 앞뒤로 돌려 “언제 어느 방향에 뜨는지”를 찾는 관측 준비 도구라서 Planner와 짝을 이룹니다.</p>
+      <h4>화면 구성</h4>
+      <ol class="parts">
+        <li>왼쪽 위: 날짜·시각(KST) 카드. 태양이 지평선 위인지와 태양 고도를 함께 보여 주고, 아래에 관측 위치가 나옵니다.</li>
+        <li>위 가운데: 표시 필터(태양 · 달 · 행성 · 별 · 성단 · 성운 · 은하 · 별자리 · 위성 · 왜소행성)와 검색</li>
+        <li>오른쪽 위: 시간 재생·배속과 <span class="label">라벨</span> <span class="label">궤도</span> <span class="label">별자리</span> 등 표시 버튼</li>
+        <li>아래: 날짜 이동(‹ ›, <span class="label">지금</span>)과 하루 중 시각 막대</li>
+        <li>하늘의 천체를 누르면 방위·고도·지평선 위 여부 카드가 열립니다.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>할 수 있는 것</h4>
+      <ul>
+        <li>천체를 검색해 그쪽으로 시선 돌리기</li>
+        <li>시각·날짜를 바꿔 뜨고 지는 시간 확인하기</li>
+        <li>다른 천체 표면에서 본 하늘 보기(예: 화성에서 본 목성)</li>
+        <li>천체 카드에서 도감·Universe·표면 관측·Planner·Genesis로 이동</li>
+      </ul>
+      <h4>다른 모드와의 연결</h4>
+      <p>← Universe(표면 관측), → <span class="label">플래너에서 보기</span> Planner, → <span class="label">이 별의 일생</span> Genesis, ← Planner의 <span class="label">이 시간 천구에서 보기</span></p>
+      <h4>알아 둘 점</h4>
+      <p>별과 행성은 브라우저에서 계산합니다. 위성·소행성·탐사선 같은 소천체 위치는 Planner 백엔드가 JPL Horizons에서 받아 와 캐시합니다. 천구 엔진은 Celestiary 기반 번들입니다(<code>docs/SOURCES_AND_LICENSES.md</code>).</p>
+      <h4>코드 시작점</h4>
+      <p><code>views/GroundView.vue</code>, <code>components/SkyControls.vue</code>, <code>components/SkyPicker.vue</code>, <code>scene/skyBodies.js</code>, <code>data/surfaceObservers.js</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- Planner -->
+<section class="mode" id="mode-planner">
+  <h3>Planner <code>planner</code> — “언제, 어디서 보면 되나”에 답하는 관측 일정표</h3>
+  <figure class="hero"><a class="zoom" href="screenshots/flow-a4-planner-jupiter.jpg"><img src="screenshots/flow-a4-planner-jupiter.jpg" alt="Planner 화면: 관측 조건, 지도, 관측 결과, Asteria 대화창"></a>
+    <figcaption><span class="t">목성을 관측 후보로 받은 Planner</span>왼쪽 위 관측 조건, 배경 지도, 오른쪽 7일 관측 결과, 아래 Asteria 대화창으로 구성됩니다.</figcaption></figure>
+  <div class="mode-body">
+    <div>
+      <h4>컨셉</h4>
+      <p>실제로 밖에 나가 볼 수 있도록 <b>관측 계획</b>을 세우는 모드입니다. 대상·날짜·관측지·장비·이동 수단을 정하면 앞으로 7일 동안 볼 수 있는 시간대가 바로 나옵니다.
+      Asteria(AI 관측 비서)에게 “이번 주말 서울 근교에서 토성 보기”처럼 자연어로 부탁하면 장소·날씨·천문력을 조사해 계획을 만듭니다. 다른 모드와 달리 3D 장면이 아니라 지도와 표 중심입니다.</p>
+      <h4>화면 구성</h4>
+      <ol class="parts">
+        <li>왼쪽 위: 관측 조건(<span class="label">날짜 선택</span>, <span class="label">관측지 선택</span>, 관측 후보, 장비, 관측 날짜, 이동 수단)</li>
+        <li>배경: Google 지도</li>
+        <li>오른쪽: 관측 결과. 대상의 앞으로 7일 시간대와 기준 위치를 보여 주고, 시간대마다 <span class="label">이 시간으로 계획 요청 쓰기</span>와 <span class="label">이 시간 천구에서 보기</span>가 있습니다.</li>
+        <li>아래: Asteria 대화창</li>
+      </ol>
+    </div>
+    <div>
+      <h4>할 수 있는 것</h4>
+      <ul>
+        <li>대상별 7일 가시 시간표 보기. 브라우저에서 계산하므로 서버가 없어도 됩니다.</li>
+        <li>시간대 하나를 골라 Asteria 요청 문장으로 넘기기</li>
+        <li>Asteria와 대화해 계획 만들기·저장하기(GMS·Google 키 필요)</li>
+      </ul>
+      <h4>다른 모드와의 연결</h4>
+      <p>← Universe <span class="label">플래너로</span>, ← Planetarium <span class="label">플래너에서 보기</span>(대상만 넘어오고 관측 장소는 넘어오지 않습니다), → Planetarium <span class="label">이 시간 천구에서 보기</span></p>
+      <h4>코드 시작점</h4>
+      <p><code>views/PlannerView.vue</code>, <code>components/VisibilitySchedule.vue</code>, <code>components/PlannerSiteMap.vue</code>, <code>utils/visibility.js</code>, 서버 <code>backend/planner/</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- Odyssey -->
+<section class="mode" id="mode-odyssey">
+  <h3>Odyssey <code>odyssey</code> — 직접 몰고 가는 조종석</h3>
+  <figure class="hero"><a class="zoom" href="screenshots/mode-odyssey-flight.jpg"><img src="screenshots/mode-odyssey-flight.jpg" alt="Odyssey 조종석 비행 화면"></a>
+    <figcaption><span class="t">ATLAS V 조종석에서 지구 위를 비행하는 중</span>가운데 조준점, 아래 계기판(속도 · 고도 · 목표 천체), 오른쪽 아래 음악 표시가 보입니다.</figcaption></figure>
+  <div class="mode-body">
+    <div>
+      <h4>컨셉</h4>
+      <p>보기만 하던 우주를 <b>직접 조종해서</b> 가 보는 모드입니다. 지구 상공 400 km에서 출발해 가속하고, 목표를 락온해 행성까지 워프하고, 궤도를 돌거나 표면에 착륙합니다.
+      곳곳에 명소 착륙 미션, 현상 관측 지점, 천체 스캔 자료, 숨은 장소가 있어 탐험하는 재미를 줍니다. 키보드·마우스와 게임패드를 모두 지원합니다.</p>
+      <h4>화면 구성</h4>
+      <ol class="parts">
+        <li>조종석 창: 바깥 풍경과 가운데 조준점</li>
+        <li>아래 계기판: 속도, 고도, 목표 천체, 상태 메시지</li>
+        <li>Esc 비행 메뉴: 조작법과 비행 요령, <span class="label">비행 계속</span> <span class="label">천체 카탈로그 · 탐사</span> <span class="label">격납고</span>(기체 선택) <span class="label">사진 모드</span> <span class="label">설정</span></li>
+      </ol>
+    </div>
+    <div>
+      <h4>할 수 있는 것</h4>
+      <ul>
+        <li>W/S 추진, A/D 좌우, R/F 상하, Shift 부스트, Space 제동</li>
+        <li>T 길게 락온 → Q 길게 워프. 락온 없이 행성 근처에서 워프하면 궤도 비행</li>
+        <li>E 길게 착륙, M 지도, P 사진 모드, C 천체 카탈로그</li>
+      </ul>
+      <h4>다른 모드와의 연결</h4>
+      <p>← Universe <span class="label">여기서 비행</span>, ↔ Chronicle(임무 관련 이동, <code>data/modeLinks.js</code>)</p>
+      <h4>코드 시작점</h4>
+      <p><code>views/OdysseyView.vue</code>, <code>scene/odyssey/</code>(<code>arcadeFlight.js</code>, <code>warpNavigation.js</code>, <code>cockpit.js</code>, <code>odysseyMissions.js</code>, <code>shipDesigns.js</code>), 조작 키 <code>data/preferences.js</code></p>
+    </div>
+  </div>
+  <div class="grid2">
+    <figure><a class="zoom" href="screenshots/mode-odyssey-start.jpg"><img src="screenshots/mode-odyssey-start.jpg" alt="Odyssey 시작 조종석"></a>
+      <figcaption><span class="t">출발 직후</span>지구 상공 400 km, 속도 0에서 시작합니다.</figcaption></figure>
+    <figure><a class="zoom" href="screenshots/mode-odyssey-menu.jpg"><img src="screenshots/mode-odyssey-menu.jpg" alt="Odyssey 비행 메뉴"></a>
+      <figcaption><span class="t">비행 메뉴 (Esc)</span>키보드·게임패드 조작표와 비행 요령, 아래 메뉴 버튼이 있습니다.</figcaption></figure>
+  </div>
+</section>
+
+<!-- Genesis -->
+<section class="mode" id="mode-genesis">
+  <h3>Genesis <code>genesis</code> — 별과 우주의 시간을 보는 다큐멘터리</h3>
+  <figure class="hero"><a class="zoom" href="screenshots/mode-genesis-map.jpg"><img src="screenshots/mode-genesis-map.jpg" alt="Genesis 우주의 역사 지도"></a>
+    <figcaption><span class="t">“우주의 역사” 지도</span>이야기를 고르는 첫 화면입니다. 각 점이 하나의 다큐멘터리입니다.</figcaption></figure>
+  <div class="mode-body">
+    <div>
+      <h4>컨셉</h4>
+      <p>수십억 년에 걸친 별과 우주의 변화를 <b>한 편의 다큐멘터리</b>로 압축해 보여 주는 모드입니다. 이야기를 고르면 3D 장면, 내레이션 자막, 음악, 데이터 패널이 단계별로 진행되며, 사용자는 넘기거나 멈추기만 하면 됩니다.</p>
+      <p>지도에 있는 이야기: 우주의 시작 · 적색왜성(프록시마 센타우리) · 태양형 별(태양) · 무거운 별(베텔게우스) · 극대질량 별(에타 카리나 A) · 쌍성계(북쪽왕관자리 T) · 태양계의 탄생 · 은하와 거대 블랙홀 · 우주의 끝 · 직접 만들기. 이야기 목록은 <code>data/genesis/stories.js</code>에 있습니다.</p>
+      <h4>화면 구성 (이야기 진행 중)</h4>
+      <ol class="parts">
+        <li>위: 제목(예: 태양 THE SUN), 왼쪽 위 <span class="label">우주의 역사</span>로 돌아가기</li>
+        <li>가운데: 3D 장면(분자운, 별 내부 단면 등)</li>
+        <li>왼쪽: 데이터 패널(예: 중심핵 연료 구성)</li>
+        <li>아래: 경과 시간(“탄생 후 97억 7000만 년”)과 자막, 단계 표시(5 / 16 적색거성), 진행 막대(‹ ⏸ ›, 배속)</li>
+      </ol>
+    </div>
+    <div>
+      <h4>할 수 있는 것</h4>
+      <ul>
+        <li>이야기를 처음부터 자동 재생으로 보기</li>
+        <li>단계를 앞뒤로 넘기며 패널 값 비교하기</li>
+        <li><span class="label">직접 만들기</span>에서 질량과 금속함량을 골라 나만의 별 키우기</li>
+      </ul>
+      <h4>다른 모드와의 연결</h4>
+      <p>← Planetarium 별 카드 <span class="label">이 별의 일생</span>(<code>genesisTarget</code>)</p>
+      <h4>코드 시작점</h4>
+      <p><code>views/GenesisView.vue</code>, <code>components/genesis/</code>, 이야기 데이터 <code>data/genesis/</code>(<code>documentary.js</code>, <code>lessons.js</code> 등), 소리 <code>data/genesisSounds.js</code></p>
+    </div>
+  </div>
+  <div class="grid2">
+    <figure><a class="zoom" href="screenshots/mode-genesis-sun-cloud.jpg"><img src="screenshots/mode-genesis-sun-cloud.jpg" alt="Genesis 태양 이야기 분자운 단계"></a>
+      <figcaption><span class="t">태양 · 2/16 분자운</span>태양이 태어나기 전 가스 구름 단계입니다.</figcaption></figure>
+    <figure><a class="zoom" href="screenshots/mode-genesis-sun-red-giant.jpg"><img src="screenshots/mode-genesis-sun-red-giant.jpg" alt="Genesis 태양 이야기 적색거성 단계"></a>
+      <figcaption><span class="t">태양 · 5/16 적색거성</span>탄생 후 97억 7000만 년. 왼쪽 패널의 중심핵이 헬륨 98%로 바뀌었습니다.</figcaption></figure>
+  </div>
+</section>
+
+<!-- Sandbox -->
+<section class="mode" id="mode-sandbox">
+  <h3>Sandbox <code>sandbox</code> — “만약에”를 시험하는 중력 실험실</h3>
+  <figure class="hero"><a class="zoom" href="screenshots/mode-sandbox-solar-running.jpg"><img src="screenshots/mode-sandbox-solar-running.jpg" alt="Sandbox 태양계 시뮬레이션 실행 중"></a>
+    <figcaption><span class="t">태양계 프리셋을 452.5일 동안 돌린 상태</span>왼쪽 천체 패널, 가운데 격자 위 궤도, 오른쪽 선택 천체 정보, 아래 시간 막대입니다.</figcaption></figure>
+  <div class="mode-body">
+    <div>
+      <h4>컨셉</h4>
+      <p>천체를 직접 놓고 <b>중력만으로</b> 움직이게 하는 실험실입니다. 실제 천문력이 아니라 물리 시뮬레이션이므로 “태양 질량이 두 배라면?”, “행성이 부딪히면?”, “스윙바이는 어떻게 속도를 얻나?” 같은 질문을 직접 시험할 수 있습니다.</p>
+      <h4>화면 구성</h4>
+      <ol class="parts">
+        <li>왼쪽 패널: <span class="label">시나리오</span> <span class="label">파일</span> 메뉴, 분류 필터, 천체 카드, 배치 방식(<span class="label">고정</span> <span class="label">공전</span> <span class="label">발사</span>), 기준 천체, <span class="label">좌표로 추가</span></li>
+        <li>가운데: 격자 평면 위의 천체와 궤적</li>
+        <li>오른쪽 위: 표시 도구(<span class="label">평면</span> <span class="label">궤적</span> <span class="label">격자</span> <span class="label">구역</span> <span class="label">라벨</span> <span class="label">벡터</span>)와 표시 크기</li>
+        <li>오른쪽: 선택한 천체 정보(개요 · 물리 · 궤도 · 조성 · 별 진화 탭)</li>
+        <li>아래: 재생, 경과 시간, 속도 −/+, <span class="label">전체 보기</span> <span class="label">초기화</span></li>
+      </ol>
+    </div>
+    <div>
+      <h4>할 수 있는 것</h4>
+      <ul>
+        <li>프리셋 실험 고르기(태양계, 쌍성, 충돌, 지구–달, 태양 질량 바꾸기, 삼체, 스윙바이, 화성 기후 등)</li>
+        <li>천체를 추가하고 질량·위치·속도 바꾸기</li>
+        <li>속도를 바꿔 장기 변화 보기, 장면 저장하기(저장 슬롯은 Atlas 서버 필요)</li>
+      </ul>
+      <h4>다른 모드와의 연결</h4>
+      <p>← Universe에서 고른 천체를 템플릿으로 들고 들어옵니다(<code>catalogBodyTemplate</code>, <code>sandboxStarTarget</code>).</p>
+      <h4>코드 시작점</h4>
+      <p><code>views/SandboxView.vue</code>, <code>components/sandbox/</code>, 프리셋 <code>data/sandbox/presets.js</code>, 개편 계획 <code>docs/codex/sandbox-ux-overhaul.md</code></p>
+    </div>
+  </div>
+  <figure><a class="zoom" href="screenshots/mode-sandbox-presets.jpg"><img src="screenshots/mode-sandbox-presets.jpg" alt="Sandbox 실험 고르기"></a>
+    <figcaption><span class="t">실험 고르기</span>범주별 프리셋 목록입니다. 실행 중에 고르면 “현재 장면을 새 시나리오로 교체할까요?”를 묻습니다.</figcaption></figure>
+</section>
+
+<!-- Chronicle -->
+<section class="mode" id="mode-chronicle">
+  <h3>Chronicle <code>chronicle</code> — 인류의 우주 탐사를 다시 재생하는 기록관</h3>
+  <figure class="hero"><a class="zoom" href="screenshots/mode-chronicle-timeline.jpg"><img src="screenshots/mode-chronicle-timeline.jpg" alt="Chronicle 국가별 타임라인"></a>
+    <figcaption><span class="t">Chronicle 타임라인</span>국가·기관별 레인 위에 임무가 연도순으로 놓여 있습니다. 이 캡처는 검색창에 “팰컨 헤비”를 입력해 해당 임무가 강조된 상태입니다.</figcaption></figure>
+  <div class="mode-body">
+    <div>
+      <h4>컨셉</h4>
+      <p>인류의 우주 탐사사를 <b>연표로 훑고, 임무 하나를 골라 그날로 돌아가 다시 보는</b> 모드입니다. 1920년대 고다드 로켓부터 최근 임무까지 135개가 있습니다.
+      임무를 열면 발사부터 착륙·귀환까지가 3D 무대에서 실제 UTC 시각과 경과 시간(T±)에 맞춰 재생됩니다. 궤적 데이터와 실제 교신 녹음이 있는 임무는 그것도 함께 재생합니다.</p>
+      <h4>화면 구성 (타임라인)</h4>
+      <ol class="parts">
+        <li>왼쪽: 국가·기관 레인(소련/러시아, 미국, SpaceX …)</li>
+        <li>위: 연도 축, 오른쪽 위 <span class="label">타임라인</span> / <span class="label">발사체 격납고</span> 전환, 임무 검색, <span class="label">이야기 투어</span></li>
+      </ol>
+      <h4>화면 구성 (임무 무대)</h4>
+      <ol class="parts">
+        <li>왼쪽 위: 임무 이름과 부제</li>
+        <li>오른쪽 위: <span class="label">자동 카메라</span> / <span class="label">자유 시점</span>, <span class="label">라벨</span>, <span class="label">출처</span></li>
+        <li>아래: 챕터 설명, 재생, UTC 시각과 T±, 배속(1× ~ 1000만×), 챕터 줄</li>
+        <li>오른쪽 아래: 속도·자세 계기. 교신이 있는 챕터는 화면 아래에 원문과 한국어 자막이 함께 뜹니다.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>할 수 있는 것</h4>
+      <ul>
+        <li>국가·연도로 임무 훑기, 검색</li>
+        <li>이야기 투어로 임무를 주제별 순서대로 보기</li>
+        <li>발사체 격납고에서 로켓 비교하기</li>
+        <li>임무 무대에서 챕터 이동, 배속 조절, 카메라 바꾸기</li>
+      </ul>
+      <h4>다른 모드와의 연결</h4>
+      <p>← Universe 카드 <span class="label">최초 탐사 순간 …</span>(강조), ← 지명 카드 <span class="label">보러가기</span>(바로 재생), ↔ Odyssey</p>
+      <h4>코드 시작점</h4>
+      <p><code>views/ChronicleView.vue</code>, <code>components/chronicle/</code>(<code>MissionStage.vue</code>, <code>LauncherHangar.vue</code>, <code>ChronicleGraph.vue</code>), <code>scene/chronicle/</code>, 임무 원본 <code>data/chronicle/history.js</code>, 교신 <code>data/chronicle/stageAudio.js</code></p>
+    </div>
+  </div>
+  <div class="grid2">
+    <figure><a class="zoom" href="screenshots/mode-chronicle-curiosity-edl.jpg"><img src="screenshots/mode-chronicle-curiosity-edl.jpg" alt="큐리오시티 공포의 7분"></a>
+      <figcaption><span class="t">큐리오시티 · 8/11 “공포의 7분”</span>2012-08-06 05:10:15 UTC, 10×. 화면 아래 자막 “UHF is good. / UHF 신호 양호.”는 실제 관제 녹음입니다.</figcaption></figure>
+    <figure><a class="zoom" href="screenshots/asset-falcon-heavy-starman.jpg"><img src="screenshots/asset-falcon-heavy-starman.jpg" alt="팰컨 헤비 스타맨의 항해"></a>
+      <figcaption><span class="t">팰컨 헤비 · 8/8 “스타맨의 항해”</span>2018-06-04 08:49 UTC, 100만×. 지구에서 60.8백만 km 떨어진 로드스터를 따라갑니다.</figcaption></figure>
+  </div>
+</section>
+
+<!-- Shared -->
+<section class="mode" id="mode-shared">
+  <h3>모든 모드 공통 — 도감 · Atlas 대화 · 음악</h3>
+  <div class="mode-body">
+    <div>
+      <h4>도감 (Codex)</h4>
+      <p>오른쪽 아래 책 아이콘으로 여는 천체 백과입니다. 태양계 · 항성 · 성단 · 성운 · 외계행성 · 특수천체 · 은하 · 별자리 · 표면 지명 · ???(이스터에그) 탭이 있고, 문서마다 대표 이미지, 본문, 데이터 표, 출처를 보여 줍니다. 내용이 번들 JSON이라 서버 없이도 열립니다.</p>
+      <h4>Atlas 대화</h4>
+      <p>Universe · Planetarium · Chronicle 아래에 붙는 천체 지식 대화창입니다. 선택한 천체를 맥락으로 질문하면 로컬 카탈로그와 문서 색인을 근거로 답합니다. <b>현재 답변이 실패하는 상태입니다</b>(<a href="#status">10장</a>).</p>
+      <h4>음악 · 설정</h4>
+      <p>♫ 버튼은 우주 테마 배경음악 플레이어입니다. 다른 연출이 나오면 음량이 자동으로 줄어듭니다. 설정에서는 실제 크기, 조작 키, 음량 등을 바꿉니다.</p>
+    </div>
+    <div>
+      <figure><a class="zoom" href="screenshots/codex-gallery.jpg"><img src="screenshots/codex-gallery.jpg" alt="도감 태양계 격자"></a>
+        <figcaption><span class="t">도감 · 태양계 탭</span>카테고리마다 천체를 격자로 보여 줍니다.</figcaption></figure>
+      <figure><a class="zoom" href="screenshots/status-atlas-rag-failed.jpg"><img src="screenshots/status-atlas-rag-failed.jpg" alt="Atlas 대화 실패 메시지"></a>
+        <figcaption><span class="t">Atlas 대화 (현재 실패)</span>질문하면 “답변 처리를 완료하지 못했습니다.”가 나옵니다.</figcaption></figure>
+    </div>
+  </div>
+  <div class="grid2">
+    <figure><a class="zoom" href="screenshots/codex-voyager1.jpg"><img src="screenshots/codex-voyager1.jpg" alt="도감 보이저 1호"></a>
+      <figcaption><span class="t">도감 · 보이저 1호 (인공물)</span>대표 이미지, 개요, 전체 데이터, 위키백과 출처, <span class="label">유니버스 모드에서 보기 ↗</span></figcaption></figure>
+    <figure><a class="zoom" href="screenshots/codex-pleiades.jpg"><img src="screenshots/codex-pleiades.jpg" alt="도감 플레이아데스 성단"></a>
+      <figcaption><span class="t">도감 · 플레이아데스 성단</span>거리 134.841 pc, 구성원 512개. 이 값이 어디서 오는지는 <a href="#data">6.4</a>에 있습니다.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="run">3. 첫날 실행</h2>
+<p>저장소 루트에서 한 명령으로 의존성 설치, DB 준비, 서버 세 개 실행까지 끝납니다(<code>scripts/dev.mjs</code>).</p>
+<pre><code>node scripts/dev.mjs</code></pre>
+<ul class="check">
+  <li>Node 22.12 이상, Python 3.11 이상이 PATH에 있다. 스크립트가 버전을 확인합니다. 2026-12-09 기준 개발 PC는 Node v24.12.0, Python 3.11.13이었습니다.</li>
+  <li>루트 <code>.env</code>가 있다. 없으면 경고만 하고 계속 진행하지만 LLM·장소 검색이 동작하지 않습니다. <code>.env.example</code>을 보고 팀에서 키를 받으세요.</li>
+  <li>스크립트가 순서대로 실행된다: <code>venv/</code> 준비 → <code>pip install</code>(루트·planner 두 requirements) → <code>frontend</code>에서 <code>npm ci</code> → <code>manage.py migrate</code> → <code>seed_atlas</code> → <code>seed_chronicle --node</code> → 서버 셋. 설치 단계는 파일이 바뀌었을 때만 다시 돕니다.</li>
+  <li>헬스 체크가 통과한다: <code>http://127.0.0.1:8000/api/health/</code>, <code>http://127.0.0.1:8000/api/planner/health</code></li>
+  <li><code>http://127.0.0.1:5173/Solar-Atlas/</code>에서 로딩 화면 뒤에 Universe가 뜬다.</li>
+</ul>
+<div class="note warn"><b>이미 누가 서버를 띄워 두었다면</b> 포트가 겹쳐 dev.mjs가 실패합니다. 그 서버를 그대로 쓰세요. 공유 DB를 다시 시드하거나 서버를 끄기 전에는 먼저 말해 주세요.</div>
+<p>옵션: <code>--no-open</code>(브라우저 안 열기), <code>--timeout=&lt;초&gt;</code>, <code>--setup-only</code>(서버 없이 준비만), <code>--snapshot=&lt;폴더&gt;</code> / <code>--export-snapshot=&lt;폴더&gt;</code>(RAG 데이터 복원·내보내기).</p>
+
+<h4>환경 변수 (이름과 용도만)</h4>
+<table>
+  <tr><th>변수</th><th>없으면 안 되는 기능</th></tr>
+  <tr><td><code>GMS_KEY</code></td><td>Atlas 답변 생성·임베딩, Asteria 요청 분석과 계획 생성</td></tr>
+  <tr><td><code>GOOGLE_MAPS_API_KEY</code></td><td>Asteria 장소 검색·상세</td></tr>
+  <tr><td><code>VITE_GOOGLE_MAPS_JS_KEY</code>, <code>VITE_GOOGLE_MAPS_EMBED_KEY</code>, <code>VITE_GOOGLE_MAPS_MAP_ID</code></td><td>Planner 지도 표시</td></tr>
+  <tr><td><code>JEV_KEY</code> (선택)</td><td>없어도 규칙 폴백으로 동작</td></tr>
+  <tr><td><code>DJANGO_SECRET_KEY</code>, <code>DJANGO_DEBUG</code>, <code>DJANGO_ALLOWED_HOSTS</code>, <code>DJANGO_CORS_ORIGINS</code></td><td>Atlas 백엔드 설정</td></tr>
+  <tr><td><code>VITE_API_BASE_URL</code>, <code>VITE_PLANNER_BASE_URL</code>, <code>VITE_ENABLE_ATLAS</code></td><td>프런트가 볼 서버 주소, Atlas 대화창 끄기</td></tr>
+  <tr><td><code>PLANNER_*</code>(<code>PLANNER_ROUTES_ENABLED</code>, <code>PLANNER_DB</code>, <code>PLANNER_KNOWLEDGE_URL</code> 등), <code>RAG_UNIVERSE_INDEX_DIR</code>, <code>SOLAR_ATLAS_DEV_SNAPSHOT</code></td><td>Planner 세부 동작, RAG 색인 위치, 개발 스냅숏</td></tr>
+</table>
+<p>키 값은 <code>.env</code>와 <code>.env.embedding</code>(둘 다 Git 제외)에만 두고, 코드·로그·문서에는 쓰지 않습니다(<code>docs/SOURCES_AND_LICENSES.md</code>).</p>
+
+<!-- ============================================================ -->
+<h2 id="labs">4. 따라 하기: 두 흐름</h2>
+<p>앱을 띄운 상태에서 아래 순서대로 눌러 보세요. 버튼 이름은 화면 표기 그대로이며 <span class="label">이렇게</span> 표시했습니다. 캡처는 2026-12-09 실행 화면이니, 지금 화면과 다르면 문서를 고쳐 주세요.</p>
+
+<h3 id="lab-observe">실습 1 · 관측 흐름: Universe → 표면 Planetarium → Planner</h3>
+<div class="goal"><b>목표:</b> 화성 표면에 서서 목성을 찾고, 그 목성을 관측 계획으로 넘깁니다. 이 실습에서는 <b>관측 장소</b>와 <b>관측 대상</b>이 서로 다른 길로 넘어간다는 점을 확인하면 됩니다.</div>
+<ol class="steps">
+  <li>Universe 상단 검색창에 <span class="label">화성</span>을 입력하고 <span class="label">화성 · 행성로 이동</span>을 누르세요. 화성 카드에 <span class="label">플래너로</span> <span class="label">도감에서 보기</span> <span class="label">여기서 비행</span> <span class="label">천구에서 보기</span> <span class="label">최초 탐사 순간 마리너 4호</span>가 보입니다.</li>
+  <li>모드 휠의 Planetarium 칸에 마우스를 올리면 안내 문구가 <span class="label">화성 표면에서 하늘을 관측하세요</span>로 바뀝니다. 그 칸을 누르세요. 왼쪽 위에 <span class="label">화성 표면 0.0000° N · 0.0000° E</span>와 현재 시각이 뜹니다.</li>
+  <li>천구 검색창에 <span class="label">목성</span>을 입력하고 <span class="label">목성 · 행성 쪽으로 시선 돌리기</span>를 누른 뒤, 하늘의 목성을 누르세요. 카드에 방위·고도(예: <span class="label">남서 · 고도 49.9° · 지평선 위</span>)가 나오면 <span class="label">플래너에서 보기</span>를 누르세요.<br>
+    <small>카드 버튼이 Atlas 대화창에 가리면 <span class="label">아틀라스 대화창 숨기기</span>로 대화창을 접으세요.</small></li>
+  <li>Planner에서 <span class="label">관측 후보</span>가 목성으로 채워졌는지 보세요. 오른쪽 관측 결과에는 <span class="label">목성 앞으로 7일 · 기준 위치 서울(기본값, 내 위치 아님)</span>처럼 <b>지구 위치</b> 기준 시간표가 나옵니다. 브라우저 위치 권한을 허용하면 서울 대신 내 위치를 씁니다.</li>
+</ol>
+
+<div class="grid2">
+  <figure><a class="zoom" href="screenshots/flow-a1-universe-mars-card.jpg"><img src="screenshots/flow-a1-universe-mars-card.jpg" alt="Universe에서 화성을 선택해 카드가 열린 화면"></a>
+    <figcaption><span class="t">① Universe · 화성 카드</span><dl><dt>보이는 것</dt><dd>화성 카드와 모드 이동 버튼 다섯 개</dd><dt>해 볼 것</dt><dd>모드 휠 Planetarium 칸에 마우스 올리기</dd><dt>확인할 것</dt><dd>휠 안내가 “화성 표면에서…”로 바뀌는지</dd></dl></figcaption></figure>
+  <figure><a class="zoom" href="screenshots/flow-a2-planetarium-mars-surface.jpg"><img src="screenshots/flow-a2-planetarium-mars-surface.jpg" alt="화성 표면 Planetarium에서 목성을 검색하는 화면"></a>
+    <figcaption><span class="t">② Planetarium · 화성 표면</span><dl><dt>보이는 것</dt><dd>왼쪽 위 위치 카드 “화성 표면”, 시각, 검색 결과 “목성”</dd><dt>해 볼 것</dt><dd>검색 결과를 눌러 시선을 목성 쪽으로</dd><dt>확인할 것</dt><dd>관측자가 지구가 아니라 화성인지</dd></dl></figcaption></figure>
+  <figure><a class="zoom" href="screenshots/flow-a3-planetarium-jupiter-card.jpg"><img src="screenshots/flow-a3-planetarium-jupiter-card.jpg" alt="화성 하늘에서 목성을 고른 카드"></a>
+    <figcaption><span class="t">③ 목성 카드</span><dl><dt>보이는 것</dt><dd>화성 기준 방위·고도·지평선 위 여부</dd><dt>해 볼 것</dt><dd><span class="label">플래너에서 보기</span></dd><dt>확인할 것</dt><dd>시간 막대를 움직이면 고도 값이 바뀌는지</dd></dl></figcaption></figure>
+  <figure><a class="zoom" href="screenshots/flow-a4-planner-jupiter.jpg"><img src="screenshots/flow-a4-planner-jupiter.jpg" alt="Planner에 목성이 관측 후보로 들어온 화면"></a>
+    <figcaption><span class="t">④ Planner 도착</span><dl><dt>보이는 것</dt><dd>관측 후보 = 목성, 장비 = 맨눈, 이동 수단 = 대중교통, 7일 시간표</dd><dt>해 볼 것</dt><dd>왼쪽 위 Planetarium 버튼으로 돌아가 보기</dd><dt>확인할 것</dt><dd>기준 위치가 화성이 아니라 서울(또는 내 위치)인지</dd></dl></figcaption></figure>
+</div>
+
+<p class="flowline"><b>바로 가는 길:</b> Universe에서 목성 카드의 <span class="label">플래너로</span>를 누르면 Planner의 관측 후보가 바로 목성이 됩니다.</p>
+
+<h4>방금 무슨 일이 일어났나</h4>
+<div class="note">
+  <b>관측 장소</b>는 Planetarium까지만 갑니다. <code>store.planner.observerBody</code>와 <code>openGround({observerBody, latitude, longitude, placeName})</code>로 전달됩니다.<br>
+  <b>관측 대상</b>은 Planner까지 갑니다. <code>plannerContext.selectedTargetId</code>, <code>targetRevision</code>, <code>store.planner.selectedTargetId/Name</code>을 거칩니다.<br>
+  Planner는 관측 장소를 받지 않습니다. 화성에서 고른 목성도 지구 위치 기준으로 계산합니다.
+</div>
+<table>
+  <tr><th style="width:30%">화면 동작</th><th>호출되는 코드</th></tr>
+  <tr><td>휠 Planetarium 클릭</td><td><code>ModeSwitch.vue</code>: 지금 Universe이고 선택한 천체가 표면 관측 가능(<code>data/surfaceObservers.js</code>, 26개)하면 <code>openSurfacePlanetarium(name)</code>, 아니면 지구</td></tr>
+  <tr><td>표면 하늘 열림</td><td><code>store.js</code> <code>openSurfacePlanetarium</code>: Planner 대상 초기화 → <code>observerBody</code> 설정 → <code>viewMode.js</code> <code>openGround(plan)</code> → <code>setView("ground")</code></td></tr>
+  <tr><td>하늘에서 천체 선택</td><td><code>GroundView.vue</code> <code>pickInfo</code>. Planner 지원 여부는 <code>store.js</code> <code>OBSERVATION_TARGETS</code>로 정합니다(수성·금성·달·화성·목성·토성·천왕성·해왕성. 지구·태양은 제외).</td></tr>
+  <tr><td><span class="label">플래너에서 보기</span></td><td><code>openPlannerFor(key)</code> → <code>openObservation</code> → <code>viewMode.js</code> <code>openPlanner(targetId)</code>: <code>selectedTargetId</code> 설정, <code>targetRevision++</code>, <code>setView("planner")</code></td></tr>
+  <tr><td>Planner가 받음</td><td><code>PlannerView.vue</code>의 <code>watch(plannerContext.targetRevision)</code>. 시간표는 <code>VisibilitySchedule.vue</code> + <code>utils/visibility.js</code>가 브라우저에서 계산하고, 위치는 <code>data/userLocation.js</code>에서 가져옵니다.</td></tr>
+</table>
+
+<h3 id="lab-history">실습 2 · 탐사 역사 흐름: Universe → Chronicle</h3>
+<div class="goal"><b>목표:</b> Chronicle에 들어가는 두 길을 비교합니다. 하나는 타임라인에서 <b>강조만</b> 하는 길이고, 다른 하나는 임무 무대를 <b>바로 여는</b> 길입니다.</div>
+
+<h4>길 A · 강조해서 들어가기</h4>
+<ol class="steps">
+  <li>Universe 화성 카드에서 <span class="label">최초 탐사 순간 마리너 4호</span>를 누르세요.</li>
+  <li>Chronicle 타임라인 위쪽에 <span class="label">탐사 순간 1개 강조 중</span> 칩이 뜨고, 1964년 11월 마리너 4호가 강조됩니다. 임무 무대는 열리지 않습니다.</li>
+</ol>
+<h4>길 B · 임무 바로 재생</h4>
+<ol class="steps">
+  <li>Universe에서 화성으로 다가가 표면 지명 라벨 <span class="label">큐리오시티 착륙지</span>를 누르세요. 지명 카드에 <span class="label">큐리오시티 보러가기</span>가 보입니다.</li>
+  <li><span class="label">큐리오시티 보러가기</span>를 누르세요. 타임라인을 건너뛰고 임무 무대가 열립니다(10초 남짓 걸림). 첫 챕터는 <span class="label">1 / 11 케이프커내버럴 공군기지</span>입니다.</li>
+  <li>아래 챕터 줄에서 <span class="label">공포의 7분</span>을 눌러 보세요. 착륙 장면과 함께 실제 관제 녹음 자막 “UHF is good. / UHF 신호 양호.”가 나옵니다(<a href="#mode-chronicle">2장 Chronicle</a>).</li>
+</ol>
+
+<div class="grid2">
+  <figure><a class="zoom" href="screenshots/flow-b1-chronicle-highlight-mariner4.jpg"><img src="screenshots/flow-b1-chronicle-highlight-mariner4.jpg" alt="Chronicle 타임라인에서 마리너 4호가 강조된 화면"></a>
+    <figcaption><span class="t">길 A 도착 · 강조된 타임라인</span><dl><dt>보이는 것</dt><dd>“탐사 순간 1개 강조 중” 칩, 1964.11 마리너 4호</dd><dt>해 볼 것</dt><dd>강조된 임무를 눌러 무대 열기, 칩 닫기</dd><dt>확인할 것</dt><dd>칩을 닫으면 강조가 풀리는지</dd></dl></figcaption></figure>
+  <figure><a class="zoom" href="screenshots/flow-b2-universe-curiosity-place.jpg"><img src="screenshots/flow-b2-universe-curiosity-place.jpg" alt="화성 표면 지명 큐리오시티 착륙지 카드"></a>
+    <figcaption><span class="t">길 B 출발 · 지명 카드</span><dl><dt>보이는 것</dt><dd>“큐리오시티 착륙지” 카드와 <span class="label">큐리오시티 보러가기</span></dd><dt>해 볼 것</dt><dd>다른 지명(예: 다른 착륙지)도 눌러 보기</dd><dt>확인할 것</dt><dd>임무가 넷을 넘는 곳은 “그 밖의 임무”가 붙는지</dd></dl></figcaption></figure>
+</div>
+<figure><a class="zoom" href="screenshots/flow-b3-chronicle-curiosity-arrival.jpg"><img src="screenshots/flow-b3-chronicle-curiosity-arrival.jpg" alt="큐리오시티 임무 무대 발사대 장면"></a>
+  <figcaption><span class="t">길 B 도착 · 큐리오시티 임무 무대</span><dl><dt>보이는 것</dt><dd>1/11 케이프커내버럴 공군기지, 2011-11-26 15:01:07 UTC, T−52초, 아래 챕터 줄 11칸</dd><dt>해 볼 것</dt><dd>배속 버튼(1×~1000만×)과 <span class="label">자동 카메라</span> / <span class="label">자유 시점</span> 바꾸기</dd><dt>확인할 것</dt><dd>원본 챕터는 9개인데 화면은 11칸이다. 그 이유는 <a href="#data-chronicle">6.4</a>에 있다.</dd></dl></figcaption></figure>
+
+<h4>방금 무슨 일이 일어났나</h4>
+<p>두 길 모두 <code>viewMode.js</code>의 <code>openChronicle(target)</code>로 <code>chronicleTarget</code> 객체 하나를 넘깁니다. 어떤 필드가 들어 있느냐에 따라 <code>ChronicleView.vue</code>의 <code>applyTarget()</code>이 다르게 처리합니다.</p>
+<table>
+  <tr><th style="width:110px">필드</th><th>Chronicle에서 하는 일</th><th>보내는 곳</th></tr>
+  <tr><td><code>highlight</code></td><td>임무 id 배열. 목록에서 강조만 하고 칩을 띄웁니다.</td><td><code>SolarBodyCallout.vue</code>(<span class="label">최초 탐사 순간 …</span>, <span class="label">{지명} 탐사 순간</span>), <code>PlaceMissionCallout.vue</code>(지구 기지의 <span class="label">크로니클에서 보기 N개 임무</span>), <code>modeLinks.js</code>(Odyssey → Chronicle)</td></tr>
+  <tr><td><code>missionId</code></td><td>임무 무대를 바로 엽니다. 흐름은 <code>openMission</code> → <code>fetchChronicleMission</code> → <code>prepareMission</code> → <code>MissionStage</code>입니다.</td><td><code>PlaceMissionCallout.vue</code>(<span class="label">보러가기</span>), <code>modeLinks.js</code></td></tr>
+  <tr><td><code>eventId</code></td><td><code>missionId</code>와 함께 오면 그 챕터부터 시작합니다(<code>chapterId</code>).</td><td><b>아직 보내는 곳이 없습니다.</b> 받는 쪽만 구현되어 있습니다.</td></tr>
+</table>
+<pre><code>SolarBodyCallout.vue ─ "최초 탐사 순간 …" ─▶ openChronicle({ highlight: [id] })
+PlaceMissionCallout.vue ─ "보러가기" ──────▶ openChronicle({ missionId })
+viewMode.js openChronicle → chronicleTarget = target → setView("chronicle")
+ChronicleView.vue  GET /api/atlas/chronicle/ → applyTarget()
+   highlight → 타임라인 강조
+   missionId → GET /api/atlas/chronicle/&lt;id&gt;/ → prepareMission → &lt;MissionStage&gt;</code></pre>
+<p>“최초 탐사 임무”는 <code>data/chronicle/exploration.js</code>가 고르고, 예외는 <code>FIRST_OVERRIDE</code>에 적습니다(지구 = 보스토크 1호, 달 = 아폴로 11호).</p>
+
+<!-- ============================================================ -->
+<h2 id="product">5. 제품 원칙과 일하는 방식</h2>
+
+<h3 id="goals">5.1 목표와 의도</h3>
+<table>
+  <tr><th style="width:50%">README에 적힌 목표</th><th>지금 화면에서 읽히는 의도 (해석)</th></tr>
+  <tr><td>“SSAFY AI 코어 프로젝트 · 3D 태양계, 지상 천구(플라네타리움), 관측 플래너”. 태양계를 3D로 둘러보고, 서 있는 자리에서 올려다본 하늘을 천구로 보고, AI 비서에게 관측 계획과 천체 지식을 묻는 서비스입니다. 배포 주소는 GitHub Pages(<code>nekerworld.github.io/Solar-Atlas</code>)입니다.</td>
+      <td>관측 도구에서 “우주를 경험하는 아틀라스”로 넓어졌습니다. Odyssey · Genesis · Sandbox · Chronicle 넷은 README에 없습니다. 한 천체를 보기 · 관측 · 비행 · 역사로 이어 보게 하고, 자막·내레이션·음악으로 다큐멘터리 같은 연출을 합니다.</td></tr>
+</table>
+
+<h3 id="design">5.2 디자인 원칙</h3>
+<p>새 기능을 만들 때 아래 원칙에 맞추면 기존 화면과 어울립니다.</p>
+<table>
+  <tr><th style="width:22%">원칙</th><th>화면 예시</th><th>코드</th></tr>
+  <tr><td>모드는 휠 하나로 바꾼다</td><td>왼쪽 아래 원형 휠에 7개 모드가 있습니다. 마우스를 올리면 지금 맥락에 맞는 안내가 뜹니다(실습 1의 ②).</td><td><code>ModeSwitch.vue</code></td></tr>
+  <tr><td>카드는 모드 사이 다리다</td><td>천체 카드 하나에 다음 행동 버튼을 모읍니다. 그 천체에서 못 하는 기능의 버튼은 숨깁니다(예: <code>canPlanObservation</code>).</td><td><code>SolarBodyCallout.vue</code>, <code>handoff.js</code>, <code>modeLinks.js</code></td></tr>
+  <tr><td>라벨은 켜고 끌 수 있다</td><td>Universe는 분류별로, Odyssey는 CapsLock, Chronicle은 <span class="label">라벨</span> 버튼으로 켜고 끕니다.</td><td><code>bodyCatalog.js</code>, <code>preferences.js</code></td></tr>
+  <tr><td>Chronicle은 다큐멘터리처럼</td><td><span class="label">자동 카메라</span>가 챕터마다 시점을 잡고, 시간 압축은 1×~1000만×입니다. 교신은 원문과 한국어 자막을 함께 보여 줍니다.</td><td><code>scene/chronicle/*</code>, <code>stageAudio.js</code></td></tr>
+  <tr><td>보기 좋은 크기와 실제 크기를 나눈다</td><td>기본은 탐사 스케일이고, 설정에서 실제 크기로 바꿉니다(2장 Universe).</td><td><code>astronomicalBodyData.js</code>, <code>store.userSettings.actualScale</code></td></tr>
+</table>
+
+<h3 id="philosophy">5.3 디자인 철학</h3>
+<p class="note">이 절과 5.4·5.5는 저장소 커밋 107개(2026-11-23 ~ 12-09)와, 이 프로젝트에서 AI 코딩 도구로 진행한 작업 세션 49개의 요청 약 1,080건을 읽고 정리한 것입니다. 소유자가 직접 문서로 남긴 규칙이 아니라 <b>반복해서 나타난 결정에서 읽어 낸 해석</b>입니다. 판단이 갈리면 소유자에게 확인하세요.</p>
+
+<p class="lead-quote">“진짜 우주를, 모드마다 하나의 방식으로, 장면이 말하게 한다. UI는 가장자리에 두고, 깊이는 그 아래에 숨긴다.”</p>
+
+<h4>모드마다 동사 하나</h4>
+<p>각 모드에는 사용자가 하는 행동 하나가 정해져 있고, <b>조작이 얼마나 많아도 되는지는 그 동사가 정합니다.</b> 새 기능을 넣을 때는 “이 기능이 이 모드의 동사에 맞는가”부터 보세요. 맞지 않으면 그 동사를 가진 다른 모드로 보내고 카드 버튼으로 잇습니다.</p>
+<table>
+  <tr><th style="width:18%">모드</th><th style="width:14%">동사</th><th>조작의 양</th></tr>
+  <tr><td>Universe</td><td>둘러보다</td><td>중간. 필터·검색·카드로 다른 모드로 보내는 허브</td></tr>
+  <tr><td>Planetarium</td><td>올려다보다</td><td>적음. 시각과 검색 정도. 용어 풀이는 물음표 툴팁에 숨김</td></tr>
+  <tr><td>Planner</td><td>계획하다</td><td>폼 중심. 3D가 아닌 유일한 도구형 화면</td></tr>
+  <tr><td>Odyssey</td><td>날다</td><td>많지만 손에 익는 조작(키보드·게임패드). 비행에 집중시키려고 공통 UI를 숨김</td></tr>
+  <tr><td>Genesis</td><td>지켜보다</td><td>최소. 재생·일시정지·넘기기. 상세 자료는 멈춘 뒤 필요한 사람만 엶</td></tr>
+  <tr><td>Sandbox</td><td>만지다</td><td>가장 많음. 실험 모드라 허용. 그래도 기본 화면은 비워 둠</td></tr>
+  <tr><td>Chronicle</td><td>다시 겪다</td><td>적음. 거의 영화처럼 따라감. 3D 재현 중에는 Atlas 대화창도 뺌</td></tr>
+</table>
+<p>Genesis는 한동안 정보 패널과 조작이 많아 Sandbox와 Chronicle 사이에서 정체성이 흔들렸습니다. 그래서 “다큐멘터리” 형식으로 갈아엎었습니다(<code>제네시스 3차 개선: 다큐멘터리 형식 오버홀</code>). 모드 성격이 흐려질 때 어떻게 바로잡는지 보여 주는 사례입니다.</p>
+
+<h4>반복해서 보이는 원칙</h4>
+<table>
+  <tr><th style="width:24%">원칙</th><th>실제로 내려진 결정</th></tr>
+  <tr><td><b>장면이 주인공, UI는 가장자리</b></td><td>Chronicle 재현·Odyssey·Sandbox는 공통 UI를 숨기고 <kbd>Esc</kbd>로 설정과 함께 불러옵니다. 사이드 패널은 화면 모서리에 붙이고 아래쪽을 페이드로 끝냅니다. 화면 가운데를 가리는 요소는 피합니다. 각 모드의 “유니버스로 돌아가기” 같은 칩도 모두 지웠습니다(이동은 휠이 맡음).</td></tr>
+  <tr><td><b>모든 모드가 같은 문법</b></td><td>유리 패널(<code>sx-glass</code>), 주황 강조색 <code>#fd7e14</code>, “왼쪽은 고르기 · 오른쪽은 정보 · 아래는 시간” 배치, 사다리꼴 접기 핸들. <kbd>Space</kbd>는 어디서나 일시정지이고, 다른 요소에 포커스가 가도 일시정지가 먹혀야 합니다. 카메라는 Universe 태양계 방식이 기준입니다. 드래그할 때 롤을 잠그고 관성 없이 마우스가 움직인 만큼만 돕니다. 사용자가 옮긴 시점은 저절로 되돌아가지 않습니다.</td></tr>
+  <tr><td><b>고증이 기본, 연출 예외는 이유와 함께</b></td><td>알려진 위성 전부, Gaia 천체, Horizons 위치, 실제 교신 녹음, 발사체마다 다른 실제 점화 시각, 수직 상승 뒤 중력 선회 같은 실제 값을 씁니다. 읽기 좋게 하려고 일부러 고증을 비튼 곳도 있습니다. 탐사 스케일, 진공에서 굉음 대신 들리는 기체 진동음(<code>stageScene.js</code>), 실제 유체 계산 대신 연출로 보여 주는 Sandbox 충돌이 그렇습니다. 소유자는 이런 예외를 직접 승인합니다. 새 예외를 만들 때는 <a href="#truth">5.7</a>의 구분에 맞춰 기록하세요.</td></tr>
+  <tr><td><b>깊은 설명은 숨겨 둔다</b></td><td>기본 화면은 비우고, 궁금한 사람만 툴팁 · 접는 패널 · 일시정지 후 자료실로 파고듭니다. “필수 정보에서 부가 콘텐츠로 역할이 바뀌면 글씨를 키울 이유도 없다”처럼 정보의 역할이 시각적 무게를 정합니다.</td></tr>
+  <tr><td><b>만든 뒤 덜어낸다</b></td><td>머리로 재단하기보다 일단 만들어 써 보고 뺍니다. Odyssey의 프린키피아(뉴턴역학) 모드는 3단계까지 만든 뒤 통째로 지웠습니다. Chronicle 시대 강조 배경, 계승선 상당수, Genesis 노드 연결선, 별의 맥동 애니메이션, Sandbox 이벤트 칩도 같은 식으로 빠졌습니다. 제안할 때도 “무엇을 뺄지”를 함께 내면 잘 받아들여집니다.</td></tr>
+  <tr><td><b>모드는 서로 이어진다</b></td><td>소유자는 모드 간 연계를 “프로젝트의 핵심”으로 봅니다. 한 모드에 다 넣지 않고 그 일을 잘하는 모드로 보냅니다(<code>모드 간 연계 강화</code> 커밋, <a href="#lab-observe">실습 1</a>·<a href="#lab-history">2</a>).</td></tr>
+  <tr><td><b>체감 품질도 기능만큼</b></td><td>전환 연출, 효과음, 로딩 화면, 최적화를 별도 차수로 작업합니다. 나타나고 사라지는 것은 거의 다 페이드를 씁니다(요청 36건). 깜빡임, 튀는 구간, 갑자기 생기는 모델, 연출이 렉에 씹히는 것을 버그로 봅니다. 프레임은 <b>최소 60fps</b>가 기준입니다.</td></tr>
+  <tr><td><b>안쪽에는 장난기</b></td><td>이스터에그, 코나미 커맨드로 여는 디버그 모드, 추상적인 힌트 툴팁. 겉은 정돈하고 발견하는 재미는 숨겨 둡니다(<a href="#eggs">5.8</a>).</td></tr>
+</table>
+
+<h4>레퍼런스를 쓰는 방식</h4>
+<p>요구사항은 대개 스크린샷이나 게임·영상 레퍼런스와 함께 옵니다. 지금까지 쓰인 레퍼런스는 다음과 같습니다.</p>
+<ul>
+  <li>No Man's Sky: 조종석, 워프, 착륙</li>
+  <li>KSP: 궤도선 이음매 아이콘, 단 분리음, 웅얼거리는 교신</li>
+  <li>Universe Sandbox: 배치 방식, 사이드탭, 배속</li>
+  <li>Europa Universalis · Hearts of Iron: Chronicle 국가 색</li>
+  <li>GTA V: 교신 자막</li>
+  <li>언리얼 블루프린트: Genesis 지도</li>
+  <li>영화 「그래비티」 포스터: 자간</li>
+  <li>프리미어 같은 영상 편집 타임라인: Chronicle 시간 막대</li>
+</ul>
+<p>규칙은 <b>느낌과 구조만 가져오고, 상용 게임의 이름·아이콘·이미지·문구는 베끼지 않는 것</b>입니다(<code>docs/codex/sandbox-ux-overhaul.md</code>). 결과물은 Solar Atlas의 유리 패널, 주황 강조색, 한국어 UI로 옮겨야 합니다.</p>
+
+<h3 id="writing">5.4 글과 표기 원칙</h3>
+<p>소유자는 자막·도감·툴팁 문구를 직접 고쳐 씁니다. 고친 문장을 원문과 비교하면 원칙이 일관됩니다. 짧고 여운을 남기는 내레이션보다 <b>과학관 해설처럼 생략 없이 인과를 풀어 쓴 문장</b>을 택합니다.</p>
+<table>
+  <tr><th style="width:26%">원칙</th><th>고치기 전 → 고친 뒤 (실제 수정 사례)</th></tr>
+  <tr><td>문장마다 주어를 채운다</td><td>“약 3000도까지 식자” → “<b>우주의 온도가</b> 약 3000도까지 식자”</td></tr>
+  <tr><td>인과를 끝까지 쓴다</td><td>“무거운 원소가 없어 쪼개지지 못했기에” → “<b>열을 잘 식혀 줄</b> 무거운 원소가 없어 <b>구름은 빠르게 식지 못했고</b>, 그래서…”</td></tr>
+  <tr><td>비유에는 실체를 붙인다</td><td>“핵융합로였습니다” → “핵융합로<b>와도 같았습니다</b>”</td></tr>
+  <tr><td>확정되지 않은 것은 추정으로</td><td>“여겨집니다” → “<b>추정됩니다</b>”, “재” → “<b>잔해</b>”</td></tr>
+  <tr><td>기초 지식을 깔아 준다</td><td>“<b>원소번호 2번</b> 헬륨”</td></tr>
+  <tr><td>수사 대신 사실로 맺는다</td><td>“우주의 첫 번째 아침이 밝았습니다” → “첫 번째 <b>별이 탄생</b>했습니다”</td></tr>
+</table>
+<ul>
+  <li><b>당연한 말은 쓰지 않습니다.</b> “별이 빛납니다” 같은 문장은 빼고, 별이 <i>어떻게</i> 빛나는지, 질량에 따라 최후가 <i>왜</i> 다른지만 남깁니다. 처음 보는 사람이 막히는 용어(파울리 배타 원리, 전자 포획 등)는 한두 문장으로 이유를 덧붙입니다.</li>
+  <li><b>한국어 표기:</b>
+    <ul>
+      <li>수는 동아시아식으로 셉니다(“500B years”가 아니라 “5000억 년”). 아주 큰 값은 10의 거듭제곱으로 씁니다.</li>
+      <li>기호보다 풀어 쓴 말을 씁니다. “18 M☉ 별”이 아니라 “태양 질량의 18배인 별”입니다.</li>
+      <li>속도는 5 km/s 이하면 m/s로 표시합니다.</li>
+      <li>사용자에게 보이는 문장은 “~했습니다”체입니다.</li>
+    </ul></li>
+  <li><b>요청하지 않은 장식을 넣지 않습니다.</b> 이탤릭, 이모지, 카드 왼쪽 색 줄, 주황 점선 같은 장식은 지적받고 빠졌습니다.</li>
+  <li><b>자막은 읽을 시간을 줍니다.</b> 소유자가 직접 읽어 보니 자막 하나에 5~10초가 걸렸습니다. 그래서 Genesis 전체 길이를 두 배로 늘렸습니다. 이 앱은 장면 길이를 글자 수로 정하므로, 문장을 늘리면 장면도 길어집니다.</li>
+  <li>이스터에그 설명은 예외입니다. 원작 패러디와 캐릭터 말투를 살리는 쪽을 택했습니다.</li>
+</ul>
+
+<h3 id="workflow">5.5 개발 방식</h3>
+<h4>커밋 기록에서 보이는 리듬</h4>
+<ul>
+  <li><b>17일 동안 커밋 107개를 한 사람이 남겼습니다.</b> 커밋 하나에 평균 120여 개 파일이 바뀝니다. 작은 단위 커밋이 아니라 작업 묶음의 <b>스냅숏</b>에 가깝습니다. 따라서 <code>git log</code>보다 메시지의 모드 이름과 차수를 보는 편이 흐름을 읽기 쉽습니다.</li>
+  <li><b>메시지 형식은 “〈모드〉 N차 개선”입니다.</b> 크로니클은 10차, 오디세이 8차, 플라네타리움 7차, 성운 모델링 6차, 플래너·샌드박스·제네시스는 각각 4차까지 갔습니다. 큰 방향이 바뀌면 메시지 뒤에 덧붙입니다(<code>오디세이 4차 개선 (프린키피아 모드 삭제 및 크루즈로의 통합)</code>).</li>
+  <li><b>한 번에 한 모드씩 집중합니다.</b> 시기별 순서는 다음과 같습니다.
+    <ul>
+      <li>11/23~26: 기반, 그리고 Genesis·Sandbox·Chronicle 초안</li>
+      <li>11/28~29: Planetarium</li>
+      <li>12/02~03: Odyssey</li>
+      <li>12/03~07: Chronicle</li>
+      <li>12/07: Sandbox</li>
+      <li>12/08~09: Genesis</li>
+    </ul>
+    모드 하나를 끝낸 뒤에는 <code>최적화 N차</code>나 <code>종합적 완성도 개선</code>처럼 전체를 훑는 차수가 따라옵니다.</li>
+  <li>Genesis · Sandbox · Chronicle은 처음에 레퍼런스를 바탕으로 빠르게 만든 초안이었고, 나중에 하나씩 본격적으로 고도화했습니다. 그래서 같은 프로젝트 안에서도 모드마다 다듬어진 정도가 다릅니다(<a href="#status">10장</a>).</li>
+</ul>
+
+<h4>작업 한 사이클</h4>
+<ol class="cycle">
+  <li><b>아이디어부터 묻습니다.</b> “코드 수정 없이 아이디어만”, “어떻게 생각함?”이 자주 나옵니다(의견을 묻는 요청 50여 건). 바로 구현하지 말고 번호를 붙인 선택지로 답하세요.</li>
+  <li><b>번호로 고릅니다.</b> “1, 2, 3, 5번 해줘”, “A+B 조합”, “7번은 빼고”처럼 고르고 일부는 직접 고칩니다. 제안을 논리로 걸러 내기도 합니다(“어차피 그 시나리오에서만 나오니 쓸모없다”).</li>
+  <li><b>큰 일은 계획 → 단계로 나눕니다.</b> 분량이 많으면 먼저 계획을 세우고 “1단계 진행”, “2단계 진행”처럼 나눠 승인합니다. 단계가 끝날 때마다 짧은 요약과 검증을 원합니다.</li>
+  <li><b>직접 써 보고 스크린샷으로 피드백합니다.</b> 번호 목록에 “괄호 안 숫자는 사진 번호”를 붙여 보냅니다. 피드백은 “느낌”보다 관찰로 옵니다(“자막 읽는 데 5~10초인데 챕터는 이미 반이 지나감”).</li>
+  <li><b>원인 분석이 먼저입니다.</b> 가장 흔한 요청 문장은 “원인 분석 후 수정”입니다(요청 1,080건 중 ‘분석’ 105건, ‘원인’ 44건). 증상만 가리는 수정보다 원인 보고를 기대합니다.</li>
+  <li><b>같은 문제는 전수조사합니다.</b> 임무 하나에서 버그가 나오면 “비슷한 문제가 다른 임무에도 있는지 모두 조사”가 따라옵니다. 고친 뒤 같은 패턴을 쓰는 곳을 먼저 찾아 함께 고치세요.</li>
+</ol>
+
+<h4>역할과 도구</h4>
+<table>
+  <tr><th style="width:22%">누가</th><th>무엇을</th></tr>
+  <tr><td>소유자</td><td>방향 결정, 직접 써 보고 피드백, 자막·도감 문구 손질, <b>커밋과 푸시는 직접</b>. Blender는 다루지 않고 모델링 결과에 피드백만 줍니다.</td></tr>
+  <tr><td>Claude Code</td><td>대부분의 기능 구현, 원인 분석, 브라우저 검증. 모델링 작업을 넘길 때는 인수인계 프롬프트를 써 줍니다. Codex가 끝낸 작업은 코드 리뷰합니다.</td></tr>
+  <tr><td>GPT Codex</td><td>Blender 모델링과 웹용 GLB 굽기(Python 스크립트로 조작). Sandbox UI 개편 같은 큰 리팩터링도 맡습니다. 이때 받는 문서가 <code>docs/codex/*.md</code>입니다.</td></tr>
+</table>
+<p>그래서 <code>docs/codex/</code>의 문서는 “에이전트에게 준 발주서”이고, <a href="#recipe-glb">GLB 레시피</a>의 노드 이름 규약은 이 두 도구 사이의 계약입니다.</p>
+
+<h4>지켜 온 운영 규칙</h4>
+<ul>
+  <li><b>한 종류의 데이터는 한 파일에 둡니다.</b> 임무는 <code>history.js</code>, 사건은 <code>milestones.js</code>, 이스터에그는 <code>easterEggs.js</code> 하나에 둡니다. 여러 파일로 흩어졌던 것을 일부러 합쳤습니다.</li>
+  <li><b>저장소 용량을 의식합니다.</b> 고도 데이터는 100 MB 안팎으로 관리하고, 음악은 압축해서 용량을 줄였습니다. 텍스처는 낮은 해상도부터 씁니다.</li>
+  <li><b>출처는 따로 기록합니다.</b> 영상·음성을 쓰면 원본 출처를 라이선스 파일에 적습니다(<a href="#truth">5.7</a>).</li>
+  <li><b>새 컴퓨터에서도 <code>node scripts/dev.mjs</code> 한 줄로 실행돼야 합니다.</b> 이 명령이 깨지지 않았는지를 주기적으로 검증합니다(<a href="#run">3장</a>).</li>
+  <li><b>성능은 측정해서 말합니다.</b> 디버그 모드(코나미 커맨드)의 성능 패널로 fps와 폴리곤 수를 재고, 그 결과를 근거로 LOD나 사전 로딩을 정합니다.</li>
+</ul>
+
+<h4>이 방식에 맞춰 일하려면</h4>
+<div class="note tip">
+  <ol style="margin:0">
+    <li>제안은 번호를 붙인 선택지로, 각각 장단점 한 줄과 함께 냅니다. 뺄 것도 같이 제안합니다.</li>
+    <li>버그는 재현 → 원인 → 수정 순서로 보고하고, 같은 패턴을 쓰는 곳을 전수조사했는지 적습니다.</li>
+    <li>숫자로 된 기준을 지킵니다. 60fps 이상, Chronicle 1× = 실시간, 발사 장면은 항상 1×입니다.</li>
+    <li>고증을 비트는 연출을 넣을 때는 이유를 적고 소유자 승인을 받습니다.</li>
+    <li>새 UI는 기존 문법(유리 패널, 주황 강조, 가장자리 배치, <kbd>Esc</kbd>/<kbd>Space</kbd>, 페이드)에 얹어 보고 나서 제안합니다.</li>
+  </ol>
+</div>
+
+<h3 id="content">5.6 콘텐츠 구성</h3>
+<h4>도감 (Codex)</h4>
+<ul>
+  <li><b>탭:</b> 태양계 · 항성 · 성단 · 성운 · 외계행성 · 특수천체 · 은하 · 별자리 · 표면 지명 · <b>???</b>(이스터에그)</li>
+  <li><b>본문:</b> <code>frontend/src/data/codexContent.json</code>(번들) → <code>AtlasCodex.vue</code> <code>articleContent</code> + <code>data/codexArticles.js</code> <code>codexArticle()</code>(<code>codexWikipedia.json</code>, 사실 표)</li>
+  <li><b>대표 이미지:</b> <code>codexImages.json</code> → <code>frontend/public/assets/codex/image/…</code>. 문서마다 한 장이고, 출처 표기도 이 JSON에 있습니다.</li>
+  <li><b>갤러리:</b> 사진첩이 아니라 카테고리 격자 화면입니다.</li>
+  <li><b>3D:</b> 태양계 항목의 “자료 / 3D 표면” 전환은 텍스처를 입힌 구(<code>CodexModel.vue</code>)입니다. GLB 모델이 아닙니다.</li>
+</ul>
+<h4>음악과 소리</h4>
+<ul>
+  <li><b>배경음악:</b> 트랙 목록은 <code>components/MusicPlayer.vue</code>에 하드코딩되어 있고, 파일은 <code>frontend/public/assets/music/*.m4a</code>입니다. 다른 연출이 나오는 동안에는 <code>data/musicDuck.js</code>가 음량을 줄입니다.</li>
+  <li><b>효과음:</b> 파일 없이 Web Audio로 합성합니다(<code>data/sound.js</code>). 모드별 소리는 <code>universeSounds.js</code> · <code>genesisSounds.js</code> · <code>sandboxSounds.js</code> · <code>missionSounds.js</code> · <code>scene/odyssey/odysseyAudio.js</code>에 있습니다.</li>
+  <li><b>크로니클 교신:</b> 실제 녹음은 <code>data/chronicle/stageAudio.js</code> <code>RECORDINGS</code>와 <code>frontend/public/audio/chronicle/&lt;임무&gt;/*.mp3</code>입니다. 녹음이 없는 임무는 합성 무전음으로 채웁니다(<code>goddard</code>만 무음).</li>
+</ul>
+<h4>천체와 인공물</h4>
+<p>Universe 분류(<code>data/bodyCatalog.js</code>)는 행성 · 위성 · 혜성 · 인공물 · 왜소행성 · 영역입니다. 처음에는 위성 · 왜소행성 · 영역만 켜져 있고 <b>인공물과 혜성은 꺼져 있습니다</b>.
+인공물(보이저, 파이어니어, 뉴호라이즌스, 제임스 웹 등)의 위치는 <code>data/spacecraftSnapshots.js</code>에 고정한 JPL Horizons 값(2026-10-22 00:00 TDB 기준)입니다. 실시간 위치가 아닙니다.</p>
+<h4>발견 기록</h4>
+<p>천체를 처음 보거나 이스터에그를 찾으면 기록됩니다. <code>data/objectRecords.js</code>가 <code>PUT /api/atlas/records/</code>로 보내고, 서버는 <code>AtlasObjectRecord</code>(<code>backend/db.sqlite3</code>)에 저장합니다.
+계정이 아니라 <b>브라우저 프로필</b> 단위입니다. 요청 헤더 <code>X-Atlas-Profile</code>에 localStorage <code>solarAtlas.profile.v1</code>의 UUID를 담아 구분합니다. 정적 배포에서는 저장되지 않습니다.</p>
+
+<h3 id="truth">5.7 과학 데이터와 연출 구분</h3>
+<p>사용자에게 사실처럼 보이는 값이 어디서 오는지 구분해 두세요. 새 콘텐츠를 넣을 때도 이 구분을 지켜야 합니다.</p>
+<table>
+  <tr><th style="width:16%">구분</th><th>예</th><th>출처·라이선스 파일</th></tr>
+  <tr><td>과학 데이터</td><td>성단·외계행성·근방 항성 카탈로그, 탐사선 위치 스냅숏, Chronicle 궤적 JSON(<code>frontend/public/data/chronicle/missions/*.v1.json</code>), Planetarium 소천체(Horizons), Planner 날씨(Open-Meteo)</td><td><code>docs/SOURCES_AND_LICENSES.md</code>, <code>frontend/public/sky/large/gaia/v1/LICENSE.txt</code>, <code>InfoPanel.vue</code>의 인용</td></tr>
+  <tr><td>궤도 근사</td><td>궤적 JSON이 없는 Chronicle 임무는 챕터 정의만으로 연출합니다(<code>stageData.js</code>는 <code>stage.data</code>가 있을 때만 JSON을 읽음). 탐사선 스냅숏은 고정 시각 값입니다.</td><td>임무·챕터의 <code>source</code> 필드(<code>history.js</code>)</td></tr>
+  <tr><td>시각 재현</td><td>로켓·탐사선 GLB, Genesis 별 내부 단면, Sandbox 중력 시뮬레이션(천문력이 아님), 합성 무전음, 효과음</td><td><code>frontend/public/assets/models/CREDITS.html</code>, 모델 옆 <code>*.SOURCE.json</code>, <code>frontend/public/constellation-art/NOTICE.md</code></td></tr>
+</table>
+<p><b>녹음 교신과 합성 교신:</b> 큐리오시티 “공포의 7분”의 “UHF is good.”는 실제 녹음입니다. 파일은 <code>frontend/public/audio/chronicle/curiosity/edl.mp3</code>이고, 출처는 <code>frontend/public/audio/chronicle/NOTICE.md</code>에 NASA 영상 “NASA Lands Car-Size Rover Beside Martian Mountain”으로 적혀 있습니다.
+합성 무전음은 녹음이 없는 임무에서 나오도록 코드에 정의되어 있습니다. 해외 녹음 조건은 <code>frontend/public/audio/chronicle/LICENSE.md</code>, 공식 아카이브 목록은 <code>data/chronicle/radioArchive.js</code>에 있습니다.</p>
+
+<h3 id="eggs">5.8 이스터에그</h3>
+<p>도감의 <b>???</b> 탭에서 잠긴 항목에 마우스를 올리면 힌트(<code>EGG_HINTS</code>)가 나옵니다. 직접 찾아보고 싶다면 아래를 열지 마세요. 조건은 <code>frontend/src/data/easterEggs.js</code>와 발동 코드를 기준으로 정리했습니다.</p>
+<details>
+  <summary>스포일러 보기</summary>
+  <table>
+    <tr><th>이름</th><th>발동 조건</th><th>코드 위치</th></tr>
+    <tr><td>라이카</td><td>로딩이 끝날 때 2% 확률(<code>LAIKA_CHANCE</code>), 또는 URL에 <code>?egg=laika</code></td><td><code>components/LoadingScreen.vue</code> 228행 부근</td></tr>
+    <tr><td>Claude Code</td><td>Universe 배경 별 이미지(stars.jpeg)에 숨은 로고를 클릭(18 px 안)</td><td><code>scene/solarScene.js</code> 995행 부근 <code>hitsClaudeEgg</code></td></tr>
+    <tr><td>GPT Codex</td><td>도감 검색에 “codex” 또는 “GPT Codex”를 정확히 입력하고 선택</td><td><code>components/AtlasCodex.vue</code> 388행 부근</td></tr>
+    <tr><td>TMA-1 (달 모놀리스)</td><td>달의 티코 크레이터 표면 라벨, 또는 Odyssey에서 그 주변 반경 15 km 안에 착륙</td><td><code>data/surfaceLabels.js</code> 47행, <code>scene/odyssey/eggAnchors.js</code></td></tr>
+    <tr><td>타디스</td><td>지구 관측자 Planetarium에서 시간 배속이 3600배 이상일 때. 아직 발견하지 않았으면 35%, 발견했으면 12% 확률</td><td><code>views/GroundView.vue</code> 629행 부근(발견 기록은 644행)</td></tr>
+    <tr><td>멀티백</td><td>Odyssey에서 소행성대 한가운데(2.75 AU, 세레스에서 공전 방향으로 조금 떨어진 곳)의 숨은 시설에 20 km 안으로 접근 → 콘솔이 열림 → 질문을 모두 고르면 마지막 연출 → 끝의 프롬프트에서 키를 누르면 발견</td><td><code>scene/odyssey/eggAnchors.js</code> 82행, <code>views/OdysseyView.vue</code> 250행 부근, <code>components/MultivacConsole.vue</code> 218 · 304행 부근</td></tr>
+    <tr><td>Odyssey 앵커들</td><td>지정 위치에 착륙 / 머무르기 / 접근(반경은 앵커마다 다름). 대상: ares3, borg, deathStar, enterprise, halo, heartOfGold, hermes, lGate, massRelay, sandworm, spaceCore, teapot, tyanki, 달 모놀리스, 멀티백. 일부는 다른 에그를 찾아야 드러남(예: halo는 lGate 발견 후)</td><td><code>scene/odyssey/eggAnchors.js</code>(판정 214행 부근)</td></tr>
+    <tr><td>커볼계</td><td>Universe 성간 우주의 커볼계(우리은하 궁수자리 팔에 배치)를 선택해 초점을 맞추면 발견</td><td><code>data/universeCatalog.js</code> 298행, <code>data/kerbolSystem.js</code>, <code>scene/solarScene.js</code> 516행</td></tr>
+  </table>
+  <p><b>저장:</b> 발견 기록과 같은 <code>AtlasObjectRecord</code>입니다. 개발 중에는 <code>components/DebugEggMenu.vue</code>로 강제 발견할 수 있습니다.</p>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="map">6. 코드 지도와 구조</h2>
+
+<h3 id="where">6.1 어디를 보면 되는가</h3>
+<table>
+  <tr><th style="width:18%">하고 싶은 일</th><th>먼저 볼 경로</th><th>바꾼 뒤 확인할 화면</th></tr>
+  <tr><td>모드 화면 고치기</td><td><code>frontend/src/views/*View.vue</code>, 3D는 <code>frontend/src/scene/&lt;모드&gt;/</code></td><td>그 모드 화면</td></tr>
+  <tr><td>모드 전환·상태 넘기기</td><td><code>frontend/src/data/viewMode.js</code>, <code>data/store.js</code> (그리고 <code>handoff.js</code>, <code>modeLinks.js</code>)</td><td>4장 실습 두 개를 다시 따라 하기</td></tr>
+  <tr><td>천체·지명 카드 버튼</td><td><code>components/SolarBodyCallout.vue</code>, <code>components/PlaceMissionCallout.vue</code></td><td>화성 카드, 큐리오시티 착륙지</td></tr>
+  <tr><td>콘텐츠 원본</td><td>크로니클 <code>data/chronicle/history.js</code>, 도감 <code>data/codexContent.json</code> · <code>codexImages.json</code>, 카탈로그 <code>catalog/sqlite/*.json</code></td><td>Chronicle 임무, 도감 문서</td></tr>
+  <tr><td>DB · API</td><td><code>backend/api/</code>(모델, <code>chronicle_views.py</code>, <code>management/commands/seed_*.py</code>), <code>backend/config/urls.py</code>, <code>backend/planner/views.py</code></td><td><code>:8000/api/health/</code>, <code>:8000/api/planner/health</code></td></tr>
+  <tr><td>3D 모델(GLB) 등록</td><td><code>frontend/public/assets/models/chronicle/**</code> + <code>scene/chronicle/bakedMissionAssets.js</code></td><td>그 임무 챕터 + 네트워크 탭의 <code>.glb</code> 요청</td></tr>
+  <tr><td>소리</td><td><code>data/sound.js</code>, <code>data/*Sounds.js</code>, <code>data/chronicle/stageAudio.js</code></td><td>Chronicle 교신 자막, ♫ 버튼</td></tr>
+  <tr><td>AI 대화</td><td>Atlas <code>backend/rag/</code>, Asteria <code>backend/planner/</code>(<code>asteria_turn.py</code>, <code>llm.py</code>, <code>tools/</code>)</td><td>대화창</td></tr>
+</table>
+
+<h3 id="boot">6.2 시작과 모드 준비</h3>
+<ol>
+  <li><code>frontend/src/bootstrap.js</code>: 로딩 화면을 띄우고 <code>await loadAtlasCatalog("clusters")</code>로 성단 카탈로그를 먼저 받은 다음, <code>import("./main")</code>을 지연 로드합니다.</li>
+  <li><code>main.js</code>: 앱을 마운트하고 <code>openSolar()</code>로 Universe를 엽니다. bfcache에서 복원되면 새로고침합니다.</li>
+  <li><code>data/startup.js</code> <code>prepareStartupModes</code>: 로딩 중에 다른 모드를 미리 준비합니다. 순서는 planner → chronicle → genesis → ground → sandbox → odyssey이고, 단계 문구는 <code>data/startupStages.js</code>에 있습니다.</li>
+  <li><code>data/modePreparation.js</code> <code>loadView</code>: 각 뷰를 동적 <code>import()</code>합니다. ground는 <code>preloadAtlas</code>와 <code>ensureSkyBodies</code>도 함께 돌립니다.</li>
+</ol>
+<div class="note"><b>미리 받는 것과 들어갈 때 만드는 것.</b> 시작할 때는 뷰 <b>코드</b>만 받아 둡니다. Three.js 장면과 GLB는 뷰가 <b>마운트될 때</b> 만들어집니다. <code>App.vue</code>에서 ground · odyssey · genesis · sandbox · chronicle은 <code>v-if</code>라 모드를 나가면 장면이 사라지고, Planner만 한 번 연 뒤 <code>v-show</code>로 남습니다. 모드를 나갈 때 리소스 정리(dispose)를 빠뜨리지 마세요.</div>
+
+<h3 id="diagram">6.3 아키텍처</h3>
+<p>사용자 조작 → Vue 뷰와 장면 → Atlas 백엔드 → Planner 서비스 → 저장소 → 선택 외부 서비스 순서입니다. 실선은 필수 경로, 점선은 키나 네트워크가 있어야 동작하는 경로입니다. 그림이 넓어 가로로 스크롤되며, 누르면 SVG 원본이 열립니다. 원문은 같은 폴더의 <code>architecture.mmd</code>입니다.</p>
+<div class="arch"><a href="architecture.svg"><img src="architecture.svg" alt="Solar Atlas 아키텍처 다이어그램: 프런트엔드, Atlas와 Planner 백엔드, 저장소, 외부 서비스"></a></div>
+<details>
+  <summary>그림을 글로 읽기 · Mermaid 원문</summary>
+  <p>사용자 조작은 모드 전환 상태를 바꾸고, 그 상태가 7개 뷰 중 하나를 띄우며, 뷰가 마운트될 때 Three.js 장면이 만들어집니다. 시작 코드는 Atlas(:8000)에서 카탈로그를 받습니다. Chronicle과 발견 기록도 Atlas를 거쳐 <code>backend/db.sqlite3</code>에 저장됩니다. Atlas 대화는 같은 서버의 RAG가 DB와 Chroma 색인을 읽고, 필요하면 GMS · Wikipedia/NASA · JEV를 부릅니다. Planner(같은 8000 서버의 <code>/api/planner/</code>)는 같은 <code>db.sqlite3</code>에 대화와 계획을 저장하고, 지식 검색은 Atlas의 검색 함수를 직접 부릅니다(HTTP 경로는 <code>/api/knowledge/search/</code>). 외부로는 GMS · Google · Open-Meteo · Horizons · JEV를 씁니다. Planetarium 소천체 위치도 Planner 경로가 Horizons를 대신 불러 줍니다.</p>
+<pre><code>flowchart TB
+  U(["사용자 조작<br/>모드 휠 · 카드 버튼 · 검색"])
+  BOOT["bootstrap.js → main.js → App.vue<br/>시작 때 clusters 카탈로그 로드"]
+  MODE["모드 전환 상태<br/>viewMode.js · store.js · handoff.js"]
+  VIEWS["모드 뷰 7개 (Vue)<br/>modePreparation.js가 지연 import"]
+  SCENES["Three.js 장면<br/>뷰 마운트 때 생성 · GLB 로드"]
+  AAPI["Atlas :8000<br/>/api/atlas/catalog · chronicle · records"]
+  CHAT["Atlas :8000<br/>/api/chat/stream/ · /api/knowledge/search/"]
+  PAPI["Planner :8000 · Asteria<br/>/api/planner/ 대화 · 계획"]
+  SKY["Planner :8000<br/>/api/planner/sky/*"]
+  DJ[("backend/db.sqlite3<br/>카탈로그 · 크로니클 · 발견 기록 · 대화")]
+  CH[("Chroma 색인")]
+  PS[("db.sqlite3 planner_* 테이블")]
+  subgraph EXT["선택 외부 서비스 — 키·네트워크 없으면 그 기능만 실패 또는 폴백"]
+    GMS["GMS LLM · 임베딩"]
+    WIKI["Wikipedia · NASA Exoplanet"]
+    JEV["JEV · OpenRouter"]
+    GOOG["Google Places · Maps"]
+    WX["Open-Meteo"]
+    JPL["JPL Horizons"]
+  end
+  U --> MODE
+  BOOT --> MODE
+  MODE --> VIEWS --> SCENES
+  BOOT -->|catalog| AAPI
+  VIEWS -->|Chronicle · 발견 기록| AAPI
+  VIEWS -->|Atlas 대화| CHAT
+  VIEWS -->|Planner| PAPI
+  VIEWS -->|Planetarium 소천체| SKY
+  AAPI --> DJ
+  CHAT --> DJ
+  CHAT --> CH
+  PAPI --> PS
+  PAPI -.->|search_knowledge 함수 호출| CHAT
+  CHAT -.-> GMS
+  CHAT -.-> WIKI
+  CHAT -.-> JEV
+  PAPI -.-> GMS
+  PAPI -.-> JEV
+  PAPI -.-> GOOG
+  PAPI -.-> WX
+  PAPI -.-> JPL
+  SKY -.-> JPL</code></pre>
+  <p>(원문 파일에는 색 지정 <code>classDef</code> 줄이 더 있습니다.)</p>
+</details>
+
+<h3 id="data">6.4 데이터가 화면까지 오는 길</h3>
+<p>콘텐츠 종류마다 <b>어디를 고치고, 무엇을 돌려야 화면에 반영되는지</b>가 다릅니다. 실제 레코드 하나씩을 예로 따라가 봅니다.</p>
+<table>
+  <tr><th style="width:12%">종류</th><th>고치는 곳 (원본)</th><th>반영하려면</th><th>런타임에 읽는 곳</th><th>화면 예</th></tr>
+  <tr><td>카탈로그</td><td><code>catalog/sqlite/clusters.json</code>의 <code>cluster:pleiades</code>(<code>distancePc</code> 134.841, 구성원 512)</td><td><code>seed_atlas</code>로 Django DB에 넣습니다. 스냅숏 <code>catalog/sqlite/atlas.sqlite3</code>도 맞추려면 <code>--rebuild-snapshot</code></td><td><code>GET /api/atlas/catalog/clusters/</code> → <code>api/atlas.js</code> <code>loadAtlasCatalog</code>. 정적 빌드는 같은 JSON을 번들에서 읽음</td><td>도감 플레이아데스 “거리 (pc) 134.841”</td></tr>
+  <tr id="data-chronicle"><td>Chronicle</td><td><code>frontend/src/data/chronicle/history.js</code>의 <code>curiosity</code>(챕터 9개, edl “공포의 7분”, <code>stage.data: "curiosity"</code>)</td><td><code>seed_chronicle --node</code>가 node로 history.js를 읽어 <code>ChronicleMission</code>·<code>ChronicleChapter</code>에 넣습니다. 내용이 같으면(sha256 다이제스트 동일) 건너뜁니다</td><td><code>/api/atlas/chronicle/</code>, <code>/api/atlas/chronicle/curiosity/</code> → <code>missionRuntime.js</code> <code>prepareMission</code>(앞뒤 챕터 추가 → 11칸) → <code>MissionStage</code>. 궤적은 <code>public/data/chronicle/missions/curiosity.v1.json</code>, 모델은 <code>bakedMissionAssets.js</code>, 음성은 <code>stageAudio.js</code> + <code>public/audio/chronicle/curiosity/edl.mp3</code>에서 합류</td><td>8/11 공포의 7분</td></tr>
+  <tr><td>도감</td><td><code>catalog/codex/codex.sqlite3</code>(약 176 MB, 생성은 <code>scripts/build-codex-db.py</code>)</td><td><code>python scripts/export-codex-content.py &lt;스냅숏&gt; &lt;출력&gt;</code>로 <code>frontend/src/data/codexContent.json</code>을 다시 만듭니다. 이미지는 <code>codexImages.json</code>을 직접 고칩니다</td><td>번들 JSON을 <code>AtlasCodex.vue</code>가 읽음. 서버 호출 없음</td><td>도감 보이저 1호</td></tr>
+</table>
+<p>실행 중 DB는 <code>backend/db.sqlite3</code> 하나이고(플래너 테이블 포함) Git에서 제외됩니다. <b>원본은 항상 위의 JSON·JS 파일입니다.</b> DB를 직접 고치지 마세요.</p>
+
+<h3 id="ai">6.5 Atlas와 Asteria</h3>
+<table>
+  <tr><th style="width:15%"></th><th>Atlas (천체 지식 대화)</th><th>Asteria (관측 계획 비서)</th></tr>
+  <tr><td>여는 곳</td><td>Universe · Planetarium · Chronicle 하단 대화창(<code>ChatDock</code>)</td><td>Planner 화면의 Asteria 대화창</td></tr>
+  <tr><td>서버</td><td><code>backend/api/views.py</code> <code>POST /api/chat/stream/</code></td><td><code>backend/planner/views.py</code> <code>/api/planner/conversations/{id}/messages</code>, <code>/api/planner/plans</code></td></tr>
+  <tr><td>입력</td><td><code>item_id</code>(선택 천체), <code>question</code>, <code>allow_external</code>, <code>mode</code>, <code>answer_language</code></td><td>자연어 요청(대상·날짜·장소·장비·이동 수단). 빠진 값은 되묻습니다</td></tr>
+  <tr><td>근거</td><td>로컬 카탈로그(DB) + Chroma 색인. <code>allow_external</code>이면 Wikipedia · NASA Exoplanet Archive</td><td>Google Places, JPL Horizons, Open-Meteo, Atlas <code>/api/knowledge/search/</code>. Google Routes는 기본으로 꺼져 있습니다</td></tr>
+  <tr><td>키</td><td><code>GMS_KEY</code>(또는 설정 화면 키 → <code>X-Solar-LLM-Key</code> 헤더), <code>JEV_KEY</code>(선택)</td><td><code>GMS_KEY</code>, <code>GOOGLE_MAPS_API_KEY</code>, <code>JEV_KEY</code>(선택)</td></tr>
+  <tr><td>키가 없을 때</td><td>답변이 실패로 끝납니다. 정적 배포이거나 <code>VITE_ENABLE_ATLAS=false</code>면 대화창이 숨겨집니다</td><td><code>MISSING_API_KEY</code>와 “서버 LLM 설정이 없어 요청을 분석하지 못했습니다.”를 돌려줍니다. 장소 도구도 <code>MISSING_API_KEY</code>입니다</td></tr>
+  <tr><td>현재 상태</td><td>실패(<code>rag_failed</code>), 원인 미상(<a href="#status">10장</a>)</td><td>아직 동작이 확인되지 않았습니다(<a href="#status">10장</a>)</td></tr>
+</table>
+<p><b>JEV를 쓰는 곳은 둘뿐입니다.</b></p>
+<ul>
+  <li><b>Atlas</b> <code>backend/rag/source_routing.py</code> <code>choose_route</code>: <code>allow_external</code>이 켜져 있고 대상이 확인된 외계행성 하나일 때만 출처 경로(archive / hybrid)를 고릅니다. OpenRouter <code>typesafe/jev-1.14</code>에 묻고 5초 안에 답이 없으면, 또는 키가 없으면 정규식 규칙을 씁니다.</li>
+  <li><b>Asteria</b> <code>backend/planner/asteria_turn.py</code> <code>choose_question</code>: 빠진 항목이 2개 이상일 때 무엇부터 되물을지 고릅니다. 키가 없거나 실패하면 LLM이 고른 값이나 첫 번째 빠진 항목을 씁니다.</li>
+</ul>
+
+<h3 id="static">6.6 정적 배포 (GitHub Pages)</h3>
+<p><code>npm run build -- --mode static</code>으로 빌드한 판입니다. <code>api/atlas.js</code>의 <code>request()</code>는 정적 모드에서 바로 예외를 던지므로, Atlas 서버가 필요한 기능은 모두 빠집니다. 아래 표는 코드를 읽고 정리한 것이므로, 실제 배포 화면에서 한 번 확인해야 합니다(<a href="#status">10장</a>).</p>
+<table>
+  <tr><th style="width:16%">구간</th><th>되는 것</th><th>안 되는 것</th></tr>
+  <tr><td>시작</td><td>로딩 → Universe. 성단·외계행성·근방 항성 카탈로그는 번들 JSON에서 읽음</td><td>—</td></tr>
+  <tr><td>모드 진입</td><td>7개 뷰 모두 열림. Universe, Odyssey, Genesis, Sandbox 시뮬레이션, 도감, Planner 7일 시간표</td><td>Planetarium 소천체(“소천체 위치는 플래너 서버 연결이 필요합니다.”), Chronicle 임무 목록(“임무 목록을 불러오지 못했습니다.”), 표면 지명</td></tr>
+  <tr><td>백엔드 기능</td><td>—</td><td>Atlas 대화(창 숨김), 발견 기록·이스터에그 저장, Sandbox 저장 슬롯, Asteria 대화·계획 저장</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="recipes">7. 자주 하는 작업 레시피</h2>
+<p>모든 레시피는 마지막 “반영 확인” 단계까지 해야 끝납니다. 명령은 저장소 루트 기준이며, 관리 명령은 <code>backend</code> 폴더에서 루트 <code>venv</code>의 Python으로 실행합니다.</p>
+
+<div class="recipe">
+  <h4>Chronicle 임무·챕터 고치기</h4>
+  <ol>
+    <li><code>frontend/src/data/chronicle/history.js</code>에서 비슷한 임무를 복사해 시작하세요. 예: <code>curiosity</code>. 필드는 <code>id</code>, <code>timelineDate</code>, <code>countries</code>, <code>title</code>, <code>subtitle</code>, <code>cardSummary</code>, <code>summary</code>, <code>source</code>, <code>chapters[]</code>(<code>id</code>, <code>title</code>, <code>start</code> UTC, <code>engine</code>, <code>view</code>, <code>text</code>), <code>stage</code>입니다.</li>
+    <li>DB에 다시 넣습니다. dev.mjs를 다시 띄우거나 아래 명령을 실행하세요. 공유 DB라면 먼저 알립니다.
+<pre><code>cd backend
+..\venv\Scripts\python manage.py seed_chronicle</code></pre></li>
+    <li><b>반영 확인:</b> Chronicle 목록에 보이는지, 챕터 줄 개수와 시작 시각이 맞는지 보세요. 챕터 id를 바꿨다면 교신 녹음 키도 확인하세요.</li>
+  </ol>
+</div>
+
+<div class="recipe">
+  <h4>카탈로그 값 고치기</h4>
+  <ol>
+    <li><code>catalog/sqlite/&lt;섹션&gt;.json</code>을 고칩니다(clusters / exoplanets / compact / surface).</li>
+    <li>시드합니다. 스냅숏 <code>catalog/sqlite/atlas.sqlite3</code>도 함께 갱신하려면 <code>--rebuild-snapshot</code>을 붙이세요.
+<pre><code>cd backend
+..\venv\Scripts\python manage.py seed_atlas</code></pre></li>
+    <li><b>반영 확인:</b> <code>GET /api/atlas/catalog/&lt;섹션&gt;/</code> 응답과 도감 화면의 값을 비교하세요. 정적 빌드는 JSON을 바로 번들하므로 다시 빌드해야 합니다.</li>
+  </ol>
+</div>
+
+<div class="recipe">
+  <h4>도감 문서·이미지 고치기</h4>
+  <ol>
+    <li>본문은 <code>catalog/codex/codex.sqlite3</code>가 원본입니다. 고친 뒤 <code>python scripts/export-codex-content.py &lt;스냅숏&gt; &lt;출력&gt;</code>로 <code>frontend/src/data/codexContent.json</code>을 다시 만드세요. JSON을 손으로 고치면 다음 내보내기 때 덮어써집니다.</li>
+    <li>이미지는 <code>frontend/public/assets/codex/image/…</code>에 넣고 <code>frontend/src/data/codexImages.json</code>에 경로와 출처를 적습니다.</li>
+    <li><b>반영 확인:</b> 개발 서버가 JSON 변경을 다시 읽는지, 도감 문서에 이미지와 출처 표기가 함께 나오는지 보세요.</li>
+  </ol>
+</div>
+
+<div class="recipe" id="recipe-glb">
+  <h4>3D 모델(GLB)을 임무에 연결하기 — 예: 팰컨 헤비 로드스터</h4>
+  <table>
+    <tr><th style="width:20%">단계</th><th>로드스터의 경우</th></tr>
+    <tr><td>① Blender 원본</td><td><b>저장소 밖에 있어 따로 받아야 합니다.</b> 저장소에는 로드스터 <code>.blend</code>나 그 위치 기록이 없습니다(<code>scripts/blender/</code>에는 <code>build_atlas_v.py</code>, <code>build_ships.py</code>만 있음). 원본을 가진 사람과 사용한 Blender 버전은 알려지지 않았으니, 수정이 필요하면 팀에 먼저 물어보세요.</td></tr>
+    <tr><td>② GLB 파일</td><td><code>frontend/public/assets/models/chronicle/library/early_missions/roadster_starman.glb</code>. 옆에 <code>roadster_starman.SOURCE.json</code>(모델 이름, 삼각형 수 5,792, 제작 “Solar Atlas project”, 라이선스 “Original exterior meshes.”)을 두는 것이 관례입니다.</td></tr>
+    <tr><td>③ 모델 키 등록</td><td><code>frontend/src/scene/chronicle/bakedMissionAssets.js</code> 위쪽 <code>bakedAssets</code>(204행): <code>"roadster_starman": "library/early_missions/roadster_starman.glb"</code></td></tr>
+    <tr><td>④ 임무에 연결</td><td>같은 파일의 <code>models</code>(324행): <code>"falcon-heavy-demo": ["falcon_heavy", null, "roadster_starman"]</code>. 배열 순서는 [발사체, 단, 페이로드]입니다.</td></tr>
+    <tr><td>⑤ 장면</td><td><code>history.js</code>의 페이로드 <code>{kind: "roadster"}</code>(2839행)와 챕터 “스타맨의 항해”(2851행). GLB를 못 읽으면 <code>scene/chronicle/models.js</code> 121행의 빨간 상자로 대체됩니다. 빨간 상자가 보이면 경로나 키부터 의심하세요.</td></tr>
+    <tr><td>⑥ 반영 확인</td><td>앱을 새로 열고 그 임무 챕터로 간 뒤 네트워크 탭에서 <code>.glb</code> 요청을 확인합니다. 로드스터는 <code>roadster_starman.glb</code>, <code>falcon_heavy.glb</code>, <code>lz1_recovery.glb</code>, <code>lz2_recovery.glb</code> 요청이 나갑니다.</td></tr>
+  </table>
+  <p><b>노드 이름은 계약입니다.</b> 발사체 배치표(<code>launcherLayouts</code>)는 <code>booster_0</code>, <code>stage1</code>, <code>fairing_L</code> 같은 노드 이름으로 부품을 찾습니다. GLTFLoader는 공백을 밑줄로 바꾸고 Blender의 <code>.001</code> 접미사에서 점을 없앱니다(<code>bakedMissionAssets.js</code> 511행 주석, <code>falconRecoveryRig.js</code>). Blender에서 이름을 바꾸면 코드도 함께 고쳐야 합니다.</p>
+</div>
+
+<div class="recipe">
+  <h4>카드에 “다른 모드로 가기” 버튼 추가하기</h4>
+  <ol>
+    <li>받는 쪽 상태를 정합니다. <code>viewMode.js</code>의 기존 <code>open*()</code> 함수(<code>openPlanner</code>, <code>openChronicle</code>, <code>openGround</code>)를 쓰거나, <code>handoff.js</code>의 ADAPTERS에 항목을 추가하세요.</li>
+    <li>보내는 쪽 버튼을 <code>SolarBodyCallout.vue</code> 또는 <code>PlaceMissionCallout.vue</code>에 넣습니다. 그 천체에서 못 하는 기능이면 버튼을 숨기세요(<code>canPlanObservation</code>처럼).</li>
+    <li>받는 뷰에서 상태 변화를 감지합니다. 같은 값을 다시 보내도 반응하게 하려면 Planner처럼 리비전 숫자(<code>targetRevision</code>)를 쓰세요.</li>
+    <li><b>반영 확인:</b> 처음 들어갈 때와, 이미 그 모드를 한 번 열었던 뒤(Planner는 화면이 유지됨) 둘 다 확인하세요.</li>
+  </ol>
+</div>
+
+<div class="recipe">
+  <h4>크로니클 교신 녹음 추가하기</h4>
+  <ol>
+    <li>mp3를 <code>frontend/public/audio/chronicle/&lt;임무&gt;/</code>에 넣고, 출처를 <code>NOTICE.md</code>(해외 녹음이면 <code>LICENSE.md</code>)에 적습니다.</li>
+    <li><code>data/chronicle/stageAudio.js</code> <code>RECORDINGS["&lt;임무 id&gt;"]["&lt;챕터 id&gt;"]</code>에 <code>{t, who, en, ko}</code> 줄을 추가합니다.</li>
+    <li><b>반영 확인:</b> 그 챕터를 재생해 자막과 음성이 맞는지 보세요. 녹음을 추가하면 그 챕터의 합성 무전음은 나오지 않아야 합니다.</li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="interfaces">8. 두 사람이 함께 바꿔야 할 접점</h2>
+<p>모드를 나눠 맡더라도 아래 네 곳은 한쪽만 바꾸면 깨집니다. 바꾸기 전에 상대에게 알리세요.</p>
+<table>
+  <tr><th style="width:17%">접점</th><th>계약</th><th>바꿀 때 함께 볼 곳</th></tr>
+  <tr><td>모드 진입 상태</td><td><code>plannerContext {selectedTargetId, targetRevision, plan}</code>, <code>chronicleTarget {highlight | missionId, eventId}</code>, <code>store.planner.observerBody</code>, <code>genesisTarget</code>, <code>sandboxStarTarget</code></td><td>보내는 쪽(카드, <code>modeLinks.js</code>, <code>handoff.js</code>)과 받는 쪽(<code>applyTarget</code>, Planner의 <code>watch</code>)</td></tr>
+  <tr><td>API 응답과 시드</td><td><code>/api/atlas/chronicle/</code>의 <code>missions[].timelineDate</code>, <code>countries</code>, 상세의 <code>stage</code>·<code>chapters</code>. 카탈로그 섹션 이름(clusters / exoplanets / compact / surface)</td><td><code>history.js</code>를 바꾸면 <code>seed_chronicle</code>까지 돌려야 화면에 반영됩니다. 공유 DB를 다시 시드하기 전에 알리세요.</td></tr>
+  <tr><td>모델 키·GLB 노드</td><td><code>bakedAssets</code> 키 → 파일 경로, <code>models</code> 임무 → [발사체, 단, 페이로드], 코드가 찾는 노드 이름</td><td>Blender 담당과 장면 코드 담당이 노드 이름 목록을 공유</td></tr>
+  <tr><td>타임라인 시간과 음성</td><td>챕터 <code>start</code>(UTC 문자열), <code>prepareMission</code>이 더하는 챕터, <code>RECORDINGS[임무][챕터 id]</code>의 <code>t</code>(초)</td><td>챕터 id나 시작 시각을 바꾸면 자막 타이밍과 mp3가 어긋나는지 재생해서 확인</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="pitfalls">9. 알아 둘 함정</h2>
+<table>
+  <tr><th style="width:28%">함정</th><th>어떻게 대처하나</th></tr>
+  <tr><td><b>Atlas 질문만 해도 Git 파일이 바뀐다</b></td><td>Git이 추적하는 <code>backend/chroma_db/chroma.sqlite3</code>와 <code>backend/chroma_db/&lt;UUID&gt;/length.bin</code>이 질의 중에 다시 쓰입니다. 커밋에 섞이지 않게 하세요. 되돌리려면 백엔드를 끈 뒤 <code>git checkout -- backend/chroma_db</code>를 실행합니다. 서버가 켜져 있으면 <code>length.bin</code>이 잠겨 실패합니다.</td></tr>
+  <tr><td>DB는 원본이 아니다</td><td><code>backend/db.sqlite3</code>, <code>planner.sqlite</code>는 Git 제외 대상이고 시드로 다시 만들어집니다. 원본 JSON·JS를 고치세요.</td></tr>
+  <tr><td>포트 충돌</td><td>dev.mjs는 포트가 이미 쓰이고 있으면 실패합니다. 다른 사람이 띄운 서버가 있으면 그대로 쓰세요.</td></tr>
+  <tr><td>Planner는 관측 장소를 모른다</td><td>Planetarium에서 화성을 골라도 Planner는 지구 위치로 계산합니다(실습 1). 의도된 동작인지 정해야 합니다.</td></tr>
+  <tr><td><code>eventId</code>는 받는 쪽만 있다</td><td>챕터부터 여는 기능을 쓰려면 보내는 쪽을 새로 만들어야 합니다.</td></tr>
+  <tr><td>GLB 노드 이름</td><td>Blender에서 이름을 바꾸면 부품 분리·회수 연출이 조용히 깨집니다(<a href="#recipe-glb">레시피</a>).</td></tr>
+  <tr><td>정적 배포에서 빠지는 기능</td><td>Chronicle 목록, 발견 기록, 표면 지명이 없습니다(<a href="#static">6.6</a>). 배포 화면에서 “고장”으로 보일 수 있습니다.</td></tr>
+  <tr><td>README와 계획 문서의 숫자가 오래됨</td><td>README는 3화면 시절 그대로이고(“수정 금지”), <code>docs/chronicle-plan.md</code>의 현황 수치도 지금과 다릅니다(10장).</td></tr>
+  <tr><td>음악 라이선스</td><td>배경음악 대부분이 상업 음반·영화 OST인데 <code>docs/SOURCES_AND_LICENSES.md</code>에 음악 항목이 없습니다. 코드 목록은 70개, 파일은 64개로 수도 맞지 않습니다. 공개 배포 전에 정리가 필요합니다.</td></tr>
+  <tr><td>콘솔의 GIBS 오류</td><td>NASA GIBS 일일 영상 타일 요청에서 CORS 오류가 콘솔에 찍힙니다. 다른 버그를 찾을 때 헷갈리지 마세요.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="status">10. 현재 상태와 넘겨받는 일</h2>
+<h3>기능 상태</h3>
+<p>무엇이 실제로 동작하고 무엇이 아직 아닌지 이 표 하나에 모았습니다. 작업을 시작하기 전에 맡은 기능의 상태를 확인하세요.
+<span class="badge b-browser">동작함</span>은 2026-12-09 실행 화면에서 동작을 확인한 것,
+<span class="badge b-code">코드만 있음</span>은 코드는 있지만 화면에서 아직 확인되지 않은 것,
+<span class="badge b-none">확인 필요</span>은 실패했거나 아직 아무도 확인하지 않은 것입니다.
+코드가 있다고 해서 화면에서 동작한다는 뜻은 아니고, 외부 서비스 호출이 성공한다는 뜻은 더욱 아닙니다.</p>
+<table>
+  <tr><th style="width:15%">상태</th><th style="width:35%">기능</th><th>메모</th></tr>
+  <tr><td><span class="badge b-browser">동작함</span></td><td>일곱 모드 진입</td><td>2장 캡처</td></tr>
+  <tr><td><span class="badge b-browser">동작함</span></td><td>실습 1: 표면 Planetarium → Planner 대상 전달, <span class="label">플래너로</span> 바로 가기</td><td>Planner는 관측 장소를 받지 않음(9장 함정)</td></tr>
+  <tr><td><span class="badge b-browser">동작함</span></td><td>실습 2: <code>highlight</code> 강조, <code>missionId</code> 바로 재생</td><td></td></tr>
+  <tr><td><span class="badge b-browser">동작함</span></td><td>Chronicle 녹음 교신 자막(큐리오시티 “공포의 7분”)</td><td></td></tr>
+  <tr><td><span class="badge b-browser">동작함</span></td><td>Chronicle GLB 로드(팰컨 헤비 로드스터)</td><td>네트워크 탭에서 요청 확인</td></tr>
+  <tr><td><span class="badge b-browser">동작함</span></td><td>카탈로그·도감 값 표시, 실제 크기 전환, 성간 우주 이동</td><td>6.4 데이터 경로</td></tr>
+  <tr><td><span class="badge b-code">코드만 있음</span></td><td><code>eventId</code>로 특정 챕터부터 열기</td><td>받는 쪽만 있고 보내는 곳이 없음</td></tr>
+  <tr><td><span class="badge b-code">코드만 있음</span></td><td>Odyssey 착륙(E 길게 누르기)</td><td>descend / ascend 단계 구현</td></tr>
+  <tr><td><span class="badge b-code">코드만 있음</span></td><td>합성 무전음, 이스터에그 발동</td><td>5.7, 5.8</td></tr>
+  <tr><td><span class="badge b-code">코드만 있음</span></td><td>키가 없을 때 Atlas·Asteria 동작, 정적 배포에서 빠지는 기능</td><td>6.5, 6.6</td></tr>
+  <tr><td><span class="badge b-none">확인 필요</span></td><td>Atlas 대화 답변</td><td>현재 <code>rag_failed</code>로 실패</td></tr>
+  <tr><td><span class="badge b-none">확인 필요</span></td><td>Asteria 대화와 계획 생성</td><td>요청을 보내 본 적 없음</td></tr>
+  <tr><td><span class="badge b-none">확인 필요</span></td><td>음악 라이선스, 로드스터 Blender 원본 위치, 테스트 통과 여부</td><td>9장, 7장, 11장</td></tr>
+</table>
+
+<h3>넘겨받는 일 (우선순위 순)</h3>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:26%">일</th><th>시작점</th></tr>
+  <tr><td>1</td><td>Atlas 대화 실패 원인 찾기</td><td>요청은 200이지만 서버 기록이 <code>status=failed</code>, <code>error_code=rag_failed</code>입니다(생성 0.45초 뒤 실패). 키, 색인, 임베딩 중 어디서 실패하는지 <code>backend/rag/</code>부터 따라가 보세요.</td></tr>
+  <tr><td>2</td><td>Asteria 대화 동작 확인</td><td>외부 API를 실제로 호출하고 planner DB에 기록이 남습니다. 자기 키와 자기 DB로 확인하세요.</td></tr>
+  <tr><td>3</td><td>Odyssey 착륙 확인</td><td>천체 가까이에서 E를 길게 누르고, 안내 문구와 착륙·이륙 단계를 확인하세요.</td></tr>
+  <tr><td>4</td><td>정적 배포 점검</td><td><code>npx playwright test -c playwright.deployment.config.js</code>로 6.6 표가 맞는지 확인하세요.</td></tr>
+  <tr><td>5</td><td>음악 라이선스 정리</td><td>9장 함정 참고</td></tr>
+  <tr><td>6</td><td>Planner에 관측 장소 넘기기 여부 결정</td><td>지금은 대상만 넘어갑니다. 넘긴다면 <code>openPlanner</code>와 <code>plannerContext</code>를 함께 바꿔야 합니다(8장 접점).</td></tr>
+</table>
+
+<h3>진행 중인 계획</h3>
+<p>최근 커밋은 “제네시스 4차 개선”, “제네시스 3차 개선: 다큐멘터리 형식 오버홀”, “종합적 완성도 개선 제 1차”, “샌드박스 4차 개선”입니다. 계획 문서는 다음 셋입니다.</p>
+<ul>
+  <li><code>docs/chronicle-plan.md</code>(2026-12-08): 대표 임무 사건화 → 자산 확장 → 빈 시대 채우기 → 투어</li>
+  <li><code>docs/codex/chronicle-landing-models.md</code>: 우주왕복선·아폴로 귀환 모델 보강</li>
+  <li><code>docs/codex/sandbox-ux-overhaul.md</code>: Sandbox 화면 재배치</li>
+</ul>
+<p>성능 개선 후보는 <code>docs/performance-report.md</code>(2026-12-04)에 정리되어 있습니다. 그 안의 측정값은 작성 당시 값이니, 최적화 전에 다시 재세요.</p>
+<p><b>Chronicle 규모</b> — 계획 문서의 “현재 상태” 숫자는 오래되었습니다. 아래는 2026-12-09 값이고, 오른쪽 방법으로 언제든 다시 셀 수 있습니다.</p>
+<table>
+  <tr><th>항목</th><th>계획 문서</th><th>지금</th><th>센 방법</th></tr>
+  <tr><td>임무</td><td>133</td><td>135</td><td><code>GET /api/atlas/chronicle/</code>의 <code>missions</code> 수</td></tr>
+  <tr><td>사건 중심 연출(<code>stage.events</code>)</td><td>9</td><td>42</td><td><code>history.js</code> 임무 중 <code>stage.events</code>가 있는 것</td></tr>
+  <tr><td>Horizons 궤적 파일</td><td>23</td><td>38</td><td><code>public/data/chronicle/missions/*.v1.json</code> 수</td></tr>
+  <tr><td>사진</td><td>584</td><td>584</td><td><code>public/data/chronicle/photos</code> 파일 수</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="tests">11. 테스트</h2>
+<p>설정 파일에 정의된 명령입니다. 현재 통과 여부는 기록되어 있지 않으니, 첫날 한 번 돌려 보고 결과를 팀에 공유해 주세요.</p>
+<table>
+  <tr><th>대상</th><th>명령 (실행 위치)</th><th>메모</th></tr>
+  <tr><td>프런트 단위</td><td><code>npm test</code> (<code>frontend</code>)</td><td><code>vitest.config.js</code>: <code>tests/unit/**/*.test.js</code>, 제한 30초</td></tr>
+  <tr><td>프런트 E2E</td><td><code>npm run build</code> 후 <code>npm run test:e2e</code> (<code>frontend</code>)</td><td><code>playwright.config.js</code>: <code>dist/</code>를 <code>http://solar-system.test</code>로 가로채 서빙, Chrome + SwiftShader</td></tr>
+  <tr><td>정적 배포</td><td><code>npx playwright test -c playwright.deployment.config.js</code> (<code>frontend</code>)</td><td>정적 빌드를 만들어 <code>127.0.0.1:4173</code>에서 확인</td></tr>
+  <tr><td>Planner</td><td><code>pytest</code> (<code>backend</code>, <code>planner/tests</code>)</td><td>기본으로 <code>live_api</code>(실제 외부 API 호출) 테스트 제외</td></tr>
+  <tr><td>Atlas 백엔드</td><td><code>..\venv\Scripts\python manage.py test api</code> (<code>backend</code>)</td><td><code>backend/api/test_*.py</code></td></tr>
+</table>
+
+<footer class="record" id="record">
+  <h2>문서 기준</h2>
+  <ul>
+    <li><b>브랜치·커밋:</b> <code>master</code> @ <code>cf3be3c</code> (“제네시스 4차 개선”)</li>
+    <li><b>캡처 날짜:</b> 2026-12-09, KST 16:10–16:45 무렵</li>
+    <li><b>실행 방법:</b> 이미 떠 있던 개발 서버(backend :8000, planner :8001, frontend :5173)를 dev.mjs와 같은 명령으로 띄운 상태에서 썼고, 다시 시드하거나 재시작하지 않았습니다. 화면 조작과 캡처는 Playwright 헤드리스 Chrome(1440×900, ko-KR, Asia/Seoul, 위치 권한 없음)으로 했습니다. 캡처는 JPEG로 다시 저장만 했고 합성하거나 수정하지 않았습니다.</li>
+    <li><b>미커밋 변경 포함 여부:</b> 캡처 시작 때 작업 트리가 깨끗했으므로 화면은 HEAD 코드 그대로입니다. Atlas 질의로 바뀐 <code>backend/chroma_db</code> 파일은 이후 복원되었습니다. 이 문서 폴더(<code>docs/team-onboarding/</code>)만 새로 추가된 미추적 파일입니다.</li>
+    <li><b>5.3~5.5의 근거:</b> 커밋 메시지 107개(<code>git log</code>)와, 2026-12-09까지 이 프로젝트에서 진행한 AI 코딩 세션 49개의 사용자 요청을 읽고 반복된 결정만 추렸습니다. 대화는 반복된 요청 표현을 짧게 인용하는 데 그쳤고, 개인 정보나 키, 경로는 싣지 않았습니다. 문구 사례(5.4)는 저장소에 반영된 수정 전후입니다.</li>
+    <li><b>다이어그램:</b> <code>architecture.mmd</code>를 로컬 npm 캐시의 mermaid 11.17.2로 렌더링해 <code>architecture.svg</code>로 저장했습니다. 외부 CDN은 쓰지 않았습니다.</li>
+    <li><b>갱신:</b> 모드를 추가·삭제하거나 2장·4장의 흐름이 바뀌면 이 문서도 함께 고쳐 주세요.</li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>

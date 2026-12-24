@@ -1,0 +1,149 @@
+{
+  "asset": "ela3",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13004,
+  "references": [
+    "https://cnes.fr/projets/ariane-5/assemblage-lancement",
+    "https://centrespatialguyanais.cnes.fr/en/ariane-5",
+    "https://www.esa.int/articles/about-us/directorates/space-transportation/europe-s-spaceport/overview-of-europe-s-spaceport",
+    "https://www.esa.int/esapub/bulletin/bullet79/dalmau79.htm",
+    "https://www.esa.int/ESA_Multimedia/Images/1998/01/ELA-3_launch_complex",
+    "https://www.esa.int/ESA_Multimedia/Images/2008/03/Ariane_5_ES-ATV_launcher_arrives_at_ZL-3"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -6.5,
+    "attach_vehicle_y": 0,
+    "table_length": 25,
+    "table_width": 21,
+    "umbilical_mast_height": 58,
+    "estimated_mast_lower_width": 5.5,
+    "estimated_mast_upper_width": 3.0,
+    "cazes_tower_height": 40,
+    "estimated_cazes_panel_width": 10.65,
+    "estimated_cazes_panel_depth": 8.55,
+    "lightning_mast_height": 100,
+    "apron_y": -2.49
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "ela3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cazes_tower": {
+      "parent": "ela3",
+      "origin": [
+        19.649999618530273,
+        -2.490000009536743,
+        -2
+      ]
+    },
+    "concrete_apron": {
+      "parent": "ela3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "deluge_manifold": {
+      "parent": "ela3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_ducts": {
+      "parent": "ela3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_mast_0": {
+      "parent": "ela3",
+      "origin": [
+        -37,
+        -2.490000009536743,
+        34
+      ]
+    },
+    "lightning_mast_1": {
+      "parent": "ela3",
+      "origin": [
+        38,
+        -2.490000009536743,
+        34
+      ]
+    },
+    "lightning_mast_2": {
+      "parent": "ela3",
+      "origin": [
+        38,
+        -2.490000009536743,
+        -35
+      ]
+    },
+    "lightning_mast_3": {
+      "parent": "ela3",
+      "origin": [
+        -36,
+        -2.490000009536743,
+        -35
+      ]
+    },
+    "table_access_racks": {
+      "parent": "mobile_launch_platform",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mobile_launch_platform": {
+      "parent": "ela3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        35.099998474121094,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "ela3",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "ela3": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "References: user mosaics d4_jp_cn_ela2.jpg lower right and d4_a5_slc41_misc.jpg upper left and upper centre. Ariane 5-era mobile table, slab-sided white/cream umbilical, twin booster ducts and separate core duct.",
+    "Estimated: apron and duct dimensions and headings, mast spacing and orientation, sills, cladding seams, access platforms, tower fittings, pale paint shades and deluge plumbing. Four lattice masts expand the original footprint. Remote water tower, vegetation, logos and surrounding facilities omitted.",
+    "ESA gives a 25 x 21 m table, CNES rounds the width to 20 m. The legacy crew_access_arm is an empty compatibility node; the fixed mast connections are represented as short, fixed lines.",
+    "Review correction: the original rebuild omitted the separate fixed Cazes wind shield, conflating it with the 58 m mobile umbilical mast. CNES confirms Cazes stands 40 m high at ZL3. Added the wide white ribbed shield with ochre edges; the mobile mast is shaped as a wider lower housing and a slimmer upper extension. Widths, depth, cladding details and relative placement are estimated from the supplied photographs. Logo artwork omitted."
+  ]
+}

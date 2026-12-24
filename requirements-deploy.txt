@@ -1,0 +1,6 @@
+# Production (Railway) only. Local development needs requirements.txt alone.
+gunicorn>=23,<24
+whitenoise>=6.9,<7
+psycopg[binary]>=3.2,<4
+dj-database-url>=2.3,<4
+boto3>=1.35,<2

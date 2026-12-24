@@ -1,0 +1,198 @@
+{
+  "asset": "Atlas-Centaur AC-27 / Pioneer 10",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 28044,
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Atlas_Centaur_27_with_Pioneer_10_on_launch_pad.jpg",
+    "https://ntrs.nasa.gov/citations/19730011461",
+    "https://ntrs.nasa.gov/citations/19730012132",
+    "https://epizodyspace.ru/bibl/inostr-yazyki/nasa/1966/NASA_Surveyor_I_Preliminary_Report_1966.pdf#page=10",
+    "https://ntrs.nasa.gov/citations/19720017212",
+    "https://ntrs.nasa.gov/citations/19780014180"
+  ],
+  "reference_dimensions_m": {
+    "overall_length": 40.3,
+    "nozzle_exit": -0.14,
+    "nose_tip": 40.16,
+    "diameter": 3.048,
+    "stage2_joint": 23.85,
+    "fairing_seat": 31.72,
+    "payload_mount": 33.73,
+    "payload_test_diameter": 2.7,
+    "payload_test_height": 3,
+    "mission_heights": {
+      "Surveyor 1": 34.44,
+      "Mariner 9": 34.44,
+      "Pioneer 10": 40.3,
+      "Pioneer Venus": 39.93
+    }
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.62,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        1.524,
+        31.72,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.62,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        -1.524,
+        31.72,
+        0
+      ]
+    },
+    "stage1": {
+      "type": "axial_separation",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "stage2": {
+      "type": "axial_separation",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "fairing_L": {
+      "parent": "Atlas_Centaur",
+      "origin": [
+        1.5240000486373901,
+        31.719999313354492,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": "Atlas_Centaur",
+      "origin": [
+        -1.5240000486373901,
+        31.719999313354492,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Atlas_Centaur",
+      "origin": [
+        0,
+        33.72999954223633,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0.9300000071525574,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "engine_s0_1": {
+      "parent": "stage1",
+      "origin": [
+        -0.9300000071525574,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "engine_s0_2": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "engine_vernier_0": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        1.8200000524520874,
+        1.590000033378601
+      ]
+    },
+    "engine_vernier_1": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        1.8200000524520874,
+        -1.590000033378601
+      ]
+    },
+    "stage1": {
+      "parent": "Atlas_Centaur",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        0.7472500205039978,
+        -0.5500011444091797,
+        0
+      ]
+    },
+    "engine_s1_1": {
+      "parent": "stage2",
+      "origin": [
+        -0.7472500205039978,
+        -0.5500011444091797,
+        0
+      ]
+    },
+    "stage2": {
+      "parent": "Atlas_Centaur",
+      "origin": [
+        0,
+        23.850000381469727,
+        0
+      ]
+    },
+    "Atlas_Centaur": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "AC-27 launch exterior. Three MA-5 main bells, two verniers, two RL10 bells and a TE-M-364-4 representation integrated with the Centaur spin table. The payload node is empty. Stages separate axially.",
+    "Estimated: skirt contour, nozzle geometry and exact clocking, weld/seam positions, insulation boundaries, far-side panel layout, lettering size and clocking, fairing cone transition, shell thickness and solid-motor adapter shape.",
+    "The visible fairing and insulation stay closed in the file. No logos. Other Atlas-Centaur flights use the common AC-27 visual."
+  ]
+}

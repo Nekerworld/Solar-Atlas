@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers. Build output files have content hashes in their names, so they are cached for a year.
+# Media under /assets, /sky, /data and /audio keep their names when replaced, so browsers revalidate them (Pages default, ETag).
+/_app/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

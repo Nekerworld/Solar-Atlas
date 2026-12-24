@@ -1,0 +1,222 @@
+{
+  "asset": "Atlas SLV-3 / Gemini VIII Agena target vehicle",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 21102,
+  "references": [
+    "https://tothemoon.im-ldi.com/download_document?file_name=gemini_8_mission_report.pdf&project=GEMINI#page=42",
+    "https://tothemoon.im-ldi.com/download_document?file_name=gemini_8_mission_report.pdf&project=GEMINI",
+    "https://tothemoon.im-ldi.com/download_document?file_name=gemini_6A_mission_report.pdf&project=GEMINI#page=25",
+    "https://tothemoon.im-ldi.com/download_document?file_name=gemini_6A_mission_report.pdf&project=GEMINI#page=27",
+    "https://tothemoon.im-ldi.com/download_document?file_name=gemini_6A_mission_report.pdf&project=GEMINI#page=56",
+    "https://commons.wikimedia.org/wiki/File:Gemini_8_Atlas-Agena_launch.jpg",
+    "https://www.nasa.gov/image-article/march-16-1966-geminis-first-docking-of-two-spacecraft-earth-orbit/"
+  ],
+  "reference_dimensions_m": {
+    "overall_height": 31.60268,
+    "atlas_tank_diameter": 3.05,
+    "atlas_mesh_top": 20.7,
+    "gatv_length": 7.8,
+    "gatv_body_diameter": 1.52,
+    "docking_adapter_diameter": 1.4,
+    "docking_adapter_length": 1.24,
+    "gatv_mount_y": 24.16,
+    "tlv_adapter_base_y": 20.084,
+    "tlv_adapter_outer_diameter": 1.646,
+    "shroud_base_y": 28.630879999999998,
+    "shroud_length": 2.9718,
+    "shroud_diameter": 1.651
+  },
+  "articulation": {
+    "stage1": {
+      "action": "separate",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "event_s": 308.3
+    },
+    "fairing_L": {
+      "action": "separate",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "example_travel_m": 2,
+      "event_s": 386.71,
+      "initially_visible": true
+    },
+    "fairing_R": {
+      "action": "separate",
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "example_travel_m": 2,
+      "event_s": 386.71,
+      "initially_visible": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "fairing_L": {
+      "parent": "Atlas_Agena_D",
+      "origin": [
+        0,
+        28.63088035583496,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": "Atlas_Agena_D",
+      "origin": [
+        0,
+        28.63088035583496,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Atlas_Agena_D",
+      "origin": [
+        0,
+        27.15999984741211,
+        0
+      ]
+    },
+    "atlas_fittings": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "atlas_tracking_marks": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0.7472500205039978,
+        0,
+        0
+      ]
+    },
+    "engine_s0_1": {
+      "parent": "stage1",
+      "origin": [
+        -0.3736250102519989,
+        0,
+        -0.647137463092804
+      ]
+    },
+    "engine_s0_2": {
+      "parent": "stage1",
+      "origin": [
+        -0.3736250102519989,
+        0,
+        0.647137463092804
+      ]
+    },
+    "tlv_adapter": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        20.700000762939453,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Atlas_Agena_D",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "attach_gatv_engine": {
+      "parent": "gatv",
+      "origin": [
+        0,
+        -3.950000762939453,
+        0
+      ]
+    },
+    "gatv": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        5.330879211425781,
+        0
+      ]
+    },
+    "gatv_ascent_finish": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        3.4599990844726562,
+        0
+      ]
+    },
+    "shroud_seat": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        7.930879592895508,
+        0
+      ]
+    },
+    "stage2": {
+      "parent": "Atlas_Agena_D",
+      "origin": [
+        0,
+        20.700000762939453,
+        0
+      ]
+    },
+    "Atlas_Agena_D": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Gemini VIII launch photographs (including the reviewer's crops) govern the black TLV sleeve, double checker row, GATV ascent finish and shroud hardware markings. The launch finish is attached to stage2 beside the gatv orbit anchor.",
+    "The black hollow TLV adapter remains with stage1 at separation. See Gemini VI-A report sections 3.4.1.1.6–7 and 3.5.1.3, and Gemini VIII report section 3.5.",
+    "The orbital GATV asset is used for the orbit swap at unit scale. The launch shell and material assignments are inferred from the visible surfaces in the photos.",
+    "Checker count/azimuth, back-side paint layout, exact fitting shapes, Atlas nacelle and wiring cover dimensions, red mark text and stowed antenna layout are estimates or simplified. Gemini XI photos are secondary evidence for Atlas fittings."
+  ],
+  "integration": {
+    "orbit_asset": "library/audit_fixes/gemini_8_gatv.glb",
+    "orbit_anchor": "gatv",
+    "orbit_anchor_y": 26.030879999999996,
+    "upper_stage_exhaust": "attach_gatv_engine",
+    "launch_finish_node": "gatv_ascent_finish",
+    "fairings_follow_stage2_after_separation": true,
+    "orbit_swap_hide": [
+      "stage2",
+      "fairing_L",
+      "fairing_R"
+    ],
+    "main_engine_cutoff_s": 560.4,
+    "liftoff_date": "1966-03-16"
+  }
+}

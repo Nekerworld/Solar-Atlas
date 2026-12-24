@@ -1,0 +1,124 @@
+{
+  "asset": "Starbase Pad A Flight 5 launch",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8064,
+  "references": [
+    "https://www.spacex.com/launches/starship-flight-5",
+    "https://www.faa.gov/sites/faa.gov/files/space/stakeholder_engagement/spacex_starship/Appendix_D_Biological_Resources.pdf#page=26",
+    "https://www.teslarati.com/spacex-starship-launch-tower-mechazilla-catch-arm-installation/",
+    "https://www.johnkrausphotos.com/Galleries/Launches/Starship-Flight-5/i-vHvVChD",
+    "https://www.faa.gov/sites/faa.gov/files/2022-06/Final_PEA_Executive_Summary.pdf#page=18"
+  ],
+  "reference_dimensions_m": {
+    "tower_planning_height": 146.304,
+    "lightning_rod_planning_height": 3.048,
+    "launch_ring_outer_diameter_estimated": 12.8,
+    "ring_above_grade_estimated": 20.0,
+    "ground_y": -20.0,
+    "roof_y": 126.304,
+    "lightning_rod_tip_y": 129.352,
+    "arm_span_pivot_to_tip_estimated": 35.85,
+    "carriage_axis_y": 100.0
+  },
+  "articulation": {
+    "chopstick_L": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "parked_deg": 58
+    },
+    "chopstick_R": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "parked_deg": -58
+    },
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "parked_deg": -68,
+      "runtime_control": false
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "mechazilla",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "olm": {
+      "parent": "mechazilla",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "catch_carriage": {
+      "parent": "tower",
+      "origin": [
+        -1.4600000381469727,
+        100,
+        0
+      ]
+    },
+    "chopstick_L": {
+      "parent": "tower",
+      "origin": [
+        -2.3999996185302734,
+        72.5,
+        2.75
+      ]
+    },
+    "chopstick_R": {
+      "parent": "tower",
+      "origin": [
+        -2.3999996185302734,
+        72.5,
+        -2.75
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        92.94999694824219,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "mechazilla",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "mechazilla": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "The two variants share the fixed tower and mount meshes. Launch carriage height (+100 m) and yaw (+/-58 degrees) are estimates from the attached staging silhouette and clearance. The phase-specific as-flown launch yaw and height are unverified. Preserved semantic arm pivots stay at +72.50 m; the launch carriage and arm geometry are vertically offset.",
+    "Recovery arms are exported at neutral yaw, with app motion at +/-48 degrees open and +/-22 degrees at catch.",
+    "Arm reach is estimated from the installation report's approximately 36 m tip-to-tower measurement and the attached view of the 9 m booster. The near tower face is the approximate measurement plane; the carriage wrapping around the tower is separate. Exact endpoints and cross sections are unverified.",
+    "Estimated: ring diameter and depth, six steel jacket sections and foot spacing, line routing, ladder and steel jacket finishes, tower bracing, top cap and quick-disconnect shell. Deluge plate, pad paving and tank farm are outside this model.",
+    "The crew_access_arm name is the legacy app-facing pivot retained for the ship quick-disconnect, parked at -68 degrees in both files."
+  ]
+}

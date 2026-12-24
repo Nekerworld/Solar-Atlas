@@ -1,0 +1,137 @@
+{
+  "asset": "uchinoura_m3s2",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 6616,
+  "references": [
+    "https://www.isas.jaxa.jp/j/isasnews/backnumber/1982/ISASnews018.pdf#page=1",
+    "https://www.isas.jaxa.jp/j/japan_s_history/chapter05/02/index.shtml",
+    "https://jda.jaxa.jp/result.php?id=958ad299e8f40c0a736469565146efbf",
+    "https://www.isas.jaxa.jp/j/isasnews/backnumber/1995/ISASnews169.pdf#page=14",
+    "https://epizodsspace.airbase.ru/bibl/inostr-yazyki/iaa/2012/Matogawa_Halley%27s_Comet_Exploration_in_Japan.pdf#page=9",
+    "https://www.mext.go.jp/content/19850828-mxt_uchukai01-000026358_4.pdf#page=1"
+  ],
+  "reference_dimensions_m": {
+    "rocket_height": 27.8,
+    "tower_height": 43.0,
+    "tower_width": 14.5,
+    "tower_depth": 13.0,
+    "azimuth_rail_diameter": 15.0,
+    "apron_y": -4.8,
+    "boom_top_y_estimated": 30.52
+  },
+  "articulation": {
+    "launch_rail": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "origin_gltf_m": [
+        1.85,
+        -0.92,
+        0
+      ],
+      "default_deg": 0,
+      "range_deg": [
+        0,
+        25
+      ],
+      "launch_deg": {
+        "sakigake": 15.0,
+        "suisei": 11.2
+      },
+      "elevation_above_horizon_deg": {
+        "sakigake": 75.0,
+        "suisei": 78.8
+      },
+      "azimuth_from_true_north_deg": {
+        "sakigake": 91.5,
+        "suisei": 95.0
+      },
+      "convention": "Positive tilts toward model -X. Real azimuth is archival metadata. Rotate the vehicle about this pivot with the rail for an inclined display."
+    },
+    "service_door": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_gltf_m": [
+        7.38,
+        -1.64,
+        -5.15
+      ],
+      "closed_deg": 0,
+      "open_deg": -90,
+      "default_deg": -90,
+      "open_angle_estimated": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "uchinoura_m3s2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_deck": {
+      "parent": "uchinoura_m3s2",
+      "origin": [
+        0,
+        -4.800000190734863,
+        0
+      ]
+    },
+    "launch_rail": {
+      "parent": "uchinoura_m3s2",
+      "origin": [
+        1.850000023841858,
+        -0.9200000166893005,
+        0
+      ]
+    },
+    "launcher_carriage": {
+      "parent": "uchinoura_m3s2",
+      "origin": [
+        1.850000023841858,
+        -4.420000076293945,
+        0
+      ]
+    },
+    "service_door": {
+      "parent": "uchinoura_m3s2",
+      "origin": [
+        7.380000114440918,
+        -1.6399999856948853,
+        -5.150000095367432
+      ]
+    },
+    "tower": {
+      "parent": "uchinoura_m3s2",
+      "origin": [
+        14,
+        -4.800000190734863,
+        0
+      ]
+    },
+    "uchinoura_m3s2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "1982 fixed 11-level steel and ALC service building in the 1985 M-3SII configuration. The blue/cream hinged door, rotating carriage on a circular track and inclined guide boom are recorded by ISAS. The tower is fixed.",
+    "Approximate exterior only: door division and opening angle, panel joints, windows and annex, boom profile and finish, launch shoes and carriage, podium cut and deflector, terrain colouring and pad plan are estimated. The tower sits to +X as in library/japan/uchinoura_m.glb and shares its runtime ground height; 1985 structure follows ISAS rather than the later library silhouette.",
+    "The vehicle origin coincides with attach_vehicle; small aft details extend 0.14 m below that datum. The launch gap leaves these unobstructed. Default rail is vertical for the app."
+  ],
+  "ground_y_m": -8.7,
+  "apron_y_m": -4.8,
+  "vehicle_asset": "launchers/hangar/m_3sii.glb"
+}

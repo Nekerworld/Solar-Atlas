@@ -24,6 +24,7 @@ const ORBIT_COLOR = 0x6aa3ff
 const ORBIT_WIDTH_PX = 2.6
 const KIND_COLORS = {
   satellite: '#c9d6ff', dwarf: '#ffd9a8', asteroid: '#e2dccd', comet: '#9fe3ff', craft: '#9dffb0',
+  nebula: '#e8b4ff', galaxy: '#a8d4ff', cluster: '#ffe6a8',
 }
 // 위성은 모행성에서 시야의 이만큼(비율) 이상 떨어져야 보인다. 가까이 붙은 위성 이름표가 행성 위에 쌓이는 것을 막는다.
 const SATELLITE_MIN_SEPARATION = 0.03
@@ -223,6 +224,14 @@ export function createSkyOverlay(c, {onNeedOrbit = ignore} = {}) {
   scene._syncLagrange = ignore
   scene._syncRegimes = ignore
   scene._syncPeriodic = ignore
+
+  // Keep bundled artificial satellite populations out of the ground view.
+  scene._satelliteWatch?.removeFromParent();
+  scene._watchForSatellites = ignore;
+  scene.loadSatellites = async () => null;
+  scene.loadNetwork = async () => null;
+  for (const population of scene.populations.values()) population.marks.removeFromParent();
+  scene.addPopulation = ignore;
 
   const originalNodes = scene._overlayNodes.bind(scene)
   scene._overlayNodes = (key) => {

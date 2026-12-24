@@ -1,0 +1,90 @@
+{
+  "asset": "Proton-K partial fairing for Zvezda",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5200,
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Proton_Zvezda.jpg",
+    "https://epizodyspace.ru/bibl/hrunichev/hrunichev-90let-2006.pdf#page=147",
+    "https://epizodsspace.airbase.ru/bibl/mpk/mpk.pdf#page=551"
+  ],
+  "reference_dimensions_m": {
+    "rear_rim_y": 47.02,
+    "nose_tip_y": 55.34,
+    "payload_mount_y": 40.91,
+    "stage3_top_y": 40.7,
+    "max_outer_diameter": 4.58,
+    "shell_length": 8.32,
+    "rear_inner_diameter_at_sample_angles": [
+      4.003,
+      4.006
+    ],
+    "payload_aft_envelope_samples": [
+      [
+        0.01,
+        2.077
+      ],
+      [
+        0.2,
+        2.381
+      ],
+      [
+        0.3,
+        2.541
+      ]
+    ]
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.619724,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.619724,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "fairing_L": {
+      "parent": null,
+      "origin": [
+        2.2899999618530273,
+        47.02000045776367,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": null,
+      "origin": [
+        -2.2899999618530273,
+        47.02000045776367,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Fit to stations/iss-assembly.glb#zvezda with array_* hidden, launch axis +Y and the lowest visible point at Y=40.91 m.",
+    "Estimated shell contour, separation height, edge depth, paint shades and split orientation. The closed lip follows a measured cross-section with nominal 5 mm radial relief.",
+    "Install at the launcher's world origin in place of the stock fairing halves. The stationary stage adapter is a separate part."
+  ]
+}

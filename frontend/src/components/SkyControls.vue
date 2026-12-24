@@ -1,8 +1,11 @@
 <script setup>
+import { preferences, settingsOpen } from "../data/preferences";
 import { computed, onBeforeUnmount, onMounted } from "vue";
-import { acceptsPauseShortcut } from "../utils/simulationControls";
+import { timeShortcutForCode, timeShortcutForEvent } from "../utils/simulationControls";
 import { clampSpeedStep, SKY_SPEEDS } from "../utils/skySpeed";
-import { onAtlasKey, resetSkySettings, setSkySetting, skySettings } from "../scene/atlasSky";
+import { cycleSkyGrid, onAtlasKey, resetSkySettings, setSkySetting, skyGridMode, skySettings } from "../scene/atlasSky";
+import { hasAtmosphere } from "../data/observerDay";
+import { store } from "../data/store";
 import { resetSkyVisibility } from "../scene/skyVisibility";
 
 // 태양계 화면의 SettingsPanel(속도 슬라이더 + 표시 토글)과 같은 모양의 천구용 조작부.
@@ -32,29 +35,43 @@ function reflectPointer(event) {
   button.style.setProperty("--glass-x", `${Math.round(event.clientX - bounds.left)}px`);
   button.style.setProperty("--glass-y", `${Math.round(event.clientY - bounds.top)}px`);
 }
-function pauseShortcut(event) {
-  if (!acceptsPauseShortcut(event)) return;
+function applyTimeShortcut(shortcut) {
+  if (shortcut === "pause") togglePause();
+  else setStep(shortcut);
+}
+function timeShortcut(event) {
+  const shortcut = timeShortcutForEvent(event);
+  if (settingsOpen.value || shortcut === undefined ||
+      document.querySelector('dialog[open]')) return;
   event.preventDefault();
-  togglePause();
+  applyTimeShortcut(shortcut);
 }
 let stopKey;
 onMounted(() => {
-  window.addEventListener("keydown", pauseShortcut);
-  // 천구(iframe)에 초점이 있을 때의 스페이스바
-  stopKey = onAtlasKey(({ code }) => { if (code === "Space") togglePause(); });
+  window.addEventListener("keydown", timeShortcut, true);
+  // The frame forwards time shortcuts while the sky has focus.
+  stopKey = onAtlasKey(({ code }) => {
+    const shortcut = timeShortcutForCode(code);
+    if (!settingsOpen.value && shortcut !== undefined &&
+        !document.querySelector('dialog[open]')) applyTimeShortcut(shortcut);
+  });
 });
 onBeforeUnmount(() => {
-  window.removeEventListener("keydown", pauseShortcut);
+  window.removeEventListener("keydown", timeShortcut, true);
   stopKey?.();
 });
 
-const toggles = [
+const baseToggles = [
   { key: "labels", label: "라벨", title: "천체 이름표 표시·숨김", icon: ["M4 5h16M12 5v14M8 19h8"] },
   { key: "orbits", label: "궤도", title: "궤도선 표시·숨김", icon: ["M2 12a10 5 0 1 0 20 0 10 5 0 1 0-20 0", "M12 12h.01"] },
   { key: "asterisms", label: "별자리", title: "별자리선 표시·숨김", icon: ["M4 18 9 9l5 6 6-10", "M4 18h.01M9 9h.01M14 15h.01M20 5h.01"] },
   { key: "clouds", label: "구름", title: "구름 표시·숨김", icon: ["M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7Z"] },
-  { key: "grid", label: "격자", title: "적도 좌표격자 표시·숨김", icon: ["M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0", "M3 12h18M12 3v18M5.5 6.5q6.5 3 13 0M5.5 17.5q6.5-3 13 0"] },
 ];
+// 대기가 있는 천체(금성·화성·타이탄)는 같은 자리의 버튼이 '대기'다. 끄면 대기 없는 하늘이 된다
+const ATMOSPHERE_TOGGLE = { key: "clouds", label: "대기", title: "대기 표시·걷기", icon: ["M3 8h12a3 3 0 1 0-3-3", "M3 12h17", "M3 16h12a3 3 0 1 1-3 3"] };
+const toggles = computed(() => (hasAtmosphere(store.planner.observerBody)
+  ? baseToggles.map(item => (item.key === "clouds" ? ATMOSPHERE_TOGGLE : item)) : baseToggles));
+const gridLabel = computed(() => ({ off: "격자 꺼짐", horizontal: "지평좌표", equatorial: "적도좌표" })[skyGridMode.value]);
 </script>
 
 <template>
@@ -68,10 +85,14 @@ const toggles = [
       <button type="button" class="speed-step" aria-label="시간 속도 높이기" title="속도 높이기" :disabled="step===SKY_SPEEDS.length-1" @click="setStep(step+1)">+</button>
     </div>
     <div class="simulation-display-row" role="group" aria-label="화면 표시 설정" @pointermove="reflectPointer">
-      <button v-for="item in toggles" :key="item.key" type="button" class="display-toggle" :class="{'is-active':skySettings[item.key]}" :aria-pressed="skySettings[item.key]" :title="item.title" @click="setSkySetting(item.key, !skySettings[item.key])">
+      <button v-for="item in toggles" :key="item.key" type="button" class="display-toggle" :class="{'is-active':skySettings[item.key]}" :aria-pressed="skySettings[item.key]" :title="preferences.tooltips ? item.title : undefined" @click="setSkySetting(item.key, !skySettings[item.key])">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path v-for="path in item.icon" :key="path" :d="path"/></svg><span>{{ item.label }}</span>
       </button>
-      <button type="button" class="display-reset" aria-label="설정 초기화" title="천구 표시 설정과 시간 속도를 처음 상태로" @click="reset">
+      <button type="button" class="display-toggle" :class="{ 'is-active': skyGridMode.value !== 'off' }"
+        :aria-label="`좌표 격자: ${gridLabel}`" :title="preferences.tooltips ? '끔 → 지평좌표 → 적도좌표' : undefined" @click="cycleSkyGrid">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 6.5q6.5 3 13 0M5.5 17.5q6.5-3 13 0"/></svg><span>{{ gridLabel }}</span>
+      </button>
+      <button type="button" class="display-reset" aria-label="설정 초기화" :title="preferences.tooltips ? '천구 표시 설정과 시간 속도를 처음 상태로' : undefined" @click="reset">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span>리셋</span>
       </button>
     </div>
@@ -83,12 +104,12 @@ const toggles = [
 .simulation-controls { --control-radius:18px;--control-border:1px;--option-padding:7px;position:fixed;top:18px;right:20px;width:300px;max-width:calc(100vw - 40px);z-index:90;display:grid;gap:9px;color:#c1c2ce;pointer-events:auto; }
 .simulation-speed-row,.simulation-display-row { display:grid;align-items:center;gap:8px;padding:9px;background:#0b0e1659;border:var(--control-border) solid #ffffff75;border-radius:var(--control-radius);backdrop-filter:blur(5px); }
 .simulation-speed-row { grid-template-columns:66px 28px minmax(0,1fr) 28px;min-height:48px; }
-.simulation-speed-status { display:grid;place-items:center;height:28px;border-radius:7px;background:#fd7e1418;color:#ffc38f;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;user-select:none;white-space:nowrap; }
+.simulation-speed-status { display:grid;place-items:center;height:28px;border-radius:var(--atlas-radius-s);background:#fd7e1418;color:#ffc38f;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;user-select:none;white-space:nowrap; }
 .simulation-speed-status.is-paused { background:#ffffff0b;color:#b4b7c5; }
-.speed-step { display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffff16;border-radius:7px;background:#ffffff06;color:#d7d9e2;font-size:19px;line-height:1;padding:0; }
+.speed-step { display:grid;place-items:center;width:28px;height:28px;border:1px solid #ffffff16;border-radius:var(--atlas-radius-s);background:#ffffff06;color:#d7d9e2;font-size:19px;line-height:1;padding:0; }
 .speed-step:hover:enabled { color:#ffc38f;background:#fd7e1418;border-color:#fd7e1440; }
 .speed-step:disabled { opacity:.3; }
-.simulation-speed-slider { appearance:none;min-width:0;width:100%;height:5px;margin:0;padding:0;border:0;border-radius:5px;background:linear-gradient(to right,#fd7e14 var(--range-progress),#373a40 var(--range-progress));cursor:pointer;touch-action:pan-y; }
+.simulation-speed-slider { appearance:none;min-width:0;width:100%;height:5px;margin:0;padding:0;border:0;border-radius:var(--atlas-radius-s);background:linear-gradient(to right,#fd7e14 var(--range-progress),#373a40 var(--range-progress));cursor:pointer;touch-action:pan-y; }
 .simulation-speed-slider::-webkit-slider-thumb { appearance:none;width:15px;height:15px;border:2px solid #fd7e14;background:#f3e9df;border-radius:50%; }
 .simulation-speed-slider::-moz-range-thumb { width:11px;height:11px;border:2px solid #fd7e14;background:#f3e9df;border-radius:50%; }
 .simulation-display-row { grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:var(--option-padding); }

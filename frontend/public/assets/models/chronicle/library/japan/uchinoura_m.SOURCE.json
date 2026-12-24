@@ -1,0 +1,102 @@
+{
+  "asset": "Uchinoura M Center (Hayabusa, M-V-5)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7276,
+  "references": [
+    "https://www.isas.jaxa.jp/j/japan_s_history/chapter09/06/03.shtml",
+    "https://edu.jaxa.jp/contents/other/spaceinf/hayabusa/photo/satellite03.html",
+    "https://www.isas.jaxa.jp/en/about/facilities/uchinoura.html",
+    "https://stage.tksc.jaxa.jp/shisetsu/business/uchinoura/M_rocket/",
+    "docs/codex/chronicle-models/handoff/photos/d4_a5_slc41_misc.jpg"
+  ],
+  "reference_dimensions_m": {
+    "apron_width": 30,
+    "apron_depth": 56,
+    "tower_height_above_apron_estimated": 35.856750999999996,
+    "shelter_width_estimated": 8.3,
+    "shelter_depth_estimated": 9,
+    "shelter_height_estimated": 27.43
+  },
+  "articulation": {
+    "Rolling launcher shelter": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "travel_m": [
+        0,
+        6
+      ],
+      "default_m": 0,
+      "estimated": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "Uchinoura_M",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_deck": {
+      "parent": "Uchinoura_M",
+      "origin": [
+        0,
+        -4.800000190734863,
+        0
+      ]
+    },
+    "launch_rail": {
+      "parent": "Uchinoura_M",
+      "origin": [
+        -3.4000000953674316,
+        0,
+        0
+      ]
+    },
+    "Rolling launcher shelter": {
+      "parent": "Uchinoura_M",
+      "origin": [
+        -11,
+        0,
+        -5
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        20.149999618530273,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "Uchinoura_M",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "Uchinoura_M": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "The pictured green enclosure is represented by the legacy rolling shelter. The adjacent main M assembly hall is outside this scene.",
+    "Estimated: green enclosure depth, window grid, backing and travel; fixed tower cladding, hue and floor count; launcher rail detail, site geometry and orientation.",
+    "The retained crew_access_arm is an empty compatibility pivot. The guide rail is in the vertical scene pose. The optional shelter travel is a local Z translation in glTF."
+  ],
+  "model": "Uchinoura_M",
+  "ground_y_m": -8.7,
+  "apron_y_m": -4.8
+}

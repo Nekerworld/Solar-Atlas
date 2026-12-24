@@ -1,0 +1,214 @@
+{
+  "asset": "Soyuz_MS",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13370,
+  "references": [
+    "https://iss.jaxa.jp/iss/jaxa_exp/kanai/material/kanai_press-kit_00_1207.pdf",
+    "https://www.nasa.gov/international-partner-rockets-and-spacecraft/",
+    "https://ntrs.nasa.gov/api/citations/20160014851/downloads/20160014851.pdf#page=94",
+    "https://commons.wikimedia.org/wiki/File:Soyuz_MS-12_spacecraft_approaching_the_docking_port_(1).jpg"
+  ],
+  "reference_dimensions_m": {
+    "length": 6.98,
+    "diameter": 2.72,
+    "wing_span": 10.7,
+    "service_diameter": 2.72,
+    "descent_diameter": 2.2,
+    "orbital_diameter": 2.2,
+    "mating_y": 6.98,
+    "service_interface_y": 2.5,
+    "orbital_interface_y": 4.63,
+    "estimated_module_axial_lengths": {
+      "service": 2.5,
+      "descent": 2.13,
+      "orbital": 2.35
+    }
+  },
+  "articulation": {
+    "docking_probe": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "docked_m": 0,
+      "approach_m": 0.36
+    },
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": -78
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 78
+    },
+    "orbital_module": {
+      "action": "separate",
+      "world_axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "service_module": {
+      "action": "separate",
+      "world_axis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "heatshield": {
+      "action": "retain_for_entry"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "heatshield": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        -0.8199999332427979,
+        0
+      ]
+    },
+    "periscope": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        -0.34999990463256836,
+        1.0049999952316284
+      ]
+    },
+    "descent_module": {
+      "parent": "Soyuz_MS",
+      "origin": [
+        0,
+        3.319999933242798,
+        0
+      ]
+    },
+    "docking_probe": {
+      "parent": "dock",
+      "origin": [
+        0,
+        -0.11999988555908203,
+        0
+      ]
+    },
+    "dock": {
+      "parent": "orbital_module",
+      "origin": [
+        0,
+        1.260000228881836,
+        0
+      ]
+    },
+    "docking_camera": {
+      "parent": "orbital_module",
+      "origin": [
+        0.6899999976158142,
+        0.6600003242492676,
+        0.36000001430511475
+      ]
+    },
+    "kurs_range_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.8863908648490906,
+        0.29000043869018555,
+        -0.440920889377594
+      ]
+    },
+    "kurs_tracking_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        0.8439992666244507,
+        0.20000028610229492,
+        -0.5174603462219238
+      ]
+    },
+    "rendezvous_whip_0": {
+      "parent": "orbital_module",
+      "origin": [
+        0.7336450815200806,
+        0.6400003433227539,
+        0.2930271625518799
+      ]
+    },
+    "rendezvous_whip_1": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.054627273231744766,
+        0.6400003433227539,
+        -0.7881090641021729
+      ]
+    },
+    "rendezvous_whip_2": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.763770580291748,
+        0.6400003433227539,
+        0.20187747478485107
+      ]
+    },
+    "orbital_module": {
+      "parent": "Soyuz_MS",
+      "origin": [
+        0,
+        5.71999979019165,
+        0
+      ]
+    },
+    "array_0": {
+      "parent": "service_module",
+      "origin": [
+        -1.3300000429153442,
+        1.3300000429153442,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "service_module",
+      "origin": [
+        1.3300000429153442,
+        1.3300000429153442,
+        0
+      ]
+    },
+    "service_module": {
+      "parent": "Soyuz_MS",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Soyuz_MS": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Deployed orbital state. JAXA overall dimensions, with the aft origin at zero and the dock face at +6.98 m. Approach probe slides along +world Y (dock local Y); move it back before mating. Retain descent_module alone for capsule entry. Fixed orbital antennas have no authored hinge travel.",
+  "estimated_details": {
+    "module_lengths": "추정: JAXA는 전장과 모듈별 지름을 제시한다. 축 구간은 NASA 계열 도면과 비행 사진을 바탕으로 배분했다.",
+    "blankets": "추정: 주름 깊이, 솔기·해치 각도와 보이지 않는 면의 색.",
+    "service_equipment": "추정: 방열판 이음매, 노즐 세부와 추력기 방위.",
+    "rendezvous_equipment": "추정: Kurs 반사판 직경·방위, 카메라 및 휩 안테나 위치.",
+    "arrays": "추정: 셀 피치와 뒷면 배선, 루트의 표시용 회전 범위. 실제 발사 접힘 순서는 생략."
+  }
+}

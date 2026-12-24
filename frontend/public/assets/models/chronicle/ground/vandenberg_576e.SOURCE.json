@@ -1,0 +1,134 @@
+{
+  "asset": "SLC-576E Taurus campaign pad",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 9070,
+  "references": [
+    "User-provided collage sohae_taurus.jpg, leftmost night launch in middle row (later Taurus XL)",
+    "https://www.jpl.nasa.gov/news/press_kits/acrimsat.pdf#page=13",
+    "https://assets.science.nasa.gov/content/dam/science/esd/earth-observer/1999/nov_dec99.pdf#page=2",
+    "https://snebulos.mit.edu/projects/reference/launch_vehicles/OSC/Taurus-User-Guide-Rev4.0.pdf#page=54"
+  ],
+  "reference_dimensions_m": {
+    "compatible_rocket_height": 27.883,
+    "visual_apron_xy_blender": [
+      49,
+      35
+    ],
+    "stand_base_diameter": 3.1,
+    "scaffold_top_y": 9.42,
+    "visible_mast_top_y": 16.15
+  },
+  "articulation": {
+    "strongback": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "origin_gltf_m": [
+        2.55,
+        -1.31,
+        4.35
+      ],
+      "deployed_deg": -10,
+      "retracted_deg": 0,
+      "export_pose": "retracted",
+      "role": "Slender umbilical mast; no vehicle erector is represented."
+    },
+    "mst": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_gltf_m": [
+        14,
+        -1.51,
+        0
+      ],
+      "service_offset_m": -14,
+      "parked_offset_m": 0,
+      "export_pose": "parked",
+      "hide_for_launch": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "vandenberg_576e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "vandenberg_576e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cylindrical_launch_stand": {
+      "parent": "vandenberg_576e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "integration_tent": {
+      "parent": "vandenberg_576e",
+      "origin": [
+        -13,
+        -1.5099999904632568,
+        -10.5
+      ]
+    },
+    "mst": {
+      "parent": "vandenberg_576e",
+      "origin": [
+        14,
+        -1.5099999904632568,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "vandenberg_576e",
+      "origin": [
+        2.549999952316284,
+        -1.309999942779541,
+        4.349999904632568
+      ]
+    },
+    "support_trailer": {
+      "parent": "vandenberg_576e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "vandenberg_576e": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Temporary lower scaffold and tent from Orbital Figure 6-4. Staging offsets depict assembly and clearance; historical removal is a visibility change.",
+  "ground_y_m": -1.73,
+  "apron_y_m": -1.51,
+  "launch_hidden_nodes": [
+    "mst",
+    "integration_tent"
+  ],
+  "estimates": [
+    "1999 stand height, flange geometry, finish and footprint scale are approximate.",
+    "Mast geometry, position, finish and motion use the later photo as a silhouette reference; true 1999 range unknown.",
+    "Scaffold tier count, mobility in the editor, clamshell dimensions, trailer type/placement and paving treatment are approximate. Scene axes are local."
+  ]
+}

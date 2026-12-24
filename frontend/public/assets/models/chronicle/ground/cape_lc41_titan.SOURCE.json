@@ -1,0 +1,277 @@
+{
+  "asset": "Cape Canaveral LC-41, Titan IIIE / Centaur, 1975–77",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 18949,
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Titan_IIIE_Centaur_with_Viking_2_on_Launch_Complex_41.jpg",
+    "https://commons.wikimedia.org/wiki/File:Titan_IIIE_Centaur_No._3_return_to_VIB_for_storage_after_tests_on_LC_41.jpg",
+    "https://ccspacemuseum.org/facilities/launch-complex-41/",
+    "https://ntrs.nasa.gov/api/citations/19750018961/downloads/19750018961.pdf#page=94",
+    "https://ntrs.nasa.gov/api/citations/19770079866/downloads/19770079866.pdf#page=95",
+    "https://science.nasa.gov/photojournal/voyager-1s-launch-vehicle/",
+    "https://science.nasa.gov/photojournal/pj-voyager-2-launch/"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_height": 48.8,
+    "apron_height_y": -3.7,
+    "scene_ground_y": -8.2,
+    "mst_roof_above_rail": 54.0,
+    "mast_frame_height_above_apron": 50.2,
+    "mst_park_travel": 54,
+    "transporter_opening": [
+      8.6,
+      8.6
+    ],
+    "trench_width_at_grade": 10,
+    "trench_modeled_length": 41
+  },
+  "articulation": {
+    "mst": {
+      "type": "translation",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "launch_m": 0,
+      "service_m": -54,
+      "range_m": [
+        -54,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "type": "rotation",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "launch_deg": 0,
+      "service_deg": 58,
+      "range_deg": [
+        0,
+        58
+      ]
+    },
+    "umbilical_0": {
+      "type": "inherited",
+      "parent": "service_arm_0"
+    },
+    "service_arm_1": {
+      "type": "rotation",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "launch_deg": 0,
+      "service_deg": 58,
+      "range_deg": [
+        0,
+        58
+      ]
+    },
+    "umbilical_1": {
+      "type": "inherited",
+      "parent": "service_arm_1"
+    },
+    "service_arm_2": {
+      "type": "rotation",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "launch_deg": 0,
+      "service_deg": 58,
+      "range_deg": [
+        0,
+        58
+      ]
+    },
+    "umbilical_2": {
+      "type": "inherited",
+      "parent": "service_arm_2"
+    },
+    "service_arm_3": {
+      "type": "rotation",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "launch_deg": 0,
+      "service_deg": 58,
+      "range_deg": [
+        0,
+        58
+      ]
+    },
+    "umbilical_3": {
+      "type": "inherited",
+      "parent": "service_arm_3"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "age_building": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        18,
+        -3.700000047683716,
+        21
+      ]
+    },
+    "apron": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        0,
+        -3.700000047683716,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        0,
+        -8.199999809265137,
+        0
+      ]
+    },
+    "launch_table": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        0,
+        -3.4700000286102295,
+        -54
+      ]
+    },
+    "pipe_rack": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        0,
+        -3.700000047683716,
+        0
+      ]
+    },
+    "railway": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        0,
+        -3.4700000286102295,
+        0
+      ]
+    },
+    "umbilical_0": {
+      "parent": "service_arm_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -1.8000001907348633,
+        13.460000038146973,
+        2.5199999809265137
+      ]
+    },
+    "umbilical_1": {
+      "parent": "service_arm_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -1.8000001907348633,
+        24.260000228881836,
+        2.5199999809265137
+      ]
+    },
+    "umbilical_2": {
+      "parent": "service_arm_2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -1.8000001907348633,
+        35.060001373291016,
+        2.5199999809265137
+      ]
+    },
+    "umbilical_3": {
+      "parent": "service_arm_3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_3": {
+      "parent": "tower",
+      "origin": [
+        -1.8000001907348633,
+        41.76000213623047,
+        2.5199999809265137
+      ]
+    },
+    "tower": {
+      "parent": "cape_lc41_titan",
+      "origin": [
+        7.75,
+        -3.700000047683716,
+        0
+      ]
+    },
+    "cape_lc41_titan": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Launch configuration for Viking 1/2 and Voyager 1/2. Model +X carries the fixed umbilical tower. Railway leads toward the distant assembly buildings along glTF -Z; geographic rotation is unspecified.",
+    "attach_vehicle is the Titan IIIE asset origin. Booster nozzles extend 0.14 m below it through the rail transporter opening. The app ground height is -8.2 m and apron grade is -3.7 m.",
+    "Keep the MST parked when swinging the umbilical arms. Retract the arms before moving the MST.",
+    "Attached Viking 2 photo: rocket tip/base y≈76/337 px, tower roof/base y≈61/349 px (base obscured in part). Apparent ratio ≈1.10. Tower dimensions estimated after allowing for the raised mount.",
+    "Estimates: service tower thickness, bay spacing, stair flights, paint tones and travel; umbilical shaft taper, head bracing, links, hose routing and angles; transporter runner and shoe layout; trench and liner depth, rail alignment, apron and slope plan, pipe rack and rear building elevation.",
+    "The two round sign marks are simplified painted silhouettes. The railways are truncated near the pad."
+  ],
+  "mission_usage": [
+    "Viking 1",
+    "Viking 2",
+    "Voyager 1",
+    "Voyager 2"
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "asset": "Just Read The Instructions autonomous spaceport drone ship",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10239,
+  "references": [
+    "https://www.mcdonoughmarine.com/ocean-barges.html",
+    "https://www.youtube.com/watch?v=3pv01sSq44w",
+    "https://www.nasa.gov/blogs/commercialresupply/2021/12/21/successful-landing-for-falcon-9-first-stage/",
+    "https://space-offshore.com/just-read-the-instructions"
+  ],
+  "reference_dimensions_m": {
+    "marmac_hull_nominal_length": 91.44,
+    "marmac_hull_nominal_beam": 30.48,
+    "marmac_hull_nominal_depth": 6.0198,
+    "legacy_deck_length": 91,
+    "legacy_deck_beam": 51,
+    "legacy_keel_y": -7,
+    "landing_deck_y": 0,
+    "stage_attach_y": 0.045,
+    "legacy_scene_freeboard": 2.3
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "attach_landed_stage": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        0.04500000178813934,
+        0
+      ]
+    },
+    "Crossbar": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        0.028999999165534973,
+        0
+      ]
+    },
+    "Deck beacon": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.5400000214576721,
+        41
+      ]
+    },
+    "Deck beacon.001": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.5400000214576721,
+        31
+      ]
+    },
+    "Deck beacon.002": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.5400000214576721,
+        21
+      ]
+    },
+    "Deck beacon.003": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.5400000214576721,
+        -21
+      ]
+    },
+    "Deck beacon.004": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.5400000214576721,
+        -31
+      ]
+    },
+    "Deck beacon.005": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.5400000214576721,
+        -41
+      ]
+    },
+    "Deck beacon.006": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.5400000214576721,
+        41
+      ]
+    },
+    "Deck beacon.007": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.5400000214576721,
+        31
+      ]
+    },
+    "Deck beacon.008": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.5400000214576721,
+        21
+      ]
+    },
+    "Deck beacon.009": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.5400000214576721,
+        -21
+      ]
+    },
+    "Deck beacon.010": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.5400000214576721,
+        -31
+      ]
+    },
+    "Deck beacon.011": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.5400000214576721,
+        -41
+      ]
+    },
+    "Deck bollard": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.23999999463558197,
+        41
+      ]
+    },
+    "Deck bollard.001": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.23999999463558197,
+        31
+      ]
+    },
+    "Deck bollard.002": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.23999999463558197,
+        21
+      ]
+    },
+    "Deck bollard.003": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.23999999463558197,
+        -21
+      ]
+    },
+    "Deck bollard.004": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.23999999463558197,
+        -31
+      ]
+    },
+    "Deck bollard.005": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.23999999463558197,
+        -41
+      ]
+    },
+    "Deck bollard.006": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.23999999463558197,
+        41
+      ]
+    },
+    "Deck bollard.007": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.23999999463558197,
+        31
+      ]
+    },
+    "Deck bollard.008": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.23999999463558197,
+        21
+      ]
+    },
+    "Deck bollard.009": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.23999999463558197,
+        -21
+      ]
+    },
+    "Deck bollard.010": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.23999999463558197,
+        -31
+      ]
+    },
+    "Deck bollard.011": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.23999999463558197,
+        -41
+      ]
+    },
+    "Deck warning line": {
+      "parent": "landing_zone",
+      "origin": [
+        -24.399999618530273,
+        0.019999999552965164,
+        0
+      ]
+    },
+    "Deck warning line.001": {
+      "parent": "landing_zone",
+      "origin": [
+        24.399999618530273,
+        0.019999999552965164,
+        0
+      ]
+    },
+    "end_equipment": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "JUST READ THE INSTRUCTIONS": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        0.02500000037252903,
+        27
+      ]
+    },
+    "Landing target bars": {
+      "parent": "landing_zone",
+      "origin": [
+        -4.5,
+        0.028999999165534973,
+        0
+      ]
+    },
+    "Landing target bars.001": {
+      "parent": "landing_zone",
+      "origin": [
+        4.5,
+        0.028999999165534973,
+        0
+      ]
+    },
+    "Ocean landing barge hull": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        -3.700000047683716,
+        0
+      ]
+    },
+    "octagrabber_stowed": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Painted central landing circle": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        0.010999999940395355,
+        0
+      ]
+    },
+    "Recovery deck": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        -0.3499999940395355,
+        0
+      ]
+    },
+    "recovery_contact": {
+      "parent": "landing_zone",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Station-keeping thruster pontoon": {
+      "parent": "landing_zone",
+      "origin": [
+        -17.5,
+        -2.9000000953674316,
+        35
+      ]
+    },
+    "Station-keeping thruster pontoon.001": {
+      "parent": "landing_zone",
+      "origin": [
+        -17.5,
+        -2.9000000953674316,
+        -35
+      ]
+    },
+    "Station-keeping thruster pontoon.002": {
+      "parent": "landing_zone",
+      "origin": [
+        17.5,
+        -2.9000000953674316,
+        35
+      ]
+    },
+    "Station-keeping thruster pontoon.003": {
+      "parent": "landing_zone",
+      "origin": [
+        17.5,
+        -2.9000000953674316,
+        -35
+      ]
+    },
+    "landing_zone": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "2021 Atlantic fit shared by Inspiration4.",
+  "estimates": {
+    "deck": "Wing transitions, target dimensions, typography, worn steel and stencil colors.",
+    "equipment": "Exact end container count, positions, dimensions, louvers, colors, guardrails, camera mast, lights and stowed Octagrabber shape/location on JRTI.",
+    "thrusters": "Submerged nozzle geometry, support sections, placement and machinery covers.",
+    "height": "Above-deck machinery raises the mesh envelope; legacy deck datum, X/Z envelope and keel retained."
+  }
+}

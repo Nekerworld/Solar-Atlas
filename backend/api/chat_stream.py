@@ -1,5 +1,6 @@
 """POST SSE progress for local Django runserver/WSGI. Saved final turns remain canonical."""
 import json
+from contextvars import copy_context
 from queue import Empty, Full, Queue
 from threading import Thread
 from django.db import close_old_connections
@@ -10,6 +11,12 @@ from .chat_interim import InterimMessage
 MESSAGES = {
     "conversation": "이야기를 듣고 있어요…",
     "accepted": "질문을 살펴보고 있어요…",
+    "app_guide": "솔라 아틀라스 사용법을 찾아보고 있어요…",
+    "web_search": "웹에서 최신 자료를 찾고 있어요…",
+    "calculate": "필요한 값을 코드로 계산하고 있어요…",
+    "tonight_sky": "오늘 밤 하늘을 계산하고 있어요…",
+    "space_events": "다가오는 우주 일정을 찾고 있어요…",
+    "nasa_images": "NASA 사진을 찾고 있어요…",
     "answer_with_evidence": "확인한 내용을 정리하고 있어요…",
     "compare_evidence": "대상별 정보를 비교하고 있어요…",
     "retrieve_priority": "궁금해하신 천체의 정보를 살펴보고 있어요…",
@@ -23,6 +30,8 @@ MESSAGES = {
 
 
 def stream_response(data):
+    request_context = copy_context()
+    interim_context = copy_context()
     events = Queue(maxsize=128)
     def emit(event, payload):
         try:
@@ -68,8 +77,8 @@ def stream_response(data):
         progress("accepted")
         # Start only when the response is consumed. Work continues after a browser
         # disconnect so a retry with the same request_id can recover the saved result.
-        Thread(target=run, daemon=True, name="solar-chat").start()
-        interim.start()
+        Thread(target=request_context.run, args=(run,), daemon=True, name="solar-chat").start()
+        interim_context.run(interim.start)
         try:
             while True:
                 try:

@@ -18,7 +18,7 @@ const MAX_OPACITY = 0.3
 const FADE_MS = 240
 // 그림 밝기를 올리는 정도(원본은 어두운 회색조라 그대로는 거의 보이지 않는다)
 const GAIN = 2.4
-const TINT = 0xa9cdff
+const TINT = 0xffefcf
 // 그림 한 변을 이만큼으로 쪼갠 격자 면(넓은 별자리에서 투영이 휘는 것을 따라간다)
 const SEGMENTS = 16
 

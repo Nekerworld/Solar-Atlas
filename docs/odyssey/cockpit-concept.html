@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Atlas V 조종석 시안 v3</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #04060b; }
+  svg { width: 100vw; height: 100vh; display: block; }
+  text { font-family: "Pretendard", "Segoe UI", system-ui, sans-serif; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Atlas V 1인칭 조종석 시안 v3">
+  <defs>
+    <radialGradient id="neb1" cx="28%" cy="35%" r="60%">
+      <stop offset="0" stop-color="#34507f" stop-opacity=".8"/>
+      <stop offset=".55" stop-color="#1a2547" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#05070d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neb2" cx="80%" cy="40%" r="50%">
+      <stop offset="0" stop-color="#5a3a6e" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#05070d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="40%" cy="38%" r="60%">
+      <stop offset="0" stop-color="#d9d6cf"/><stop offset=".7" stop-color="#8d8a84"/><stop offset="1" stop-color="#3a3936"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c384d"/><stop offset="1" stop-color="#111824"/>
+    </linearGradient>
+    <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#202a3d"/><stop offset=".3" stop-color="#141b29"/><stop offset="1" stop-color="#06080e"/>
+    </linearGradient>
+    <linearGradient id="housing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#333f55"/><stop offset="1" stop-color="#151c2a"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d2233"/><stop offset="1" stop-color="#061420"/>
+    </linearGradient>
+    <linearGradient id="centerScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0f18"/><stop offset="1" stop-color="#1a0e08"/>
+    </linearGradient>
+    <radialGradient id="holoGlow" cx="50%" cy="60%" r="50%">
+      <stop offset="0" stop-color="#ff9a4a" stop-opacity=".4"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M14 0H0V14" fill="none" stroke="#ff9a4a" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 우주 -->
+  <rect width="1600" height="900" fill="#05070d"/>
+  <rect width="1600" height="900" fill="url(#neb1)"/>
+  <rect width="1600" height="900" fill="url(#neb2)"/>
+  <g id="stars" fill="#fff"></g>
+  <circle cx="960" cy="190" r="40" fill="url(#moon)"/>
+
+  <!-- 조준점 -->
+  <g transform="translate(800 400)" stroke="#e9f6ff" fill="none" opacity=".85">
+    <circle r="22" stroke-width="1.6" stroke-dasharray="30 4.6"/>
+    <path d="M-6 0h12" stroke-width="1.2"/>
+  </g>
+  <!-- 대상 표시 -->
+  <g transform="translate(960 190)" stroke="#ff9a4a" fill="none" stroke-width="1.6">
+    <path d="M-56 -38v-12h12M56 -38v-12h-12M-56 38v12h12M56 38v12h-12"/>
+    <text x="66" y="-34" fill="#ffb877" stroke="none" font-size="15" font-weight="600">달</text>
+    <text x="66" y="-14" fill="#ffb877" stroke="none" font-size="12" class="mono" opacity=".8">384,400 km</text>
+  </g>
+
+  <!-- 캐노피: 모따기된 창틀 -->
+  <g fill="none" stroke-linejoin="round">
+    <path d="M330 -10 L470 210 L470 470 L540 545 L1060 545 L1130 470 L1130 210 L1270 -10" stroke="#0e131c" stroke-width="16"/>
+    <path d="M330 -10 L470 210 L470 470 L540 545 L1060 545 L1130 470 L1130 210 L1270 -10" stroke="#3d4c64" stroke-width="3"/>
+    <path d="M40 330 L300 330 L380 410 L380 600" stroke="#0e131c" stroke-width="14"/>
+    <path d="M1560 330 L1300 330 L1220 410 L1220 600" stroke="#0e131c" stroke-width="14"/>
+  </g>
+  <!-- 좌우 상단 장갑판 -->
+  <path d="M0 70 L360 330 L330 380 L0 190 Z" fill="url(#metal)"/>
+  <path d="M0 70 L360 330" stroke="#ff9a4a" stroke-width="5" opacity=".85"/>
+  <path d="M1600 70 L1240 330 L1270 380 L1600 190 Z" fill="url(#metal)"/>
+  <path d="M1600 70 L1240 330" stroke="#ff9a4a" stroke-width="5" opacity=".55"/>
+  <g fill="#ff5a3a" filter="url(#glow)">
+    <rect x="120" y="190" width="18" height="4" rx="2" transform="rotate(36 129 192)"/>
+    <rect x="1462" y="190" width="18" height="4" rx="2" transform="rotate(-36 1471 192)"/>
+    <circle cx="90" cy="430" r="5"/><circle cx="118" cy="430" r="5"/>
+    <circle cx="1510" cy="430" r="5"/><circle cx="1482" cy="430" r="5"/>
+  </g>
+  <!-- 측면 벽 -->
+  <path d="M0 560 L230 600 L240 900 L0 900 Z" fill="#0c1019"/>
+  <path d="M1600 560 L1370 600 L1360 900 L1600 900 Z" fill="#0c1019"/>
+
+  <!-- 대시보드 상판 -->
+  <path d="M120 760 L330 650 L1270 650 L1480 760 L1600 900 L0 900 Z" fill="url(#dash)"/>
+  <path d="M120 760 L330 650 L1270 650 L1480 760" fill="none" stroke="#3d4c64" stroke-width="2"/>
+
+  <!-- 중앙 하우징 + 중간 모니터 -->
+  <g>
+    <path d="M610 900 L610 600 L650 560 L950 560 L990 600 L990 900 Z" fill="url(#housing)" stroke="#45556f" stroke-width="2.5"/>
+    <path d="M700 560 L720 540 L880 540 L900 560 Z" fill="#232d40" stroke="#45556f" stroke-width="2"/>
+    <path d="M612 610 L612 900 M988 610 L988 900" stroke="#ff9a4a" stroke-width="3" opacity=".7"/>
+    <rect x="645" y="585" width="310" height="200" rx="6" fill="#05070c" stroke="#0f141e" stroke-width="4"/>
+    <rect x="655" y="595" width="290" height="180" rx="3" fill="url(#centerScreen)"/>
+    <rect x="655" y="595" width="290" height="180" fill="url(#grid)"/>
+    <text x="668" y="616" fill="#7fb6cc" font-size="11" letter-spacing="1.5">목적지</text>
+    <text x="668" y="642" fill="#ffb877" font-size="22" font-weight="600" filter="url(#glow)">달</text>
+    <text x="932" y="616" fill="#7fb6cc" font-size="11" text-anchor="end">거리</text>
+    <text x="932" y="638" fill="#e9f6ff" font-size="15" font-weight="600" class="mono" text-anchor="end">384,103 km</text>
+    <text x="932" y="656" fill="#b7d9e6" font-size="11" class="mono" text-anchor="end">워프 예상 42초</text>
+    <text x="668" y="766" fill="#7fb6cc" font-size="10">Q 길게 눌러 워프</text>
+    <text x="932" y="766" fill="#ffb877" font-size="10" text-anchor="end">주변 천체 8</text>
+  </g>
+
+  <!-- 홀로그램 (중간 모니터 앞에 떠 있음) -->
+  <g transform="translate(800 712)">
+    <ellipse cx="0" cy="10" rx="170" ry="120" fill="url(#holoGlow)"/>
+    <path d="M-70 98 L-40 10 L40 10 L70 98 Z" fill="url(#beam)" opacity=".7"/>
+    <g fill="none" stroke="#ff9a4a" stroke-width="1.3" filter="url(#glow)">
+      <path d="M-88 22 A88 88 0 0 1 88 22"/>
+      <path d="M-62 22 A62 62 0 0 1 62 22" opacity=".55"/>
+      <path d="M-30 22 A30 88 0 0 1 30 22" opacity=".5"/>
+      <path d="M0 -66 V22" opacity=".45"/>
+      <ellipse cx="0" cy="22" rx="88" ry="20"/>
+      <ellipse cx="0" cy="22" rx="60" ry="13" opacity=".55"/>
+      <ellipse cx="0" cy="22" rx="30" ry="7" opacity=".4"/>
+    </g>
+    <path d="M0 14 L7 26 L0 23 L-7 26 Z" fill="#fff"/>
+    <g filter="url(#glow)">
+      <line x1="46" y1="-30" x2="46" y2="16" stroke="#ffd2a6" stroke-dasharray="2 2"/>
+      <circle cx="46" cy="-30" r="5" fill="#ffd2a6"/>
+      <text x="54" y="-34" fill="#ffd2a6" font-size="11">달</text>
+      <line x1="-40" y1="34" x2="-40" y2="28" stroke="#5fd4f0" stroke-dasharray="2 2"/>
+      <circle cx="-40" cy="34" r="7" fill="#5fd4f0"/>
+      <text x="-80" y="40" fill="#9fe6f7" font-size="11">지구</text>
+      <path d="M-62 -18 l4 -6 4 6z" fill="#fff" opacity=".75"/>
+      <circle cx="66" cy="30" r="3" fill="#fff" opacity=".7"/>
+    </g>
+    <!-- 프로젝터 받침 -->
+    <path d="M-110 120 L-80 98 L80 98 L110 120 Z" fill="#1d2536" stroke="#45556f" stroke-width="2"/>
+    <rect x="-80" y="94" width="160" height="6" rx="3" fill="#ff6a2a" filter="url(#glow)"/>
+    <path d="M-60 120 v60 M-20 120 v60 M20 120 v60 M60 120 v60" stroke="#ff5a2a" stroke-width="6" opacity=".55" filter="url(#glow)"/>
+  </g>
+
+  <!-- 모니터 공통: 베젤 + 화면 -->
+  <!-- 2. 속도/워프 (중앙 왼쪽) -->
+  <g>
+    <path d="M410 672 L600 650 L600 800 L410 830 Z" fill="#0b0f17" stroke="#c94a2a" stroke-width="3"/>
+    <path d="M422 683 L588 664 L588 788 L422 816 Z" fill="url(#screen)"/>
+    <g transform="matrix(1 -0.116 0 1 0 0)">
+      <text x="436" y="760" fill="#7fb6cc" font-size="11" letter-spacing="1.5">속도 · 워프</text>
+      <text x="436" y="800" fill="#e9f6ff" font-size="32" font-weight="600" class="mono" filter="url(#glow)">15,000</text>
+      <text x="436" y="818" fill="#7fb6cc" font-size="11">km/h</text>
+      <rect x="436" y="828" width="136" height="6" rx="3" fill="#18324a"/>
+      <rect x="436" y="828" width="88" height="6" rx="3" fill="#ff9a4a"/>
+      <text x="436" y="852" fill="#ffb877" font-size="11">부스터 64% · 워프 준비</text>
+    </g>
+  </g>
+
+  <!-- 1. 천체 정보 (왼쪽 바깥) -->
+  <g>
+    <path d="M190 740 L385 690 L385 840 L190 900 Z" fill="#0b0f17" stroke="#7a52c9" stroke-width="3"/>
+    <path d="M202 749 L373 704 L373 828 L202 882 Z" fill="url(#screen)"/>
+    <g transform="matrix(1 -0.256 0 1 0 0)">
+      <text x="216" y="830" fill="#7fb6cc" font-size="11" letter-spacing="1.5">천체 정보</text>
+      <circle cx="240" cy="872" r="20" fill="url(#moon)"/>
+      <text x="270" y="866" fill="#e9f6ff" font-size="17" font-weight="600">달</text>
+      <text x="270" y="884" fill="#7fb6cc" font-size="11">지구의 위성</text>
+      <text x="216" y="912" fill="#b7d9e6" font-size="11" class="mono">반경 1,737 km</text>
+      <text x="216" y="928" fill="#b7d9e6" font-size="11" class="mono">중력 1.62 m/s²</text>
+    </g>
+  </g>
+
+  <!-- 4. 거리·고도 (중앙 오른쪽) -->
+  <g>
+    <path d="M1000 650 L1190 672 L1190 830 L1000 800 Z" fill="#0b0f17" stroke="#c94a2a" stroke-width="3"/>
+    <path d="M1012 664 L1178 683 L1178 816 L1012 788 Z" fill="url(#screen)"/>
+    <g transform="matrix(1 0.116 0 1 0 -232)">
+      <text x="1026" y="800" fill="#7fb6cc" font-size="11" letter-spacing="1.5">거리 · 고도</text>
+      <text x="1026" y="822" fill="#7fb6cc" font-size="11">지구 고도</text>
+      <text x="1026" y="844" fill="#e9f6ff" font-size="20" font-weight="600" class="mono" filter="url(#glow)">400 km</text>
+      <text x="1026" y="866" fill="#7fb6cc" font-size="11">달까지</text>
+      <text x="1026" y="886" fill="#e9f6ff" font-size="16" font-weight="600" class="mono">384,103 km</text>
+    </g>
+  </g>
+
+  <!-- 5. 음악 (오른쪽 바깥) -->
+  <g>
+    <path d="M1215 690 L1410 740 L1410 900 L1215 840 Z" fill="#0b0f17" stroke="#7a52c9" stroke-width="3"/>
+    <path d="M1227 704 L1398 749 L1398 882 L1227 828 Z" fill="url(#screen)"/>
+    <g transform="matrix(1 0.256 0 1 0 -310)">
+      <text x="1240" y="738" fill="#7fb6cc" font-size="11" letter-spacing="1.5">음악</text>
+      <rect x="1240" y="750" width="40" height="40" rx="4" fill="#1d3a55"/>
+      <path d="M1254 778 v-18 l14 -3 v18" fill="none" stroke="#9fe6f7" stroke-width="2"/>
+      <text x="1290" y="766" fill="#e9f6ff" font-size="13" font-weight="600">Interstellar Drift</text>
+      <text x="1290" y="784" fill="#7fb6cc" font-size="11">Solar Atlas OST</text>
+      <rect x="1240" y="802" width="140" height="4" rx="2" fill="#18324a"/>
+      <rect x="1240" y="802" width="58" height="4" rx="2" fill="#5fd4f0"/>
+      <text x="1240" y="828" fill="#9fe6f7" font-size="14">⏮   ⏸   ⏭</text>
+    </g>
+  </g>
+
+</svg>
+<script>
+  const g = document.getElementById("stars");
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 280; i++) {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", (rnd() * 1600).toFixed(1));
+    c.setAttribute("cy", (rnd() * 650).toFixed(1));
+    c.setAttribute("r", (rnd() ** 3 * 1.6 + 0.3).toFixed(2));
+    c.setAttribute("opacity", (0.3 + rnd() * 0.7).toFixed(2));
+    g.appendChild(c);
+  }
+</script>
+</body>
+</html>

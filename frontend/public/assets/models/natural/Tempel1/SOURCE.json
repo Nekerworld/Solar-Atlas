@@ -1,0 +1,54 @@
+{
+  "name": "Tempel1",
+  "source": "https://www.jpl.nasa.gov/news/press_kits/Stardust-NExT-PressKit.pdf",
+  "credit": "NASA/JPL-Caltech Deep Impact and Stardust-NExT imaging; Thomas et al.",
+  "terms": "Original exterior meshes and vertex colors by Solar Atlas project.",
+  "surface": "Deep Impact-era nucleus. Paired rounded depressions near mid-face, a smooth flow tongue with a low, stepped scarp, and scalloped rough ground. No impact plume or artificial crater. Brightness and tint are illustrative estimates throughout.",
+  "changes": "Original reconstruction. +Y north or display pole; X reference axis; Z remaining equatorial axis. Volume centroid at origin and volume-equivalent radius 1.",
+  "model": "scene.glb",
+  "download": null,
+  "retrieved": null,
+  "files": [
+    {
+      "path": "scene.glb",
+      "bytes": 750356,
+      "sha256": "d7a778a29f683237ebe5e8532f39545ac3ca41e115ce52889075325bac483968"
+    }
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 32000,
+  "references": [
+    "https://www.jpl.nasa.gov/news/press_kits/Stardust-NExT-PressKit.pdf",
+    "https://www.sciencedirect.com/science/article/abs/pii/S0019103507003946",
+    "https://science.nasa.gov/image-article/apod-2005-july-6-the-landscape-on-comet-tempel-1/",
+    "https://scixplorer.org/abs/2013Icar..222..453T/abstract"
+  ],
+  "reference_dimensions_m": {
+    "X": 7600,
+    "Z": 5000,
+    "Y": 4900
+  },
+  "reference_photo": "docs/codex/chronicle-models/handoff/photos/e_bodies.jpg",
+  "unobserved_surface": "Estimates: 5.0 km intermediate axis, approximate registration of the flow margin and paired depressions, and unlit outlines and terrain. Broad rear lowlands have subdued relief with sparse shallow pits.",
+  "reconstruction_equivalent_radius_m": 2730.861,
+  "nodes_local_gltf": {
+    "body_regolith": {
+      "parent": "body",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "body": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "articulation": {}
+}

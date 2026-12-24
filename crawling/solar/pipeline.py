@@ -143,14 +143,15 @@ def run(args):
             report['items'].append({'item_id':qid, 'status':'failed', 'stage':stage, 'error_type':type(error).__name__})
             print(f'{name}: failed at {stage} ({type(error).__name__}); cached steps can be reused', flush=True)
         write_json(checkpoint,state)
-    return export_processed(output, chosen, report)
+    return export_processed(output, chosen, report, collected=True)
 
 
-def export_processed(output, chosen, report):
+def export_processed(output, chosen, report, *, collected=False):
     # Preserve registered targets collected by earlier runs when exporting a subset.
     states = [read_json(output/'items'/(t[0]+'.json')) for t in TARGETS if (output/'items'/(t[0]+'.json')).exists()]
-    by_id = {s['item_id']: s for s in states}
-    report['items'] = [{'item_id': qid, 'status': by_id.get(qid, {}).get('status', 'failed')} for qid, *_ in chosen]
+    if not collected:
+        by_id = {s['item_id']: s for s in states}
+        report['items'] = [{'item_id': qid, 'status': by_id.get(qid, {}).get('status', 'failed')} for qid, *_ in chosen]
     items = [s['item'] for s in states if 'item' in s]
     facts = [f for s in states for f in s['facts']]
     links = [link for s in states for link in s['links']]

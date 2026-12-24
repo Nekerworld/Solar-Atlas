@@ -1,0 +1,38 @@
+{
+  "asset": "minerva_ii2",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 3642,
+  "references": [
+    "https://www.hayabusa2.jaxa.jp/en/enjoy/material/press/Minerva-II2_PressConf_Sep24_2019_Yoshida_en.pdf#page=7",
+    "https://news.mynavi.jp/techplus/article/20191101-917367/"
+  ],
+  "reference_dimensions_m": {
+    "body_diameter": 0.15,
+    "body_height": 0.145,
+    "rover_count": 1
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "rover_1": {
+      "parent": "minerva_ii2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minerva_ii2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Ground Y=0; corrected body from legacy squat rover to documented 15 cm diameter / 14.5 cm height. Estimated facet count, blue cell layout, sensor and hopping-mechanism exterior placement; photograph of flight rover needed."
+  ],
+  "photo_reference": null
+}

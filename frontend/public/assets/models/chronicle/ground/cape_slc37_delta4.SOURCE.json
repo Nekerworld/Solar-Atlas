@@ -1,0 +1,167 @@
+{
+  "asset": "Cape Canaveral SLC-37B, Delta IV Heavy (Parker Solar Probe, 2018)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19117,
+  "references": [
+    "https://www.ulalaunch.com/docs/default-source/rockets/delta-iv-user%27s-guide.pdf",
+    "https://www.ulalaunch.com/missions/archived-launched/delta-iv-parker-solar-probe",
+    "https://spaceflightnow.com/2020/09/30/mobile-gantry-wheeled-away-from-delta-4-heavy-rocket-at-cape-canaveral/",
+    "https://spaceflightnow.com/2016/12/07/photos-launch-pad-gantry-retracted-from-delta-4-rocket/",
+    "https://spaceflightnow.com/news/0003/03slc37bmst/index.html"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_height": 72.0,
+    "mst_height": 100.584,
+    "mst_travel": 91.44,
+    "fut_height": 73.15,
+    "lightning_tower_height_approx": 121.92,
+    "surrounding_grade_y": -9.0,
+    "ground_y": -12.0,
+    "launch_mount_seat_y": -0.015,
+    "arm_hinge_y": [
+      29.0,
+      47.5,
+      59.0
+    ]
+  },
+  "articulation": {
+    "mst": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "parked_m": 0,
+      "service_m": 91.44,
+      "default": "parked"
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90,
+      "default": "connected"
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90,
+      "default": "connected"
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90,
+      "default": "connected"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_table": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": null,
+      "origin": [
+        35,
+        -9,
+        32
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": null,
+      "origin": [
+        -36,
+        -9,
+        -32
+      ]
+    },
+    "mst": {
+      "parent": null,
+      "origin": [
+        -91.44000244140625,
+        -8.15999984741211,
+        0
+      ]
+    },
+    "propellant_tank": {
+      "parent": null,
+      "origin": [
+        48,
+        -8.84000015258789,
+        20
+      ]
+    },
+    "site": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -8,
+        37.68000030517578,
+        -9.199999809265137
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -8,
+        56.18000030517578,
+        -9.199999809265137
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -8,
+        67.68000030517578,
+        -9.199999809265137
+      ]
+    },
+    "tower": {
+      "parent": null,
+      "origin": [
+        23,
+        -8.680000305175781,
+        11
+      ]
+    }
+  },
+  "notes": [
+    "User supplied five-view SLC-37 photo montage used for visible relative dimensions and cladding. ULA 2013 guide section 7.1.4 specifies three arms and FUT height; MST rollback and height from published reports.",
+    "ESTIMATED: site limits, grade/trench depths and duct cross-section, launch table structure and support seats aligned to the supplied baked GLB, FUT width/taper, platform and hinge heights, swing angles and interface detail, MST width/depth, roof corner geometry, cladding/opening extent, bogies and retracted work platforms, mast locations and taper, tank dimensions and piping, lettering/flag placement and material colors. Wiring, fine stairs, cable stays and underground hardware simplified or omitted.",
+    "Coordinates: +X toward FUT (southwest approximation), -X toward MST northeast park. +Y GLTF up; ground plane at -12 m, surrounding grade -9 m, trench floor -11.65 m. MST default parked; all three arms connected. Move MST only after arms withdrawn and platforms clear. Attach vehicle at origin without scaling."
+  ],
+  "reference_photo": "User-provided SLC-37B photo collage, 2018 Parker launch and contextual site photographs",
+  "ground_y": -12.0
+}

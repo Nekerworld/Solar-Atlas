@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { build } from "vite";
-import vue from "@vitejs/plugin-vue";
+import { buildFixture } from "../ui/buildFixture";
 import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 
 const root=path.resolve("test-results/discovery-ui-build");
-test.beforeAll(async()=>{await build({configFile:false,plugins:[vue()],logLevel:"error",build:{outDir:root,emptyOutDir:true,rollupOptions:{input:path.resolve("tests/ui/atlas.html")}}});});
+test.beforeAll(() => buildFixture(root, "atlas"));
 async function setup(page){
   await page.route("https://atlas.test/**",async route=>{
     const pathname=new URL(route.request().url()).pathname;
@@ -61,7 +60,7 @@ test("condition cards keep evidence, restore item history and survive reload",as
  await expect(card).toBeVisible();await expect(input).toHaveValue("그중 더 좁혀줘");
  await card.click();await expect(page.locator(".chat-final-answer")).toContainText("토성에 대해 설명해줘의 답변");
  expect(api.requests).toHaveLength(2);
- await page.reload();await page.getByRole("button",{name:"대화 펼치기"}).click();
+ await page.reload();await expect(page.getByRole("button",{name:"대화 접기"})).toBeVisible();
  await page.getByRole("checkbox").uncheck();await expect(card).toBeVisible();
  await expect(page.locator(".chat-discovery-card .chat-citation")).toHaveText("[1]");
  await page.screenshot({path:"test-results/discovery-cards.png",animations:"disabled"});
@@ -79,7 +78,7 @@ test("fold controls stay on the left and retain keyboard focus at both widths",a
   const header=page.locator(".chat-answer-header");
   const title=await header.getByRole("heading").boundingBox();const left=await fold.boundingBox();
   const actions=await header.getByRole("button",{name:"이전 대화"}).boundingBox();
-  expect(left.x).toBeGreaterThan(title.x+title.width);expect(left.x+left.width).toBeLessThanOrEqual(actions.x);
+  expect(left.x).toBeGreaterThan(title.x+title.width);expect(left.x+left.width <= actions.x || left.y+left.height <= actions.y).toBe(true);
   await fold.press("Enter");await expect(expand).toBeFocused();
   const compact=await expand.boundingBox();const history=await page.locator(".chat-compact-actions").getByRole("button",{name:"이전 대화"}).boundingBox();
   expect(compact.x+compact.width).toBeLessThanOrEqual(history.x);

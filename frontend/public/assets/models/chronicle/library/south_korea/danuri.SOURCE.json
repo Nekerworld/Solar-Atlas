@@ -1,0 +1,110 @@
+{
+  "asset": "Danuri (KPLO), operational exterior",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12436,
+  "references": [
+    "https://www.kari.re.kr/KOR/contents/67",
+    "https://www.nature.com/articles/s41598-025-95655-x"
+  ],
+  "reference_dimensions_m": {
+    "kari_body_width": 1.82,
+    "kari_body_depth": 2.14,
+    "kari_body_height": 2.29,
+    "array_span_approx": 6.092
+  },
+  "articulation": {
+    "hga": {
+      "axis": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "range_deg": [
+        -35,
+        35
+      ],
+      "rest_deg": 0,
+      "mode": "tracking"
+    },
+    "array_0": {
+      "axis": [
+        -1e-07,
+        0.997559,
+        0.069829
+      ],
+      "range_deg": [
+        -180,
+        180
+      ],
+      "rest_deg": 0,
+      "mode": "tracking"
+    },
+    "array_1": {
+      "axis": [
+        1e-07,
+        0.997559,
+        0.069829
+      ],
+      "range_deg": [
+        -180,
+        180
+      ],
+      "rest_deg": 0,
+      "mode": "tracking"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Danuri",
+      "origin": [
+        -0.8460000157356262,
+        1.2824000120162964,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Danuri",
+      "origin": [
+        0.8460000157356262,
+        1.2824000120162964,
+        0
+      ]
+    },
+    "kmag_boom": {
+      "parent": "bus",
+      "origin": [
+        -0.6700000166893005,
+        1.840000033378601,
+        -0.9599999785423279
+      ]
+    },
+    "bus": {
+      "parent": "Danuri",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Danuri",
+      "origin": [
+        0,
+        2.369999885559082,
+        0
+      ]
+    },
+    "Danuri": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Photo: d2_dawn_uly.jpg, lower left. Array panel size, dish diameter, mast tilt, silver radiator divisions, gold blanket boundaries, underside nozzle layout and individual fittings are estimated. Tracking limits describe the modeled clearance. The KMAG boom is shown extended with an estimated section."
+  ]
+}

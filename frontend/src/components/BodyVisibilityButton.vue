@@ -14,7 +14,7 @@ defineEmits(["toggle"]);
   </button>
 </template>
 <style scoped>
-.body-eye { display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid transparent;border-radius:7px;background:transparent;color:#dfe7f5;cursor:pointer;transition:background .15s,color .15s,border-color .15s; }
+.body-eye { display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid transparent;border-radius:var(--atlas-radius-s);background:transparent;color:#ffffff;cursor:pointer;transition:background .15s,color .15s,border-color .15s; }
 .body-eye svg { width:19px;height:19px; }
 .body-eye:hover { background:#ffffff12;border-color:#ffffff30;color:#fff; }
 .body-eye.is-off { color:#7d879a; }

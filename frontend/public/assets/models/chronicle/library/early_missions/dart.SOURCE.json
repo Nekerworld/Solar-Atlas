@@ -1,0 +1,120 @@
+{
+  "asset": "DART cruise spacecraft, deployed ROSA",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14678,
+  "references": [
+    "https://assets.science.nasa.gov/content/dam/science/cds/researchers/nac/pac/2021/06-PDCO-L.Johnson_Tagged.pdf",
+    "https://www.nasa.gov/wp-content/uploads/2023/11/02-adams-dart-scarf-230323.pdf",
+    "https://www.nasa.gov/science-research/planetary-science/dart-gets-its-cubesat-companion-its-last-major-piece/",
+    "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument_host%3Aspacecraft.dart&version=1.2"
+  ],
+  "reference_dimensions_m": {
+    "bus": [
+      1.28,
+      1.2,
+      1.25
+    ],
+    "deployed_span": 18.21565,
+    "rosa_blanket_width": 2.4
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0,
+      "deployment": "ROLLED blanket represented in deployed configuration"
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0,
+      "deployment": "ROLLED blanket represented in deployed configuration"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "DART",
+      "origin": [
+        -0.6015999913215637,
+        0.699999988079071,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "DART",
+      "origin": [
+        0.6015999913215637,
+        0.699999988079071,
+        0
+      ]
+    },
+    "draco": {
+      "parent": "bus",
+      "origin": [
+        -0.3199999928474426,
+        1.25,
+        0.3799999952316284
+      ]
+    },
+    "liciacube_deployer": {
+      "parent": "bus",
+      "origin": [
+        0.3400000035762787,
+        0.25,
+        0.6399999856948853
+      ]
+    },
+    "next_c": {
+      "parent": "bus",
+      "origin": [
+        0.10000000149011612,
+        0.38999998569488525,
+        -0.6000000238418579
+      ]
+    },
+    "bus": {
+      "parent": "DART",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "DART",
+      "origin": [
+        0,
+        1.3300000429153442,
+        0
+      ]
+    },
+    "DART": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Original bus base, root, array pivots and HGA pivot retained. Flat RLSA is fixed. DRACO, NEXT-C and LICIACube deployer are separate semantic nodes.",
+    "Reference photos establish dark composite rolled blankets, white radiators, gold MLI, metallic mounting ring. NASA and PDS establish subsystem identities and dimensions. Array chord corrected to 2.4 m; span retained.",
+    "Estimated: exact DRACO barrel and cover shape, top-hat finish, RLSA face slots, LICIACube enclosure position/details, thruster pattern, radiator borders, blanket seam and cell pitch. ROSA tip/root cores shown deployed; continuous roll-up deformation is not animated."
+  ]
+}

@@ -15,15 +15,16 @@ const BODY_NAME = {
 
 // 보이는 조건: 천체 고도 minAltitude 이상, 태양 고도 maxSunAltitude 이하(하늘이 충분히 어두움).
 // 수성·금성은 박명 직후가 관측 시간이라 어둡기 조건을 느슨하게, 어두운 천왕성·해왕성은 엄격하게 둔다.
+// 계획을 판정하는 서버(backend/planner/visibility_rules.json)와 같은 값이어야 한다. tests/unit/visibility.test.js가 확인한다.
 export const VISIBILITY_RULES = {
-  mercury: { minAltitude: 8, maxSunAltitude: -1 },
-  venus: { minAltitude: 8, maxSunAltitude: -1 },
-  moon: { minAltitude: 10, maxSunAltitude: -6 },
-  mars: { minAltitude: 15, maxSunAltitude: -8 },
-  jupiter: { minAltitude: 15, maxSunAltitude: -8 },
-  saturn: { minAltitude: 15, maxSunAltitude: -8 },
-  uranus: { minAltitude: 25, maxSunAltitude: -12 },
-  neptune: { minAltitude: 25, maxSunAltitude: -12 },
+  mercury: { minAltitude: 5, maxSunAltitude: -4, minMinutes: 30, fullDark: 6, moonSensitivity: 0.05 },
+  venus: { minAltitude: 8, maxSunAltitude: -3, minMinutes: 30, fullDark: 6, moonSensitivity: 0 },
+  moon: { minAltitude: 10, maxSunAltitude: -6, minMinutes: 60, fullDark: 12, moonSensitivity: 0 },
+  mars: { minAltitude: 15, maxSunAltitude: -8, minMinutes: 60, fullDark: 12, moonSensitivity: 0.1 },
+  jupiter: { minAltitude: 15, maxSunAltitude: -8, minMinutes: 60, fullDark: 12, moonSensitivity: 0.05 },
+  saturn: { minAltitude: 15, maxSunAltitude: -8, minMinutes: 60, fullDark: 12, moonSensitivity: 0.1 },
+  uranus: { minAltitude: 25, maxSunAltitude: -12, minMinutes: 60, fullDark: 18, moonSensitivity: 0.4 },
+  neptune: { minAltitude: 25, maxSunAltitude: -12, minMinutes: 60, fullDark: 18, moonSensitivity: 0.5 },
 };
 
 const COMPASS = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"];
@@ -62,7 +63,8 @@ export function skyPhase(sunAltitude) {
 
 /**
  * 앞으로 days일 안에 천체가 보이는 시간대(연속 구간)를 시간순으로 돌려준다.
- * 10분 간격으로 훑으므로 경계는 약 10분 오차가 있다.
+ * 10분 간격으로 훑으므로 경계는 약 10분 오차가 있다. 서버가 계획으로 받아 주지 않는 짧은 구간(minMinutes 미만)은 뺀다.
+ * 지금 보이고 있는 구간은 남은 시간이 짧아도 남긴다.
  *
  * @param {{bodyId: string, latitude: number, longitude: number, from?: Date, days?: number, stepMinutes?: number}} options
  * @returns {Array<{start: Date, end: Date, peak: Date, peakAltitude: number, peakAzimuth: number, moonFraction: number|null,
@@ -80,7 +82,7 @@ export function visibilityWindows({ bodyId, latitude, longitude, from = new Date
   const close = (stop) => {
     if (!current) return;
     current.end = new Date(stop);
-    windows.push(current);
+    if (current.ongoing || stop - step - current.start.getTime() >= rule.minMinutes * 60000) windows.push(current);
     current = null;
   };
   for (let time = from.getTime(); time <= end; time += step) {

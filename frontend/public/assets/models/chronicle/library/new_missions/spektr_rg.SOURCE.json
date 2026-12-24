@@ -1,0 +1,147 @@
+{
+  "asset": "Spektr-RG with eROSITA and ART-XC",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14808,
+  "references": [
+    "https://www.mpe.mpg.de/455799/instrument",
+    "https://www.mpe.mpg.de/7604815/gallery",
+    "https://www.mpe.mpg.de/~am/public/talks/Merloni_eROSITA_Ringberg_2016_web.pdf"
+  ],
+  "reference_dimensions_m": {
+    "erosita_actual_diameter_approx": 1.9,
+    "erosita_actual_height_approx": 3.2,
+    "legacy_total_span": 10.47478,
+    "legacy_height": 3.95
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0.0,
+        0.997559,
+        0.069828
+      ],
+      "deployed_deg": 0,
+      "tracking_deg": [
+        -180,
+        180
+      ]
+    },
+    "array_1": {
+      "axis": [
+        -0.0,
+        0.997559,
+        0.069828
+      ],
+      "deployed_deg": 0,
+      "tracking_deg": [
+        -180,
+        180
+      ]
+    },
+    "hga": {
+      "axis": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "deployed_deg": 0,
+      "tracking_deg": [
+        -12,
+        12
+      ]
+    },
+    "erosita_cover": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "closed_deg": -180,
+      "sweep_deg": [
+        -180,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Spektr_RG",
+      "origin": [
+        -1.170300006866455,
+        1.8480000495910645,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Spektr_RG",
+      "origin": [
+        1.170300006866455,
+        1.8480000495910645,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "Spektr_RG",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Spektr_RG",
+      "origin": [
+        0,
+        3.380000114440918,
+        0
+      ]
+    },
+    "art_xc": {
+      "parent": "instrument_deck",
+      "origin": [
+        -0.7699999809265137,
+        -1.4199998378753662,
+        -0.5499997735023499
+      ]
+    },
+    "erosita_cover": {
+      "parent": "erosita",
+      "origin": [
+        0.7590000629425049,
+        1.7239999771118164,
+        0
+      ]
+    },
+    "erosita": {
+      "parent": "instrument_deck",
+      "origin": [
+        0.5099999904632568,
+        -1.369999885559082,
+        -0.2449997365474701
+      ]
+    },
+    "instrument_deck": {
+      "parent": "Spektr_RG",
+      "origin": [
+        0,
+        3.549999952316284,
+        0
+      ]
+    },
+    "Spektr_RG": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Flight pose with both arrays deployed and the eROSITA cover open. Both co-aligned instruments have seven separate inlets.",
+    "Estimated: optical bench proportions within the legacy envelope, open cover angle and hinge system, ART-XC shroud and colors, and antenna/radiator locations and travel.",
+    "The concentric shells are sampled for exterior appearance. Flight eROSITA has 54 nested shells per module."
+  ]
+}

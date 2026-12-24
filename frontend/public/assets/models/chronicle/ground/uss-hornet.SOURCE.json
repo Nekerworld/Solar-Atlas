@@ -1,0 +1,330 @@
+{
+  "asset": "USS Hornet (CVS-12), 1969 recovery cruise",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11781,
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:USS_Hornet_(CVS-12)_underway_in_1969.jpg",
+    "https://uss-hornet.org/history/",
+    "https://uss-hornet.org/wp-content/uploads/2024/07/EDU-S2S-Teacher-Guide.pdf",
+    "https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-033/h-033-4.html",
+    "https://www.history.navy.mil/our-collections/artifacts/ephemera/certificates/apollo-11-recovery-hornet.html"
+  ],
+  "reference_dimensions_m": {
+    "actual_length": 272.4912,
+    "actual_extreme_beam": 58.5216,
+    "actual_mast_above_waterline": 57.912,
+    "legacy_length": 266,
+    "legacy_max_beam": 51,
+    "flight_deck_y": 10,
+    "root_waterline_y": 0,
+    "legacy_keel_y": -7,
+    "legacy_mast_top_y": 30.875
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "bow_elevator": {
+      "parent": "deck",
+      "origin": [
+        0,
+        0.04500007629394531,
+        -78
+      ]
+    },
+    "landing_centerline": {
+      "parent": "deck",
+      "origin": [
+        -13.055999755859375,
+        0.05500030517578125,
+        112
+      ]
+    },
+    "landing_centerline.001": {
+      "parent": "deck",
+      "origin": [
+        -12.300000190734863,
+        0.05500030517578125,
+        100
+      ]
+    },
+    "landing_centerline.002": {
+      "parent": "deck",
+      "origin": [
+        -11.543999671936035,
+        0.05500030517578125,
+        88
+      ]
+    },
+    "landing_centerline.003": {
+      "parent": "deck",
+      "origin": [
+        -10.788000106811523,
+        0.05500030517578125,
+        76
+      ]
+    },
+    "landing_centerline.004": {
+      "parent": "deck",
+      "origin": [
+        -10.031999588012695,
+        0.05500030517578125,
+        64
+      ]
+    },
+    "landing_centerline.005": {
+      "parent": "deck",
+      "origin": [
+        -9.276000022888184,
+        0.05500030517578125,
+        52
+      ]
+    },
+    "landing_centerline.006": {
+      "parent": "deck",
+      "origin": [
+        -8.520000457763672,
+        0.05500030517578125,
+        40
+      ]
+    },
+    "landing_centerline.007": {
+      "parent": "deck",
+      "origin": [
+        -7.763999938964844,
+        0.05500030517578125,
+        28
+      ]
+    },
+    "landing_centerline.008": {
+      "parent": "deck",
+      "origin": [
+        -7.007999897003174,
+        0.05500030517578125,
+        16
+      ]
+    },
+    "landing_centerline.009": {
+      "parent": "deck",
+      "origin": [
+        -6.251999855041504,
+        0.05500030517578125,
+        4
+      ]
+    },
+    "landing_centerline.010": {
+      "parent": "deck",
+      "origin": [
+        -5.495999813079834,
+        0.05500030517578125,
+        -8
+      ]
+    },
+    "landing_centerline.011": {
+      "parent": "deck",
+      "origin": [
+        -4.739999771118164,
+        0.05500030517578125,
+        -20
+      ]
+    },
+    "landing_centerline.012": {
+      "parent": "deck",
+      "origin": [
+        -3.9839999675750732,
+        0.05500030517578125,
+        -32
+      ]
+    },
+    "landing_centerline.013": {
+      "parent": "deck",
+      "origin": [
+        -3.2279999256134033,
+        0.05500030517578125,
+        -44
+      ]
+    },
+    "landing_centerline.014": {
+      "parent": "deck",
+      "origin": [
+        -2.4719998836517334,
+        0.05500030517578125,
+        -56
+      ]
+    },
+    "landing_centerline.015": {
+      "parent": "deck",
+      "origin": [
+        -1.715999960899353,
+        0.05500030517578125,
+        -68
+      ]
+    },
+    "landing_centerline.016": {
+      "parent": "deck",
+      "origin": [
+        -0.9599999785423279,
+        0.05500030517578125,
+        -80
+      ]
+    },
+    "landing_centerline.017": {
+      "parent": "deck",
+      "origin": [
+        -0.20399999618530273,
+        0.05500030517578125,
+        -92
+      ]
+    },
+    "parked_aircraft": {
+      "parent": "deck",
+      "origin": [
+        0,
+        -10,
+        0
+      ]
+    },
+    "port_elevator": {
+      "parent": "deck",
+      "origin": [
+        -16,
+        0.04500007629394531,
+        43
+      ]
+    },
+    "starboard_elevator": {
+      "parent": "deck",
+      "origin": [
+        21.899999618530273,
+        0,
+        28
+      ]
+    },
+    "starboard_safety_line": {
+      "parent": "deck",
+      "origin": [
+        10,
+        0.05500030517578125,
+        0
+      ]
+    },
+    "deck": {
+      "parent": "uss-hornet",
+      "origin": [
+        0,
+        10,
+        0
+      ]
+    },
+    "hull": {
+      "parent": "uss-hornet",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bridge": {
+      "parent": "island",
+      "origin": [
+        0,
+        4,
+        -4
+      ]
+    },
+    "bridge_glazing": {
+      "parent": "island",
+      "origin": [
+        -2.8999996185302734,
+        4.149999618530273,
+        -12.029999732971191
+      ]
+    },
+    "bridge_glazing.001": {
+      "parent": "island",
+      "origin": [
+        -1.75,
+        4.149999618530273,
+        -12.029999732971191
+      ]
+    },
+    "bridge_glazing.002": {
+      "parent": "island",
+      "origin": [
+        -0.5799999237060547,
+        4.149999618530273,
+        -12.029999732971191
+      ]
+    },
+    "bridge_glazing.003": {
+      "parent": "island",
+      "origin": [
+        0.5799999237060547,
+        4.149999618530273,
+        -12.029999732971191
+      ]
+    },
+    "bridge_glazing.004": {
+      "parent": "island",
+      "origin": [
+        1.75,
+        4.149999618530273,
+        -12.029999732971191
+      ]
+    },
+    "bridge_glazing.005": {
+      "parent": "island",
+      "origin": [
+        2.8999996185302734,
+        4.149999618530273,
+        -12.029999732971191
+      ]
+    },
+    "funnel": {
+      "parent": "island",
+      "origin": [
+        0,
+        5.399999618530273,
+        8
+      ]
+    },
+    "radar_mast": {
+      "parent": "island",
+      "origin": [
+        0.75,
+        4.200000762939453,
+        -1
+      ]
+    },
+    "search_radar": {
+      "parent": "island",
+      "origin": [
+        0.75,
+        17.149999618530273,
+        -1
+      ]
+    },
+    "island": {
+      "parent": "uss-hornet",
+      "origin": [
+        15,
+        13,
+        22
+      ]
+    },
+    "uss-hornet": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Apollo 11-era exterior with parked fixed aircraft, shared with Apollo 12.",
+  "estimates": {
+    "flight_deck": "Stripe spacing, exact paint color, elevator outlines and deck fixtures.",
+    "island": "Bridge glazing, platform profiles and antenna layouts. The historical museum dimensions exceed the legacy envelope; the original length, width and mast top are retained.",
+    "hull": "Hull sections, hangar openings, porthole spacing and paint colors.",
+    "air_group": "Type-by-type parking order and count visible in the photo; folded blade geometry and aircraft number placement simplified."
+  }
+}

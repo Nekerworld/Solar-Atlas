@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "dataKind": "reference-anchors",
+  "source": "solar_evolution @ 215b6a5e9d948fe85d8fefff3e6c2221018032ac · MESA r26.04.1",
+  "sourceUrl": "https://github.com/oklo/solar_evolution/tree/215b6a5e9d948fe85d8fefff3e6c2221018032ac",
+  "events": [
+    {"second":0,"gyr":0,"name":"현재 · 주계열","radius":1,"luminosity":1,"mass":1},
+    {"second":17,"gyr":4.43,"name":"주계열 이탈"},
+    {"second":31,"gyr":7.380,"name":"수성 포획"},
+    {"second":34,"gyr":7.384,"name":"금성 포획"},
+    {"second":38,"gyr":7.385,"name":"적색거성 · RGB 정점","radius":202,"luminosity":2760,"mass":0.76},
+    {"second":48,"gyr":7.53,"name":"백색왜성","mass":0.53}
+  ],
+  "visuals": [
+    {"second":0,"radius":0.16,"color":"#fff1cf"},
+    {"second":17,"radius":0.21,"color":"#fff0be"},
+    {"second":31,"radius":0.53,"color":"#ffac61"},
+    {"second":38,"radius":0.78,"color":"#ff7943"},
+    {"second":43,"radius":0.41,"color":"#ffc389"},
+    {"second":48,"radius":0.055,"color":"#c8e8ff"}
+  ],
+  "orbits":[
+    {"radius":0.39,"color":"#e3bca1","angle":0.5,"captureSecond":31},
+    {"radius":0.72,"color":"#f6d39c","angle":2.7,"captureSecond":34},
+    {"radius":1,"color":"#75caff","angle":4.1},
+    {"radius":1.52,"color":"#ef9c76","angle":0.9}
+  ]
+}

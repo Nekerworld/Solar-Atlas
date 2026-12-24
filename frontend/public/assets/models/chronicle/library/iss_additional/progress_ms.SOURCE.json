@@ -1,0 +1,346 @@
+{
+  "asset": "Progress_MS",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13294,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=192",
+    "https://www.lib.cas.cz/space.40/1997/014A.HTM",
+    "https://www.nasa.gov/history/SP-4225/nasa5/nasa5.htm",
+    "https://historycollection.jsc.nasa.gov/history/shuttle-mir/references/documents/mirheritage.pdf#page=119",
+    "https://www.nasa.gov/history/45-years-ago-progress-1-begins-the-era-of-space-station-resupply/",
+    "https://russianspaceweb.com/progress-ms.html",
+    "https://russianspaceweb.com/soyuz-ms.html"
+  ],
+  "reference_dimensions_m": {
+    "length_docked": 7.23,
+    "body_diameter": 2.72,
+    "solar_span": 10.6,
+    "solar_chord": 1.62,
+    "dock_flange_diameter": 0.96
+  },
+  "articulation": {
+    "docking_probe": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "docked_m": 0,
+      "approach_m": 0.36
+    },
+    "kurs_tracking_antenna": {
+      "state": "deployed",
+      "travel": "unverified"
+    },
+    "kurs_range_antenna": {
+      "state": "deployed",
+      "travel": "unverified"
+    },
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "stowed_deg": -70,
+      "deployed_deg": 0
+    },
+    "array_0_panel_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 180,
+      "deployed_deg": 0
+    },
+    "array_0_panel_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -180,
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "stowed_deg": 70,
+      "deployed_deg": 0
+    },
+    "array_1_panel_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -180,
+      "deployed_deg": 0
+    },
+    "array_1_panel_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 180,
+      "deployed_deg": 0
+    },
+    "kurs_na_ao753a": {
+      "state": "deployed",
+      "hinge_travel": "unverified"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "refueling_module": {
+      "parent": "cargo_module",
+      "origin": [
+        0,
+        -1.090000033378601,
+        0
+      ]
+    },
+    "cargo_module": {
+      "parent": "Progress_MS",
+      "origin": [
+        0,
+        2.180000066757202,
+        0
+      ]
+    },
+    "cargo_hold": {
+      "parent": "orbital_module",
+      "origin": [
+        0,
+        -0.9900002479553223,
+        0
+      ]
+    },
+    "backup_docking_drive": {
+      "parent": "dock",
+      "origin": [
+        -0.34899505972862244,
+        -0.1700000762939453,
+        -0.2336716651916504
+      ]
+    },
+    "docking_probe": {
+      "parent": "dock",
+      "origin": [
+        0,
+        -0.11999988555908203,
+        0
+      ]
+    },
+    "dock": {
+      "parent": "orbital_module",
+      "origin": [
+        0,
+        1.760000228881836,
+        0
+      ]
+    },
+    "kurs_na_ao753a": {
+      "parent": "orbital_module",
+      "origin": [
+        0.24690163135528564,
+        0.6699995994567871,
+        -1.15388023853302
+      ]
+    },
+    "kurs_range_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        -1.0176589488983154,
+        0.6399998664855957,
+        -0.6545763611793518
+      ]
+    },
+    "kurs_tracking_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        0.9777132868766785,
+        0.5899996757507324,
+        0.7128651738166809
+      ]
+    },
+    "sfok_docking_light": {
+      "parent": "orbital_module",
+      "origin": [
+        0.589102029800415,
+        1.3299999237060547,
+        -0.4478379487991333
+      ]
+    },
+    "toru_camera": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.10108333081007004,
+        1.1599998474121094,
+        0.8439680933952332
+      ]
+    },
+    "orbital_module": {
+      "parent": "Progress_MS",
+      "origin": [
+        0,
+        4.050000190734863,
+        0
+      ]
+    },
+    "array_0_panel_2": {
+      "parent": "array_0_panel_1",
+      "origin": [
+        -1.2133333683013916,
+        0,
+        -0.14000000059604645
+      ]
+    },
+    "array_0_panel_1": {
+      "parent": "array_0_panel_0",
+      "origin": [
+        -1.213333249092102,
+        0,
+        0.13999998569488525
+      ]
+    },
+    "array_0_panel_0": {
+      "parent": "array_0",
+      "origin": [
+        -0.07000009715557098,
+        0.3400000035762787,
+        0.8399998545646667
+      ]
+    },
+    "array_0": {
+      "parent": "service_module",
+      "origin": [
+        -1.3200000524520874,
+        1.1200000047683716,
+        0
+      ]
+    },
+    "array_1_panel_2": {
+      "parent": "array_1_panel_1",
+      "origin": [
+        1.2133333683013916,
+        0,
+        -0.14000000059604645
+      ]
+    },
+    "array_1_panel_1": {
+      "parent": "array_1_panel_0",
+      "origin": [
+        1.213333249092102,
+        0,
+        0.13999998569488525
+      ]
+    },
+    "array_1_panel_0": {
+      "parent": "array_1",
+      "origin": [
+        0.07000009715557098,
+        0.3400000035762787,
+        0.8399998545646667
+      ]
+    },
+    "array_1": {
+      "parent": "service_module",
+      "origin": [
+        1.3200000524520874,
+        1.1200000047683716,
+        0
+      ]
+    },
+    "ekts_antenna": {
+      "parent": "service_module",
+      "origin": [
+        -0.359074205160141,
+        0.6200000047683716,
+        1.124039888381958
+      ]
+    },
+    "gnss_antenna_0": {
+      "parent": "service_module",
+      "origin": [
+        0.9057187438011169,
+        -0.23999999463558197,
+        -0.9325629472732544
+      ]
+    },
+    "gnss_antenna_1": {
+      "parent": "service_module",
+      "origin": [
+        -0.9227303266525269,
+        -0.23999999463558197,
+        -0.9157339930534363
+      ]
+    },
+    "gnss_antenna_2": {
+      "parent": "service_module",
+      "origin": [
+        -0.9072028398513794,
+        -0.23999999463558197,
+        0.9311192631721497
+      ]
+    },
+    "gnss_antenna_3": {
+      "parent": "service_module",
+      "origin": [
+        0.9027436375617981,
+        -0.23999999463558197,
+        0.9354431629180908
+      ]
+    },
+    "service_module": {
+      "parent": "Progress_MS",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Progress_MS": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Progress M geometry authored by soyuz_family.py, with MS Kurs-NA, EKTS, GNSS, docking illumination and backup drive exterior details.",
+  "mission": "Progress MS ISS resupply",
+  "docking": {
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "face_center_m": [
+      0,
+      5.81000042,
+      0
+    ],
+    "baseline": "progress_m.glb",
+    "probe_default": "docked",
+    "approach_probe_extension_m": 0.36
+  },
+  "array_configuration": {
+    "leaves_per_wing": 3,
+    "default": "deployed",
+    "sequence": "Fold the outer leaf, then the middle leaf, then turn the wing root. Unfold in reverse."
+  },
+  "estimated_details": {
+    "cargo and refueling": "추정: GO taper, OKD shell steps, hose route, pale panel and dark cover colors.",
+    "wings": "추정: 1.62 m chord, three leaves per wing, folded angles, purple-blue cell tone and grid.",
+    "Kurs and TORU": "추정: antenna and camera mounts are based on family hardware; M-34 azimuths and exposed fittings are unverified.",
+    "ms_avionics": "추정: AO-753A, retained reflector and EKTS/GNSS mount details.",
+    "docking_drive": "추정: exposed package, electrical-drive shape and azimuth."
+  }
+}

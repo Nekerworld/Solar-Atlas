@@ -1,0 +1,201 @@
+{
+  "asset": "Naro_LC2",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19808,
+  "references": [
+    "https://www.kari.re.kr/KOR/contents/58",
+    "https://www.kari.re.kr/kor/contents/56"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -8.7,
+    "vehicle_attach_y": 0,
+    "umbilical_tower_height": 45.6,
+    "apron_surface_y": -5.18
+  },
+  "articulation": {
+    "erector": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "erected_deg": 0,
+      "lowered_deg": 87
+    },
+    "umbilical_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 0,
+      "retracted_deg": 86
+    },
+    "umbilical_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 0,
+      "retracted_deg": 86
+    },
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 0,
+      "retracted_deg": 86
+    },
+    "umbilical_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 0,
+      "retracted_deg": 86
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "Naro_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "Naro_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "erector": {
+      "parent": "Naro_LC2",
+      "origin": [
+        -5.800000190734863,
+        -1.8600000143051147,
+        -1.100000023841858
+      ]
+    },
+    "erector_bearings": {
+      "parent": "Naro_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "Naro_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "Naro_LC2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": "Naro_LC2",
+      "origin": [
+        -42,
+        -5.179999828338623,
+        32
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": "Naro_LC2",
+      "origin": [
+        41,
+        -5.179999828338623,
+        30
+      ]
+    },
+    "lightning_tower_2": {
+      "parent": "Naro_LC2",
+      "origin": [
+        39,
+        -5.179999828338623,
+        -40
+      ]
+    },
+    "lightning_tower_3": {
+      "parent": "Naro_LC2",
+      "origin": [
+        -40,
+        -5.179999828338623,
+        -38
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        30.549999237060547,
+        0
+      ]
+    },
+    "umbilical_0": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        12,
+        0
+      ]
+    },
+    "umbilical_1": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        21,
+        0
+      ]
+    },
+    "umbilical_3": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        36.5,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "Naro_LC2",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "Naro_LC2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Photo: green tower with deep downward-curving box-truss arms, blue erector, orange-white perimeter poles with three open circular lattice cages, and recessed outlet. Estimated: pole count in plan, spacing and heights; cage dimensions, placement and bracing; arm section dimensions, bend, head position, coupling clearance and travel; erector geometry; trench profile, water pipes and deck layout.",
+  "model": "Naro_LC2",
+  "reference_photo": "docs/codex/chronicle-models/handoff/photos/d4_in_kr.jpg",
+  "ground_y": -8.7
+}

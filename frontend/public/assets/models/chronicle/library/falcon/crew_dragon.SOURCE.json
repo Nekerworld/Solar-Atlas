@@ -1,0 +1,106 @@
+{
+  "asset": "Crew Dragon",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13564,
+  "references": [
+    "https://www.spacex.com/vehicles/dragon/",
+    "https://www.nasa.gov/commercial-crew-program-press-kit/",
+    "https://www.nasa.gov/image-article/spacex-crew-dragon-as-it-approached-space-station/"
+  ],
+  "reference_dimensions_m": {
+    "height": 8.1,
+    "diameter": 4.0,
+    "legacy_model_height": 8.09,
+    "legacy_fin_span_x": 4.4
+  },
+  "articulation": {
+    "nosecone": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "closed_deg": 0,
+      "open_deg": -95
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_drogue": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        3.680000066757202,
+        1.1200000047683716
+      ]
+    },
+    "attach_main": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        3.4100000858306885,
+        1.3300000429153442
+      ]
+    },
+    "nosecone": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        4.189999580383301,
+        -0.6299999952316284
+      ]
+    },
+    "port_dock": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        4.289999961853027,
+        0
+      ]
+    },
+    "Vehicle identification": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        1.5299999713897705,
+        1.6729999780654907
+      ]
+    },
+    "capsule": {
+      "parent": "dragon",
+      "origin": [
+        0,
+        3.2799999713897705,
+        0
+      ]
+    },
+    "trunk": {
+      "parent": "dragon",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "dragon": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Crew Dragon closed nose cover. Trunk mounted photovoltaic cells, opposite radiator; 8 SuperDraco and 16 Draco ports.",
+    "Four tapered white SuperDraco fairings with two recessed nozzles each, based on the attached ISS photo. Exact fairing section, nozzle spacing and recess depth are estimated.",
+    "Estimated panel seam placement, port and window dimensions, fin outline, markings, cover hinge angle."
+  ],
+  "recovery": {
+    "detach_node": "capsule",
+    "drogue": "attach_drogue",
+    "main": "attach_main",
+    "main_count": 4,
+    "notes": "Approximate exterior riser points retained from the previous model."
+  }
+}

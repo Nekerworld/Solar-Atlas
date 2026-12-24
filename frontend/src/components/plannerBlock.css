@@ -1,0 +1,19 @@
+/* 오늘 밤 탭의 관측 코스와 관측지 비교가 함께 쓰는 모양 */
+section { margin-top: 24px; padding: 16px; border: 1px solid #ffffff1f; border-radius: var(--atlas-radius-l); background: #141922b3; }
+h3 { margin: 0; font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.note { margin-top: 4px; color: #a9afbc; font-size: 13px; }
+.alert { margin-top: 8px; color: #ffc9ad; font-size: 13px; }
+.options { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 12px; }
+label { display: grid; gap: 5px; color: #c5cede; font-size: 13px; }
+:is(button, select, input) { min-height: 38px; box-sizing: border-box; border: 1px solid #8cabc24d; border-radius: var(--atlas-radius-m); background: transparent; color: #e9f3ff; font: inherit; font-size: 13px; }
+:is(select, input) { min-width: 0; padding: 6px 10px; background: #0b0e16; color-scheme: dark; }
+button { padding: 7px 14px; cursor: pointer; }
+button:hover:enabled { background: #39516b80; }
+:is(button, select):disabled { opacity: .45; cursor: default; }
+button[aria-pressed=true] { border-color: #f6a677; background: #f6a67724; }
+:is(button, select, input):focus-visible { outline: 2px solid #c6dfff; outline-offset: 2px; }
+.primary { border-color: #f6a677; background: #f6a677; color: #24140d; font-weight: 650; }
+.primary:hover:enabled { background: #ffbc93; }
+.link { min-height: 30px; padding: 4px 2px; border: 0; color: #a9c8ef; text-decoration: underline; text-underline-offset: 3px; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

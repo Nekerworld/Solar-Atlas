@@ -1,0 +1,286 @@
+{
+  "asset": "Cape Canaveral SLC-40 Falcon 9 launch pad",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 18146,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2015/06/694074main_SpaceXCRS-1PressKit.pdf#page=22",
+    "https://www.nasa.gov/wp-content/uploads/2018/07/spacex_crs9_press_kit.pdf",
+    "https://www.nasa.gov/image-article/spacex-launches-nasa-cargo-research-international-space-station/",
+    "https://netspublic.grc.nasa.gov/main/Final_Falcon_Launch_EA.pdf#page=29",
+    "https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-data-sheet.pdf#page=2",
+    "https://spaceflightnow.com/falcon9/003/cots2status2.html",
+    "https://spaceflightnow.com/2017/12/11/spacex-to-restore-upgraded-launch-pad-to-service-with-tuesday-cargo-flight/",
+    "https://space.stackexchange.com/questions/55084/tilt-of-strongback"
+  ],
+  "reference_dimensions_m": {
+    "rocket_body_diameter": 3.7,
+    "strongback_upper_chord_span_estimate": 2.32,
+    "strongback_lower_chord_span_estimate": 4.4,
+    "strongback_shoulder_model_y_estimate": 54.8,
+    "upper_clamp_hinges_model_gltf_estimate": [
+      [
+        2.3,
+        54.5,
+        -2.15
+      ],
+      [
+        2.3,
+        54.5,
+        2.15
+      ]
+    ],
+    "strongback_top_model_y_estimate": 62,
+    "strongback_hinge_model_gltf": [
+      4.6,
+      -1.6,
+      0
+    ],
+    "flame_opening_diameter_estimate": 4.5,
+    "trench_width_estimate": 8.4,
+    "grade_model_y_estimate": -4.5,
+    "runtime_ground_model_y": -8.0,
+    "lightning_tower_height_estimate": 80,
+    "site_extent_x": 201,
+    "site_extent_z": 164
+  },
+  "articulation": {
+    "strongback": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "erect_deg": 0,
+      "prelaunch_deg": 20,
+      "launch_deg": 20,
+      "range_deg": [
+        0,
+        45
+      ],
+      "dragon_c2_launch_deg": 15,
+      "post_2017_prelaunch_deg_estimate": 2.5,
+      "post_2017_launch_deg_estimate": 45,
+      "note": "Early lattice defaults to ~20° before launch, held through liftoff; COTS-2 coverage reports ~15°. Later rebuilt SLC-40 uses throwback."
+    },
+    "support_arm_0": {
+      "type": "translation",
+      "axis": [
+        1.0,
+        0,
+        -0.0
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "range_m": [
+        0,
+        0.55
+      ]
+    },
+    "support_arm_1": {
+      "type": "translation",
+      "axis": [
+        0.0,
+        0,
+        -1.0
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "range_m": [
+        0,
+        0.55
+      ]
+    },
+    "support_arm_2": {
+      "type": "translation",
+      "axis": [
+        -1.0,
+        0,
+        -0.0
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "range_m": [
+        0,
+        0.55
+      ]
+    },
+    "support_arm_3": {
+      "type": "translation",
+      "axis": [
+        -0.0,
+        0,
+        1.0
+      ],
+      "engaged_m": 0,
+      "released_m": 0.55,
+      "range_m": [
+        0,
+        0.55
+      ]
+    },
+    "support_arm_4": {
+      "type": "rotation",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "engaged_deg": 0,
+      "released_deg": 90,
+      "range_deg": [
+        0,
+        90
+      ],
+      "note": "Opens laterally before strongback leanback; approximate hinge and angle."
+    },
+    "support_arm_5": {
+      "type": "rotation",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "engaged_deg": 0,
+      "released_deg": 90,
+      "range_deg": [
+        0,
+        90
+      ],
+      "note": "Opens laterally before strongback leanback; approximate hinge and angle."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "cape_slc40_falcon",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "facilities": {
+      "parent": "cape_slc40_falcon",
+      "origin": [
+        0,
+        -4.5,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "cape_slc40_falcon",
+      "origin": [
+        0,
+        -8,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "parent": "launch_table",
+      "origin": [
+        2.8499999046325684,
+        -0.07999999821186066,
+        0
+      ]
+    },
+    "support_arm_1": {
+      "parent": "launch_table",
+      "origin": [
+        0,
+        -0.07999999821186066,
+        -2.8499999046325684
+      ]
+    },
+    "support_arm_2": {
+      "parent": "launch_table",
+      "origin": [
+        -2.8499999046325684,
+        -0.07999999821186066,
+        0
+      ]
+    },
+    "support_arm_3": {
+      "parent": "launch_table",
+      "origin": [
+        0,
+        -0.07999999821186066,
+        2.8499999046325684
+      ]
+    },
+    "launch_table": {
+      "parent": "cape_slc40_falcon",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning": {
+      "parent": "cape_slc40_falcon",
+      "origin": [
+        0,
+        -4.5,
+        0
+      ]
+    },
+    "site": {
+      "parent": "cape_slc40_falcon",
+      "origin": [
+        0,
+        -4.5,
+        0
+      ]
+    },
+    "support_arm_4": {
+      "parent": "strongback",
+      "origin": [
+        -2.299999952316284,
+        56.099998474121094,
+        -2.1500000953674316
+      ]
+    },
+    "support_arm_5": {
+      "parent": "strongback",
+      "origin": [
+        -2.299999952316284,
+        56.099998474121094,
+        2.1500000953674316
+      ]
+    },
+    "strongback": {
+      "parent": "tower",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "cape_slc40_falcon",
+      "origin": [
+        4.599999904632568,
+        -1.600000023841858,
+        0
+      ]
+    },
+    "cape_slc40_falcon": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Representative early lattice SLC-40, 2012–2024. Attach vehicle at (0,0,0); strongback and rollout toward +X, facing exhaust outlet toward -X. Hangar generally south of pad per EA; exact model bearing estimated. Positive strongback rotation about glTF -Z inclines top toward +X.",
+  "ground_y_m": -8.0,
+  "apron_y_m": -4.5,
+  "photo_review_reference": "User attachment slc40_falcon.jpg panels left and center; right LC-39A is contextual only.",
+  "estimated_or_simplified": [
+    "Early CRS-6 lattice proportions from user photograph: lower width ~60 px and upper width ~33 px / vehicle diameter ~48 px; model chord spans 4.4 m and 2.32 m (outer widths approximately 4.6 and 2.5 m). Step height, depth, bay spacing, lower frame, ladder, platforms, conduits, colors, clamp shape and hinge travel estimated. The shared clamp fits the modern 3.7 m hull at Y=54.5 m; the shorter v1.0 has a smaller upper section at that height.",
+    "Launch ring, four retracting shoes, pedestal pin, flame deflector and duct dimensions/materials are estimated to fit supplied Falcon geometry; exact hidden attachment hardware and flame trench section need close photographs.",
+    "Aerial photo and SpaceX press kits establish four towers, tank farm, hangar, curved road and rail rollout. Facility sizes, layout bearings, lightning tower heights, tank fittings, roofs and colors estimated; local footprint and hangar compressed to stay near 100 m.",
+    "One early-lattice representative scene across 2012–2024; excludes later strongback replacements, reconstruction changes and crew tower.",
+    "Early launch leanback ~20° per 2017 interview with SpaceX launch director; COTS-2 live coverage reports ~15°. 2.5° and 45° approximate the later rebuilt SLC-40 operation from secondary launch observation. Shoe travel is a model estimate."
+  ]
+}

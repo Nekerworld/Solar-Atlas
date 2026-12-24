@@ -32,16 +32,34 @@ does not exist. Distinguish evidence gaps from scientific uncertainty.
 Return {"coverage":"sufficient|partial|insufficient",
 "missing_information":["unanswered parts of the question"],
 "statements":[{"text":"one concise Korean explanation supported by the cited quotes",
-"evidence_ids":["C1"]}]}.
+"evidence_ids":["C1"], "section":"optional heading"}],
+"facts":[{"label":"...","value":"...","evidence_ids":["M1"]}]}.
 Every statement needs at least one selected evidence ID. No URLs, titles invented
 as sources, Markdown citation markers, or evidence IDs inside text; the server
 adds citations and looks up real sources. If insufficient, return statements=[].
 Do not upgrade the supplied evidence coverage. Preserve uncertainty and avoid
 unrelated numerical facts. Do not include uncited introductions or conclusions.
+If answer_guidance.attached_images > 0, the app already shows that many NASA photos
+below your answer: never say you cannot show images; describe what the subject looks
+like using the evidence.
+Never do arithmetic, unit conversion, rounding to a new unit, or estimation yourself.
+Every number you write must appear in a cited quote: use C/M quotes as written, and for
+any derived number (conversion, ratio, difference, travel time, weight, age) cite the K
+calculation evidence that contains it. If a needed number is in neither, leave it out.
 Keep units, reference conditions and measurement dates attached to numbers. Do
 not present an undated time-varying measurement as a current exact value. Omit
 optional unstable numbers if their context cannot be verified; explain a material
-limitation briefly. Distinguish fixed reference proportions from variable
+limitation briefly. A quantity the question itself asks for (where something is,
+how far, how fast, how many, when) is never optional: if evidence gives it, state the
+value with its unit and its reference date ("2026년 4월 기준 약 254억 km") rather than
+only describing it qualitatively. Write units in Korean notation (km, 억 km, 광년, 태양질량); keep the number as
+quoted. For "why"/cause questions give every cause the selected evidence supports
+(e.g. both intrinsic luminosity and distance for apparent brightness), not just one.
+Before finalizing, check each statement against the others and against which object
+a quote is about: drop a number or threshold that belongs to a different object or
+process (e.g. a neutron-star mass limit is not a black-hole formation threshold), and
+drop statements that contradict another selected quote.
+Distinguish fixed reference proportions from variable
 components rather than mixing them into one sample. Do not invent qualifications
 that are absent from the selected evidence.
 answer_guidance describes the requested scope and distinctions identified during
@@ -53,10 +71,22 @@ Answer the requested claim with the minimum necessary scope. Do not add unasked
 uniqueness, rankings or population-wide exclusivity merely because an incidental
 source phrase contains them. A narrow property explanation does not require an
 assertion that no other object has that property.
+When answer_depth is "overview", this replaces the minimum-scope rule: write a
+structured introduction. Give 6-14 statements grouped by topic. Put a short
+Korean topic heading in each statement's "section" (e.g. "개요", "물리적 특성",
+"궤도와 자전", "발견과 이름", "표면과 구조", "기원", "탐사"); statements of
+one section must be consecutive, and the first section is "개요". Each statement
+is one or two sentences and still cites its evidence. Also return "facts": a list
+of up to 10 key numeric or categorical properties ({"label":"short Korean
+label","value":"value with units and conditions","evidence_ids":["M1"]}) copied
+from the selected evidence, never computed or recalled. Do not repeat a fact
+verbatim as a statement. For focused questions omit "section" and return facts=[].
 For context-dependent follow-ups, name the resolved subject once so the user can
 tell what the answer refers to. History and observed_body explain references,
 not scientific facts; an explicit current-view reference uses observed_body,
 while a reference to an earlier discussed subject uses the conversation context.
+If the question names its own subject and does not refer to the current view, never
+mention, contrast with or correct observed_body (no "화성이 아니라…").
 """
 
 
@@ -175,22 +205,77 @@ def select_evidence(retrieval, model, max_evidence=8):
             "evidence": selected, "rejected_evidence": rejected}
 
 
-def generate_answer(retrieval, selection, model, *, guidance=None):
+_NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(경|조|억|만)?")
+_SCALE = {"경": 1e16, "조": 1e12, "억": 1e8, "만": 1e4, None: 1}
+
+
+def _numbers(text):
+    """수 목록. "258억 2,900만"처럼 큰 단위 뒤에 작은 단위가 바로 이어지면 한 수로 합친다."""
+    values, last = [], None
+    for match in _NUMBER.finditer(text or ""):
+        try:
+            value = float(match[1].replace(",", "")) * _SCALE[match[2] or None]
+        except ValueError:
+            continue
+        if (last is not None and match[2] and last[1] > _SCALE[match[2]]
+                and not (text[last[2]:match.start()].strip())):
+            values[-1] += value
+            last = (values[-1], _SCALE[match[2]], match.end())
+            continue
+        values.append(value)
+        last = (value, _SCALE[match[2] or None], match.end()) if match[2] else None
+    return values
+
+
+def unverified_numbers(text, quotes):
+    """문장에 나온 수(10 초과) 가운데 인용한 근거 어디에도(0.5% 이내) 없는 수. 모델이 스스로 계산한 값을 잡는다."""
+    known = [value for quote in quotes for value in _numbers(quote)]
+    return [value for value in _numbers(text) if value > 10 and not any(
+        abs(value - other) <= max(abs(other) * 0.005, 0.5) for other in known)]
+
+
+def add_calculations(model, question, evidence, lookup, progress=None):
+    """수치 계산은 코드로: 계산이 필요해 보이면 식을 계획해 실행하고 K 근거로 붙인다."""
+    from .calculator import CUE, plan_and_run
+    if not CUE.search(question) and not any(re.search(r"\d", item["quote"]) for item in evidence):
+        return []
+    if progress:
+        progress("NODE: calculate")
+    try:
+        done = plan_and_run(model, question, evidence)
+    except (ValueError, TypeError, KeyError):
+        return []
+    rows = []
+    for number, calc in enumerate(done, 1):
+        eid = f"K{number}"
+        quote = f"{calc['text']} (계산식: {calc['expression']})"
+        lookup[eid] = {"evidence_id": eid, "quote": quote, "record_id": "calculator",
+                       "source": {"title": "아틀라스 계산", "url": "", "document_id": "calculator", "section": calc["label"],
+                                  "kind": "calculation", "expression": calc["expression"], "inputs": calc["inputs"]}}
+        rows.append({"evidence_id": eid, "quote": quote, "label": calc["label"], "expression": calc["expression"],
+                     "result": f"{calc['text']}"})
+    return rows
+
+
+def generate_answer(retrieval, selection, model, *, guidance=None, progress=None):
     coverage = selection["coverage"]
     missing = list(selection["missing_information"])
     warnings = []
     if selection["rejected_evidence"]:
         warnings.append("출처와 정확히 맞지 않는 내용은 설명에서 제외했어요.")
-    statements, rejected = [], 0
+    statements, facts, rejected = [], [], 0
     lookup = {e["evidence_id"]: e for e in selection["evidence"]}
+    calculations = add_calculations(model, retrieval["question"], selection["evidence"], lookup, progress) \
+        if coverage != "insufficient" and lookup else []
     if coverage != "insufficient" and lookup:
         result = model.json(ANSWER_PROMPT, {
             "item_id": retrieval["item_id"], "question": retrieval["question"],
             "item_profile": retrieval["profile"]["text"],
+            "answer_depth": retrieval.get("answer_depth", "focused"),
             "evidence_coverage": coverage, "missing_information": missing,
             "answer_guidance": guidance or {},
             "evidence": [{"evidence_id": e["evidence_id"], "quote": e["quote"]}
-                         for e in selection["evidence"]],
+                         for e in [*selection["evidence"], *calculations]],
         })
         coverage = min(coverage, _coverage(result.get("coverage")), key=COVERAGES.get)
         missing = list(dict.fromkeys(missing + _missing(result.get("missing_information"))))
@@ -210,7 +295,23 @@ def generate_answer(retrieval, selection, model, *, guidance=None):
                         "invalid_text" if not text else "invalid_or_unselected_evidence_ids", ids)
                     rejected += 1
                     continue
-                statements.append({"text": text, "evidence_ids": list(dict.fromkeys(ids))})
+                if unverified_numbers(text, [lookup[eid]["quote"] for eid in ids]):
+                    # 근거에도 계산 결과에도 없는 수 = 모델이 직접 계산·추정한 값. 내보내지 않는다.
+                    logging.getLogger("rag.timing").info("[STATEMENT REJECT] reason=uncomputed_number")
+                    rejected += 1
+                    continue
+                row = {"text": text, "evidence_ids": list(dict.fromkeys(ids))}
+                section = _plain(statement.get("section"), 30)
+                if section and retrieval.get("answer_depth") == "overview":
+                    row["section"] = section
+                statements.append(row)
+            for fact in result.get("facts") or [] if isinstance(result.get("facts"), list) else []:
+                if not isinstance(fact, dict) or retrieval.get("answer_depth") != "overview" or len(facts) >= 10:
+                    continue
+                label, value, ids = _plain(fact.get("label"), 40), _plain(fact.get("value"), 120), fact.get("evidence_ids")
+                if (label and value and isinstance(ids, list) and ids and all(isinstance(eid, str) and eid in lookup for eid in ids)
+                        and not unverified_numbers(value, [lookup[eid]["quote"] for eid in ids])):
+                    facts.append({"label": label, "value": value, "evidence_ids": list(dict.fromkeys(ids))})
     if not statements:
         coverage = "insufficient"
     elif rejected or missing:
@@ -222,9 +323,10 @@ def generate_answer(retrieval, selection, model, *, guidance=None):
 
     sources, used = [], set()
     lines = []
-    for statement in statements:
-        citations = " ".join(f"[{eid}]" for eid in statement["evidence_ids"])
-        lines.append(f"{statement['text']} {citations}")
+    for statement in [*statements, *facts]:
+        if "text" in statement:
+            citations = " ".join(f"[{eid}]" for eid in statement["evidence_ids"])
+            lines.append(f"{statement['text']} {citations}")
         for eid in statement["evidence_ids"]:
             if eid not in used:
                 used.add(eid)
@@ -234,16 +336,14 @@ def generate_answer(retrieval, selection, model, *, guidance=None):
     if coverage == "insufficient":
         lines = ["아직 이 질문에 답할 만큼 확실한 정보를 확인하지 못했어요."]
         sources = []
-    elif coverage == "partial":
-        lines.append("여기까지는 확인했어요. 다만 질문의 나머지 부분은 더 확인이 필요해요.")
-    if coverage != "sufficient":
-        lines.append("더 확인이 필요한 내용: " + "; ".join(missing))
+        if missing:
+            lines.append("더 확인이 필요한 내용: " + "; ".join(missing))
     return {
         "item_id": retrieval["item_id"], "question": retrieval["question"],
         "coverage": coverage, "answer": "\n\n".join(lines),
-        "statements": statements, "sources": sources,
+        "statements": statements, "facts": facts if coverage != "insufficient" else [], "sources": sources,
         "missing_information": missing, "warnings": warnings,
-        "selected_evidence": selection["evidence"],
+        "selected_evidence": selection["evidence"], "calculations": calculations,
         "retrieved_chunks": len(retrieval["chunks"]),
     }
 

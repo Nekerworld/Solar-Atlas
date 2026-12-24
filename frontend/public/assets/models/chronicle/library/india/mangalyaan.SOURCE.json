@@ -1,0 +1,179 @@
+{
+  "asset": "Mangalyaan",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12748,
+  "references": [
+    "https://www.isro.gov.in/media_isro/pdf/Missions/PSLVC25/Mars-atlas-MOM.pdf",
+    "https://www.isro.gov.in/media_isro/pdf/Publications/Brochures/publication%2810%29.pdf",
+    "https://www.ursc.gov.in/interplanetary/html/mars.jsp"
+  ],
+  "reference_dimensions_m": {
+    "leaf": [
+      1.8,
+      1.4
+    ],
+    "leaf_count": 3,
+    "hga_diameter": 2.2
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0.0,
+        -0.997559,
+        -0.0698288
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "state": "empty_legacy_pivot"
+    },
+    "hga": {
+      "state": "fixed"
+    },
+    "array_0_panel_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 180,
+      "deployed_deg": 0
+    },
+    "array_0_panel_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -180,
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0_panel_2": {
+      "parent": "array_0_panel_1",
+      "origin": [
+        -1.8360002040863037,
+        0,
+        -0.12000000476837158
+      ]
+    },
+    "array_0_panel_1": {
+      "parent": "array_0_panel_0",
+      "origin": [
+        -1.8359999656677246,
+        0,
+        0.11999998986721039
+      ]
+    },
+    "array_0_panel_0": {
+      "parent": "array_0",
+      "origin": [
+        -0.059999980032444,
+        0.4597947895526886,
+        -0.023951435461640358
+      ]
+    },
+    "array_0": {
+      "parent": "Mangalyaan",
+      "origin": [
+        -0.7049999833106995,
+        0.7839999794960022,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Mangalyaan",
+      "origin": [
+        0.7049999833106995,
+        0.7839999794960022,
+        0
+      ]
+    },
+    "low_gain_antenna": {
+      "parent": "bus",
+      "origin": [
+        0.6200000047683716,
+        0.25,
+        0.6700000166893005
+      ]
+    },
+    "mars_colour_camera": {
+      "parent": "bus",
+      "origin": [
+        -0.3700000047683716,
+        1.149999976158142,
+        -0.7319999933242798
+      ]
+    },
+    "medium_gain_antenna": {
+      "parent": "bus",
+      "origin": [
+        0.27000001072883606,
+        1.5,
+        -0.4399999976158142
+      ]
+    },
+    "methane_sensor": {
+      "parent": "bus",
+      "origin": [
+        -0.10000000149011612,
+        1,
+        -0.7319999933242798
+      ]
+    },
+    "propellant_tank": {
+      "parent": "bus",
+      "origin": [
+        -0.05999999865889549,
+        1.600000023841858,
+        0.09000000357627869
+      ]
+    },
+    "thermal_infrared": {
+      "parent": "bus",
+      "origin": [
+        0.23999999463558197,
+        0.9100000262260437,
+        -0.7319999933242798
+      ]
+    },
+    "bus": {
+      "parent": "Mangalyaan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Mangalyaan",
+      "origin": [
+        0,
+        1.4800000190734863,
+        0
+      ]
+    },
+    "Mangalyaan": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Single deployed left wing. To accordion the leaves, set tracking to zero and fold the outer leaf first, then the middle leaf. The legacy right wing pivot is empty.",
+  "mission": "Mars Orbiter Mission",
+  "estimated_details": {
+    "bus": "추정: exact box dimensions, upper tank dimensions and plumbing.",
+    "antenna": "추정: feed tripod, depth, deployment bracket, low-gain mount and material tones.",
+    "instruments": "추정: housing dimensions, offsets, blanket coverage and foil seams.",
+    "solar_drive": "추정: root drive range and accordion hinge dimensions/angles."
+  }
+}

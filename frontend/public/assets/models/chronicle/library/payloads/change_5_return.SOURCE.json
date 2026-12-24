@@ -1,0 +1,71 @@
+{
+  "asset": "change_5_return",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11756,
+  "references": [
+    "https://whlyj.sh.gov.cn/wbzx/20250721/65ff3929eab348409007bdefc4dddf1c.html",
+    "https://doi.org/10.1360/SST-2021-0137",
+    "https://www.xinhuanet.com/tech/2021-02/22/c_1127126338.htm",
+    "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10573115/content.html",
+    "https://www-yufa.kepuchina.cn/article/articleinfo?ar_id=58774&business_type=100&classify=0"
+  ],
+  "reference_dimensions_m": {
+    "base_diameter": 1.26,
+    "height": 1.24
+  },
+  "articulation": {
+    "sample_hatch": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "closed_deg": 0,
+      "open_deg": -95
+    }
+  },
+  "nodes_local_gltf_m": {
+    "sample_hatch": {
+      "parent": "backshell",
+      "origin": [
+        0,
+        0.9420778751373291,
+        -0.26892536878585815
+      ]
+    },
+    "backshell": {
+      "parent": "Blunt return capsule heat shield and backshell",
+      "origin": [
+        0,
+        0.24477921426296234,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": "Blunt return capsule heat shield and backshell",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Blunt return capsule heat shield and backshell": {
+      "parent": "return_capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "return_capsule": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Recovered appearance based on Xinhua/CNSA recovery photos. Brown-grey ablator and dark heatshield; burn pattern and exact hues are approximations. Sample hatch contour, hinge location, demonstration angle and port layout are approximate. Shown closed without deployed recovery hardware."
+}

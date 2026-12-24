@@ -1,0 +1,169 @@
+{
+  "asset": "Chandrayaan-3 Vikram lander, lunar surface after egress",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8080,
+  "references": [
+    "https://www.isro.gov.in/Chandrayaan3_Details.html",
+    "https://surveyofindia.gov.in/documents/circulars/document-69599-T-1200_merged.pdf#page=25",
+    "https://new1.isro.gov.in/ISRO_EN/ch3_Discovery_of_a_buried_crater_on_the_moon.html"
+  ],
+  "reference_dimensions_m": {
+    "deployed_envelope_xyz": [
+      4.57,
+      2.134395,
+      4.57
+    ],
+    "published_lander": [
+      2,
+      2,
+      1.166
+    ]
+  },
+  "articulation": {
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min_deg": -180,
+      "max_deg": 180
+    },
+    "leg_0": {
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "leg_1": {
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "leg_2": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "leg_3": {
+      "axis": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "ramp_hinge": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": -121.78649212298816,
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "avionics": {
+      "parent": "Vikram",
+      "origin": [
+        0,
+        0.7799999713897705,
+        0
+      ]
+    },
+    "leg_0": {
+      "parent": "descent_stage",
+      "origin": [
+        1.1303000450134277,
+        0.4699999988079071,
+        0
+      ]
+    },
+    "leg_1": {
+      "parent": "descent_stage",
+      "origin": [
+        0,
+        0.4699999988079071,
+        -1.1303000450134277
+      ]
+    },
+    "leg_2": {
+      "parent": "descent_stage",
+      "origin": [
+        -1.1303000450134277,
+        0.4699999988079071,
+        0
+      ]
+    },
+    "leg_3": {
+      "parent": "descent_stage",
+      "origin": [
+        0,
+        0.4699999988079071,
+        1.1303000450134277
+      ]
+    },
+    "descent_stage": {
+      "parent": "Vikram",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Vikram",
+      "origin": [
+        -0.550000011920929,
+        1.6799999475479126,
+        -0.550000011920929
+      ]
+    },
+    "ramp_hinge": {
+      "parent": "rover_ramp",
+      "origin": [
+        0,
+        0.8199999928474426,
+        1.024999976158142
+      ]
+    },
+    "rover_ramp": {
+      "parent": "Vikram",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Vikram": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "The deployed exterior preserves the prior Chronicle envelope and semantic node origins. Published dimensions are listed separately when available.",
+    "Angles use local glTF axes, relative to the exported rest pose. The exported pose uses fully deployed wheels or feet on Y=0.",
+    "Mechanical travel and clearances are estimates for this representation.",
+    "Estimated rim, deck truss and experiment housings, leg fairings and pads, antenna cap and interior of the rover bay.",
+    "The ramp shows two leaves moving as one. The dark photovoltaic fields are body-fixed. Four descent bells represent the Chandrayaan-3 layout."
+  ],
+  "ground_y_m": 0
+}

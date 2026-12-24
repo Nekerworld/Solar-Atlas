@@ -1,0 +1,115 @@
+{
+  "asset": "Viking surface lander deployed",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11860,
+  "references": [
+    "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97",
+    "https://planetarydata.jpl.nasa.gov/img/data/viking_lander/vl_0001/document/volinfo.htm"
+  ],
+  "reference_dimensions_m": {
+    "body_radius": 1.18,
+    "legacy_deck_radius": 1.29,
+    "ground_clearance": 0.22,
+    "foot_radius": 1.68,
+    "published_height_approx": 2
+  },
+  "articulation": {
+    "leg_0": {
+      "axis": [
+        0.0,
+        0,
+        -1.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -35
+    },
+    "leg_1": {
+      "axis": [
+        -0.866025,
+        0,
+        0.5
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -35
+    },
+    "leg_2": {
+      "axis": [
+        0.866025,
+        0,
+        0.5
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -35
+    },
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "hga": {
+      "parent": "Viking_lander",
+      "origin": [
+        -0.5199999809265137,
+        0.9599999785423279,
+        0
+      ]
+    },
+    "leg_0": {
+      "parent": "Viking_lander",
+      "origin": [
+        1.1481000185012817,
+        0.4699999988079071,
+        0
+      ]
+    },
+    "leg_1": {
+      "parent": "Viking_lander",
+      "origin": [
+        -0.5740500092506409,
+        0.4699999988079071,
+        -0.9942837953567505
+      ]
+    },
+    "leg_2": {
+      "parent": "Viking_lander",
+      "origin": [
+        -0.5740500092506409,
+        0.4699999988079071,
+        0.9942837953567505
+      ]
+    },
+    "sampler_arm": {
+      "parent": "Viking_lander",
+      "origin": [
+        0.7200000286102295,
+        0.8500000238418579,
+        0
+      ]
+    },
+    "Viking_lander": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Original pivots unchanged, feet at Y=0; old feet were below ground. Leg angle is a clearance-limited display range; full flight stow uses the separate EDL mesh.",
+    "Tank blankets, two camera housings, two finned RTGs, nozzle clusters, sample arm and meteorology boom follow photo. Exact equipment bay layout, fins, vents, wiring, hinges, sample scoop and rear layout estimated."
+  ],
+  "supplied_photo_references": [
+    "d2_viking.jpg"
+  ]
+}

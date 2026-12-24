@@ -1,0 +1,39 @@
+{
+  "asset": "ratsat",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 404,
+  "references": [
+    "https://www.lib.cas.cz/space.40/2008/048A.HTM",
+    "https://space.skyrocket.de/doc_sdat/ratsat.htm"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      1.09,
+      1.0699799,
+      0.9439614
+    ],
+    "model_envelope_xyz": [
+      1.092,
+      1.06998,
+      0.9552
+    ],
+    "published": {
+      "length": 1.5,
+      "mass_kg": 165
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "ratsat": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Aluminum alloy inert hexagonal prism, 165 kg. Existing dimensions preserved for stage fit; source gives 1.5 m length vs legacy 1.07 m. Bands, fasteners and exact finish estimated. No active subsystems.",
+  "photo_reference": null
+}

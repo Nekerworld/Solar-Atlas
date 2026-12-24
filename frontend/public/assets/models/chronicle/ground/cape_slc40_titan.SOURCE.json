@@ -1,0 +1,309 @@
+{
+  "asset": "Cape Canaveral SLC-40, Titan IVB/Centaur (Cassini 1997)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19924,
+  "references": [
+    "https://science.nasa.gov/photojournal/cassini-orbiter-and-huygens-probe-aboard-the-titan-iv/",
+    "https://science.nasa.gov/resource/ready-for-launch/",
+    "https://www.patrick.spaceforce.mil/News/Article-Display/Article/330385/bringing-down-the-house-old-tower-demolished-to-make-way-for-new-programs/",
+    "https://netspublic.grc.nasa.gov/main/Titan%20IV%20SRM%20Upgrade%20Program%20USAF%20EIA%20CCAFS-VAFB-2-1990.pdf#page=50",
+    "https://ccspacemuseum.org/facilities/launch-complex-40/"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_actual_height": 55.7784,
+    "vehicle_asset_height": 51,
+    "mobile_service_tower_height": 80.772,
+    "mst_footprint": [
+      30,
+      38
+    ],
+    "umbilical_tower_height": 49.4,
+    "umbilical_tower_footprint": [
+      6.2,
+      7.1
+    ],
+    "mst_travel": 53,
+    "lightning_tower_height": 88,
+    "local_grade_y": -3.4,
+    "scene_ground_y": -6.2,
+    "flame_bucket_width": 10,
+    "arm_heights": [
+      5.5,
+      12,
+      19.2,
+      26,
+      33.3,
+      42.5
+    ]
+  },
+  "articulation": {
+    "mst": {
+      "type": "translation",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "parked_m": 0,
+      "service_m": 53,
+      "travel_m": 53,
+      "default": "parked",
+      "axis_estimated": true
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -90,
+      "default": "retracted"
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -90,
+      "default": "retracted"
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -90,
+      "default": "retracted"
+    },
+    "service_arm_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -90,
+      "default": "retracted"
+    },
+    "service_arm_4": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -90,
+      "default": "retracted"
+    },
+    "service_arm_5": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -90,
+      "default": "retracted"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "age_building": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        17,
+        -3.4000000953674316,
+        5
+      ]
+    },
+    "apron": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        -3.4000000953674316,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_bucket": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        -6.199999809265137,
+        0
+      ]
+    },
+    "launch_transporter": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        -87,
+        -3.4000000953674316,
+        33
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        28,
+        -3.4000000953674316,
+        33
+      ]
+    },
+    "lightning_tower_2": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        28,
+        -3.4000000953674316,
+        -33
+      ]
+    },
+    "lightning_tower_3": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        -87,
+        -3.4000000953674316,
+        -33
+      ]
+    },
+    "lightning_wire_0": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_wire_1": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_wire_2": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_wire_3": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        -63,
+        -3.4000000953674316,
+        0
+      ]
+    },
+    "railway": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        0,
+        -3.4000000953674316,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -3.1800003051757812,
+        8.899999618530273,
+        0.47999998927116394
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -3.1800003051757812,
+        15.399999618530273,
+        0.47999998927116394
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -3.1800003051757812,
+        22.600000381469727,
+        0.47999998927116394
+      ]
+    },
+    "service_arm_3": {
+      "parent": "tower",
+      "origin": [
+        -3.1800003051757812,
+        29.399999618530273,
+        0.47999998927116394
+      ]
+    },
+    "service_arm_4": {
+      "parent": "tower",
+      "origin": [
+        -3.1800003051757812,
+        36.70000076293945,
+        0.47999998927116394
+      ]
+    },
+    "service_arm_5": {
+      "parent": "tower",
+      "origin": [
+        -3.1800003051757812,
+        45.900001525878906,
+        0.47999998927116394
+      ]
+    },
+    "tower": {
+      "parent": "cape_slc40_titan",
+      "origin": [
+        7.800000190734863,
+        -3.4000000953674316,
+        0
+      ]
+    },
+    "cape_slc40_titan": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "User-provided collage: upper center rocket 387 px, UT 342 px; right siding width about 40 px over 330 px height. Lower right MST 160 x 245 px projected, open base 55 px and exposed top 35 px. Four tapered lightning towers, gray siding, dark frame and external ducts.",
+    "MST 265 ft verified by US Air Force. NASA Cassini 183 ft; existing model is 51 m high and has booster centers diagonally ±(2.171,2.171) in Blender XY; shoes fitted to actual model without rescaling.",
+    "Estimated: UT height/width, six arm levels/numbers/hinges and closed geometry, MST footprint/travel and working position, siding rear surfaces, pipe routes, rail gauges, deck elevation, rail bearers and flame bucket geometry, lightning mast dimensions and wire routes, equipment shed position/color and transporter hardware.",
+    "Lowest vertex Y=-6.2 m, surrounding app ground; modeled apron grade -3.4 m and all external apron walls reach -6.2 m. Hollow exhaust channel and suppression manifolds.",
+    "Orientation: +X UT, MST parks on -X, so service motion +X by 53 m. Relative orientation consistent with EA plan, absolute compass bearing unverified. Launch-ready default arms retracted."
+  ],
+  "photo_reference": "User supplied slc40_titan.jpg"
+}

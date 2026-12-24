@@ -1,0 +1,222 @@
+{
+  "asset": "Delta IV Heavy, Parker Solar Probe (2018)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 38490,
+  "references": [
+    "https://www.ulalaunch.com/docs/default-source/rockets/delta-iv-user%27s-guide.pdf#page=189",
+    "https://www.ulalaunch.com/missions/archived-launched/delta-iv-parker-solar-probe",
+    "https://science.nasa.gov/blogs/parker-solar-probe/2018/07/31/parker-solar-probe-prepares-to-head-toward-launch-pad/",
+    "https://www.nasa.gov/image-article/ula-delta-iv-heavy-rocket-with-parker-solar-probe/"
+  ],
+  "reference_dimensions_m": {
+    "launch_datum_to_tip": 72.0,
+    "nozzle_exit": -0.14,
+    "physical_span": 72.14,
+    "cbc_diameter": 5.0,
+    "booster_0_xz": [
+      3.49664306640625,
+      -3.49664306640625
+    ],
+    "booster_1_xz": [
+      -3.49664306640625,
+      3.49664306640625
+    ],
+    "engine_bay_top": 7.11,
+    "cbc_white_centerbody": [
+      32.2,
+      36.98
+    ],
+    "orange_forward_tank_top": 43.62,
+    "booster_nose_tip": 50.15,
+    "cbc_dcss_joint": 46.65,
+    "dcss_tank_diameter_nominal": 5.0,
+    "fairing_base": 52.902,
+    "fairing_length": 19.098,
+    "fairing_diameter": 5.131,
+    "fairing_inner_barrel_radius": 2.4455,
+    "stage3_origin": 54.400001525878906,
+    "payload_mount": 58.925
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.6197,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        2.5655,
+        52.902,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.6197,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        -2.5655,
+        52.902,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        31.5,
+        0
+      ]
+    },
+    "engine_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_0": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        3.49664306640625,
+        0,
+        -3.49664306640625
+      ]
+    },
+    "attach_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        31.5,
+        0
+      ]
+    },
+    "engine_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_1": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        -3.49664306640625,
+        0,
+        3.49664306640625
+      ]
+    },
+    "fairing_L": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        2.565500020980835,
+        52.902000427246094,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        -2.565500020980835,
+        52.902000427246094,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        0,
+        58.92499923706055,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -3.1599998474121094,
+        0
+      ]
+    },
+    "stage2": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        0,
+        46.650001525878906,
+        0
+      ]
+    },
+    "engine_s2_0": {
+      "parent": "stage3",
+      "origin": [
+        0,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "stage3": {
+      "parent": "Delta_IV_Heavy",
+      "origin": [
+        0,
+        54.400001525878906,
+        0
+      ]
+    },
+    "Delta_IV_Heavy": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Parker flew in the 62.7-ft two-piece composite fairing, with a 5-m DCSS and a Star 48BV inside the fairing.",
+    "Mount the existing parker_solar_probe.glb in its launch pose on the empty payload anchor. The probe is a separate app asset.",
+    "White engine shrouds, centerbody bands and booster noses follow the supplied daylight photographs. The large US marking is modeled with simple strokes. Mission and agency logos are omitted.",
+    "Estimated: paint transitions behind the launch table, panel and raceway dimensions and back-side azimuths, attachment and thrust structure, simplified engine plumbing and bells, hidden DCSS/Star 48BV adapters and payload mount height, local seams and inner liner near the fairing tip.",
+    "Core and booster shell faces are locally flattened by up to 33 mm along the legacy three-core centerline to clear each other without shifting their origins.",
+    "The 72 m is measured from the stage1 datum. All three nozzle lips are 0.14 m beneath it to fit SLC-37B."
+  ],
+  "reference_photos": [
+    "docs/codex/chronicle-models/handoff/photos/rk_delta4h.jpg"
+  ]
+}

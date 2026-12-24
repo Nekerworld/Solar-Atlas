@@ -1,0 +1,138 @@
+{
+  "asset": "Kagoshima Lambda launcher — Ohsumi (1970)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5824,
+  "references": [
+    "https://www.kahaku.go.jp/exhibitions/vm/past_permanent/rikou/transport/launcher.html",
+    "https://www.jstage.jst.go.jp/article/jsmemag/68/556/68_KJ00003071052/_pdf",
+    "https://www.isas.jaxa.jp/j/enterp/rockets/vehicles/l-4s-5/index.shtml",
+    "https://jda.jaxa.jp/result.php?id=fd1f4e90ff8a0cc1665266b5f41d78fc",
+    "https://mltr.ganriki.net/faq05s02d.html"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -4.8,
+    "civil_deck_y": -1.4,
+    "civil_deck_approx": [
+      19,
+      13
+    ],
+    "visible_trough_approx": [
+      6.55,
+      5,
+      3.4
+    ],
+    "slew_ring_diameter": 1.8,
+    "boom_top_from_attach_approx": 17.35,
+    "paired_asset_height": 16.5
+  },
+  "articulation": {
+    "tower": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "default_deg": 0,
+      "historical_slew_deg": [
+        -30,
+        30
+      ],
+      "use": "Visual slew with the rocket rig about the same pivot."
+    },
+    "launch_rail": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "default_deg": 0,
+      "historical_pose_deg": 27,
+      "historical_launch_elevation_above_horizontal_deg": 63,
+      "use": "Historical display requires rotating the rocket with the boom about the same pivot. For the app's vertical launch retain 0 degrees and open the hold arms."
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "engaged_deg": 0,
+      "open_deg": -80
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "engaged_deg": 0,
+      "open_deg": 80
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "kagoshima_lambda",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pad_deck": {
+      "parent": "kagoshima_lambda",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "launch_rail",
+      "origin": [
+        -0.7400000095367432,
+        6.159999847412109,
+        0.11500000208616257
+      ]
+    },
+    "service_arm_1": {
+      "parent": "launch_rail",
+      "origin": [
+        -0.7400000095367432,
+        10.5,
+        -0.11500000208616257
+      ]
+    },
+    "launch_rail": {
+      "parent": "tower",
+      "origin": [
+        -3,
+        3.4800000190734863,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "kagoshima_lambda",
+      "origin": [
+        4.480000019073486,
+        -1.399999976158142,
+        0
+      ]
+    },
+    "kagoshima_lambda": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "사진 비율 추정: 상·하부 붐 단면, 붐의 전체 길이와 축의 높이, 측판 개구부와 실린더 연결점. 줄어드는 폐단면 붐과 V자 받침의 옆모습을 반영했다.",
+    "추정: 전시 도색을 1970년 형상의 색으로 사용. 보이지 않는 운전실 뒷면과 구동부, 현장 계단·주행 레일 끝, 트렌치 형상과 내면을 간략화했다.",
+    "추정: 사진에서 구분되는 두 높이의 홀드 지점을 단순 회전 턱으로 표현했다. 개별 턱 각도와 접촉점은 앱용으로 맞췄다.",
+    "63도는 발사 당시 회고의 수평 기준 설정각이다. 앱 기본 자세는 수직이며 로켓 하부는 받침판 대신 레일에 매달린다. 도면의 전후 주행 구간은 생략했다."
+  ],
+  "reference_photos": "User composite, top three frames and middle-left. The museum identifies the preserved launcher as the vehicle used for Ohsumi."
+}

@@ -1,0 +1,107 @@
+{
+  "model": "Gemini_4_Capsule",
+  "triangles": 3904,
+  "references": [
+    "https://www.nasa.gov/mission/mercury-atlas-6/",
+    "https://www.nasa.gov/mission/gemini-iv/",
+    "https://www.si.edu/object/parachute-main-gemini%3Anasm_A19731156000"
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "notes": "Chronicle metre-scale exterior reference. Small fittings and authored presentation states are approximations.",
+  "recovery": {
+    "reusable_for": [
+      "gemini-4",
+      "gemini-8"
+    ],
+    "detach_node": "capsule",
+    "hardpoints": [
+      "attach_main_forward",
+      "attach_main_aft"
+    ],
+    "notes": "Use both hardpoints for the hatches-up two-point landing bridle. The separate GATV is the Agena target."
+  },
+  "articulation": {},
+  "added_node_origins_m": {
+    "Exterior detail - 0000 - Radiator panel channels": {
+      "parent": "Adapter radiator",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0001 - Radiator panel channels": {
+      "parent": "Adapter radiator.001",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0002 - Radiator panel channels": {
+      "parent": "Adapter radiator.002",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0003 - Radiator panel channels": {
+      "parent": "Adapter radiator.003",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_main": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        1.409999966621399,
+        0.8899999856948853
+      ]
+    },
+    "attach_main_aft": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        0.28999999165534973,
+        1.159999966621399
+      ]
+    },
+    "attach_main_forward": {
+      "parent": "capsule",
+      "origin": [
+        0,
+        2.5299999713897705,
+        0.6200000047683716
+      ]
+    },
+    "Exterior detail - 0010 - Structural fitting and fasteners": {
+      "parent": "Hatch frame and insulation",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0012 - Structural fitting and fasteners": {
+      "parent": "Hatch frame and insulation.001",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0014 - Thermal protection and panel seams": {
+      "parent": "Tapered pressure cabin",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

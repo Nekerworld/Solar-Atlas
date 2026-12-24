@@ -1,0 +1,128 @@
+{
+  "asset": "cas500_1",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7252,
+  "references": [
+    "https://www.kari.re.kr/download/viewer/1771585943617/index.html",
+    "https://www.kari.re.kr/eng/contents/170",
+    "https://www.eoportal.org/satellite-missions/cas500"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      5.9153633,
+      3.1200001,
+      1.4732073
+    ],
+    "model_envelope_xyz": [
+      4.0289998,
+      3.0999999,
+      4.04
+    ],
+    "published": {
+      "body_xyz": [
+        1.4,
+        2.89,
+        1.55
+      ]
+    }
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        -0.0,
+        0,
+        1.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90
+    },
+    "array_1": {
+      "axis": [
+        -0.0,
+        0,
+        -1.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90
+    },
+    "array_2": {
+      "axis": [
+        1.0,
+        0,
+        -0.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90
+    },
+    "array_3": {
+      "axis": [
+        -1.0,
+        0,
+        -0.0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 90
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "CAS500_1",
+      "origin": [
+        -0.6862000226974487,
+        1.3832000494003296,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "CAS500_1",
+      "origin": [
+        0.6862000226974487,
+        1.3832000494003296,
+        0
+      ]
+    },
+    "array_2": {
+      "parent": "CAS500_1",
+      "origin": [
+        0,
+        1.3832000494003296,
+        0.7350000143051147
+      ]
+    },
+    "array_3": {
+      "parent": "CAS500_1",
+      "origin": [
+        0,
+        1.3832000494003296,
+        -0.7350000143051147
+      ]
+    },
+    "bus": {
+      "parent": "CAS500_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "instrument_deck": {
+      "parent": "CAS500_1",
+      "origin": [
+        0,
+        2.7200000286102295,
+        0
+      ]
+    },
+    "CAS500_1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Photo: wrinkled orange cylindrical upper optical cover, dark rectangular cells on lower body, metal fixtures. Four single-leaf wings fold down at the legacy and additional side pivots, matching the KARI/eoPortal four-wing orbital image and folded photo; precise span, hinge details, optical aperture, hidden faces, hinge axis and cell count estimated. Published 1.4×1.55×2.89 m launch body; legacy span kept.",
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

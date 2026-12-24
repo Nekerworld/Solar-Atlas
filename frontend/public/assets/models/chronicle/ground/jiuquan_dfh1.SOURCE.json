@@ -1,0 +1,355 @@
+{
+  "asset": "Jiuquan 5020 | Dong Fang Hong 1 (1970)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11848,
+  "references": [
+    "https://www.cnsa.gov.cn/n6758824/n6759008/n6759011/c6794031/content.html",
+    "https://china.cnr.cn/gdgg/20240426/t20240426_526682621.shtml",
+    "https://jf2.hep.com.cn/9b6961eb3f604d7cb90352b8aac67b0a.pdf",
+    "user attachment 1, bottom-right archival panel"
+  ],
+  "reference_dimensions_m": {
+    "fixed_tower_height": 36,
+    "design_account_fixed_tower_height": 35,
+    "rocket_height": 29.46,
+    "rocket_body_diameter": 2.25,
+    "tower_width_base_estimate": 11.6,
+    "tower_width_top_estimate": 6.9,
+    "floodlight_height_estimate": 31.55,
+    "service_platform_y_estimates": [
+      6.3,
+      11.35,
+      17.9,
+      20.8,
+      24.0,
+      27.25
+    ],
+    "reported_mst_height_length_width": [
+      55,
+      30.5,
+      21
+    ]
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_4": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_5": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_6": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_7": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_8": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_9": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "service_arm_10": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": 82,
+      "estimated_motion": true
+    },
+    "service_arm_11": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "servicing_deg": 0,
+      "default_deg": 0,
+      "retracted_deg": -82,
+      "estimated_motion": true
+    },
+    "mst": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "service_m": 0,
+      "parked_m": 67.0,
+      "default_m": 67.0,
+      "service_offset_from_file_m": [
+        0,
+        0,
+        -67.0
+      ],
+      "estimated_local_travel": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "jiuquan_dfh1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "jiuquan_dfh1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flagpoles": {
+      "parent": "jiuquan_dfh1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "floodlight_tower": {
+      "parent": "jiuquan_dfh1",
+      "origin": [
+        -14.800000190734863,
+        -1.399999976158142,
+        -4.400000095367432
+      ]
+    },
+    "launch_mount": {
+      "parent": "jiuquan_dfh1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "jiuquan_dfh1",
+      "origin": [
+        4.400000095367432,
+        -1.399999976158142,
+        67
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -3.9800000190734863,
+        7.700000286102295,
+        2.319999933242798
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -3.9800000190734863,
+        7.700000286102295,
+        -2.319999933242798
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        12.75,
+        2.319999933242798
+      ]
+    },
+    "service_arm_3": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        12.75,
+        -2.319999933242798
+      ]
+    },
+    "service_arm_4": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        19.299999237060547,
+        2.319999933242798
+      ]
+    },
+    "service_arm_5": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        19.299999237060547,
+        -2.319999933242798
+      ]
+    },
+    "service_arm_6": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        22.19999885559082,
+        2.319999933242798
+      ]
+    },
+    "service_arm_7": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        22.19999885559082,
+        -2.319999933242798
+      ]
+    },
+    "service_arm_8": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        25.399999618530273,
+        2.319999933242798
+      ]
+    },
+    "service_arm_9": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        25.399999618530273,
+        -2.319999933242798
+      ]
+    },
+    "service_arm_10": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        28.649999618530273,
+        2.319999933242798
+      ]
+    },
+    "service_arm_11": {
+      "parent": "tower",
+      "origin": [
+        -3.5,
+        28.649999618530273,
+        -2.319999933242798
+      ]
+    },
+    "tower": {
+      "parent": "jiuquan_dfh1",
+      "origin": [
+        7.400000095367432,
+        -1.399999976158142,
+        0
+      ]
+    },
+    "jiuquan_dfh1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "GLB +Y up, fixed tower at +X, geographic azimuth unassigned. Use the unscaled long_march_1 hangar GLB at attach_vehicle. Opposite arm leaves at each level open together with the signed angles recorded above. The rail portal is already parked; retract arms before liftoff.",
+  "ground_y_m": -1.58,
+  "apron_y_m": -1.4,
+  "estimates": {
+    "tower": "Photo-derived flare and bracing; rear details and lift cladding approximated.",
+    "platforms": "Six levels documented. Individual heights, split leaves, lowest tier, hinges and stops inferred from the silhouette and mesh fit.",
+    "site": "Mount, surface layout, flag count/locations and lamp geometry estimated.",
+    "mst": "Documented overall size; frame, track azimuth and local park position estimated. The reported 400 m between stations is outside this model."
+  }
+}

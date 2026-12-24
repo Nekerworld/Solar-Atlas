@@ -1,0 +1,89 @@
+{
+  "asset": "Proton-K partial fairing for Mir",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 4680,
+  "references": [
+    "https://www.russianspaceweb.com/mir_core.html",
+    "https://epizodsspace.airbase.ru/bibl/mpk/mpk.pdf#page=450"
+  ],
+  "reference_dimensions_m": {
+    "rear_rim_y": 48.38,
+    "nose_tip_y": 56.02,
+    "payload_mount_y": 40.91,
+    "stage3_top_y": 40.7,
+    "max_outer_diameter": 4.38,
+    "shell_length": 7.64,
+    "rear_inner_diameter_at_sample_angles": [
+      3.833,
+      3.841
+    ],
+    "payload_aft_envelope_samples": [
+      [
+        0.01,
+        1.807
+      ],
+      [
+        0.2,
+        2.357
+      ],
+      [
+        0.3,
+        2.471
+      ]
+    ]
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.619724,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.619724,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "fairing_L": {
+      "parent": null,
+      "origin": [
+        2.190000057220459,
+        48.380001068115234,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": null,
+      "origin": [
+        -2.190000057220459,
+        48.380001068115234,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Fit to library/mir/mir_core.glb with array_* hidden, launch axis +Y and the lowest visible point at Y=40.91 m.",
+    "Estimated shell contour, separation height, edge depth, paint shades and split orientation. The closed lip follows a measured cross-section with nominal 5 mm radial relief.",
+    "Install at the launcher's world origin in place of the stock fairing halves. The stationary stage adapter is a separate part."
+  ]
+}

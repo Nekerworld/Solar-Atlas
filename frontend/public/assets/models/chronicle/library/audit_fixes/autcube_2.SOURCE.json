@@ -1,0 +1,49 @@
+{
+  "asset": "autcube_2",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 2656,
+  "references": [
+    "https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu2/059/shiryo/__icsFiles/afieldfile/2018/08/15/1408165_5.pdf#page=7"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      0.1948788,
+      0.2115252,
+      0.1727283
+    ],
+    "model_envelope_xyz": [
+      0.1945381,
+      0.216073,
+      0.1758651
+    ],
+    "published": {
+      "launch_body_xyz": [
+        0.111,
+        0.122,
+        0.111
+      ]
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "instrument_deck": {
+      "parent": "autcube_2",
+      "origin": [
+        0,
+        0.05649999901652336,
+        0
+      ]
+    },
+    "autcube_2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "JAXA drawing: 111×111×122 mm, opposite fisheye lenses, LED row, dark cells. Estimated LED count, rail fasteners, antenna length and angle, underside cell arrangement.",
+  "photo_reference": null
+}

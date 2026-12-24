@@ -1,0 +1,112 @@
+{
+  "asset": "Venera_13 surface configuration",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12282,
+  "references": [
+    "https://iki.cosmos.ru/sites/default/files/publications/2015booklet_iki50.pdf#page=48",
+    "https://www.laspace.ru/ru/press/news/40-let-so-dnya-myagkoy-posadki-ams-venera-13-i-venera-14/",
+    "https://file.scirp.org/Html/7-4500130_29456.htm",
+    "https://www.laspace.ru/ru/press/news/vzglyad-s-drugoy-planety-40-let-ams-venera-13/"
+  ],
+  "reference_dimensions_m": {
+    "landing_ring_diameter": 2,
+    "overall_height_approx": 2.0193,
+    "aerobrake_diameter": 2.04,
+    "camera_window_height": 0.9
+  },
+  "articulation": {
+    "drill_slide": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "rest_m": 0,
+      "travel_m": [
+        0,
+        0.119
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "aerobrake": {
+      "parent": "surface_lander",
+      "origin": [
+        0,
+        1.3700000047683716,
+        0
+      ]
+    },
+    "camera_0": {
+      "parent": "surface_lander",
+      "origin": [
+        0.2395000010728836,
+        0.8999999761581421,
+        0.4148261547088623
+      ]
+    },
+    "camera_1": {
+      "parent": "surface_lander",
+      "origin": [
+        -0.2395000010728836,
+        0.8999999761581421,
+        -0.4148261547088623
+      ]
+    },
+    "impact_ring": {
+      "parent": "surface_lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drill_slide": {
+      "parent": "sample_arm",
+      "origin": [
+        1.097000002861023,
+        0.11900000274181366,
+        0
+      ]
+    },
+    "sample_arm": {
+      "parent": "surface_lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "upper_antenna": {
+      "parent": "surface_lander",
+      "origin": [
+        0,
+        1.4900000095367432,
+        0
+      ]
+    },
+    "surface_lander": {
+      "parent": "Venera_13",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Venera_13": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Ground contact: glTF y=0 at impact ring. Fixed aerodynamic brake and helical antenna. Camera caps have already separated.",
+    "추정: 착륙 고리 지름과 전고는 기존 파일 기준. 지주 간격, 둥근 압력용기의 외부 단열재 주름, 실링과 하부 계기 세부는 근사.",
+    "추정: 베네라 13 제동판 지름, 고리 톱니 개수, 샘플러 외함 색·정확한 방위, 드릴 이동거리. 베네라 9는 첨부 모형의 색과 실루엣을 사용."
+  ],
+  "model": "Venera_13"
+}

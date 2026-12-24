@@ -1,0 +1,52 @@
+{
+  "name": "Dinkinesh",
+  "source": "https://iopscience.iop.org/article/10.3847/PSJ/ae1968",
+  "credit": "NASA/Goddard/SwRI/Johns Hopkins APL Lucy imaging and shape analysis",
+  "terms": "Original exterior meshes and vertex colors by Solar Atlas project.",
+  "surface": "Uneven top silhouette, broad rounded Fab Dorsum equatorial ridge, and Sumak Fossa longitudinal trough crossing the visible disk. The ridge varies in height with longitude, following the Lucy geology study (Figs. 13-14). Slightly granular lower shelves. Brightness and tint are illustrative estimates throughout.",
+  "changes": "Original reconstruction. +Y north or display pole; X reference axis; Z remaining equatorial axis. Volume centroid at origin and volume-equivalent radius 1.",
+  "model": "scene.glb",
+  "download": null,
+  "retrieved": null,
+  "files": [
+    {
+      "path": "scene.glb",
+      "bytes": 715796,
+      "sha256": "cc456a567598c73f6a16cfdc2006c8b7e1fc63033d57d0a82fdc90b9ac22a494"
+    }
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 32000,
+  "references": [
+    "https://iopscience.iop.org/article/10.3847/PSJ/ae1968",
+    "https://www.nature.com/articles/s41586-024-07378-0"
+  ],
+  "reference_dimensions_m": {
+    "X": 910,
+    "Z": 870,
+    "Y": 716
+  },
+  "reference_photo": "docs/codex/chronicle-models/handoff/photos/e_bodies.jpg",
+  "unobserved_surface": "Estimates: far-side ridge continuity and underside, trough endpoints and depths, minor hollows and clast positions. The groove tapers before wrapping onto the reverse.",
+  "reconstruction_equivalent_radius_m": 381.736,
+  "nodes_local_gltf": {
+    "body_regolith": {
+      "parent": "body",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "body": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "articulation": {}
+}

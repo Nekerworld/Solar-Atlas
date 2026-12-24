@@ -1,0 +1,60 @@
+{
+  "asset": "BEAM",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 6528,
+  "references": [
+    "https://www.nasa.gov/international-space-station/bigelow-expandable-activity-module-beam/",
+    "https://www.nasa.gov/image-article/bigelow-expandable-aerospace-module-beam/",
+    "https://www.nasa.gov/image-article/space-stations-expandable-habitat/"
+  ],
+  "reference_dimensions_m": {
+    "expanded_length": 4.02336,
+    "expanded_diameter": 3.23088,
+    "legacy_envelope_xyz": [
+      3.2,
+      4,
+      3.2
+    ]
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "attach_aft": {
+      "parent": "BEAM",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_fore": {
+      "parent": "BEAM",
+      "origin": [
+        0,
+        4,
+        0
+      ]
+    },
+    "pressure_shell": {
+      "parent": "BEAM",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "BEAM": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Expanded on-orbit exterior. The station interface is attach_aft at Y=0. attach_fore retains its legacy marker at Y=4 on the closed free bulkhead. Inflation is not rigged.",
+  "estimated_details": {
+    "softgoods": "추정: 봉제선 개수와 간격, 띠의 색, 어깨 주름 깊이와 외장 고정구 배치.",
+    "bulkheads": "추정: 자유단의 하드웨어·볼트 개수와 CBM 안쪽 해치 세부."
+  }
+}

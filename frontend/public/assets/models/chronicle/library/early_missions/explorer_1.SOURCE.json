@@ -1,0 +1,70 @@
+{
+  "asset": "Explorer 1 (1958 orbit)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 6646,
+  "references": [
+    "https://www.nasa.gov/missions/explorer/explorer-1-fast-facts/",
+    "https://science.nasa.gov/mission/explorer-1/about/"
+  ],
+  "reference_dimensions_m": {
+    "length": 2.03,
+    "diameter": 0.159,
+    "instrument_section_approx": 0.95,
+    "whip_length_estimated": 0.5
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "antenna_0": {
+      "parent": "Explorer_1",
+      "origin": [
+        0.07999999821186066,
+        1.1100000143051147,
+        0
+      ]
+    },
+    "antenna_1": {
+      "parent": "Explorer_1",
+      "origin": [
+        0,
+        1.1100000143051147,
+        -0.07999999821186066
+      ]
+    },
+    "antenna_2": {
+      "parent": "Explorer_1",
+      "origin": [
+        -0.07999999821186066,
+        1.1100000143051147,
+        0
+      ]
+    },
+    "antenna_3": {
+      "parent": "Explorer_1",
+      "origin": [
+        0,
+        1.1100000143051147,
+        0.07999999821186066
+      ]
+    },
+    "bus": {
+      "parent": "Explorer_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Explorer_1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "User-supplied museum and cutaway photographs. Instrument cover, pale longitudinal striping, silver rocket motor, four flexible whips. Estimated: nozzle dimensions, black and white finish divisions, seam fittings, antenna length and curvature. Nominal flight form; no deployment animation."
+  ]
+}

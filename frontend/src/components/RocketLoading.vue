@@ -46,7 +46,7 @@ onBeforeUnmount(stop);
 .atlas-starfield{position:absolute;inset:0;opacity:.65;transition:opacity .4s ease;mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent);}
 .atlas-stars{position:absolute;inset:0 -180px 0 0;background-image:radial-gradient(circle,#fff9 .8px,transparent 1.3px),radial-gradient(circle,#fffc 1px,transparent 1.5px);background-size:90px 67px,180px 113px;background-position:23px 19px,112px 51px;animation:atlas-star-drift 5s linear infinite;}
 .atlas-stars-distant{opacity:.35;background-size:90px 101px,180px 73px;background-position:63px 49px,9px 6px;animation-duration:10s;}
-.atlas-ship-carrier{position:absolute;left:calc(50% - 40px);top:50%;margin-top:-20px;width:80px;height:40px;will-change:left;}
+.atlas-ship-carrier{position:absolute;left:calc(50% - 40px);bottom:30px;width:80px;height:40px;will-change:left;}
 .entering .atlas-ship-carrier{animation:atlas-enter 1.8s cubic-bezier(.2,.5,.25,1) both;}
 .departing .atlas-ship-carrier{animation:atlas-horizontal-exit .65s cubic-bezier(.55,0,.9,.4) both;}
 .atlas-ship-drift{position:relative;width:100%;height:100%;}

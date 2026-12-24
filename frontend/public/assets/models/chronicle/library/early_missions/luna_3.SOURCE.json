@@ -1,0 +1,94 @@
+{
+  "asset": "Luna 3 (1959)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10840,
+  "references": [
+    "https://ntrs.nasa.gov/api/citations/19700012121/downloads/19700012121.pdf#page=76",
+    "https://www.thespacereview.com/archive/4868-1.html"
+  ],
+  "reference_dimensions_m": {
+    "body_length": 1.3,
+    "main_diameter": 0.95,
+    "solar_belt_diameter": 1.2,
+    "antenna_length_estimated": 1.1
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "antenna_0": {
+      "parent": "Luna_3",
+      "origin": [
+        0.4449999928474426,
+        0.9800000190734863,
+        0
+      ]
+    },
+    "antenna_1": {
+      "parent": "Luna_3",
+      "origin": [
+        0,
+        0.9800000190734863,
+        -0.4449999928474426
+      ]
+    },
+    "antenna_2": {
+      "parent": "Luna_3",
+      "origin": [
+        -0.4449999928474426,
+        0.9800000190734863,
+        0
+      ]
+    },
+    "antenna_3": {
+      "parent": "Luna_3",
+      "origin": [
+        0,
+        0.9800000190734863,
+        0.4449999928474426
+      ]
+    },
+    "antenna_4": {
+      "parent": "Luna_3",
+      "origin": [
+        0,
+        0.18000000715255737,
+        -0.4449999928474426
+      ]
+    },
+    "antenna_5": {
+      "parent": "Luna_3",
+      "origin": [
+        0,
+        0.18000000715255737,
+        0.4449999928474426
+      ]
+    },
+    "camera": {
+      "parent": "bus",
+      "origin": [
+        0,
+        1.2599999904632568,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "Luna_3",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Luna_3": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "User-supplied museum model photo. Estimated: antenna number distribution, angles and length, camera windows and sensor locations, solar belt cell count, metal finish and louvre details. Deployed rods are fixed; no launch stow mechanism modeled."
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "asset": "OSIRIS-REx TAG Y-wing",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14484,
+  "references": [
+    "https://science.nasa.gov/resource/osiris-rex-and-its-payload-fairing/",
+    "https://science.gsfc.nasa.gov/content/uploadFiles/publication_files/Lauretta_2017_SSR_OSIRIS-REx-Mission.pdf",
+    "https://science.nasa.gov/svs/osiris-rex-spacecraft-and-instrument-animations/",
+    "https://www.nasa.gov/missions/nasas-osiris-rex-begins-its-countdown-to-tag/"
+  ],
+  "reference_dimensions_m": {
+    "spacecraft_pds": [
+      2.4,
+      2.4,
+      3.15
+    ],
+    "array_flat_span": 6.2,
+    "hga_diameter": 2,
+    "src_diameter": 0.81,
+    "src_height": 0.5,
+    "arm_length": 3.4
+  },
+  "articulation": {
+    "array_0_roll": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "flat_deg": 0,
+      "stowed_deg": 180,
+      "tag_deg": 0,
+      "asset_deg": 0
+    },
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "flat_deg": 0,
+      "stowed_deg": 86,
+      "tag_deg": 35,
+      "asset_deg": 35
+    },
+    "array_1_roll": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "flat_deg": 0,
+      "stowed_deg": 180,
+      "tag_deg": 0,
+      "asset_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "flat_deg": 0,
+      "stowed_deg": -86,
+      "tag_deg": -35,
+      "asset_deg": -35
+    },
+    "tagsam_arm": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "stowed_deg": -160,
+      "tag_deg": -18,
+      "asset_deg": -18
+    },
+    "tagsam_elbow": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "stowed_deg": 154,
+      "tag_deg": 12,
+      "asset_deg": 12
+    },
+    "tagsam_wrist": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "stowed_deg": 38,
+      "tag_deg": -15,
+      "asset_deg": -15
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0_roll": {
+      "parent": "array_0",
+      "origin": [
+        -0.2579999566078186,
+        0,
+        0
+      ]
+    },
+    "array_0": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        -1.1420999765396118,
+        1.5568000078201294,
+        0
+      ]
+    },
+    "array_1_roll": {
+      "parent": "array_1",
+      "origin": [
+        0.2579999566078186,
+        0,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        1.1420999765396118,
+        1.5568000078201294,
+        0
+      ]
+    },
+    "low_gain_0": {
+      "parent": "instrument_deck",
+      "origin": [
+        -0.9200000166893005,
+        0,
+        0.8700000047683716
+      ]
+    },
+    "low_gain_1": {
+      "parent": "instrument_deck",
+      "origin": [
+        0.8399999737739563,
+        0,
+        -0.9800000190734863
+      ]
+    },
+    "ocams": {
+      "parent": "instrument_deck",
+      "origin": [
+        -0.5899999737739563,
+        0,
+        -0.6899999976158142
+      ]
+    },
+    "ola": {
+      "parent": "instrument_deck",
+      "origin": [
+        -0.7599999904632568,
+        0,
+        -0.14000000059604645
+      ]
+    },
+    "otes": {
+      "parent": "instrument_deck",
+      "origin": [
+        -0.12999999523162842,
+        0,
+        -0.8600000143051147
+      ]
+    },
+    "ovirs": {
+      "parent": "instrument_deck",
+      "origin": [
+        -0.6899999976158142,
+        0,
+        -0.9900000095367432
+      ]
+    },
+    "rexis": {
+      "parent": "instrument_deck",
+      "origin": [
+        0.8799999952316284,
+        0,
+        -0.28999999165534973
+      ]
+    },
+    "instrument_deck": {
+      "parent": "bus",
+      "origin": [
+        0,
+        2.859999895095825,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga_mount": {
+      "parent": "hga",
+      "origin": [
+        -0.0949999988079071,
+        -0.30099987983703613,
+        1.1200000047683716
+      ]
+    },
+    "hga": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0,
+        2.859999895095825,
+        0
+      ]
+    },
+    "launch_interface": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "src_release": {
+      "parent": "sample_return_capsule",
+      "origin": [
+        0.5659999847412109,
+        0.007999897003173828,
+        -0.7879999876022339
+      ]
+    },
+    "sample_return_capsule": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0,
+        2.9000000953674316,
+        0
+      ]
+    },
+    "tagsam_head": {
+      "parent": "tagsam_wrist",
+      "origin": [
+        0,
+        -0.38999998569488525,
+        0
+      ]
+    },
+    "tagsam_wrist": {
+      "parent": "tagsam_elbow",
+      "origin": [
+        0,
+        -1.6100001335144043,
+        0
+      ]
+    },
+    "tagsam_elbow": {
+      "parent": "tagsam_arm",
+      "origin": [
+        0,
+        -1.3500001430511475,
+        0
+      ]
+    },
+    "tagsam_arm": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0.8600000143051147,
+        1,
+        0.7900000214576721
+      ]
+    },
+    "OSIRIS_REx": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Shared bus and interfaces. The legacy sample_return_capsule origin is retained; src_release is the physical separation plane. Estimate: array fold angles and hinges, TAGSAM offsets and joint limits, blanket seams and color breakup, instrument backs, HGA pointing and protective cover shape, and capsule markings.",
+  "asset_state": "tag",
+  "legacy_nodes": {
+    "OSIRIS_REx": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "array_0": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        -1.1421,
+        1.5568,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        1.1421,
+        1.5568,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0,
+        2.86,
+        0
+      ]
+    },
+    "sample_return_capsule": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0,
+        2.9,
+        0
+      ]
+    },
+    "tagsam_arm": {
+      "parent": "OSIRIS_REx",
+      "origin": [
+        0.86,
+        1,
+        0.79
+      ]
+    }
+  },
+  "photo_reference": "User contact sheets 1 bottom center/right and 2 center/bottom right.",
+  "panel_transition": "Unfold wings to 0 degrees before rolling 180 degrees, then tilt to the TAG angle.",
+  "conditional_nodes": {
+    "hga_cover": "Pre-encapsulation reference only; hide when depicting exposed flight hardware."
+  }
+}

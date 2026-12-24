@@ -1,0 +1,82 @@
+{
+  "asset": "s80_t",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 3100,
+  "references": [
+    "https://www.sstl.co.uk/space-portfolio/launched-missions/1990-1999/s80-t-launched-1992"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      0.7124804,
+      0.8466243,
+      0.7124805
+    ],
+    "model_envelope_xyz": [
+      0.711181,
+      0.8470397,
+      0.711181
+    ],
+    "published": {
+      "body_xyz": [
+        0.35,
+        0.65,
+        0.35
+      ],
+      "boom_length": 6
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "body_solar_panel": {
+      "parent": "s80_t",
+      "origin": [
+        0.17399999499320984,
+        0,
+        0
+      ]
+    },
+    "body_solar_panel.001": {
+      "parent": "s80_t",
+      "origin": [
+        0,
+        0,
+        -0.17399999499320984
+      ]
+    },
+    "body_solar_panel.002": {
+      "parent": "s80_t",
+      "origin": [
+        -0.17399999499320984,
+        0,
+        0
+      ]
+    },
+    "body_solar_panel.003": {
+      "parent": "s80_t",
+      "origin": [
+        0,
+        0,
+        0.17399999499320984
+      ]
+    },
+    "gravity_gradient_boom": {
+      "parent": "s80_t",
+      "origin": [
+        0,
+        0.3499999940395355,
+        0
+      ]
+    },
+    "s80_t": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "SSTL confirms four fixed arrays, 350×350×650 mm body and 6 m gravity-gradient boom. Legacy envelope retained; 6 m deployed boom shown stowed at top to retain legacy scene envelope; exact direction, deployment hardware and end mass need flight image, existing four VHF whips approximated. Estimated cells, deck layout and antennas.",
+  "photo_reference": null
+}

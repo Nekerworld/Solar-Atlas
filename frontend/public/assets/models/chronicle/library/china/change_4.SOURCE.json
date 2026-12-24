@@ -1,0 +1,200 @@
+{
+  "asset": "Chang'e 4 lander, first lunar day",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7800,
+  "references": [
+    "https://www.cnsa.gov.cn/n6758823/n6758838/c6808659/content.html",
+    "https://www.planetary.org/space-images/change-4-lander-from-yutu-2",
+    "https://www.planetary.org/articles/change4-deploys-yutu-2",
+    "https://issibj.ac.cn/publications/taikong/202201/P020240923508086211312.pdf",
+    "https://virtualsim.nuaa.edu.cn/file/up_document/2021/06/OeWllxPN4k6JMZqK.pdf"
+  ],
+  "reference_dimensions_m": {
+    "deployed_envelope_xyz": [
+      4.57,
+      2.136751,
+      4.57
+    ]
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "retracted_deg": 88,
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "retracted_deg": -88,
+      "deployed_deg": 0
+    },
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min_deg": -180,
+      "max_deg": 180
+    },
+    "leg_0": {
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "leg_1": {
+      "axis": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "leg_2": {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "leg_3": {
+      "axis": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "retracted_deg": -59.58761069360562,
+      "deployed_deg": 0
+    },
+    "ramp_hinge": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": -127.1327709985294,
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Change_4",
+      "origin": [
+        -1.0700000524520874,
+        1.409999966621399,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Change_4",
+      "origin": [
+        1.0700000524520874,
+        1.409999966621399,
+        0
+      ]
+    },
+    "avionics": {
+      "parent": "Change_4",
+      "origin": [
+        0,
+        0.7799999713897705,
+        0
+      ]
+    },
+    "leg_0": {
+      "parent": "descent_stage",
+      "origin": [
+        0.9789999723434448,
+        0.4699999988079071,
+        0
+      ]
+    },
+    "leg_1": {
+      "parent": "descent_stage",
+      "origin": [
+        0,
+        0.4699999988079071,
+        -0.9789999723434448
+      ]
+    },
+    "leg_2": {
+      "parent": "descent_stage",
+      "origin": [
+        -0.9789999723434448,
+        0.4699999988079071,
+        0
+      ]
+    },
+    "leg_3": {
+      "parent": "descent_stage",
+      "origin": [
+        0,
+        0.4699999988079071,
+        0.9789999723434448
+      ]
+    },
+    "descent_stage": {
+      "parent": "Change_4",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Change_4",
+      "origin": [
+        -0.550000011920929,
+        1.6799999475479126,
+        -0.550000011920929
+      ]
+    },
+    "ramp_hinge": {
+      "parent": "rover_ramp",
+      "origin": [
+        0,
+        0.9950000047683716,
+        1.024999976158142
+      ]
+    },
+    "rover_ramp": {
+      "parent": "Change_4",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Change_4": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "The deployed exterior preserves the prior Chronicle envelope and semantic node origins. Published dimensions are listed separately when available.",
+    "Angles use local glTF axes, relative to the exported rest pose. The exported pose uses fully deployed wheels or feet on Y=0.",
+    "Mechanical travel and clearances are estimates for this representation.",
+    "Estimated wing hinge and cell count, leg/yoke and pad dimensions, white radiator boundaries, ramp dimensions and underbody fittings.",
+    "The 5 m LFRS wires are represented by short antenna members to retain the existing bounding envelope."
+  ],
+  "ground_y_m": 0
+}

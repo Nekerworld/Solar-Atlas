@@ -1,0 +1,184 @@
+{
+  "asset": "Eagle LM-5",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12576,
+  "references": [
+    "https://science.nasa.gov/wp-content/uploads/2023/09/Apollo_11.pdf#page=100",
+    "https://science.nasa.gov/wp-content/uploads/2023/09/Apollo_11.pdf#page=102",
+    "https://web.mit.edu/digitalapollo/Documents/Chapter8/lemhandbook.pdf#page=300",
+    "https://airandspace.si.edu/collection-objects/lunar-module-2-apollo/nasm_A19711598000",
+    "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A17_PressKit.pdf#page=152"
+  ],
+  "reference_dimensions_m": {
+    "nominal_height": 6.985,
+    "gear_footprint": 9.4488,
+    "ground_y": 0
+  },
+  "articulation": {
+    "leg_0": {
+      "axis": [
+        -1.0,
+        -0.0,
+        0.0
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 110
+    },
+    "leg_1": {
+      "axis": [
+        -6.123234262925839e-17,
+        -0.0,
+        1.0
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 110
+    },
+    "leg_2": {
+      "axis": [
+        1.0,
+        -0.0,
+        1.2246468525851679e-16
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 110
+    },
+    "leg_3": {
+      "axis": [
+        1.8369701465288538e-16,
+        -0.0,
+        -1.0
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 110
+    }
+  },
+  "nodes_local_gltf_m": {
+    "port_zenith": {
+      "parent": "lm_ascent",
+      "origin": [
+        0,
+        2.879999876022339,
+        0.05999999865889549
+      ]
+    },
+    "RCS cluster": {
+      "parent": "lm_ascent",
+      "origin": [
+        1.4800000190734863,
+        1.5400002002716064,
+        -1.4800000190734863
+      ]
+    },
+    "RCS cluster.001": {
+      "parent": "lm_ascent",
+      "origin": [
+        -1.4800000190734863,
+        1.5400002002716064,
+        -1.4800000190734863
+      ]
+    },
+    "RCS cluster.002": {
+      "parent": "lm_ascent",
+      "origin": [
+        -1.4800000190734863,
+        1.5400002002716064,
+        1.4800000190734863
+      ]
+    },
+    "RCS cluster.003": {
+      "parent": "lm_ascent",
+      "origin": [
+        1.4800000190734863,
+        1.5400002002716064,
+        1.4800000190734863
+      ]
+    },
+    "S-band assembly": {
+      "parent": "lm_ascent",
+      "origin": [
+        -1.0499999523162842,
+        2.250000238418579,
+        -0.3700000047683716
+      ]
+    },
+    "S-band assembly.001": {
+      "parent": "lm_ascent",
+      "origin": [
+        1.0800000429153442,
+        2.2799999713897705,
+        -0.2800000011920929
+      ]
+    },
+    "lm_ascent": {
+      "parent": "Eagle LM-5",
+      "origin": [
+        0,
+        0.40000009536743164,
+        0
+      ]
+    },
+    "engine_descent": {
+      "parent": "lm_descent",
+      "origin": [
+        0,
+        -0.36000001430511475,
+        0
+      ]
+    },
+    "leg_0": {
+      "parent": "lm_descent",
+      "origin": [
+        0,
+        1.4600000381469727,
+        1.7100000381469727
+      ]
+    },
+    "leg_1": {
+      "parent": "lm_descent",
+      "origin": [
+        1.7100000381469727,
+        1.4600000381469727,
+        0
+      ]
+    },
+    "leg_2": {
+      "parent": "lm_descent",
+      "origin": [
+        0,
+        1.4600000381469727,
+        -1.7100000381469727
+      ]
+    },
+    "leg_3": {
+      "parent": "lm_descent",
+      "origin": [
+        -1.7100000381469727,
+        1.4600000381469727,
+        0
+      ]
+    },
+    "lm_descent": {
+      "parent": "Eagle LM-5",
+      "origin": [
+        0,
+        -1.3799998760223389,
+        0
+      ]
+    },
+    "Eagle LM-5": {
+      "parent": null,
+      "origin": [
+        0,
+        3.571500062942505,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Deployed gear, landing foot bottom Y=0; original assembly translated +3.5715 m. Contact probes bent onto pads.",
+    "Rounded forward crew compartment with inset triangular windows and unequal tank covers, based on the attached LM photos and the Apollo 11 ascent-stage drawing. Exact cover profiles, window rake and blanket seams are estimated.",
+    "Four diagonal RCS clusters on outriggers. Each has an upward, downward and two perpendicular outward-facing horizontal nozzles. Exact cluster offsets and outrigger dimensions are estimated.",
+    "Estimated blankets, panel boundaries, antenna angles and leg hinge travel. The rigid 110-degree leg sweep clears the revised ascent stage. The unchanged struts and descent stage retain their existing contact during the sweep; actual linkage folding is simplified."
+  ]
+}

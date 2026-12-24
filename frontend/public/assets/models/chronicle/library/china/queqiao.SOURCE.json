@@ -1,0 +1,126 @@
+{
+  "asset": "Queqiao 1 (2018, nominal deployed NCLE)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 15084,
+  "references": [
+    "https://spj.science.org/doi/10.34133/2021/3471608",
+    "https://www.sciengine.com/doi/10.1360/N092018-00375",
+    "https://www.astron.nl/dailyimage/main.php?date=20170704"
+  ],
+  "reference_dimensions_m": {
+    "bus_width": 1.4,
+    "bus_depth": 1.4,
+    "bus_height": 0.85,
+    "hga_diameter": 4.2,
+    "solar_area_total": 3.8,
+    "ncle_nominal_length": 5
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "hga": {
+      "fixed": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Queqiao",
+      "origin": [
+        -0.7285000085830688,
+        0.7279999852180481,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Queqiao",
+      "origin": [
+        0.7285000085830688,
+        0.7279999852180481,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "Queqiao",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Queqiao",
+      "origin": [
+        0,
+        1.3799999952316284,
+        0
+      ]
+    },
+    "ncle_antenna_0": {
+      "parent": "Queqiao",
+      "origin": [
+        -0.6200000047683716,
+        0.17000000178813934,
+        0.6399999856948853
+      ]
+    },
+    "ncle_antenna_1": {
+      "parent": "Queqiao",
+      "origin": [
+        0.6200000047683716,
+        0.17000000178813934,
+        0.6399999856948853
+      ]
+    },
+    "ncle_antenna_2": {
+      "parent": "Queqiao",
+      "origin": [
+        0,
+        0.17000000178813934,
+        -0.6800000071525574
+      ]
+    },
+    "s_band_antenna": {
+      "parent": "Queqiao",
+      "origin": [
+        0,
+        0.44999998807907104,
+        0.699999988079071
+      ]
+    },
+    "Queqiao": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "User-supplied photo and illustration. Flight reflector fixed per developer paper; deployment of umbrella and NCLE rods is represented only in nominal open shape.",
+    "Estimated: mesh weave/rib count and curvature, feed struts, gold foil folds and radiator/propulsion locations, solar segment and cell counts, NCLE root positions and orientations, S-band spiral details. NCLE booms nominal 5 m rather than partial in-flight deployment."
+  ]
+}

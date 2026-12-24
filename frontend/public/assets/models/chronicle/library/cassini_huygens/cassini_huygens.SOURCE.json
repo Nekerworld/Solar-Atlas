@@ -1,0 +1,153 @@
+{
+  "asset": "Cassini-Huygens, cruise with deployed antennas",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14964,
+  "references": [
+    "https://science.nasa.gov/mission/cassini/quick-facts/",
+    "https://science.nasa.gov/wp-content/uploads/2023/09/cassini-arrival-1.pdf",
+    "https://science.nasa.gov/mission/cassini/spacecraft/cassini-orbiter/",
+    "https://science.nasa.gov/mission/cassini/spacecraft/cassini-orbiter/radio-and-plasma-wave-science/"
+  ],
+  "reference_dimensions_m": {
+    "hga_diameter": 4,
+    "actual_spacecraft_height": 6.7,
+    "legacy_modeled_height": 5.03,
+    "huygens_diameter": 2.7,
+    "magnetometer_boom": 11,
+    "rpws_antenna_length": 10
+  },
+  "articulation": {
+    "hga": {
+      "fixed": true
+    },
+    "huygens": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate",
+      "direction": "outward, local +Y"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_chute": {
+      "parent": "huygens",
+      "origin": [
+        0,
+        0.9599999189376831,
+        0
+      ]
+    },
+    "huygens": {
+      "parent": "cassini",
+      "origin": [
+        1.8600000143051147,
+        1.7799999713897705,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        3.690000057220459,
+        0
+      ]
+    },
+    "magnetometer_boom": {
+      "parent": "orbiter",
+      "origin": [
+        -0.9200000166893005,
+        2.4000000953674316,
+        0
+      ]
+    },
+    "main_engine_0": {
+      "parent": "orbiter",
+      "origin": [
+        -0.3100000023841858,
+        0.44999998807907104,
+        0
+      ]
+    },
+    "main_engine_1": {
+      "parent": "orbiter",
+      "origin": [
+        0.3100000023841858,
+        0.44999998807907104,
+        0
+      ]
+    },
+    "rpws_antenna_0": {
+      "parent": "orbiter",
+      "origin": [
+        0.10999999940395355,
+        2.549999952316284,
+        -1.0800000429153442
+      ]
+    },
+    "rpws_antenna_1": {
+      "parent": "orbiter",
+      "origin": [
+        -0.054999999701976776,
+        2.6452627182006836,
+        -1.0800000429153442
+      ]
+    },
+    "rpws_antenna_2": {
+      "parent": "orbiter",
+      "origin": [
+        -0.054999999701976776,
+        2.4547371864318848,
+        -1.0800000429153442
+      ]
+    },
+    "rtg_0": {
+      "parent": "orbiter",
+      "origin": [
+        1.1299999952316284,
+        0.41999998688697815,
+        0
+      ]
+    },
+    "rtg_1": {
+      "parent": "orbiter",
+      "origin": [
+        -0.5649999976158142,
+        0.41999998688697815,
+        -0.9786087274551392
+      ]
+    },
+    "rtg_2": {
+      "parent": "orbiter",
+      "origin": [
+        -0.5649999976158142,
+        0.41999998688697815,
+        0.9786087274551392
+      ]
+    },
+    "orbiter": {
+      "parent": "cassini",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cassini": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "User-supplied cleanroom images: white dish, gold instrument pallet, cylindrical silver structure and twin engines. Flight insulation is gold and black; the red ground handling covers are absent.",
+    "The compressed 5.03 m body/antenna height follows the original attachment frames and launch envelope; NASA gives 6.7 m. The larger probe diameter and actual-length RPWS booms change deployed bounds.",
+    "Estimated: flight MLI patch placement and seams, instrument models and exact locations, RTG fins, antenna azimuths and mounting angle, Huygens external shield material, contours and fittings. The interior shown in the photograph is covered in cruise. The magnetometer housing and folded arrangements are simplified."
+  ]
+}

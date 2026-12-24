@@ -4,10 +4,43 @@
 // 위치는 30일 구간의 2시간 간격 표로 한 번에 받고, 시각이 구간 끝에 가까워지면 새 구간을 미리 받는다.
 // 표 사이는 천구(iframe)와 탐색(SkyPicker)이 같은 보간 함수(ephemerisInterp.js)로 채운다.
 
-import { reactive } from "vue";
+import { reactive, watch } from "vue";
 import { getSkyBodies, getSkyOrbit } from "../api/planner";
+import { SKY_OBJECTS, skyCatalogVersion } from "../data/skyCatalog";
 import { bodyRaDecAt } from "../utils/ephemerisInterp";
 import { onAtlasOrbitRequest, setAtlasBodies, setAtlasOrbit } from "./atlasSky";
+
+/** 천구에 이름표를 올릴 고정 천체(기타의 성단·성운·은하·항성계·특수천체). 적경·적위는 J2000 상수. */
+const FIXED_SKY_CATEGORIES = new Set(["cluster", "nebula", "galaxy", "system", "compact"]);
+const deepSkyObjects = () => SKY_OBJECTS.filter((object) => FIXED_SKY_CATEGORIES.has(object.category) && !object.searchOnly
+  && Number.isFinite(object.raDeg) && Number.isFinite(object.dec));
+
+function deepSkyBodies(count) {
+  const n = Math.max(2, Number(count) || 2);
+  return deepSkyObjects().map((object) => ({
+    id: object.id,
+    ko: object.ko,
+    en: object.en,
+    category: object.category,
+    parent: "",
+    ra: Array.from({ length: n }, () => object.raDeg),
+    dec: Array.from({ length: n }, () => object.dec),
+  }));
+}
+
+let lastPublished = null;
+function publishBodies(table, list) {
+  lastPublished = { table, list };
+  setAtlasBodies({
+    ...table,
+    bodies: [...list, ...deepSkyBodies(table.count)],
+  });
+}
+
+// 특수천체가 늦게 들어오면 천구 이름표도 다시 올린다
+watch(skyCatalogVersion, () => {
+  if (lastPublished) publishBodies(lastPublished.table, lastPublished.list);
+});
 
 const DAY_MS = 86400000;
 const WINDOW_HOURS = 720;
@@ -88,13 +121,18 @@ async function load(timeMs) {
     skyBodyState.unavailable = data.unavailable || [];
     skyBodyState.status = "ready";
     skyBodyState.message = "";
-    setAtlasBodies({ ...table, bodies: data.bodies });
+    publishBodies(table, data.bodies);
   } catch (error) {
     lastFailureAt = Date.now();
     skyBodyState.status = skyBodyState.objects.length ? "ready" : "error";
     skyBodyState.message = skyBodyState.objects.length
       ? ""
       : `소천체 위치를 불러오지 못했습니다(${error.message}). 플래너 백엔드가 최신 코드로 실행 중인지 확인해 주세요.`;
+    // Horizons가 실패해도 성운·은하 이름표는 올린다.
+    if (!table) {
+      const now = Number.isFinite(timeMs) ? timeMs : Date.now();
+      publishBodies({ startMs: now - DAY_MS, stepMs: DAY_MS, count: 3 }, []);
+    }
   } finally {
     inflight = false;
   }
@@ -106,10 +144,21 @@ async function load(timeMs) {
  * @param {number} timeMs 천구의 시각
  */
 export function ensureSkyBodies(timeMs) {
+  if (import.meta.env.MODE === "static") {
+    if (!table && Number.isFinite(timeMs)) {
+      table = { startMs: timeMs, stepMs: DAY_MS, count: 2 };
+      publishBodies(table, []);
+      skyBodyState.message = "소천체 위치는 플래너 서버 연결이 필요합니다.";
+    }
+    return;
+  }
   if (!Number.isFinite(timeMs) || inflight) return;
   if (table) {
     const index = (timeMs - table.startMs) / table.stepMs;
     if (index >= 0 && index <= table.count - 1 - REFETCH_MARGIN_STEPS) return;
+  } else {
+    // Horizons 표가 오기 전에도 성운·은하 라벨을 올려 둔다.
+    publishBodies({ startMs: timeMs - DAY_MS, stepMs: DAY_MS, count: 3 }, []);
   }
   // 실패한 뒤에는 잠시 쉰다. 시간이 표 안이면 그 표를 계속 쓴다.
   if (lastFailureAt && Date.now() - lastFailureAt < RETRY_AFTER_MS) return;
@@ -138,6 +187,11 @@ export function startSkyBodies(timeMs) {
     skyBodyState.orbitNote = "";
     sendOrbit(request);
   });
+  // Horizons 응답 전에도 성운·은하 라벨이 보이게 먼저 올린다.
+  if (!table) {
+    const now = Number.isFinite(timeMs) ? timeMs : Date.now();
+    publishBodies({ startMs: now - DAY_MS, stepMs: DAY_MS, count: 3 }, []);
+  }
   ensureSkyBodies(timeMs);
 }
 

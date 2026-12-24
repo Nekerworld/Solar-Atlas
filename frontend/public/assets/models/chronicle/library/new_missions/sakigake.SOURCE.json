@@ -1,0 +1,138 @@
+{
+  "asset": "Sakigake, Halley cruise",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13760,
+  "references": [
+    "https://darts.isas.jaxa.jp/en/missions/sakigake",
+    "https://jda.jaxa.jp/result.php?id=b68eb8c4a3189e921019554dce0ab25b",
+    "https://www.esa.int/ESA_Multimedia/Images/2004/01/Sakigake",
+    "https://discovery.ucl.ac.uk/id/eprint/10107353/1/The_interaction_between_a_come.pdf#page=35"
+  ],
+  "reference_dimensions_m": {
+    "bus_diameter": 1.4,
+    "bus_height": 0.7,
+    "hga_major_diameter": 0.8,
+    "magnetometer_boom_length": 2.0
+  },
+  "articulation": {
+    "hga": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        0,
+        360
+      ],
+      "rest_deg": 0
+    },
+    "boom_extension": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_m": 0,
+      "retracted_m": 0.64
+    },
+    "boom_tip": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_m": 0,
+      "retracted_m": 0.62
+    }
+  },
+  "nodes_local_gltf_m": {
+    "low_gain_antenna": {
+      "parent": "bus",
+      "origin": [
+        0,
+        0.703000009059906,
+        0
+      ]
+    },
+    "plasma_wave_antenna_0": {
+      "parent": "bus",
+      "origin": [
+        0,
+        0.3140000104904175,
+        -0.6880000233650208
+      ]
+    },
+    "plasma_wave_antenna_1": {
+      "parent": "bus",
+      "origin": [
+        0,
+        0.3140000104904175,
+        0.6880000233650208
+      ]
+    },
+    "solar_wind_cup": {
+      "parent": "bus",
+      "origin": [
+        0.6470000147819519,
+        0.39100000262260437,
+        -0.07100000232458115
+      ]
+    },
+    "bus": {
+      "parent": "Sakigake",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Sakigake",
+      "origin": [
+        0,
+        0.800000011920929,
+        0
+      ]
+    },
+    "boom_tip": {
+      "parent": "boom_extension",
+      "origin": [
+        -0.6573998928070068,
+        0,
+        0
+      ]
+    },
+    "boom_extension": {
+      "parent": "instrument_boom",
+      "origin": [
+        -0.6525999903678894,
+        0,
+        0
+      ]
+    },
+    "instrument_boom": {
+      "parent": "Sakigake",
+      "origin": [
+        -0.7124000191688538,
+        0.37439998984336853,
+        0
+      ]
+    },
+    "Sakigake": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Panels follow the spin-stabilized cylinder and are static. The export is the cruise configuration.",
+    "추정: 셀 수와 밝기, 금색 단열재 위치와 접힌 모양, 데크·바닥의 배선/배관 및 안테나 방위, 접시 각도·단축 길이·피드 치수.",
+    "추정: 파동 안테나의 길이, IMF 붐의 텔레스코픽 형상과 수납 이동거리, SOW 외장과 접시 세부."
+  ],
+  "model": "Sakigake"
+}

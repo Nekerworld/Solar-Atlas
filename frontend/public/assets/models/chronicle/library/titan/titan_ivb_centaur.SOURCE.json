@@ -1,0 +1,229 @@
+{
+  "asset": "Titan IVB/Centaur, Cassini (1997)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 34852,
+  "references": [
+    "https://science.nasa.gov/wp-content/uploads/2023/09/cassini.pdf#page=36",
+    "https://science.nasa.gov/resource/ready-for-launch-2/",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v7.pdf#page=191",
+    "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/692874/lockheed-martin-titan-ivb-rocket/",
+    "docs/codex/chronicle-models/handoff/photos/rk_titan4b.jpg"
+  ],
+  "reference_dimensions_m": {
+    "overall_height": 55.778400000000005,
+    "core_diameter": 3.048,
+    "srm_u_diameter": 3.2,
+    "srm_u_length": 34.25952,
+    "srm_u_nose_height_estimate": 3.2,
+    "srm_u_nose_cap_radius_estimate": 0.768,
+    "fairing_length": 20.1168,
+    "fairing_diameter": 5.08,
+    "centaur_diameter": 4.32,
+    "centaur_length": 8.97636,
+    "stage1_stage2_split": 26.2,
+    "fairing_seat": 35.52160000000001,
+    "payload_floor": 45.647960000000005,
+    "nozzle_lowest": -0.14
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.6197243913529,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        1.524,
+        35.52160000000001,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.6197243913529,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        -1.524,
+        35.52160000000001,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        25.649999618530273,
+        0
+      ]
+    },
+    "engine_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_0": {
+      "parent": "Titan_IVB",
+      "origin": [
+        2.1708178520202637,
+        0,
+        -2.1708178520202637
+      ]
+    },
+    "attach_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        25.649999618530273,
+        0
+      ]
+    },
+    "engine_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_1": {
+      "parent": "Titan_IVB",
+      "origin": [
+        -2.1708178520202637,
+        0,
+        2.1708178520202637
+      ]
+    },
+    "fairing_L": {
+      "parent": "Titan_IVB",
+      "origin": [
+        1.5240000486373901,
+        35.52159881591797,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": "Titan_IVB",
+      "origin": [
+        -1.5240000486373901,
+        35.52159881591797,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Titan_IVB",
+      "origin": [
+        -0.4000000059604645,
+        45.6479606628418,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0.7472500205039978,
+        0,
+        0
+      ]
+    },
+    "engine_s0_1": {
+      "parent": "stage1",
+      "origin": [
+        -0.7472500205039978,
+        0,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Titan_IVB",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -0.5500011444091797,
+        0
+      ]
+    },
+    "stage2": {
+      "parent": "Titan_IVB",
+      "origin": [
+        0,
+        26.200000762939453,
+        0
+      ]
+    },
+    "engine_s2_0": {
+      "parent": "stage3",
+      "origin": [
+        0.7447999715805054,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "engine_s2_1": {
+      "parent": "stage3",
+      "origin": [
+        -0.7447999715805054,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "stage3": {
+      "parent": "Titan_IVB",
+      "origin": [
+        0,
+        36.911598205566406,
+        0
+      ]
+    },
+    "Titan_IVB": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Cassini flight configuration from supplied launch and museum photos and NASA press kit. 183 ft and 66 ft converted directly to metres.",
+    "Estimated stage split, Centaur vertical placement and external tank/foam profile, nozzle length and 4 degree SRMU cant, ring and panel placement, concealed piping, reverse-side markings, three longitudinal fairing joint azimuths and inner thickness.",
+    "Retained diagonal booster centers and base seating. Shallow inboard clearance flat at the booster/core interface compensates for legacy centers.",
+    "Cassini press kit: SRMU length 112.4 ft (34.2 m in the press kit; 34.25952 m by direct conversion). The tip elevations follow the imperial length. Nose height of one body diameter and spherical cap radius of 48 percent of body radius are estimated from the supplied launch silhouettes.",
+    "Fairing is hollow and opens as two app halves; three real seam locations shown. Empty payload anchor X=-0.40 accommodates existing asymmetric Cassini/Huygens model at unit scale with four deployed booms hidden.",
+    "Visible US AIR FORCE lettering made with original stroke meshes. Mission and agency logos omitted."
+  ],
+  "payload_hidden_nodes": [
+    "magnetometer_boom",
+    "rpws_antenna_0",
+    "rpws_antenna_1",
+    "rpws_antenna_2"
+  ]
+}

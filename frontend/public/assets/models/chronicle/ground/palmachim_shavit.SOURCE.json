@@ -1,0 +1,107 @@
+{
+  "asset": "Palmachim Shavit launch pad, Ofeq 1 (1988)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5136,
+  "references": [
+    "https://mod.gov.il/כתבות-ומבזקים/חדשות-משרד-הביטחון/ישראל-מציגה-30-שנות-לוויינות",
+    "https://heb.iai.co.il/product/shavit/",
+    "https://www.iai.co.il/about/history/",
+    "https://www.faa.gov/about/office_org/headquarters_offices/ast/media/2018_ast_compendium.pdf#page=226"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_height_scene_glb": 18,
+    "scaffold_height_above_grade_estimated": 8.55,
+    "mobile_chassis_length_estimated": 7.45,
+    "main_apron_estimated": [
+      32,
+      22
+    ]
+  },
+  "articulation": {
+    "strongback": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "upright_deg": 0,
+      "retracted_deg": 76,
+      "reference": "추정. Model articulation, measured from the exported upright pose."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "palmachim_shavit",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "coastal_sand": {
+      "parent": "palmachim_shavit",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "palmachim_shavit",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "launch_mount",
+      "origin": [
+        1.2899999618530273,
+        -0.4300000071525574,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "palmachim_shavit",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pad_grade": {
+      "parent": "palmachim_shavit",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "palmachim_shavit",
+      "origin": [
+        2.309999942779541,
+        -1.25,
+        -4.300000190734863
+      ]
+    },
+    "palmachim_shavit": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "IAI describes the mobile launch pad. The 1988 launch was in daylight; the supplied Shavit night photo is a silhouette reference for the base vicinity only.",
+    "추정: chassis proportions, muted steel and rubber colors, wheel count, stabilizers, compact tilting frame and contact ledges.",
+    "추정: sparse scaffold height, deck count, position and gray finish; support arms are unresolved. Scaffold has no modeled movement.",
+    "추정: apron outline, joints and sand texture. Model tower side is +X; geographic bearing of the scaffold is unconfirmed."
+  ],
+  "ground_y_m": -1.4,
+  "rocket_glb": "launchers/hangar/shavit.glb"
+}

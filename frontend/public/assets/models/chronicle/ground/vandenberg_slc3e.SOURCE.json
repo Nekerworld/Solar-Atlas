@@ -1,0 +1,176 @@
+{
+  "asset": "Vandenberg SLC-3E | InSight Atlas V 401, May 2018",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19408,
+  "references": [
+    "https://www.ulalaunch.com/docs/default-source/rockets/atlasvusersguide2010.pdf#page=324",
+    "https://www.ulalaunch.com/missions/missions-details/2008/03/13/ula-inaugural-atlas-v-west-coast-launch-a-success",
+    "https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/",
+    "https://science.nasa.gov/resource/insight-on-the-pad/",
+    "User-supplied slc3e.jpg (left close view, right wide view)"
+  ],
+  "reference_dimensions_m": {
+    "actual_atlas_v_401_height": 57.3,
+    "atlas_v_401_glb_height": 58.3,
+    "tower_levels": 16,
+    "tower_top_estimate": 63,
+    "tower_base_width_depth_estimate": [
+      11.2,
+      9.3
+    ],
+    "tower_upper_width_depth_estimate": [
+      8.9,
+      8.0
+    ],
+    "arm_heights_estimate": [
+      35.0,
+      42.0,
+      49.0
+    ],
+    "mst_levels": 19,
+    "mst_height_above_deck": 80.06,
+    "mst_travel_south": 76.2,
+    "deck_y_estimate": -2.75,
+    "runtime_ground_y_estimate": -10.0
+  },
+  "articulation": {
+    "mst": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "service_m": 0,
+      "parked_m": 76.2,
+      "default_m": 76.2,
+      "origin_reference": "parked",
+      "service_offset_from_file_m": [
+        76.2,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90,
+      "default_deg": 0
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90,
+      "default_deg": 0
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90,
+      "default_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "vandenberg_slc3e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "vandenberg_slc3e",
+      "origin": [
+        0,
+        -2.75,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "vandenberg_slc3e",
+      "origin": [
+        -76.19999694824219,
+        -2.75,
+        0
+      ]
+    },
+    "pad": {
+      "parent": "vandenberg_slc3e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -5.649999618530273,
+        37.75,
+        0
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -5.649999618530273,
+        44.75,
+        0
+      ]
+    },
+    "service_arm_2": {
+      "parent": "tower",
+      "origin": [
+        -5.649999618530273,
+        51.75,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "vandenberg_slc3e",
+      "origin": [
+        15,
+        -2.75,
+        0
+      ]
+    },
+    "utilities": {
+      "parent": "vandenberg_slc3e",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "vandenberg_slc3e": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Attach existing Atlas V 401 GLB at origin with booster_0 hidden as defined by the InSight mission. UT +X, MST parked -X (south per ULA), arm-connected prelaunch pose. Rotate arms to clear ascent. Exhaust portal -Blender Y (+glTF Z); geographical portal heading unverified.",
+  "ground_y_m": -10.0,
+  "estimated_or_simplified": {
+    "UT": "Estimate: bay heights, width/depth taper and steel/rail shades from supplied photo; rear risers, stairs, mast and unseen face details approximate.",
+    "arms": "Estimate: three heights from supplied photo, hinge axes, extension geometry, exact connection and cable routing, retraction angles; hoses simplified and travel with arm.",
+    "MST": "Estimate: depth, width, opening and cladding color from wide photo and service clearances; simplified platforms, stairs, crane and rail bogies. ULA guide provides height/levels and parked direction/distance.",
+    "civil": "Estimate: LSB footprint and deck/ground elevation, open flame duct and deflector layout, steel launcher support shoes, corrugated duct dimensions/location, piping, lamp and door details. Hidden below-ground foundations omitted.",
+    "needed_photos": "Daytime front/side/overhead views of UT and LSB; launch mount and flame trench portal close-up; MST parked front/back and rail layout; arm joints and parked retraction."
+  }
+}

@@ -9,6 +9,8 @@ export const wikiTextures = Object.freeze({
   "Europa": "/assets/planet-texture-maps/europa_2048.webp",
   "Ganymede": "/assets/planet-texture-maps/ganymede_2048.webp",
   "Callisto": "/assets/planet-texture-maps/callisto_2048.webp",
+  // Cassini ISS PIA07775, NASA/JPL/Space Science Institute. Cropped to the map frame.
+  "Phoebe": "/assets/planet-texture-maps/phoebe-cassini.jpg",
   "Pan": "/assets/planet-texture-maps/pan_1264.webp",
   "Hyperion": "/assets/planet-texture-maps/hyperion_2048.webp",
   "Daphnis": "/assets/planet-texture-maps/daphnis_1024.webp",

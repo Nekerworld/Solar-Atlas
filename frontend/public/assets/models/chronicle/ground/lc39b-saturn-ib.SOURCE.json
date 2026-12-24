@@ -1,0 +1,492 @@
+{
+  "asset": "LC-39B / ML-1, Skylab crew configuration, 1973",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 19652,
+  "references": [
+    "https://ntrs.nasa.gov/api/citations/19740021163/downloads/19740021163.pdf#page=232",
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4208/ch13.htm",
+    "https://www.nasa.gov/history/50-years-ago-three-months-until-skylab-americas-first-space-station/",
+    "https://www.nasa.gov/history/50-years-ago-launch-of-skylab-4-the-final-mission-to-skylab/"
+  ],
+  "reference_dimensions_m": {
+    "platform_length": 48.768,
+    "platform_width": 41.148,
+    "platform_depth": 7.62,
+    "pedestal_deck_above_ml": 38.7096,
+    "exhaust_diameter": 8.5,
+    "leg_pitch_at_base": 15,
+    "tower_center_from_vehicle": 24.384,
+    "tower_height": 115.82400000000001,
+    "trench_width": 17.6784,
+    "trench_full_length": 137.16,
+    "trench_modeled_length": 60,
+    "fin_support_level": 1.4732,
+    "ml_base_bottom": -46.3296,
+    "pad_surface": -53.0352
+  },
+  "articulation": {
+    "hold_down_0": {
+      "axis": [
+        -0.0,
+        0,
+        -1.0
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "lox_mast": {
+      "axis": [
+        -0.3826834,
+        0,
+        -0.9238795
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 64
+    },
+    "hold_down_1": {
+      "axis": [
+        -0.7071068,
+        0,
+        -0.7071068
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "quench_0": {
+      "axis": [
+        -0.9238795,
+        0,
+        -0.3826834
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 54
+    },
+    "hold_down_2": {
+      "axis": [
+        -1.0,
+        0,
+        -0.0
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "cable_mast_0": {
+      "axis": [
+        -0.9238795,
+        0,
+        0.3826834
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 64
+    },
+    "hold_down_3": {
+      "axis": [
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "quench_1": {
+      "axis": [
+        -0.3826834,
+        0,
+        0.9238795
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 54
+    },
+    "hold_down_4": {
+      "axis": [
+        -0.0,
+        0,
+        1.0
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "fuel_mast": {
+      "axis": [
+        0.3826834,
+        0,
+        0.9238795
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 64
+    },
+    "hold_down_5": {
+      "axis": [
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "quench_2": {
+      "axis": [
+        0.9238795,
+        0,
+        0.3826834
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 54
+    },
+    "hold_down_6": {
+      "axis": [
+        1.0,
+        0,
+        0.0
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "cable_mast_1": {
+      "axis": [
+        0.9238795,
+        0,
+        -0.3826834
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 64
+    },
+    "hold_down_7": {
+      "axis": [
+        0.7071068,
+        0,
+        -0.7071068
+      ],
+      "locked_deg": 0,
+      "released_deg": 51
+    },
+    "quench_3": {
+      "axis": [
+        0.3826834,
+        0,
+        -0.9238795
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 54
+    },
+    "swing_arm_0": {
+      "service_arm": "1A",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90,
+      "phase": "liftoff",
+      "retract_s": 3.9
+    },
+    "swing_arm_1": {
+      "service_arm": "6",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90,
+      "phase": "liftoff",
+      "retract_s": 6.1
+    },
+    "swing_arm_2": {
+      "service_arm": "7",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90,
+      "phase": "liftoff",
+      "retract_s": 6.1
+    },
+    "swing_arm_3": {
+      "service_arm": "8",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90,
+      "phase": "liftoff",
+      "retract_s": 6.1
+    },
+    "swing_arm_4": {
+      "service_arm": "9",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90,
+      "park_deg": 12,
+      "phase": "preflight"
+    },
+    "hammerhead": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min_deg": 0,
+      "max_deg": 360,
+      "park_deg": 90
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "lc39b_saturn_ib",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cable_mast_0": {
+      "parent": "milkstool",
+      "origin": [
+        -2.1047589778900146,
+        39.07959747314453,
+        -5.0813374519348145
+      ]
+    },
+    "cable_mast_1": {
+      "parent": "milkstool",
+      "origin": [
+        2.1047589778900146,
+        39.07959747314453,
+        5.0813374519348145
+      ]
+    },
+    "fuel_mast": {
+      "parent": "milkstool",
+      "origin": [
+        -5.0813374519348145,
+        39.07959747314453,
+        2.1047589778900146
+      ]
+    },
+    "hold_down_0": {
+      "parent": "milkstool",
+      "origin": [
+        4.679999828338623,
+        39.17959976196289,
+        0
+      ]
+    },
+    "hold_down_1": {
+      "parent": "milkstool",
+      "origin": [
+        3.3092596530914307,
+        39.17959976196289,
+        -3.3092596530914307
+      ]
+    },
+    "hold_down_2": {
+      "parent": "milkstool",
+      "origin": [
+        0,
+        39.17959976196289,
+        -4.679999828338623
+      ]
+    },
+    "hold_down_3": {
+      "parent": "milkstool",
+      "origin": [
+        -3.3092596530914307,
+        39.17959976196289,
+        -3.3092596530914307
+      ]
+    },
+    "hold_down_4": {
+      "parent": "milkstool",
+      "origin": [
+        -4.679999828338623,
+        39.17959976196289,
+        0
+      ]
+    },
+    "hold_down_5": {
+      "parent": "milkstool",
+      "origin": [
+        -3.3092596530914307,
+        39.17959976196289,
+        3.3092596530914307
+      ]
+    },
+    "hold_down_6": {
+      "parent": "milkstool",
+      "origin": [
+        0,
+        39.17959976196289,
+        4.679999828338623
+      ]
+    },
+    "hold_down_7": {
+      "parent": "milkstool",
+      "origin": [
+        3.3092596530914307,
+        39.17959976196289,
+        3.3092596530914307
+      ]
+    },
+    "lox_mast": {
+      "parent": "milkstool",
+      "origin": [
+        5.0813374519348145,
+        39.07959747314453,
+        -2.1047589778900146
+      ]
+    },
+    "quench_0": {
+      "parent": "milkstool",
+      "origin": [
+        2.043529510498047,
+        38.89959716796875,
+        -4.933516502380371
+      ]
+    },
+    "quench_1": {
+      "parent": "milkstool",
+      "origin": [
+        -4.933516502380371,
+        38.89959716796875,
+        -2.043529510498047
+      ]
+    },
+    "quench_2": {
+      "parent": "milkstool",
+      "origin": [
+        -2.043529510498047,
+        38.89959716796875,
+        4.933516502380371
+      ]
+    },
+    "quench_3": {
+      "parent": "milkstool",
+      "origin": [
+        4.933516502380371,
+        38.89959716796875,
+        2.043529510498047
+      ]
+    },
+    "milkstool": {
+      "parent": "ml",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_mast": {
+      "parent": "hammerhead",
+      "origin": [
+        0,
+        4.909996032714844,
+        0
+      ]
+    },
+    "hammerhead": {
+      "parent": "lut",
+      "origin": [
+        0,
+        115.82400512695312,
+        0
+      ]
+    },
+    "swing_arm_0": {
+      "parent": "lut",
+      "origin": [
+        -8.86400032043457,
+        63.89959716796875,
+        -0.9200000166893005
+      ]
+    },
+    "swing_arm_1": {
+      "parent": "lut",
+      "origin": [
+        -8.86400032043457,
+        70.04959869384766,
+        -0.9200000166893005
+      ]
+    },
+    "swing_arm_2": {
+      "parent": "lut",
+      "origin": [
+        -8.86400032043457,
+        81.38960266113281,
+        -0.9200000166893005
+      ]
+    },
+    "swing_arm_3": {
+      "parent": "lut",
+      "origin": [
+        -8.86400032043457,
+        92.66960144042969,
+        -0.9200000166893005
+      ]
+    },
+    "swing_arm_4": {
+      "parent": "lut",
+      "origin": [
+        -8.86400032043457,
+        95.9395980834961,
+        -0.9200000166893005
+      ]
+    },
+    "lut": {
+      "parent": "tower",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "ml",
+      "origin": [
+        24.384000778198242,
+        0,
+        0
+      ]
+    },
+    "ml": {
+      "parent": "lc39b_saturn_ib",
+      "origin": [
+        0,
+        -38.709598541259766,
+        0
+      ]
+    },
+    "pad": {
+      "parent": "lc39b_saturn_ib",
+      "origin": [
+        0,
+        -53.03519821166992,
+        0
+      ]
+    },
+    "lc39b_saturn_ib": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "MSFC-MAN-206 section VII, figs 7-5 through 7-9 and NASA SP-4208 ch. 13. ML-1 deck to pedestal deck uses manual level 127 ft. NASA retrospectives round the milkstool to 39 m or 128 ft.",
+    "Place the complete vehicle at attach_vehicle, the centre of the open pedestal deck. Fin pads at vehicle station 58. Tower along model +X. Trench follows local Z, geographic north/south, no absolute azimuth assigned.",
+    "Connected before countdown. SA-1A, 6, 7, 8 and 9 correspond to swing_arm_0 through 4. Park then retract crew arm before liftoff. Disconnect the masts and quench lines and swing other arms clear at liftoff. Crane starts parked at +90 degrees about Y. Keep it parked along the trench for ascent. No removable engine service floor or mobile service structure.",
+    "Arm pivots, hose couplings, white room and stowed angles, crane, bracing bays, pedestal deck outline, pipe routes, blast lining and deflector are visual estimates. Holddowns and masts are simplified rigid links. Only the central portion of the trench and pad shoulders is modeled."
+  ]
+}

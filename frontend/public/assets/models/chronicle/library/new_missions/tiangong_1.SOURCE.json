@@ -1,0 +1,124 @@
+{
+  "asset": "Tiangong_1",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12880,
+  "references": [
+    "https://en.cmse.gov.cn/news/201504/t20150402_44592.html",
+    "https://en.cmse.gov.cn/multimedia/images/201509/t20150930_45245.html",
+    "https://blogs.esa.int/rocketscience/2018/03/26/tiangong-1-frequently-asked-questions-2/"
+  ],
+  "reference_dimensions_m": {
+    "length": 10.4,
+    "maximum_diameter": 3.35,
+    "wing_approx_span": 7,
+    "wing_approx_chord": 3,
+    "legacy_envelope_xyz": [
+      16.764,
+      10.44,
+      3.36
+    ],
+    "mating_y": 10.44
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": -80
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 80
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "tiangong_1",
+      "origin": [
+        -1.409999966621399,
+        2.75,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "tiangong_1",
+      "origin": [
+        1.409999966621399,
+        2.75,
+        0
+      ]
+    },
+    "rendezvous_camera": {
+      "parent": "laboratory",
+      "origin": [
+        0,
+        9.819999694824219,
+        0.6899999976158142
+      ]
+    },
+    "laboratory": {
+      "parent": "tiangong_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port_dock": {
+      "parent": "tiangong_1",
+      "origin": [
+        0,
+        10.4399995803833,
+        0
+      ]
+    },
+    "service_antenna_0": {
+      "parent": "resource_module",
+      "origin": [
+        1.1976096630096436,
+        4.110000133514404,
+        -0.28041234612464905
+      ]
+    },
+    "service_antenna_1": {
+      "parent": "resource_module",
+      "origin": [
+        -1.2025681734085083,
+        4.110000133514404,
+        -0.25832128524780273
+      ]
+    },
+    "resource_module": {
+      "parent": "tiangong_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tiangong_1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Deployed station state. +Y points toward the Shenzhou mating face. Existing bounds and docking offset are retained.",
+  "estimated_details": {
+    "laboratory": "추정: 어두운 단열 구역의 뒷면 범위, 솔기 수, 손잡이와 광학창의 방위.",
+    "resource_module": "추정: 방열 패널 경계, 추력기 수·방위와 안테나 위치.",
+    "docking": "추정: 가이드 두께와 카메라 외피.",
+    "arrays": "추정: 패널 분할 수, 셀 피치와 배선, 표시용 회전 범위. 발사 적재 상태 생략."
+  }
+}

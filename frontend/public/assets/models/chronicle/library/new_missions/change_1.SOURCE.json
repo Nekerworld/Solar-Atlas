@@ -1,0 +1,114 @@
+{
+  "asset": "Chang'e 1, lunar orbit exterior",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11852,
+  "references": [
+    "https://vsso.nssdc.ac.cn/mobile/nssdc_zh/html/task/change1.html",
+    "https://www.cast.cn/english/channel/2018",
+    "https://news.ifeng.com/mainland/200710/1024_17_270253.shtml"
+  ],
+  "reference_dimensions_m": {
+    "nssdc_bus": [
+      2.0,
+      1.72,
+      2.2
+    ],
+    "reported_span": 18,
+    "reported_alternate_bus_width": 2.22
+  },
+  "articulation": {
+    "hga": {
+      "axis": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "range_deg": [
+        -40,
+        40
+      ],
+      "rest_deg": 0,
+      "mode": "tracking"
+    },
+    "array_0": {
+      "axis": [
+        -1e-07,
+        0.997559,
+        0.069829
+      ],
+      "range_deg": [
+        -180,
+        180
+      ],
+      "rest_deg": 0,
+      "mode": "tracking"
+    },
+    "array_1": {
+      "axis": [
+        1e-07,
+        0.997559,
+        0.069829
+      ],
+      "range_deg": [
+        -180,
+        180
+      ],
+      "rest_deg": 0,
+      "mode": "tracking"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Change_1",
+      "origin": [
+        -0.9399999976158142,
+        1.2375999689102173,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Change_1",
+      "origin": [
+        0.9399999976158142,
+        1.2375999689102173,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "Change_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Change_1",
+      "origin": [
+        0,
+        2.2899999618530273,
+        0
+      ]
+    },
+    "instrument_deck": {
+      "parent": "Change_1",
+      "origin": [
+        0,
+        2.4600000381469727,
+        0
+      ]
+    },
+    "Change_1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "CAST exhibition model and NSSDC visual material guide the shape. Flight-unit finishes, cell tint, exact panel subdivisions and rear hardware, dish diameter and support, sensor placement on the deck, MLI boundaries and engine and thruster dimensions are estimated. Tracking limits describe modeled clearance."
+  ]
+}

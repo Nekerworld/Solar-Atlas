@@ -13,12 +13,14 @@
 //   {type:'atlas:aim', azimuth, altitude}                           시선만 부드럽게 돌린다
 //   {type:'atlas:clock', factor}                                    시간 흐름 배율(0이면 멈춤). 시간은 이 페이지가 프레임마다 흘린다
 //   {type:'atlas:active', value}                                    그림 그리기 시작/중지
+//   {type:'atlas:warm', frames?}                                    풀해상도 버퍼·셰이더를 데운 뒤 atlas:warmed
 //   {type:'atlas:settings', settings:{p,l,o,a,i,e,x}}               표시 설정(천구 엔진 설정 문자: 이름표·궤도·별자리선·구름·격자)
 //   {type:'atlas:bodies', startMs, stepMs, count, bodies:[{id,ko,en,category,parent,ra,dec,...}]}  소천체의 Horizons 적경·적위 표(skyBodies.js)
 //   {type:'atlas:orbit', id, center, points}                         소천체의 궤도선(타원, AU). 클릭한 천체가 요청한다
 // 이 페이지 → 부모
 //   {type:'atlas:progress', stage}   'engine' → 'earth' → 'sky'
 //   {type:'atlas:ready'}             지구 위에 서서 첫 화면을 그릴 수 있음
+//   {type:'atlas:warmed'}            atlas:warm 완료
 //   {type:'atlas:gaze', azimuth, altitude}   시선이 바뀔 때마다(프레임마다)
 //   {type:'atlas:time', timeMs}      천구의 시각이 바뀌면(초당 5번 안팎)
 //   {type:'atlas:pick', pick: {kind, name, label}|null, x, y}  천구에서 이름표가 붙은 천체를 클릭(label은 한국어 이름, 빈 곳이면 pick은 null)
@@ -30,12 +32,13 @@ import useStore from 'atlas/store/useStore.js'
 import {targets} from 'atlas/shared.js'
 import {labelBoxes} from 'atlas/scene/labelPick.js'
 import {koName, koreanizeCanvasText} from './koNames.js'
-import {darkenNightSky, loadGroundTexture, placeGroundPatch, plainGround, skyLightFactor, updateGroundLight} from './ground.js'
+import {darkenNightSky, loadGroundTexture, placeGroundPatch, plainGround, setObserverSite, skyLightFactor, updateGroundLight} from './ground.js'
 import {horizonCoverDeg} from './horizon.js'
 import {createSkyOverlay} from './skyBodies.js'
 import {addConstellationBounds} from './constellationBounds.js'
 import {createConstellationArt} from './constellationArt.js'
 import {placeSkyReadability} from './starReadability.js'
+import {nativeSurfaceTextureOverrides} from '../src/data/surfaceTextures.js'
 
 // 이름표(별·별자리·천체)가 캔버스에 글자를 그리기 전에, 영어 이름을 한국어로 바꾸게 해 둔다.
 koreanizeCanvasText()
@@ -101,10 +104,12 @@ function horizonAxes(lat, lon) {
  * @param {object} out three Quaternion
  * @returns {object} out
  */
+const ALTITUDE_LIMIT = 89.9999
+
 function lookQuaternion(lat, lon, azimuth, altitude, out) {
   const {up, north, east} = horizonAxes(lat, lon)
   const az = azimuth * DEG
-  const alt = Math.max(-89.9, Math.min(89.9, altitude)) * DEG
+  const alt = Math.max(-ALTITUDE_LIMIT, Math.min(ALTITUDE_LIMIT, altitude)) * DEG
   const forward = new T.Vector3()
       .addScaledVector(north, Math.cos(alt) * Math.cos(az))
       .addScaledVector(east, Math.cos(alt) * Math.sin(az))
@@ -293,19 +298,28 @@ function applyView(view) {
     return
   }
   const alt = view.alt ?? 0
+  const body = view.body || 'earth'
   c.time.setTime(view.timeMs)
   c.time.lastUpdate = Date.now()
-  const key = `${lat},${lon},${alt}`
+  if (view.seekTime) {
+    // The next rendered frame follows the target at the new time without a stale camera animation.
+    tween = null
+    zoomAnim = null
+  }
+  const key = `${body},${lat},${lon},${alt}`
   const aimed = Number.isFinite(view.azimuth) && Number.isFinite(view.altitude)
   const moved = key !== siteKey
   if (moved) {
+    // land() 전에 시선을 기억해, 장소만 바뀌어도 땅바닥·다른 방향으로 튀지 않게 한다.
+    const keep = site ? currentGaze() : null
     siteKey = key
-    site = {lat, lon, alt}
+    site = {lat, lon, alt, body}
     tween = null
     stand()
     if (!aimed) {
-      // 장소가 바뀌면 남쪽(남반구는 북쪽)을 향해 비스듬히 올려다본다.
-      lookQuaternion(lat, lon, lat >= 0 ? 180 : 0, 30, c.ui.camera.quaternion)
+      const azimuth = keep ? keep.azimuth : (lat >= 0 ? 180 : 0)
+      const altitude = keep ? keep.altitude : 30
+      lookQuaternion(lat, lon, azimuth, altitude, c.ui.camera.quaternion)
     }
   }
   if (aimed) {
@@ -317,20 +331,24 @@ function applyView(view) {
   }
 }
 
-/** 지구 위에 서 있게 한다. 다른 곳으로 끌려가 있으면 되돌린다. */
+/** 선택한 천체 표면에 서 있게 한다. */
 function stand() {
-  c.scene.land('earth', site.lat, site.lon, site.alt + EYE_HEIGHT_M, {instant: true})
-  plainGround(c)
-  placeGroundPatch(c, site, horizonAxes(site.lat, site.lon))
+  const body = site.body || 'earth'
+  c.scene.land(body, site.lat, site.lon, site.alt + EYE_HEIGHT_M, {instant: true})
+  setObserverSite(site)
+  if (body === 'earth') {
+    plainGround(c, body)
+    placeGroundPatch(c, site, horizonAxes(site.lat, site.lon))
+  }
   applyFastClock()
   targets.track = false
   targets.tween = null
   c.ui._approach = null
 }
 
-/** @returns {boolean} 지금 지구 위에 서 있는지 */
+/** @returns {boolean} 선택한 천체 표면에 서 있는지 */
 function standing() {
-  return Boolean(targets.landed) && c.ui.camera.platform.parent === c.scene.objects.earth
+  return Boolean(targets.landed) && c.ui.camera.platform.parent === c.scene.objects[site?.body || 'earth']
 }
 
 /**
@@ -353,7 +371,8 @@ function currentGaze() {
  * @param {number} azimuth 도
  * @param {number} altitude 도
  */
-function startAim(azimuth, altitude) {
+function startAim(azimuth, altitude, fov) {
+  zoomAnim = null
   const from = currentGaze()
   const delta = ((azimuth - from.azimuth + 540) % 360) - 180
   const rise = altitude - from.altitude
@@ -361,14 +380,17 @@ function startAim(azimuth, altitude) {
   tween = {
     azimuth: from.azimuth, altitude: from.altitude, delta, rise,
     started: performance.now(), duration: Math.min(700, 250 + (span * 4)),
+    fromFov: c.ui.camera.fov,
+    toFov: Number.isFinite(fov) ? Math.max(FOV_MIN_DEG, Math.min(FOV_MAX_DEG, fov)) : null,
   }
 }
 
 /** 시선이 바뀌었으면 부모에 알린다(프레임마다 불러도 된다). */
 function reportGaze(gaze) {
   // 처음(NaN)에는 무조건 알린다.
-  const sameAz = Math.abs(((gaze.azimuth - lastGaze.azimuth + 540) % 360) - 180) < 0.02
-  const sameAlt = Math.abs(gaze.altitude - lastGaze.altitude) < 0.02
+  const tolerance = Math.min(0.02, c.ui.camera.fov / 500)
+  const sameAz = Math.abs(((gaze.azimuth - lastGaze.azimuth + 540) % 360) - 180) < tolerance
+  const sameAlt = Math.abs(gaze.altitude - lastGaze.altitude) < tolerance
   if (sameAz && sameAlt) {
     return
   }
@@ -606,58 +628,6 @@ function updateHover(nowMs) {
   c.ui.renderer.domElement.style.cursor = 'pointer'
 }
 
-// 천체를 클릭하면 휠을 네 칸쯤 굴린 만큼(시야각 약 0.62배) 확대한다. 휠 한 칸은 시야각을 exp(-0.12)배 한다.
-const CLICK_ZOOM_FACTOR = Math.exp(-0.12 * 4)
-const CLICK_ZOOM_MS = 320
-
-/**
- * 클릭한 점을 기준으로 시야각을 줄이기 시작한다.
- *
- * @param {number} x CSS px
- * @param {number} y CSS px
- */
-function startClickZoom(x, y) {
-  if (!site) {
-    return
-  }
-  const rect = c.ui.renderer.domElement.getBoundingClientRect()
-  if (rect.width <= 0 || rect.height <= 0) {
-    return
-  }
-  const fov = c.ui.camera.fov
-  const target = Math.max(FOV_MIN_DEG, Math.min(FOV_MAX_DEG, fov * CLICK_ZOOM_FACTOR))
-  if (target >= fov) {
-    return
-  }
-  zoomAnim = {
-    x, y, rect, from: fov, to: target, started: performance.now(),
-    anchor: directionAt(x, y, rect, horizonAxes(site.lat, site.lon)),
-  }
-}
-
-/**
- * 시야각을 한 걸음 줄이고, 클릭한 점의 하늘이 화면의 그 자리에 있도록 시선을 조금 옮긴다.
- *
- * @param {number} nowMs
- * @param {{azimuth: number, altitude: number}} gaze 지금 시선
- * @returns {{azimuth: number, altitude: number}} 옮긴 시선
- */
-function stepClickZoom(nowMs, gaze) {
-  const progress = Math.min(1, (nowMs - zoomAnim.started) / CLICK_ZOOM_MS)
-  const eased = 1 - ((1 - progress) ** 3)
-  c.ui.setFov(zoomAnim.from + ((zoomAnim.to - zoomAnim.from) * eased))
-  const now = directionAt(zoomAnim.x, zoomAnim.y, zoomAnim.rect, horizonAxes(site.lat, site.lon))
-  const dAz = ((zoomAnim.anchor.azimuth - now.azimuth + 540) % 360) - 180
-  const moved = {
-    azimuth: (gaze.azimuth + dAz + 360) % 360,
-    altitude: Math.max(-89.9, Math.min(89.9, gaze.altitude + (zoomAnim.anchor.altitude - now.altitude))),
-  }
-  if (progress >= 1) {
-    zoomAnim = null
-  }
-  return moved
-}
-
 /** @param {number} nowMs */
 function frame(nowMs) {
   placeSkyReadability(c)
@@ -666,24 +636,29 @@ function frame(nowMs) {
   }
   let gaze = null
   if (site) {
+    // Track at render cadence. atlas:time is throttled for the parent UI.
+    const target = !groundDrag?.moved && !zoomAnim ? window.atlasZoomTarget?.(c.time.simTime) : null
     if (tween) {
+      if (target) {
+        tween.delta = ((target.azimuth - tween.azimuth + 540) % 360) - 180
+        tween.rise = target.altitude - tween.altitude
+      }
       const progress = Math.min(1, (nowMs - tween.started) / tween.duration)
       const eased = 1 - ((1 - progress) ** 3)
       gaze = {
         azimuth: (tween.azimuth + (tween.delta * eased) + 360) % 360,
         altitude: tween.altitude + (tween.rise * eased),
       }
+      if (tween.toFov !== null) c.ui.setFov(tween.fromFov * (tween.toFov / tween.fromFov) ** eased)
       if (progress >= 1) {
         tween = null
       }
     } else {
-      gaze = currentGaze()
-      if (zoomAnim) {
-        gaze = stepClickZoom(nowMs, gaze)
-      }
+      gaze = target ?? currentGaze()
     }
     lookQuaternion(site.lat, site.lon, gaze.azimuth, gaze.altitude, c.ui.camera.quaternion)
-    updateGroundLight(c, horizonAxes(site.lat, site.lon).up)
+    if (site.body === 'earth') updateGroundLight(c, horizonAxes(site.lat, site.lon).up)
+    else setObserverSite(site)
   }
   sky?.update(c.time.simTime, c.ui.camera.fov, nowMs)
   constellationArt?.update(nowMs, hoverArtName)
@@ -695,7 +670,7 @@ function frame(nowMs) {
   }
   c.ui.renderLoop(nowMs)
   if (gaze) {
-    reportGaze(gaze)
+    reportGaze(currentGaze())
   }
   reportTime(nowMs)
   updateHover(nowMs)
@@ -716,6 +691,65 @@ function setActive(value) {
   }
 }
 
+/**
+ * 부모 로딩 화면이 가린 동안 풀해상도 버퍼·셰이더를 데운다.
+ * 이후 플라네타리움 진입 때 리사이즈/첫 프레임 프리즈를 줄인다.
+ *
+ * @param {number} [frames]
+ */
+async function warmDisplay(frames = 4, warmLighting = false) {
+  if (!c) {
+    post({type: 'atlas:warmed'})
+    return
+  }
+  try {
+    c.ui.onResize?.()
+  } catch {
+    // Resizing is optional during startup.
+  }
+  const wasActive = active
+  const count = Math.max(1, Math.min(12, Number(frames) || 4))
+  const visible = () => window.frameElement?.getAttribute('aria-hidden') === 'false'
+  const time = c.time
+  const camera = c.ui.camera
+  const originalTime = time.simTime
+  const originalQuaternion = camera.quaternion.clone()
+  const phases = []
+  if (warmLighting && !wasActive && site && !visible()) {
+    const day = Math.floor(originalTime / 86400000) * 86400000
+    // The initial observer is in Seoul. Sample its midday and midnight on the hidden canvas.
+    phases.push(day + 3 * 3600000, day + 15 * 3600000)
+  }
+  setActive(true)
+  try {
+    for (const phase of phases) {
+      if (visible()) break
+      time.setTime(phase)
+      time.lastUpdate = Date.now()
+      lookQuaternion(site.lat, site.lon, 180, 18, camera.quaternion)
+      for (let i = 0; i < count && !visible() && active; i++) {
+        await new Promise(resolve => requestAnimationFrame(resolve))
+      }
+    }
+    if (!phases.length) {
+      for (let i = 0; i < count && !visible() && active; i++) {
+        await new Promise(resolve => requestAnimationFrame(resolve))
+      }
+    }
+  } finally {
+    if (!visible()) {
+      if (phases.length) {
+        time.setTime(originalTime)
+        time.lastUpdate = Date.now()
+        camera.quaternion.copy(originalQuaternion)
+        frame(performance.now())
+      }
+      if (!wasActive) setActive(false)
+    }
+    post({type: 'atlas:warmed'})
+  }
+}
+
 window.addEventListener('message', (event) => {
   if (event.source !== parentWindow || event.origin !== location.origin) {
     return
@@ -725,7 +759,16 @@ window.addEventListener('message', (event) => {
     applyView(message)
   } else if (message?.type === 'atlas:aim' && c && site &&
       Number.isFinite(message.azimuth) && Number.isFinite(message.altitude)) {
-    startAim(message.azimuth, message.altitude)
+    if (message.instant) {
+      tween = null
+      zoomAnim = null
+      lookQuaternion(site.lat, site.lon, message.azimuth, message.altitude, c.ui.camera.quaternion)
+      if (Number.isFinite(message.fov)) {
+        c.ui.setFov(Math.min(FOV_MAX_DEG, Math.max(FOV_MIN_DEG, message.fov)))
+      }
+    } else {
+      startAim(message.azimuth, message.altitude, message.fov)
+    }
   } else if (message?.type === 'atlas:clock') {
     setClock(Number(message.factor))
   } else if (message?.type === 'atlas:settings' && message.settings) {
@@ -733,6 +776,8 @@ window.addEventListener('message', (event) => {
     applyWanted()
   } else if (message?.type === 'atlas:active') {
     setActive(Boolean(message.value))
+  } else if (message?.type === 'atlas:warm') {
+    void warmDisplay(message.frames, message.warmLighting)
   } else if (message?.type === 'atlas:bodies' && Array.isArray(message.bodies)) {
     pendingBodies = message
     sky?.setEphemeris(message)
@@ -749,7 +794,7 @@ window.addEventListener('message', (event) => {
 })
 
 // 마우스 휠로 시야각을 줄이고 늘린다(위로 굴리면 확대). 천구 엔진 원본은 지표에서 휠을 쓰지 않는다.
-const FOV_MIN_DEG = 0.5
+const FOV_MIN_DEG = 1 / 3600
 const FOV_MAX_DEG = 100
 window.addEventListener('wheel', (event) => {
   event.preventDefault()
@@ -758,23 +803,69 @@ window.addEventListener('wheel', (event) => {
     return
   }
   zoomAnim = null
+  tween = null
   const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1
   const factor = Math.exp(event.deltaY * unit * 0.0012)
+  const target = site && window.atlasZoomTarget?.()
+  if (target) lookQuaternion(site.lat, site.lon, target.azimuth, target.altitude, c.ui.camera.quaternion)
   c.ui.setFov(Math.min(FOV_MAX_DEG, Math.max(FOV_MIN_DEG, c.ui.camera.fov * factor)))
 }, {capture: true, passive: false})
 
 // 끌거나 키로 돌리기 시작하면 프로그램이 돌리던 시선은 멈춘다. 마우스 위치는 이름표 강조에 쓴다.
+const DRAG_REFERENCE_FOV = 45
+let groundDrag = null
+let suppressGroundClick = false
+
+window.atlasStartAim = (azimuth, altitude, fov) => {
+  if (!c || !site || !Number.isFinite(azimuth) || !Number.isFinite(altitude)) return false
+  startAim(azimuth, altitude, fov)
+  return true
+}
+
 window.addEventListener('pointerdown', (event) => {
-  tween = null
-  zoomAnim = null
+  if (event.isPrimary && event.button === 0) suppressGroundClick = false
   pointer = {x: event.clientX, y: event.clientY, dragging: true}
   hideHover()
+  if (site && standing() && event.isPrimary && event.button === 0 &&
+      event.target === c.ui.renderer.domElement) {
+    groundDrag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: false}
+  }
 }, true)
 window.addEventListener('pointermove', (event) => {
   pointer = {x: event.clientX, y: event.clientY, dragging: event.buttons !== 0}
+  if (groundDrag?.id !== event.pointerId || !site || !standing()) return
+  // Consume the drag before the engine can rotate the camera through a pole.
+  event.stopPropagation()
+  const dx = event.clientX - groundDrag.x
+  const dy = event.clientY - groundDrag.y
+  if (!groundDrag.moved) {
+    if (Math.hypot(dx, dy) < 4) return
+    groundDrag.moved = true
+    suppressGroundClick = true
+    tween = null
+    zoomAnim = null
+    window.atlasClearPick?.()
+    sky?.select(null)
+  }
+  groundDrag.x = event.clientX
+  groundDrag.y = event.clientY
+  if (!dx && !dy) return
+  const {camera} = c.ui
+  const turnScale = Math.min(1, Math.tan(camera.fov * DEG / 2) / Math.tan(DRAG_REFERENCE_FOV * DEG / 2))
+  const degreesPerPixel = 0.005 * turnScale / DEG
+  const gaze = currentGaze()
+  const azimuth = (gaze.azimuth + dx * degreesPerPixel) % 360
+  const altitude = Math.max(-ALTITUDE_LIMIT, Math.min(ALTITUDE_LIMIT,
+    gaze.altitude - dy * degreesPerPixel))
+  lookQuaternion(site.lat, site.lon, azimuth, altitude, camera.quaternion)
+  c.ui.onCameraChange?.()
 }, true)
 window.addEventListener('pointerup', (event) => {
+  if (groundDrag?.id === event.pointerId) groundDrag = null
   pointer = {x: event.clientX, y: event.clientY, dragging: false}
+}, true)
+window.addEventListener('pointercancel', (event) => {
+  if (groundDrag?.id === event.pointerId) groundDrag = null
 }, true)
 document.documentElement.addEventListener('pointerleave', () => {
   pointer = null
@@ -787,14 +878,13 @@ window.addEventListener('keydown', (event) => {
     tween = null
     zoomAnim = null
   }
-  if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) {
-    return
-  }
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return
+  const shortcut = event.code === 'Space' || event.code === window.atlasPauseCode ||
+    /^(?:Digit|Numpad)[1-5]$/.test(event.code) || event.code === 'Escape' || event.code === 'F8'
+  if (event.key.length !== 1 && !shortcut) return
   event.stopImmediatePropagation()
   event.preventDefault()
-  if (event.code === 'Space' && !event.repeat) {
-    post({type: 'atlas:key', code: 'Space'})
-  }
+  if (shortcut && !event.shiftKey && !event.repeat) post({type: 'atlas:key', code: event.code})
 }, true)
 
 // 자동 노출(측광)은 태양이 화면에서 커지면 그 밝기에 맞춰 노출을 수만 배 낮춰, 하늘과 땅이 검게 변한다(우주에서 태양을
@@ -819,6 +909,42 @@ function keepDaylightExposure(ui) {
 }
 
 /** 첫 화면이 그려질 때까지 모두 수행하고 부모에 알린다. */
+
+// Lock to the same world point the scene is about to render, after engine animation.
+function installTrackingRenderLock() {
+  const {renderer} = c.ui
+  const render = renderer.render.bind(renderer)
+  const back = new T.Vector3(), eye = new T.Vector3()
+  const rotation = new T.Quaternion()
+  const right = new T.Vector3(), top = new T.Vector3()
+  const basis = new T.Matrix4()
+  renderer.render = (scene, camera) => {
+    if (scene === c.ui.scene && camera === c.ui.camera && site &&
+        !tween && !zoomAnim && !groundDrag?.moved) {
+      const point = window.atlasTrackingPoint?.()
+      if (point) {
+        camera.getWorldPosition(eye)
+        back.copy(eye).sub(point)
+        if (back.lengthSq() > 0) {
+          if (camera.parent) back.applyQuaternion(camera.parent.getWorldQuaternion(rotation).invert())
+          back.normalize()
+          const {up} = horizonAxes(site.lat, site.lon)
+          right.crossVectors(up, back)
+          if (right.lengthSq() < 1e-16) {
+            right.set(1, 0, 0).applyQuaternion(camera.quaternion)
+            right.addScaledVector(back, -right.dot(back))
+          }
+          right.normalize()
+          top.crossVectors(back, right)
+          camera.quaternion.setFromRotationMatrix(basis.makeBasis(right, top, back))
+          camera.updateMatrixWorld(true)
+        }
+      }
+    }
+    return render(scene, camera)
+  }
+}
+
 async function boot() {
   post({type: 'atlas:progress', stage: 'engine'})
   // 주소에 조각이 있으면 홈페이지 투어가 아니다.
@@ -831,11 +957,17 @@ async function boot() {
   container.id = 'scene-id'
   c = new SkyEngine(useStore, container, document.createElement('div'), ignore, ignore)
   T = c.three
+  new T.TextureLoader().manager.setURLModifier((url) => {
+    const name = /(?:^|\/)textures\/([a-z]+)\.jpg$/.exec(url)?.[1]
+    const path = nativeSurfaceTextureOverrides[name]
+    return path ? new URL(`..${path}`, location.href).href : url
+  })
   keepDaylightExposure(c.ui)
   darkenNightSky(c)
   // 클릭은 이름표가 붙은 천체만 골라 부모에게 알리고, 천구 엔진 자체의 이동(더블클릭으로 천체나
   // 지표 위치로 가기)은 막아 지상에 계속 서 있게 한다.
   c.scene.onClick = (event) => {
+    if (suppressGroundClick) return
     const hit = labelAt(event.clientX, event.clientY)
     const name = hit ? String(hit.target.name ?? '') : ''
     const own = hit?.target.sky === true
@@ -843,10 +975,6 @@ async function boot() {
       x: event.clientX, y: event.clientY})
     // 클릭한 천체의 궤도선만 보인다. 천체가 아닌 곳을 클릭하면 선택이 풀린다.
     sky?.select(hit && hit.target.kind === 'body' ? name : null)
-    // 천체(지명이 아닌 이름표)를 클릭하면 살짝 확대한다.
-    if (hit && hit.target.kind !== 'place') {
-      startClickZoom(event.clientX, event.clientY)
-    }
   }
   c.scene.onDblClick = ignore
   c.scene.onLabelDblClick = ignore
@@ -876,8 +1004,9 @@ async function boot() {
   // 표시 설정은 부모가 정한 값(기본: 궤도선·확장선 끔, 이름표·별자리선·구름 켬)을 따른다.
   applyWanted()
   // 서울 기준 지금으로 먼저 서 본다. 실제 장소·시각은 부모가 곧 보낸다.
-  site = {lat: 37.5665, lon: 126.978, alt: 0}
-  siteKey = `${site.lat},${site.lon},0`
+  // siteKey 형식은 applyView와 같아야 첫 부모 뷰에서 불필요하게 stand()가 다시 돌지 않는다.
+  site = {lat: 37.5665, lon: 126.978, alt: 0, body: 'earth'}
+  siteKey = `earth,${site.lat},${site.lon},${site.alt}`
   c.time.setTime(Date.now())
   c.time.isPaused = true
   await loadGroundTexture(c)
@@ -885,24 +1014,107 @@ async function boot() {
   lookQuaternion(site.lat, site.lon, 180, 30, c.ui.camera.quaternion)
 
   // 별 목록과 첫 도착 연출이 끝날 때까지 그리며 기다린다(별이 그려진 뒤 천구가 완성된다).
+  installTrackingRenderLock()
   c.ui.renderer.setAnimationLoop(frame)
   active = true
-  await until(() => c._reveal?.started && c.ui._starsDrawn?.() !== false, READY_WAIT_MS)
+  if (!await until(() => c._reveal?.started && c.ui._starsDrawn?.() !== false, READY_WAIT_MS)) {
+    setActive(false)
+    throw new Error('별 화면을 준비하지 못했습니다.')
+  }
   post({type: 'atlas:progress', stage: 'sky'})
-  // 구름 노이즈와 광선 추적 셰이더는 프레임을 돌리며 만든다. 여기서 첫 장까지 그려 두지 않으면
-  // 지상 모드를 처음 열 때 그 일이 몰려 수 초 동안 화면이 멈춘다.
-  await until(() => {
-    const volume = cloudVolume()
-    if (!volume || volume.options?.off) {
-      return Boolean(volume)
-    }
-    return volume.ready === true && volume.status?.drawn === true
-  }, READY_WAIT_MS)
-  // 지표의 월별 색 지도는 쓰지 않으므로(땅은 한 색) 달이 바뀔 때마다 받아 오지 않게 한다.
-  c.scene.objects.earth.preAnimCb = null
+  // 월별 blue-marble이 아직 없으면 엔진이 지구 평균색(바다색) 1×1 stand-in을 쓴다.
+  // 그 상태가 고착되면 달·화성에서 본 지구에 대륙이 안 보인다. 여기서 알베도를 직접 올린다.
+  ensureEarthAlbedo()
   setActive(false)
   setClock(clockFactor)
   post({type: 'atlas:ready'})
+}
+
+/**
+ * 지구 표면 색 지도(월별 blue-marble)를 objects.earth에 붙인다.
+ * 엔진의 Planet 쪽 preAnimCb만으로는 stand-in이 안 바뀌는 경우가 있어, 관측용 객체에 직접 건다.
+ */
+function ensureEarthAlbedo() {
+  const earth = c.scene.objects.earth
+  const pattern = earth?.props?.texture_monthly
+  if (!earth || !pattern) {
+    return
+  }
+  let loadedMonth = 0
+  let loadingMonth = 0
+  const prev = typeof earth.preAnimCb === 'function' ? earth.preAnimCb : null
+
+  let pendingImage = null
+
+  const applyImage = (image) => {
+    const surface = earth.surface
+    const material = surface?.material
+    if (!material) {
+      pendingImage = image
+      return false
+    }
+    let map = material.map
+    if (!map || map.userData?.standIn) {
+      map = new T.Texture(image)
+      if (map.colorSpace !== undefined && T.SRGBColorSpace) {
+        map.colorSpace = T.SRGBColorSpace
+      }
+      material.map = map
+    } else {
+      map.image = image
+    }
+    map.needsUpdate = true
+    material.color?.set?.(0xffffff)
+    material.needsUpdate = true
+    surface.visible = true
+    pendingImage = null
+    return true
+  }
+
+  const loadMonth = (time) => {
+    if (pendingImage && applyImage(pendingImage)) {
+      return
+    }
+    if (Math.abs(clockFactor) >= FAST_CLOCK_FACTOR) {
+      return
+    }
+    const jd = time?.simTimeJulianDay?.() ?? c.time.simTimeJulianDay?.()
+    if (!Number.isFinite(jd)) {
+      return
+    }
+    // 줄리안 → UTC 월 (엔진 monthOfJulianDay와 동일: Date UTC month + 1)
+    const ms = (jd - 2440587.5) * 86400000
+    const month = new Date(ms).getUTCMonth() + 1
+    if (month === loadedMonth || month === loadingMonth) {
+      return
+    }
+    loadingMonth = month
+    const path = `textures/${pattern.replace('{MM}', String(month).padStart(2, '0'))}.jpg`
+    const image = new Image()
+    image.crossOrigin = 'anonymous'
+    image.onload = () => {
+      if (loadingMonth !== month) {
+        return
+      }
+      loadingMonth = 0
+      if (applyImage(image)) {
+        loadedMonth = month
+      }
+    }
+    image.onerror = () => {
+      if (loadingMonth === month) {
+        loadingMonth = 0
+      }
+      console.warn(`[earth] couldn't load the month's colour map: ${path}`)
+    }
+    image.src = new URL(path, location.href).href
+  }
+
+  earth.preAnimCb = function earthAlbedo(time, jd) {
+    prev?.call(this, time, jd)
+    loadMonth(time)
+  }
+  loadMonth(c.time)
 }
 
 boot().catch((error) => post({type: 'atlas:error', message: String(error?.message ?? error)}))

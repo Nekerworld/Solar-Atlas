@@ -1,0 +1,400 @@
+{
+  "asset": "Delta II 7925H",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 28772,
+  "references": [
+    "https://www.ulalaunch.com/docs/default-source/rockets/deltaiipayloadplannersguide2007.pdf",
+    "https://cdn.northropgrumman.com/-/media/wp-content/uploads/GEM-Motor-Series.pdf",
+    "https://www.jhuapl.edu/sites/default/files/2023-03/MESSENGER_Launch_Press_Kit.pdf#page=15",
+    "https://science.nasa.gov/resource/dawn-spacecraft-launch/"
+  ],
+  "reference_dimensions_m": {
+    "core_diameter": 2.438,
+    "height_above_datum": 39.0,
+    "fairing_diameter": 2.896,
+    "fairing_length": 8.488,
+    "booster_diameter": 1.1684,
+    "payload_seat": 33.64,
+    "lowest_nozzle": -0.14
+  },
+  "articulation": {
+    "fairing_L": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.62,
+      "outward_direction": [
+        1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        1.219,
+        30.512,
+        0
+      ],
+      "app_pivot_gltf_m": [
+        1.4549999999999998,
+        30.512,
+        0
+      ]
+    },
+    "fairing_R": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "closed_deg": 0,
+      "release_deg": 71.62,
+      "outward_direction": [
+        -1,
+        0,
+        0
+      ],
+      "pivot_gltf_m": [
+        -1.219,
+        30.512,
+        0
+      ],
+      "app_pivot_gltf_m": [
+        -1.4549999999999998,
+        30.512,
+        0
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_0": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_0": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        1.2807117700576782,
+        0,
+        -1.2807117700576782
+      ]
+    },
+    "attach_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_1": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_1": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        0.15785647928714752,
+        0,
+        -1.8043078184127808
+      ]
+    },
+    "attach_booster_2": {
+      "parent": "booster_2",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_2": {
+      "parent": "booster_2",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_2": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        0.4687730669975281,
+        0,
+        1.749484896659851
+      ]
+    },
+    "attach_booster_3": {
+      "parent": "booster_3",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_3": {
+      "parent": "booster_3",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_3": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        -1.749484896659851,
+        0,
+        -0.4687730669975281
+      ]
+    },
+    "attach_booster_4": {
+      "parent": "booster_4",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_4": {
+      "parent": "booster_4",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_4": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        -1.6415046453475952,
+        0,
+        0.7654461860656738
+      ]
+    },
+    "attach_booster_5": {
+      "parent": "booster_5",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_5": {
+      "parent": "booster_5",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_5": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        1.4836481809616089,
+        0,
+        1.038861632347107
+      ]
+    },
+    "attach_booster_6": {
+      "parent": "booster_6",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_6": {
+      "parent": "booster_6",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_6": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        -1.038861632347107,
+        0,
+        -1.4836481809616089
+      ]
+    },
+    "attach_booster_7": {
+      "parent": "booster_7",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_7": {
+      "parent": "booster_7",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_7": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        -0.7654461860656738,
+        0,
+        1.6415046453475952
+      ]
+    },
+    "attach_booster_8": {
+      "parent": "booster_8",
+      "origin": [
+        0,
+        8.774999618530273,
+        0
+      ]
+    },
+    "engine_booster_8": {
+      "parent": "booster_8",
+      "origin": [
+        0,
+        -0.14000000059604645,
+        0
+      ]
+    },
+    "booster_8": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        1.8043078184127808,
+        0,
+        -0.15785647928714752
+      ]
+    },
+    "fairing_L": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        1.218999981880188,
+        30.511999130249023,
+        0
+      ]
+    },
+    "fairing_R": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        -1.218999981880188,
+        30.511999130249023,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        0,
+        33.63999938964844,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -0.5500011444091797,
+        0
+      ]
+    },
+    "stage2": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        0,
+        25.700000762939453,
+        0
+      ]
+    },
+    "engine_s2_0": {
+      "parent": "stage3",
+      "origin": [
+        0,
+        -0.5500011444091797,
+        0
+      ]
+    },
+    "stage3": {
+      "parent": "Delta_II_7925",
+      "origin": [
+        0,
+        31.360000610351562,
+        0
+      ]
+    },
+    "Delta_II_7925": {
+      "parent": "Delta_II_7925H",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Delta_II_7925H": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Original visual meshes based on the supplied Stardust, Opportunity and Kepler photographs. Mission-specific graphics and insignia are omitted. The launch-site azimuth of the motor layout, rear markings and panel and wire details are estimates.",
+    "Shared 9.5-foot exterior. Kepler used a stretched 10-foot fairing; its integration photo is a reference for the internal stack. The rounded profile and liner shade are photo-based approximations.",
+    "Nozzle shape and mounting hardware, lower skirts, stage interiors, spin table, thermal cover and payload adapter are simplified visual geometry. The nozzle lips keep the project launch-pad datum; air-start case mounting height and nose cap shape are estimated."
+  ],
+  "booster_type": "GEM-46",
+  "booster_azimuths_blender_deg": [
+    45,
+    85,
+    285,
+    165,
+    205,
+    325,
+    125,
+    245,
+    365
+  ],
+  "checked_payload_envelope_m": {
+    "full_diameter": 2.5,
+    "full_diameter_height": 3.0,
+    "tapered_diameter_at_4m": 1.76
+  },
+  "third_stage": "Star-48B"
+}

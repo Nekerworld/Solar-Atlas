@@ -1,0 +1,133 @@
+{
+  "asset": "ten_koh",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 3180,
+  "references": [
+    "https://kyutech.repo.nii.ac.jp/record/7429/files/kou_k_535.pdf#page=48"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      0.4299934,
+      0.6805588,
+      0.4299935
+    ],
+    "model_envelope_xyz": [
+      0.4222156,
+      0.6802798,
+      0.4222156
+    ],
+    "published": {
+      "body_diameter": 0.5
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "Body-mounted solar cells": {
+      "parent": "ten_koh",
+      "origin": [
+        0.2070000022649765,
+        0,
+        0
+      ]
+    },
+    "Body-mounted solar cells.001": {
+      "parent": "ten_koh",
+      "origin": [
+        0.1792673021554947,
+        0,
+        -0.10350000113248825
+      ]
+    },
+    "Body-mounted solar cells.002": {
+      "parent": "ten_koh",
+      "origin": [
+        0.10350000113248825,
+        0,
+        -0.1792673021554947
+      ]
+    },
+    "Body-mounted solar cells.003": {
+      "parent": "ten_koh",
+      "origin": [
+        0,
+        0,
+        -0.2070000022649765
+      ]
+    },
+    "Body-mounted solar cells.004": {
+      "parent": "ten_koh",
+      "origin": [
+        -0.10350000113248825,
+        0,
+        -0.1792673021554947
+      ]
+    },
+    "Body-mounted solar cells.005": {
+      "parent": "ten_koh",
+      "origin": [
+        -0.1792673021554947,
+        0,
+        -0.10350000113248825
+      ]
+    },
+    "Body-mounted solar cells.006": {
+      "parent": "ten_koh",
+      "origin": [
+        -0.2070000022649765,
+        0,
+        0
+      ]
+    },
+    "Body-mounted solar cells.007": {
+      "parent": "ten_koh",
+      "origin": [
+        -0.1792673021554947,
+        0,
+        0.10350000113248825
+      ]
+    },
+    "Body-mounted solar cells.008": {
+      "parent": "ten_koh",
+      "origin": [
+        -0.10350000113248825,
+        0,
+        0.1792673021554947
+      ]
+    },
+    "Body-mounted solar cells.009": {
+      "parent": "ten_koh",
+      "origin": [
+        0,
+        0,
+        0.2070000022649765
+      ]
+    },
+    "Body-mounted solar cells.010": {
+      "parent": "ten_koh",
+      "origin": [
+        0.10350000113248825,
+        0,
+        0.1792673021554947
+      ]
+    },
+    "Body-mounted solar cells.011": {
+      "parent": "ten_koh",
+      "origin": [
+        0.1792673021554947,
+        0,
+        0.10350000113248825
+      ]
+    },
+    "ten_koh": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "12 fixed five-cell modules and quasi-spherical CFRP form based on developer paper. Legacy .43 m width kept versus reported .5 m diameter. Estimated antenna directions, tapered facet proportions, surface fittings, end deck.",
+  "photo_reference": null
+}

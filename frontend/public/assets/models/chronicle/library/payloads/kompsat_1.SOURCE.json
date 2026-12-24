@@ -1,0 +1,124 @@
+{
+  "asset": "kompsat_1",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7736,
+  "references": [
+    "https://www.kari.re.kr/kor/article/ATCL87374b48c/9781",
+    "https://weebau.com/satellite/K/kompsat%201.htm"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      2.994,
+      2.5699944,
+      1.1368091
+    ],
+    "model_envelope_xyz": [
+      4.6569998,
+      2.5599999,
+      1.2891535
+    ],
+    "published": {
+      "body_and_span": "Precise dimensions not verified; legacy metre-scale body retained"
+    }
+  },
+  "articulation": {
+    "high_data_rate_antenna": {
+      "fixed": true
+    },
+    "solar_array": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0,
+      "tracking_deg": [
+        -90,
+        90
+      ]
+    },
+    "array_1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0,
+      "tracking_deg": [
+        -90,
+        90
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_1": {
+      "parent": "kompsat_1",
+      "origin": [
+        -0.6100000143051147,
+        1.2300000190734863,
+        0
+      ]
+    },
+    "electro_optical_camera": {
+      "parent": "earth_observation_camera",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "earth_observation_camera": {
+      "parent": "kompsat_1",
+      "origin": [
+        0,
+        2.259999990463257,
+        0.12999999523162842
+      ]
+    },
+    "high_data_rate_antenna": {
+      "parent": "kompsat_1",
+      "origin": [
+        -0.3499999940395355,
+        1.7300000190734863,
+        -0.41999998688697815
+      ]
+    },
+    "Solar deck panel 0": {
+      "parent": "solar_array",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Solar deck panel 1": {
+      "parent": "solar_array",
+      "origin": [
+        0.8300000429153442,
+        0,
+        0
+      ]
+    },
+    "solar_array": {
+      "parent": "kompsat_1",
+      "origin": [
+        0.6100000143051147,
+        1.2300000190734863,
+        0
+      ]
+    },
+    "kompsat_1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Photo: two multi-section rigid dark cellular wings and gold/silver body, optical opening. Added silver-blue thermal faces and three sections per wing. Missing opposite wing added symmetrically; deployed width increases accordingly. Estimated panel length, camera locations, antenna dish, rear finish and cell count.",
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

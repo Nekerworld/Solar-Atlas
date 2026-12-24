@@ -1,0 +1,228 @@
+{
+  "asset": "Cape Canaveral LC-36A | Pioneer 10-era Atlas-Centaur launch pad",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 17968,
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Atlas_Centaur_27_with_Pioneer_10_on_launch_pad.jpg",
+    "https://ntrs.nasa.gov/api/citations/19680027499/downloads/19680027499.pdf#page=12",
+    "https://www.govinfo.gov/content/pkg/SERIALSET-12485_00_00-006-0468-0000/pdf/SERIALSET-12485_00_00-006-0468-0000.pdf#page=161",
+    "https://science.nasa.gov/mission/pioneer-10/"
+  ],
+  "reference_dimensions_m": {
+    "early_report_mast_height": 21.336,
+    "early_report_mst_height": 52.7304,
+    "early_report_mst_base": [
+      21.336,
+      12.192
+    ],
+    "early_report_mst_travel": 91.44,
+    "model_mst_travel": 82.0,
+    "atlas_centaur_glb_height": 32.0,
+    "apron_y": -8.66,
+    "runtime_ground_y": -9.0,
+    "deck_y": -3.05,
+    "mount_walkway_y_estimate": [
+      2.9,
+      2.76
+    ],
+    "throat_width_estimate": 4.8,
+    "portal_width_estimate": 7.7,
+    "portal_clear_height_estimate": 4.84
+  },
+  "articulation": {
+    "mst": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "service_m": 0,
+      "parked_m": 82.0,
+      "default_m": 82.0,
+      "origin_reference": "at parked position",
+      "service_offset_from_file_m": [
+        82.0,
+        0,
+        0
+      ]
+    },
+    "umbilical_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 43,
+      "default_deg": 0
+    },
+    "umbilical_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 30,
+      "default_deg": 0
+    },
+    "support_arm_0": {
+      "axis": [
+        0.7071067811865476,
+        0,
+        -0.7071067811865476
+      ],
+      "secured_m": 0,
+      "released_m": 0.51,
+      "default_m": 0
+    },
+    "support_arm_1": {
+      "axis": [
+        -0.7071067811865475,
+        0,
+        -0.7071067811865476
+      ],
+      "secured_m": 0,
+      "released_m": 0.51,
+      "default_m": 0
+    },
+    "support_arm_2": {
+      "axis": [
+        -0.7071067811865477,
+        0,
+        0.7071067811865475
+      ],
+      "secured_m": 0,
+      "released_m": 0.51,
+      "default_m": 0
+    },
+    "support_arm_3": {
+      "axis": [
+        0.7071067811865474,
+        0,
+        0.7071067811865477
+      ],
+      "secured_m": 0,
+      "released_m": 0.51,
+      "default_m": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "cape_lc36",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "parent": "launch_mount",
+      "origin": [
+        1.9091882705688477,
+        2.9200000762939453,
+        -1.9091882705688477
+      ]
+    },
+    "support_arm_1": {
+      "parent": "launch_mount",
+      "origin": [
+        -1.9091882705688477,
+        2.9200000762939453,
+        -1.9091882705688477
+      ]
+    },
+    "support_arm_2": {
+      "parent": "launch_mount",
+      "origin": [
+        -1.9091882705688477,
+        2.9200000762939453,
+        1.9091882705688477
+      ]
+    },
+    "support_arm_3": {
+      "parent": "launch_mount",
+      "origin": [
+        1.9091882705688477,
+        2.9200000762939453,
+        1.9091882705688477
+      ]
+    },
+    "launch_mount": {
+      "parent": "cape_lc36",
+      "origin": [
+        0,
+        -3.049999952316284,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "cape_lc36",
+      "origin": [
+        -89.0999984741211,
+        -8.420000076293945,
+        0
+      ]
+    },
+    "pad": {
+      "parent": "cape_lc36",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "site_utilities": {
+      "parent": "cape_lc36",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "umbilical_0": {
+      "parent": "tower",
+      "origin": [
+        -1.390000343322754,
+        16.69999885559082,
+        0.5600000023841858
+      ]
+    },
+    "umbilical_1": {
+      "parent": "tower",
+      "origin": [
+        -1.390000343322754,
+        21.170000076293945,
+        -0.5699999928474426
+      ]
+    },
+    "tower": {
+      "parent": "cape_lc36",
+      "origin": [
+        7.130000114440918,
+        -3.049999952316284,
+        0
+      ]
+    },
+    "cape_lc36": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "LC-36A around March 1972. Atlas-Centaur is a separate GLB at attach_vehicle with no offset or rotation. Fixed tower +X, MST parked -X, exhaust exit -Z. Booms connected and shoes secured in the file. Retract booms and release shoes before ascent. Cup and cable disconnects are visually fitted to the exterior of the existing rocket model.",
+  "ground_y_m": -9.0,
+  "apron_y_m": -8.66,
+  "estimated_or_simplified": {
+    "sources": "User-supplied lc36_wide.jpg and lc36_zoom.jpg are visual references.",
+    "civil": "Estimate: deck elevation, ramp grade and direction, duct and deflector geometry, and lower door and wall details. Surrounding ground follows the outlet floor.",
+    "mount": "The elevated flanking tube frames, outward braces and railings follow the AC-27 close-up. Estimate: walkway heights, opposite-side framing, tube and brace sizes, access ladder, four shoe locations and release strokes. The Atlas GLB has a simplified tail.",
+    "tower": "Estimate: tower footprint and antenna heights, deck and stair details, pipe routing, boom pivots, tips and retraction angles. Red upper work decks follow AC-27 photography.",
+    "mst": "Estimate: cladding extent and color in 1972, platform levels and hoists, rail bed and travel heading. Travel is shortened from 91.44 to 82 m to fit the scene radius.",
+    "utilities": "Estimate: locations and sizes of tanks, lamp posts and utility buildings, equipment paint and visible pipe runs. Geographic orientation is unverified."
+  }
+}

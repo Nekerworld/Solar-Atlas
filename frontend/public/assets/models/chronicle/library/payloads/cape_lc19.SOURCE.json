@@ -1,0 +1,186 @@
+{
+  "asset": "Cape LC-19, Gemini-Titan",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8796,
+  "references": [
+    "https://ccspacemuseum.org/artifacts/launch-complex-19-white-room/",
+    "https://tdglobal.ksc.nasa.gov/servlet/sm.web.Fetch/Historic_Properties_Guide.pdf?did=941446&rhid=1000&type=released#page=41"
+  ],
+  "reference_dimensions_m": {
+    "legacy_bounds_min_xyz": [
+      -18.5,
+      -4.575,
+      -15.17
+    ],
+    "legacy_bounds_max_xyz": [
+      18.5006,
+      34.58005,
+      15.17
+    ],
+    "ground_y": -2.62,
+    "mesh_min_y": -4.575
+  },
+  "articulation": {
+    "hinged_titan_erector": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "parked_deg": 0,
+      "upright_deg": 21
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "cape_lc19",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "cape_lc19",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Erector hydraulic actuator": {
+      "parent": "cape_lc19",
+      "origin": [
+        -7.070000171661377,
+        2.450000047683716,
+        2.180000066757202
+      ]
+    },
+    "Erector hydraulic actuator.001": {
+      "parent": "cape_lc19",
+      "origin": [
+        -7.070000171661377,
+        2.450000047683716,
+        -2.180000066757202
+      ]
+    },
+    "Flame trench floor": {
+      "parent": "cape_lc19",
+      "origin": [
+        0,
+        -4.400000095367432,
+        0
+      ]
+    },
+    "Flame trench lower bridge": {
+      "parent": "cape_lc19",
+      "origin": [
+        0,
+        -0.44999998807907104,
+        2.0199999809265137
+      ]
+    },
+    "Flame trench upper bridge": {
+      "parent": "cape_lc19",
+      "origin": [
+        0,
+        -0.44999998807907104,
+        -2.0199999809265137
+      ]
+    },
+    "Sloping deflector bulkhead": {
+      "parent": "cape_lc19",
+      "origin": [
+        -1.8240000009536743,
+        -2.8499999046325684,
+        0.800000011920929
+      ]
+    },
+    "Sloping deflector bulkhead.001": {
+      "parent": "cape_lc19",
+      "origin": [
+        1.8240000009536743,
+        -2.8499999046325684,
+        0.800000011920929
+      ]
+    },
+    "Erector pivot bearing": {
+      "parent": "titan_erector_pivot",
+      "origin": [
+        0,
+        0,
+        2.2300000190734863
+      ]
+    },
+    "Erector pivot bearing.001": {
+      "parent": "titan_erector_pivot",
+      "origin": [
+        0,
+        0,
+        -2.2300000190734863
+      ]
+    },
+    "Sliding capsule-side opening": {
+      "parent": "hinged_titan_erector",
+      "origin": [
+        3.0870001316070557,
+        31.84000015258789,
+        0
+      ]
+    },
+    "Upper level lifting beam": {
+      "parent": "hinged_titan_erector",
+      "origin": [
+        1.8900001049041748,
+        34.040000915527344,
+        0
+      ]
+    },
+    "White room body": {
+      "parent": "hinged_titan_erector",
+      "origin": [
+        1.0500001907348633,
+        31.849998474121094,
+        0
+      ]
+    },
+    "hinged_titan_erector": {
+      "parent": "titan_erector_pivot",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "titan_erector_pivot": {
+      "parent": "cape_lc19",
+      "origin": [
+        -3.6500000953674316,
+        0.27000001072883606,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "cape_lc19",
+      "origin": [
+        5.349999904632568,
+        -2.619999885559082,
+        0
+      ]
+    },
+    "cape_lc19": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Estimated: erector parked angle and short sweep, frame dimensions and red paint tone, white-room door ribs, fixed umbilical tower profile, concrete and trench. Hydraulic internals are omitted.",
+    "GLB +Y is up; attach_vehicle at (0,0,0). Ground and local coordinate orientation follow the existing asset. No surveyed azimuth applied.",
+    "All artwork is original mesh geometry. No rocket or landscape is included."
+  ]
+}

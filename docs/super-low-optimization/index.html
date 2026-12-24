@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Atlas 초저사양(super-low) · PC 성능 최적화 보고서</title>
+<style>
+  :root {
+    --ink: #1b1f27; --muted: #5b6372; --line: #dfe3ea; --bg: #f7f8fb; --card: #fff;
+    --accent: #2f5bd3; --accent-soft: #e8eeff; --warn: #a15c00; --warn-soft: #fff3e0;
+    --ok: #1d7a3a; --ok-soft: #e6f5ea; --code: #f0f2f6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; font-size: 16px; }
+  header.hero { background: #0d1220; color: #e9edf7; padding: 44px 24px 34px; }
+  header.hero .wrap { max-width: 1080px; margin: 0 auto; }
+  header.hero h1 { margin: 0 0 6px; font-size: 32px; letter-spacing: -0.5px; }
+  header.hero .meta { color: #9aa6c3; font-size: 14px; }
+  header.hero p.lead { font-size: 17px; max-width: 900px; margin: 18px 0 0; color: #d6dcef; }
+  header.hero a { color: #9fc0ff; }
+  .route { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; max-width: 980px; }
+  .route a { display: block; background: #1a2135; border: 1px solid #2d3754; border-radius: 10px; padding: 12px 14px; color: #e9edf7; text-decoration: none; }
+  .route a b { display: block; color: #ffd27a; font-size: 13px; letter-spacing: .3px; }
+  .route a span { font-size: 15px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 0; max-width: 1080px; }
+  .kpi { background: #151c2f; border: 1px solid #2a3553; border-radius: 10px; padding: 12px 14px; }
+  .kpi small { display: block; color: #9aa6c3; font-size: 12.5px; }
+  .kpi strong { display: block; color: #fff; font-size: 21px; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 13px; color: #98e0b2; }
+  .layout { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin: 28px 0; }
+  nav.toc h2 { margin: 0 0 8px; font-size: 16px; border: 0; padding: 0; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  nav.toc ol ol { columns: 1; font-size: 14px; }
+  h2 { font-size: 25px; margin: 56px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); letter-spacing: -0.3px; }
+  h2 small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+  h3 { font-size: 19px; margin: 34px 0 8px; }
+  h4 { font-size: 16px; margin: 22px 0 6px; }
+  p { margin: 8px 0 12px; }
+  a { color: var(--accent); }
+  code { font-family: Consolas, "D2Coding", monospace; font-size: 0.88em; background: var(--code); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  pre { background: #11151f; color: #dfe6f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; background: var(--card); font-size: 14.5px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #eef1f6; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; vertical-align: 1px; }
+  .b-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #b6e0c2; }
+  .b-code { background: var(--accent-soft); color: var(--accent); border: 1px solid #c4d2fb; }
+  .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #f3cf9c; }
+  .note { background: var(--card); border-left: 4px solid var(--accent); padding: 10px 14px; margin: 14px 0; border-radius: 0 8px 8px 0; }
+  .note.tip { border-left-color: #2f9e44; background: #f3fbf5; }
+  .note.warn { border-left-color: var(--warn); background: #fffaf2; }
+  .goal { background: var(--accent-soft); border: 1px solid #c4d2fb; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+  figure { margin: 18px 0 26px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure a.zoom { display: block; }
+  figcaption { padding: 10px 14px 12px; font-size: 14.5px; border-top: 1px solid var(--line); }
+  figcaption .t { font-weight: 700; display: block; margin-bottom: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid2 figure { margin: 0 0 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid3 figure { margin: 8px 0; }
+  .label { font-family: inherit; background: #fff7d6; border: 1px solid #ecd98a; padding: 0 6px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 14px 0; }
+  details > summary { cursor: pointer; font-weight: 700; }
+  details[open] > summary { margin-bottom: 8px; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 22px 16px; margin: 22px 0; }
+  section.card > h3 { margin-top: 16px; }
+  footer.record { margin-top: 64px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-size: 14.5px; }
+  footer.record h2 { margin-top: 0; font-size: 19px; }
+  .diff-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px 8px; margin: 16px 0; }
+  .diff-file { margin-bottom: 6px; }
+  .diff-card details { border: 0; padding: 0; margin: 6px 0 8px; background: transparent; }
+  .diff-pre { background: #0f131c; padding: 10px 0; }
+  .diff-pre code span { display: block; padding: 0 14px; white-space: pre; }
+  .diff-add { background: #123121; color: #b9f1c9; box-shadow: inset 3px 0 #2fb457; }
+  .diff-del { background: #3a161d; color: #ffc9d1; box-shadow: inset 3px 0 #d6455d; }
+  .diff-hunk { color: #8fb0e8; background: #172033; }
+  .diff-ctx { color: #dfe6f5; }
+  .diff-add-inline { background: #123121; color: #b9f1c9; padding: 0 6px; border-radius: 4px; }
+  .diff-del-inline { background: #3a161d; color: #ffc9d1; padding: 0 6px; border-radius: 4px; }
+  @media (max-width: 820px) { .kpi-row, .route { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { nav.toc ol { columns: 1; } .grid2, .grid3, .route, .kpi-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Solar Atlas 초저사양(super-low) · PC 성능 최적화 보고서</h1>
+    <div class="meta"><code>master</code> (<code>015cdfa</code>) 대비 <code>feature/super-low-mode</code> 변경 총정리 · 최신화 2026-12-20 · 처음 보는 사람도 바로 이해할 수 있는 안내서</div>
+    <p class="lead">
+      이 문서는 <b>8 GB RAM · GTX 960M(VRAM 2 GB) PC에서 Webex · Discord · VS Code를 함께 띄운 병행 환경</b>에서도
+      Solar Atlas의 여러 3D 모드가 끊기거나 튕기지 않고 동작하도록 개선한 전체 PC 최적화 기록입니다.
+      또한 목성·토성 궤도 근접과 <b>전체 천체 표시 · 3~5배속</b>이 겹치는 <b>유니버스 극한 환경</b>을 배경 은하 큐브맵 굽기 · 우주선 LOD 수정 · GPU 소행성대 공전 · 외곽 소위성 배치 최적화로 가속하고,
+      오디세이 1인칭 콕핏은 <b>하이브리드 3D 조종석(원근 투영 고선명 HTML 계기판 · 중앙 3D 돔 회피)</b>과 <b>초선명 CSS HUD 오버레이</b> 중 선택할 수 있도록 확장했습니다.
+      <code>README.md</code>와 <code>docs/modes/*.md</code> 8종은 최적화 내용을 분리해 순수 서비스/모드 사용 가이드로 정리했습니다.
+    </p>
+    <div class="route">
+      <a href="#overview"><b>1 · 배경과 용어</b><span>왜 최적화가 필요했는지, 기술 용어를 쉽게 풀이</span></a>
+      <a href="#presets"><b>2 · 프리셋별 퀄리티 비교</b><span>super-low · low · balanced · high 4단계 차이</span></a>
+      <a href="#metrics"><b>5 · 실측 수치 비교</b><span>8K→1K, 40→60 FPS, 목성·토성 근접 31→52.4 FPS, 4초→0.13초 API</span></a>
+    </div>
+    <div class="kpi-row" aria-label="핵심 성과 요약">
+      <div class="kpi"><small>행성 텍스처 전송량 (super-low)</small><strong>81.3 → 1.28 MB</strong><span>-98.4% (20개 1K WebP)</span></div>
+      <div class="kpi"><small>오디세이 실구동 프레임</small><strong>40 → 60 FPS</strong><span>1% Low 13.3 → 59.5 FPS</span></div>
+      <div class="kpi"><small>오디세이 피크 VRAM / 스파이크</small><strong>1,602 → 314 MiB</strong><span>스파이크 250 → 7건 (-97.2%)</span></div>
+      <div class="kpi"><small>카탈로그 API 응답 (서버 캐시 / 304)</small><strong>4,008 → 128 ms</strong><span>304 검증 4.84 ms</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#overview">한눈에 보기 &amp; 쉬운 용어집</a>
+      <ol><li><a href="#why">왜 최적화가 필요했는가</a></li><li><a href="#glossary">처음 보는 사람을 위한 용어집</a></li></ol></li>
+    <li><a href="#presets">성능 프리셋(4단계) 서비스 퀄리티 비교</a>
+      <ol><li><a href="#preset-auto">자동 품질 선택 기준</a></li><li><a href="#preset-table">4단계 프리셋 세부 설정 비교표</a></li><li><a href="#preset-ux">이용자가 화면에서 실제로 느끼는 차이</a></li></ol></li>
+    <li><a href="#changes"><code>master</code> 대비 변경 사항 &amp; 변경 이유</a>
+      <ol><li><a href="#chg-preset">품질 프리셋 · GPU 컨텍스트 보호 · CSS 경량화</a></li><li><a href="#chg-webp">1K WebP 에셋 · 텍스처 워커 · LRU 캐시</a></li><li><a href="#chg-odyssey">오디세이 지형 · 지연 로딩 · 하이브리드 3D / CSS 콕핏</a></li><li><a href="#chg-others">유니버스 극한 환경(1·2차) &amp; 오디세이 외 6개 모드 최적화</a></li><li><a href="#chg-api">백엔드 API 캐싱 · Vite 청크 분리 · dev.mjs</a></li><li><a href="#chg-files">변경된 파일 전체 목록</a></li></ol></li>
+    <li><a href="#code-diffs">주요 코드 변화 상세 (Before → After) 와 변화 이유</a>
+      <ol><li><a href="#cd-preset">품질 프리셋 · 자동 감지 · DPR 상한 · 모드 전환 시 VRAM 회수</a></li><li><a href="#cd-webp">1K WebP 자동 대체 · ImageBitmap LRU 캐시</a></li><li><a href="#cd-odyssey">오디세이 지형 · 지연 생성 · 하이브리드 3D / CSS 콕핏</a></li><li><a href="#cd-others">유니버스 극한 환경 · 샌드박스/제네시스/플라네타리움/지구본</a></li><li><a href="#cd-backend">백엔드 카탈로그 캐시 · Vite 청크 분리 · dev.mjs</a></li></ol></li>
+    <li><a href="#metrics">변경 전 vs 변경 후 실측 수치 비교</a>
+      <ol><li><a href="#m-assets">에셋 용량 · 부팅 · 모드 전환 시간</a></li><li><a href="#m-odyssey">오디세이 디버그 모드 &amp; 5단계 벤치마크</a></li><li><a href="#m-other-modes">유니버스(목성·토성 근접 1·2차) · 샌드박스 · 제네시스 · 지구본 실측</a></li><li><a href="#m-api">백엔드 API · Vite 빌드 · 중간 품질 전환</a></li><li><a href="#m-pc">Windows 작업 관리자 PC 자원 변화</a></li></ol></li>
+    <li><a href="#gallery">오디세이 하이브리드 3D/CSS 콕핏 &amp; 유니버스 목성·토성 근접 검증 갤러리</a></li>
+    <li><a href="#closing">최종 테스트 · 의도적으로 제외한 항목 · 병합 가이드</a></li>
+    <li><a href="#record">측정 환경 및 문서 기준</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="overview">1. 한눈에 보기 &amp; 쉬운 용어집</h2>
+
+<h3 id="why">1.1 왜 최적화가 필요했는가</h3>
+<p>
+  Solar Atlas 원본(<code>master</code>)은 웹 브라우저 안에서 태양계 3D 지도, 우주선 비행, 중력 실험실, 별 다큐멘터리, 우주 탐사 역사 무대, 지상 밤하늘까지
+  <b>WebGL 3D 엔진 7종</b>을 돌리는 무거운 플랫폼입니다. 고사양 데스크톱에서는 아름답게 보이지만, 다음 두 환경에서는 심각한 병목이 발생했습니다.
+</p>
+<ul>
+  <li><b>병렬 작업 PC 환경</b>: 물리 RAM <code>7.89 GB</code> · <code>NVIDIA GTX 960M (VRAM 2,048 MiB)</code> 노트북에서 화상회의(Webex)·음성채팅(Discord)·개발도구(VS Code)를 켜 둔 채 크롬으로 접속하면, 처음 부팅에만 <code>48.8초</code>가 걸리고 행성 텍스처(8K JPG)와 격자 삼각형이 VRAM 2 GB를 넘겨 <code>WebGL Context Lost</code>(화면이 검게 튕기는 오류)가 발생했습니다.</li>
+  <li><b>유니버스 극한 상황 &amp; 오디세이 1인칭 시인성</b>: 태양계에서 목성과 토성이 궤도상 가까이 모이고 전체 위성을 켠 채 최고 배속을 돌리면 400개 이상의 위성 궤도선 버퍼가 매 프레임 CPU에서 재계산·재업로드되고 수많은 DOM 라벨이 동시에 갱신되며 프레임이 급락했습니다. 또한 오디세이 3D 조종석 계기판은 저해상도 프리셋에서 글자 가독성이 떨어지는 한계가 있었습니다.</li>
+</ul>
+<div class="note tip">
+  <b>설계 원칙:</b> “저사양에서 돌아가게 만들겠다고 고사양 화면을 망가뜨리지 않는다.”<br>
+  경량화 옵션은 <code>super-low</code>(초저사양) 또는 <code>low</code> 프리셋에서 동작하며, <code>balanced</code>(균형) · <code>high</code>(높음) 프리셋은 원본 품질을 유지합니다. GPU 인스턴싱·서버 캐시 같은 구조적 최적화는 모든 프리셋에서 함께 이득을 봅니다.
+</div>
+
+<h3 id="glossary">1.2 처음 보는 사람을 위한 용어집</h3>
+<table>
+  <tr><th style="width:22%">용어</th><th>쉬운 설명</th></tr>
+  <tr><td><b>FPS · 1% Low FPS</b></td><td><b>FPS</b>는 1초에 화면을 몇 번 그리는지(60Hz 모니터의 최대치는 <code>60 FPS</code>). <b>1% Low FPS</b>는 가장 버벅인 하위 1% 순간의 FPS입니다. 평균 60이라도 1% Low가 10이면 게임이 뚝뚝 끊기는 느낌(스터터링)이 납니다.</td></tr>
+  <tr><td><b>p95 / p99 프레임 시간</b></td><td>한 장면을 그리는 데 걸린 시간(ms). 60 FPS를 유지하려면 <code>16.7 ms</code> 안에 끝나야 합니다. p95가 <code>50 ms</code>라면 20프레임 중 1번은 3프레임 치 지연이 발생했다는 뜻입니다.</td></tr>
+  <tr><td><b>VRAM (비디오 메모리)</b></td><td>그래픽카드(GPU) 안에 있는 전용 고속 메모리(예: GTX 960M은 <code>2,048 MiB</code>). 8K 이미지 한 장을 GPU에 올리면 밉맵까지 약 170 MB를 차지하므로 여러 장이 겹치면 <b>Context Lost(그래픽 문맥 손실)</b>가 납니다.</td></tr>
+  <tr><td><b>DPR (화면 배율)</b></td><td>Windows 화면 배율(<code>125%~200%</code>)이나 QHD/4K 모니터에서는 CSS 픽셀보다 실제 픽셀이 훨씬 많습니다. 3D 캔버스 배율을 제한 없이 그대로 곱하면 GPU가 처리할 픽셀 수가 급증하므로 <code>super-low</code>에서는 상한을 <code>1.25</code>로 둡니다.</td></tr>
+  <tr><td><b>드로콜 · 삼각형 수</b></td><td>CPU가 GPU에게 “이 덩어리 그려라”라고 명령하는 횟수가 <b>드로콜(Draw Call)</b>, 물체 표면을 이루는 폴리곤 조각이 <b>삼각형</b>입니다. 둘 다 적을수록 GPU가 쉬워집니다.</td></tr>
+  <tr><td><b>안티앨리어싱 (MSAA)</b></td><td>물체 테두리의 계단 현상을 부드럽게 깎아 주는 후처리 기법. 저사양 GPU에서는 GPU 시간과 메모리를 크게 먹습니다.</td></tr>
+  <tr><td><b>CSS <code>backdrop-filter</code></b></td><td>반투명 유리 창 뒤를 흐리게(blur) 처리하는 CSS 효과. 웹 페이지 위 UI 패널 여러 개가 3D 캔버스를 덮으면 매 프레임 화면 합성 비용이 커져 프레임이 떨어집니다(<code>low-fx</code>로 끔).</td></tr>
+  <tr><td><b><code>Pages/sec</code> (디스크 페이징)</b></td><td>Windows 물리 RAM이 꽉 차서 데이터를 SSD/HDD 가상메모리와 주고받는 빈도. 값이 수천~수만으로 튀면 코드가 아무리 빨라도 OS 차원의 순간 멈춤이 발생합니다.</td></tr>
+  <tr><td><b>지연 로딩 (Lazy Load)</b></td><td>화면 진입 시 모든 행성 지형과 모델을 미리 다 만들지 않고, 실제로 가까이 다가가거나 필요해졌을 때만 생성하는 방식.</td></tr>
+  <tr><td><b>온디맨드 렌더링</b></td><td>화면이 가만히 있을 때는 1초에 60번씩 똑같은 그림을 다시 그리지 않고 쉬다가, 마우스 드래그나 슬라이더 조작으로 움직일 때만 다시 그리는 방식(이번에 관측지 지구본에 적용).</td></tr>
+  <tr><td><b>ETag / <code>304 Not Modified</code></b></td><td>서버 데이터가 바뀌지 않았으면 13 MB 전체를 다시 보내지 않고 “바뀐 게 없으니 네가 가진 캐시를 써라”라고 <code>4.8 ms</code> 만에 응답하는 HTTP 표준 캐싱.</td></tr>
+  <tr><td><b>벤더 청크 분리</b></td><td>내가 짠 앱 코드와 거의 바뀌지 않는 외부 라이브러리(<code>vue</code>, <code>three</code> 등)를 별도 JS 파일로 나누어 브라우저 캐시 효율을 높이는 빌드 방식.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="presets">2. 성능 프리셋(4단계) 서비스 퀄리티 비교</h2>
+<p>
+  Solar Atlas의 그래픽 품질은 <code>super-low</code>(초저사양) · <code>low</code>(낮음) · <code>balanced</code>(균형) · <code>high</code>(높음) 4단계로 나뉩니다.
+  기준 코드는 <a href="../../frontend/src/data/preferences.js">preferences.js</a>에 있습니다.
+</p>
+
+<h3 id="preset-auto">2.1 접속 기기에 따른 자동 품질 선택 기준</h3>
+<p>처음 접속해 저장된 설정이 없을 때(<code>detectDefaultQuality()</code>), 브라우저 정보를 보고 기본 프리셋을 자동으로 고릅니다. 설정 화면(일반/그래픽 탭)에서 사용자가 언제든 수동으로 바꿀 수 있습니다.</p>
+<table>
+  <tr><th style="width:22%">자동 선택되는 프리셋</th><th>감지 조건 (<code>preferences.js</code>)</th><th>대상 환경 예시</th></tr>
+  <tr><td><span class="badge b-ok">super-low</span> 초저사양</td><td>기기 메모리 <code>deviceMemory &gt; 0 &amp;&amp; &le; 4 GB</code></td><td>4 GB 이하 저사양 노트북 · 내장그래픽 PC</td></tr>
+  <tr><td><span class="badge b-code">low</span> 낮음</td><td>기기 메모리 <code>deviceMemory &gt; 0 &amp;&amp; &le; 8 GB</code></td><td>8 GB RAM 노트북(Webex · Discord · VS Code 병행 권장)</td></tr>
+  <tr><td><span class="badge b-warn">balanced</span> 균형</td><td>기기 메모리 8 GB 초과 또는 <code>deviceMemory</code> 미보고 일반 데스크톱</td><td>16 GB 이상 데스크톱 PC</td></tr>
+  <tr><td><code>high</code> 높음</td><td>사용자가 설정 창에서 직접 선택</td><td>외장 그래픽 탑재 고사양 게이밍/작업용 PC</td></tr>
+</table>
+
+<h3 id="preset-table">2.2 4단계 프리셋 세부 설정 비교표</h3>
+<table>
+  <tr>
+    <th style="width:23%">항목</th>
+    <th><code>super-low</code> (초저사양)</th>
+    <th><code>low</code> (낮음)</th>
+    <th><code>balanced</code> (균형)</th>
+    <th><code>high</code> (높음)</th>
+  </tr>
+  <tr>
+    <td><b>렌더 해상도 배율</b> (<code>resolution</code>)</td>
+    <td><code>0.55×</code> (DPR 상한 <code>1.25</code>)</td>
+    <td><code>0.65×</code> (시스템 DPR 제한 없음)</td>
+    <td><code>1.0×</code></td>
+    <td><code>1.25×</code> (선명한 슈퍼샘플링)</td>
+  </tr>
+  <tr>
+    <td><b>FPS 제한</b> (<code>fps</code>)</td>
+    <td><code>0</code> (60Hz VSync 동기화)</td>
+    <td><code>0</code> (제한 없음)</td>
+    <td><code>0</code> (제한 없음)</td>
+    <td><code>0</code> (제한 없음)</td>
+  </tr>
+  <tr>
+    <td><b>행성 · 배경 텍스처 크기</b></td>
+    <td><b>최대 <code>1024px</code></b><br>(사전 압축 <b>1K WebP</b> 직로드)</td>
+    <td>최대 <code>2048px</code><br>(배경 별 4K 워커 축소)</td>
+    <td>최대 <code>4096px</code></td>
+    <td>최대 <code>8192px</code> (8K 원본)</td>
+  </tr>
+  <tr>
+    <td><b>안티앨리어싱 (MSAA)</b></td>
+    <td><b>끔</b> (전 모드)</td>
+    <td>유니버스만 켬 · <b>샌드박스/제네시스/오디세이/지구본/크로니클 끔</b></td>
+    <td><b>켬</b></td>
+    <td><b>켬</b></td>
+  </tr>
+  <tr>
+    <td><b>블룸(빛 번짐) &amp; 태양광선</b></td>
+    <td><code>0%</code> (후처리 패스 생략)</td>
+    <td><code>60%</code> (후처리 멀티샘플 0)</td>
+    <td><code>100%</code></td>
+    <td><code>115%</code></td>
+  </tr>
+  <tr>
+    <td><b>CSS 반투명 흐림 (<code>low-fx</code>)</b></td>
+    <td><b>끔</b> (단색 반투명 패널)</td>
+    <td><b>끔</b></td>
+    <td>켬 (<code>backdrop-filter</code>)</td>
+    <td>켬</td>
+  </tr>
+  <tr>
+    <td><b>유니버스 성단 · 성운 · 큐브맵</b></td>
+    <td>성단 밀도 <code>25%</code> · 성운 <code>14</code>샘플<br>큐브맵 <code>512px</code> · <code>UnsignedByteType</code><br>인공물 GLB 선로딩 생략 · 심우주 웹 <code>0.3×</code></td>
+    <td>성단 <code>50%</code> · 성운 <code>24</code>샘플<br>큐브맵 <code>1024px</code> · <code>HalfFloatType</code><br>심우주 웹 <code>0.6×</code></td>
+    <td>성단 <code>100%</code> · 성운 <code>48</code>샘플<br>큐브맵 <code>2048px</code> · <code>HalfFloatType</code></td>
+    <td>성단 <code>100%</code> · 성운 <code>64</code>샘플<br>큐브맵 <code>4096px</code> · <code>HalfFloatType</code></td>
+  </tr>
+  <tr>
+    <td><b>오디세이 지형 · 바위 · 업로드</b></td>
+    <td>패치 격자 <b><code>16×16</code></b> · 최소 칸 <code>16 m</code><br><code>splitFactor 0.5</code> · <b>바위 생략</b><br>디테일 3D 셰이더 끔 · 프레임당 <code>1장</code> 업로드</td>
+    <td>패치 격자 <code>32×32</code> · 최소 칸 <code>8 m</code><br><code>splitFactor 0.8</code> · 바위 거리 <code>0.5×</code><br>디테일 3D 셰이더 끔 · 프레임당 <code>2장</code></td>
+    <td>패치 격자 <code>32×32</code> · 최소 칸 <code>2 m</code><br><code>splitFactor 1.3</code> · 바위 거리 <code>1×</code><br>디테일 3D 셰이더 켬 · 프레임당 <code>2장</code></td>
+    <td><code>balanced</code>와 동일</td>
+  </tr>
+  <tr>
+    <td><b>오디세이 구 LOD · 조종석 · 캐시</b></td>
+    <td>구 LOD <code>24/48/64</code> · 구름껍질 <code>48×24</code><br>3D 계기판 <code>512px</code>(<code>anisotropy 4</code>, 샤프닝 · <code>200 ms</code> 갱신) 또는 <b>CSS HUD 선택</b><br>지형/모형 <b>지연 로딩</b> · 비트맵 캐시 <code>8장</code> · 이탈 시 정리</td>
+    <td>구 LOD <code>32/96/256</code> · 구름 <code>96×48</code><br>3D 계기판 <code>768px</code>(<code>anisotropy 8</code>, 샤프닝 · <code>80 ms</code>) 또는 <b>CSS HUD 선택</b><br>지형/모형 지연 로딩 · 캐시 <code>40장</code></td>
+    <td><code>low</code>와 동일(이탈 시 캐시 유지)</td>
+    <td><code>balanced</code>와 동일</td>
+  </tr>
+  <tr>
+    <td><b>샌드박스 중력 격자 · 구</b></td>
+    <td>격자 <b><code>96×96</code></b> · 행성 구 <code>32×20</code><br>항성 구 <code>48×32</code> · 생명지대 링 <code>96×2</code></td>
+    <td>격자 <code>180×180</code> · 구 <code>48×32</code> · 항성 <code>96×64</code></td>
+    <td>격자 <code>360×360</code> · 구 <code>48×32</code> · 항성 <code>96×64</code> · 링 <code>192×6</code></td>
+    <td><code>balanced</code>와 동일</td>
+  </tr>
+  <tr>
+    <td><b>제네시스 다큐 · 자유 장면</b></td>
+    <td>별 구 <code>48×32</code> · 입자 <b><code>4,000~6,500개</code></b>(크기 1.18× 보정) · 자유 장면 전환 시 이전 장면 해제</td>
+    <td>별 구 <code>96×64</code> · 입자 <code>9,000~16,000개</code></td>
+    <td><code>low</code>와 동일</td>
+    <td><code>low</code>와 동일</td>
+  </tr>
+  <tr>
+    <td><b>크로니클 기본 재현 방식</b></td>
+    <td><code>photo</code> (사진 슬라이드, 3D 수동 선택 시 <b>1K WebP</b> 연동)</td>
+    <td><code>photo</code> (사진 슬라이드)</td>
+    <td><code>3d</code> (실시간 3D 발사·궤도 무대)</td>
+    <td><code>3d</code></td>
+  </tr>
+  <tr>
+    <td><b>플라네타리움 세부</b></td>
+    <td>오리온 성운 <code>20</code>샘플 · 지평선 능선 <code>180</code>분할</td>
+    <td>오리온 <code>40</code>샘플 · 지평선 <code>360</code>분할</td>
+    <td>오리온 <code>40</code>샘플 · 지평선 <code>360</code>분할</td>
+    <td><code>balanced</code>와 동일</td>
+  </tr>
+  <tr>
+    <td><b>GPU 문맥 보호 (안전모드)</b></td>
+    <td colspan="4"><code>balanced/high</code>에서 WebGL 컨텍스트 손실 시 1회 자동 <code>low</code> 강등; <code>low/super-low</code>에서 손실 시 이번 세션 텍스처 상한 <code>512~1024px</code> + 해상도 <code>0.75×</code> 추가 축소(<code>gpuContext.js</code>)</td>
+  </tr>
+</table>
+
+<h3 id="preset-ux">2.3 이용자가 화면에서 실제로 느끼는 서비스 퀄리티 차이</h3>
+<p>수치표만 보면 “<code>super-low</code>는 화질이 많이 깨지는 게 아닐까?” 걱정하기 쉽지만, 실제로는 <b>기능 자체는 빠진 것이 없고 화면 성격에 따라 체감 차이가 크게 갈립니다.</b></p>
+<table>
+  <tr><th style="width:22%">프리셋 구간 비교</th><th>체감 퀄리티 차이</th><th>이용자 시선에서의 실제 변화</th></tr>
+  <tr>
+    <td><b><code>high</code> ↔ <code>balanced</code></b></td>
+    <td><span class="badge b-ok">미세함</span></td>
+    <td>4K 이상 대형 모니터에서 확대했을 때 8K 행성 텍스처(<code>high</code>)와 <code>1.25×</code> 해상도가 조금 더 칼같이 선명한 정도입니다. 일반 노트북(FHD)에서는 구분이 거의 어렵습니다.</td>
+  </tr>
+  <tr>
+    <td><b><code>balanced</code> ↔ <code>low</code></b></td>
+    <td><span class="badge b-code">중간 (크로니클 제외 거의 동일)</span></td>
+    <td>유니버스 태양광선 블룸 강도가 60%로 줄고 반투명 패널 뒤 블러(유리 흐림)가 사라져 UI가 깔끔한 단색 반투명으로 보입니다. 성단은 절반만 보이지만 궤도·행성·비행·실험 기능은 동일하며, 크로니클 기본값이 사진 슬라이드로 바뀝니다(원하면 설정에서 3D로 켤 수 있음).</td>
+  </tr>
+  <tr>
+    <td><b><code>low</code> ↔ <code>super-low</code><br>(우주·플래너·샌드박스·제네시스)</b></td>
+    <td><span class="badge b-code">작음</span></td>
+    <td>행성 텍스처가 <code>1K WebP</code>로 바뀌고 해상도가 <code>0.55×</code>라 대형 모니터 전체화면에서는 원거리 창틀 테두리가 약간 부드럽게 보입니다. 다만 1인칭 조종석 계기판은 <code>512px + 4x 필터 + 그림자 샤프닝</code>을 적용하거나 <b>초선명 CSS HUD 오버레이</b>로 전환할 수 있어 가독성 손실 없이 <b>60 FPS</b>로 운용할 수 있습니다.</td>
+  </tr>
+  <tr>
+    <td><b><code>low</code> ↔ <code>super-low</code><br>(오디세이 초저공·착륙 시)</b></td>
+    <td><span class="badge b-warn">눈에 보임 (지표 근접 한정)</span></td>
+    <td>우주·궤도 비행(고도 수십~수백 km)에서는 거의 같지만, <b>화성·달 지표 고도 1 km 이하 저공·착륙 시</b>에는 지형 패치가 <code>16×16</code>으로 덜 쪼개지고 근접 돌멩이(바위)가 빠져 능선이 다소 완만하고 밋밋하게 보입니다. 대신 삼각형 수가 <code>265,722 → 69,882 (-73.7%)</code>로 줄어 저사양 기기에서도 60 FPS 수준으로 비행할 수 있습니다.</td>
+  </tr>
+  <tr>
+    <td><b>기능 / 정보 / 데이터 완결성</b></td>
+    <td><span class="badge b-ok">차이 0%</span></td>
+    <td>일곱 모드 전환, 135개 크로니클 임무, 도감, 관측 7일 시간표, 오디세이 워프·착륙·스캔, 이스터에그, 백엔드 API 등 <b>모든 기능은 4개 프리셋 모두 100% 동일하게 작동</b>합니다.</td>
+  </tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="changes">3. <code>master</code> 대비 변경 사항 &amp; 변경 이유</h2>
+<p>기준 <code>master</code> 커밋 <code>015cdfa</code> 위에서 팀원 병합분까지 모두 반영한 뒤, 다섯 가지 축으로 PC 성능 최적화와 시인성 개선을 구현했습니다.</p>
+
+<section class="card" id="chg-preset">
+  <h3>3.1 품질 프리셋 · 자동 감지 · GPU 컨텍스트 보호 · CSS 경량화</h3>
+  <p><b>무엇이 바뀌었는가:</b> <code>preferences.js</code>에 <code>"super-low"</code> 프리셋과 <code>isSuperLowQuality()</code>, <code>detectDefaultQuality()</code>를 추가하고, <code>fps</code>를 <code>45 → 0</code>으로 조정했습니다. <code>master</code>에 이미 있던 <code>gpuContext.js</code>(WebGL 문맥 손실 감지·자동 하향)와 <code>GpuContextNotice.vue</code>(안내 배너)에 <code>super-low</code>까지 이어지는 하향 단계를 연결했습니다. <code>App.vue</code>는 저사양일 때 <code>&lt;html class="low-fx"&gt;</code>를 붙여 <code>style.css</code>·<code>SandboxView.vue</code> 등의 무거운 <code>backdrop-filter: blur()</code> 합성을 끕니다.</p>
+  <p><b>왜 바꿨는가:</b> 기존에는 <code>low</code>가 최저치라 여전히 2K 텍스처·블룸 60%·무제한 DPR이 켜졌고, 초기 <code>super-low</code>의 <code>fps: 45</code> 상한은 60Hz 화면에서 2프레임 중 1프레임을 건너뛰게 만들어 <code>16.7 ms / 33.3 ms</code> 프레임 지터(정지 시 <code>40.1 FPS</code>)를 일으켰습니다. <code>fps: 0</code>으로 풀고 <code>low-fx</code>를 적용해 GPU 합성 부하와 끊김을 동시에 없앴습니다.</p>
+  <p><b>핵심 파일:</b> <code>preferences.js</code>, <code>gpuContext.js</code>, <code>GpuContextNotice.vue</code>, <code>App.vue</code>, <code>AppSettings.vue</code>, <code>style.css</code>, <code>SandboxView.vue</code></p>
+</section>
+
+<section class="card" id="chg-webp">
+  <h3>3.2 1K WebP 사전 압축 에셋 &amp; 텍스처 워커 · LRU 캐시 안전성</h3>
+  <p><b>무엇이 바뀌었는가:</b> <code>frontend/public/assets/1k/</code>에 주요 행성·구름·별 배경 <code>1K WebP</code> 파일 20종(총 <code>1.28 MB</code>)과 매핑 테이블 <code>lowTextures.json</code>을 추가했습니다. <code>textureBitmaps.js</code>의 <code>resolveTexturePath()</code>가 <code>maxWidth &le; 1024</code>일 때 8K JPG 대신 1K WebP를 바로 요청하고, <code>ImageBitmap</code> 캐시 상한을 <code>super-low</code>에서 <code>8장</code>(일반 <code>40장</code>)으로 제한했습니다. 퇴출 시 <code>imageBitmap.close()</code>를 직접 호출하면 유니버스 행성·위성에 이미 바인딩된 텍스처가 검게 지워질 수 있어 <code>evictBitmapEntry()</code>는 캐시 참조만 해제해 GC가 안전하게 수거하도록 설계했습니다.</p>
+  <p><b>왜 바꿨는가:</b> 8K JPG(<code>8k_moon.jpg 14.33 MB</code>, <code>8k_mercury.jpg 14.34 MB</code> 등)를 받아 브라우저 메인 스레드에서 <code>createImageBitmap()</code>으로 줄이면 <b>압축 해제 순간 CPU·메모리 피크(장당 200~530 ms 멈춤)</b>가 발생합니다. 처음부터 1K WebP를 받으면 네트워크 전송량 <b>-98.4%</b>와 디코딩 RAM 피크를 동시에 없애면서도 행성 텍스처 누락을 원천 차단할 수 있습니다.</p>
+  <p><b>핵심 파일:</b> <code>frontend/public/assets/1k/*</code>, <code>lowTextures.json</code>, <code>textureBitmaps.js</code>, <code>solarScene.js</code>, <code>planetTextures.js</code></p>
+</section>
+
+<section class="card" id="chg-odyssey">
+  <h3>3.3 오디세이 지형 · 지연 로딩 · 1인칭 콕핏 (하이브리드 3D / CSS HUD 선택)</h3>
+  <p><b>무엇이 바뀌었는가:</b></p>
+  <ul>
+    <li><b>지형 메시·바위·업로드 경량화</b>: <code>cubeSphere.js</code>의 <code>buildPatch()</code>가 <code>options.grid</code>와 <code>options.rocks</code>를 받도록 확장하고, <code>terrainTile.js</code>가 <code>super-low</code>에서 격자 <code>16×16</code>(삼각형 약 1/4), <code>finestCell 16 m</code>, <code>splitFactor 0.5</code>, 바위 <code>InstancedMesh</code> 미생성, 프레임당 GPU 업로드 상한 <code>1장</code>을 적용했습니다. 착륙 높이 함수 <code>surfaceHeight()</code>도 <code>node.grid</code>에 맞춰 <code>16×16</code> 삼각형과 오차 없이 일치시켰으며, 이탈 시 워커에 <code>dispose</code> 메시지를 보내 고도맵 버퍼를 비웁니다.</li>
+    <li><b>지연 로딩 &amp; 캐시 회수</b>: <code>flightSpace.js</code>가 모든 암석 천체 지형과 소행성 GLB 모형을 진입 즉시 만들지 않고 <code>1.65×반경</code> 접근 또는 중력권 진입 시에만 생성합니다. 구 LOD를 <code>24/48/64</code>, 구름 껍질을 <code>48×24</code>로 줄였고, 오디세이 이탈 시 <code>clearOdysseyBodyCache()</code>·<code>clearTextureBitmapCache()</code>로 캐시를 비웁니다.</li>
+    <li><b>1인칭 하이브리드 3D 조종석 &amp; CSS HUD 모드 (<code>odysseyCockpit</code>)</b>: <code>cockpitProjection.js</code>(<code>extractUvCorners</code>, 10자리 정밀도 <code>computeQuadMatrix3d</code>, 오차 <code>&lt; 1e-3 px</code>)를 추가해 3D 조종석의 5개 사각 계기판(<code>Info · Speed · Destination · Range · Music</code>) 위치에 <b>원본 해상도 HTML/CSS 패널을 원근 투영(<code>matrix3d</code>)</b>합니다. <code>cockpit.js</code>는 5개 패널의 3D 메시를 단색 무광 <code>MeshBasicMaterial</code>(<code>0x091926</code> / <code>0x061420</code>)로 전환해 매 프레임 캔버스 재그리기·GPU 업로드를 없애고, 좌우 원형 게이지(<code>GaugeL · GaugeR</code>)만 <code>generateMipmaps = false</code> · <code>LinearFilter</code>로 선명하게 유지합니다. <code>odysseyScene.js</code>는 <code>projKey</code>로 변경이 없을 때 DOM 쓰기를 0회로 유지하며, <code>OdysseyView.vue</code>의 중앙 <code>.projected-screen.ps-dest</code>는 배경을 투명(<code>background: transparent</code>)하게 두고 텍스트를 <code>.ps-dest-safe</code>(상단 <code>60%</code>) 안에 배치해 <b>중앙 3D 항법구(navball) 돔을 전혀 가리지 않도록</b> 수정했습니다. 설정 창이나 비행 메뉴(<code>Esc</code>)에서 <b>CSS HUD 오버레이(<code>"css"</code>)</b>로 전환하면 하단 5분할 프레임리스 HUD도 그대로 쓸 수 있습니다.</li>
+  </ul>
+  <p><b>왜 바꿨는가:</b> Step 5 벤치마크에서 정지/저공 오디세이가 <code>265,722</code> 삼각형·<code>288</code> 바위·고도맵 선로딩을 끌어안고 있어 <code>JS 힙 642 MiB</code>, <code>피크 VRAM 1,602 MiB</code>, <code>250건</code>의 스파이크가 발생했습니다. 또한 3D 캔버스 텍스처로 그린 글자는 저해상도 WebGL 버퍼(<code>704×396</code>)에서 흐릿하게 보였기 때문에, 글자만 브라우저 원본 해상도 HTML로 원근 투영해 선명도와 GPU 부하 절감을 동시에 달성했습니다.</p>
+  <p><b>핵심 파일:</b> <code>cubeSphere.js</code>, <code>terrain.worker.js</code>, <code>terrainTile.js</code>, <code>flightSpace.js</code>, <code>bodyAppearance.js</code>, <code>cockpitProjection.js</code>, <code>cockpit.js</code>, <code>shipExterior.js</code>, <code>odysseyScene.js</code>, <code>OdysseyView.vue</code>, <code>AppSettings.vue</code>, <code>cockpitProjection.test.js</code></p>
+</section>
+
+<section class="card" id="chg-others">
+  <h3>3.4 유니버스 극한 환경(1·2차) &amp; 오디세이 외 6개 모드 최적화</h3>
+  <p><b>무엇이 바뀌었는가:</b></p>
+  <ul>
+    <li><b>유니버스 극한 환경 1차 (외곽 소위성 GPU 인스턴싱 · 셰이더 궤도선)</b>: <code>orbitPath.js</code>의 <code>createKeplerOrbitPath()</code>를 정적 타원 버퍼(<code>eccentricAnomaly</code> 시작각 유지) + <code>onBeforeCompile</code> GPU 프래그먼트 셰이더 트레일로 전환해 매 프레임 CPU 버퍼 재업로드(~3.6 MB)를 제거했습니다. 또한 <code>outerMoonBatch.js</code>의 <code>OuterMoonBatch</code>가 행성별 외곽 소위성(<code>addedOuterMoon</code>)을 <code>InstancedMesh</code> 1개 + <code>LineSegments</code> 1개 + 1D <code>DataTexture</code>로 통합(거대 행성당 2 draw call)하고, <code>astronomicalBody.js</code>는 부모 투명도 프레임 캐시·DOM diff 캐시·선택/근접 위성 라벨 게이팅·지연 <code>AxesHelper</code>를 적용했습니다.</li>
+    <li><b>유니버스 극한 환경 2차 (목성·토성 근접 동시 시야 · 전체 천체 표시 · 3~5배속)</b>:
+      <ul>
+        <li><b>배경 은하 정적 큐브맵 굽기 (<code>solarScene.js</code>)</b>: 매 프레임 48,000개 가산 스프라이트를 다시 그리던 태양계 배경 은하(<code>solarGalaxy</code>)를 초기화 시 정적 큐브맵(<code>solarSkyEnvironment</code>)에 1회만 구워 프레임당 GPU 부하 약 <code>10 ms</code>를 제거했습니다.</li>
+        <li><b>원거리 우주선·소천체 <code>full</code> LOD 고착 버그 수정 및 경량 프록시 (<code>astronomicalBody.js</code>, <code>spacecraftModel.js</code>)</b>: 라벨 숨김 분기(<code>opacity &le; 0.001</code>) 안에 묶여 있던 <code>spacecraftModel.updateLod()</code>를 밖으로 꺼내 ISS(343개 메시)·제임스웹(88개 메시)·닉스(8만 삼각형) 등이 원거리에서 <code>full</code>로 고착되던 버그를 수정했습니다. <code>distantProxyGeometry()</code>(20면 정이십면체)와 삼각형 stride 상한(<code>8,000</code>)으로 저사양/원거리 모델 생성 시 수초~16초 멈춤을 없앴습니다.</li>
+        <li><b>외곽 소위성·라벨·행렬 순회 추가 경량화 (<code>astronomicalBody.js</code>, <code>outerMoonBatch.js</code>, <code>orbitPath.js</code>, <code>style.css</code>)</b>: 배치 소위성에 <code>skipWorldMatrix</code>를 적용해 ~3,000개 <code>Object3D</code> 월드 행렬 순회를 생략하고, 프레임당 Vue 반응형 <code>store</code> 스냅샷 1회화, 부모 단위 <code>sharedMoonDetailOpacity</code> 공유, 소위성 지오메트리 <code>140면 → 20면</code>, 배치 궤도선 <code>48 → 24/32</code> 분할 + 정점 셰이더 <code>uMoonState</code> 조회 및 숨김 위성 조기 컬링(<code>gl_Position = vec4(2.0)</code>), 피킹 <code>boundingSphere</code> 추가, 카테고리별 궤도 분할 축소, 열린 궤도 갱신 임계값(<code>1e-4</code>)을 적용했습니다. DOM 라벨은 <code>z-index</code> 500단계 양자화·정수 픽셀 <code>translate3d</code>·<code>contain: layout style; will-change: transform;</code>·행성당 근접 외곽 위성 라벨 상한(<code>24개</code>)으로 합성 비용을 낮췄습니다.</li>
+        <li><b>소행성대·카이퍼벨트 GPU 공전 &amp; 원거리 고리/오르트구름/혜성 컬링 (<code>asteroidBelt.js</code>, <code>planetaryRings.js</code>, <code>cometTail.js</code>, <code>solarScene.js</code>)</b>: 소행성대·카이퍼벨트의 30Hz CPU <code>cos/sin</code> 루프와 동적 버퍼 업로드를 <code>InstancedBufferAttribute</code> 기반 GPU 정점 셰이더 공전으로 교체하고, 오르트구름 프래그먼트 깊이 오버라이드(<code>logdepthbuf_fragment</code>) 제거 및 태양계 내부 <code>drawRange</code> 축소(<code>25%/40%</code>), 화면 크기 <code>2.5px</code> 미만 원거리 행성 고리 컬링, 미세 혜성 꼬리 조기 컬링(<code>SEGMENTS 64→32</code>), 카메라 드래그 중 레이캐스트 생략·호버 60ms 스로틀·WebGL 컨텍스트 유실 방어를 적용했습니다.</li>
+      </ul>
+    </li>
+    <li><b>샌드박스 (<code>sandbox/scene.js</code>)</b>: 중력 우물 격자 분할을 <code>360×360</code> 고정(격자 1개만 <code>259,200</code> 삼각형)에서 품질별 <code>96×96</code>(super-low) / <code>180×180</code>(low) / <code>360×360</code>(balanced+)로 낮추고, MSAA·생명지대 링·행성/항성 구·anisotropy를 경량화했습니다.</li>
+    <li><b>관측지 지구본 (<code>ObservationGlobe.vue</code>)</b>: 매 프레임 돌던 60 FPS 루프를 드래그·슬라이더·좌표 변경·텍스처 로드 시에만 그리는 <b>온디맨드 렌더링</b>으로 바꾸고 언마운트 시 <code>forceContextLoss()</code>를 호출합니다.</li>
+    <li><b>제네시스 (<code>genesisGalaxy.js</code>, <code>genesisDisk.js</code>, <code>genesisCosmos.js</code>, <code>genesisScene.js</code>)</b>: 자유 다큐멘터리 장면 입자 수를 <code>super-low</code>에서 35~50%로 줄이고(점 크기 <code>1.18×</code> 보정), 장면 전환 시 이전 <code>free[k]</code> 객체를 즉시 <code>dispose()</code>합니다.</li>
+    <li><b>크로니클 · 플라네타리움 · 유니버스 배경</b>: <code>stageScene.js</code>가 <code>resolveTexturePath()</code>(1K WebP)를 따르도록 연결했고, <code>atlasSky.js</code> 오리온 성운 샘플(<code>40→20</code>), <code>skyHorizonTerrain.js</code> 능선 분할(step 2), <code>solarScene.js</code> 큐브맵 <code>UnsignedByteType</code>(VRAM 절반) · 성간/성단/은하수/소행성대 밀도 축소를 적용했습니다.</li>
+  </ul>
+  <p><b>왜 바꿨는가:</b> 목성·토성 근접 구간과 전체 위성·최대 배속 조건에서 CPU 궤도 재업로드·400+ DOM 라벨이 병목을 만들었고, 샌드박스 <code>55만</code> 삼각형·관측지 지구본 대기 중 60 FPS 낭비·제네시스 2.8만 입자 누적·크로니클 8K 로드가 남아 있었기 때문입니다.</p>
+</section>
+
+<section class="card" id="chg-api">
+  <h3>3.5 백엔드 API 캐싱 · Vite 청크 분리 · 저메모리 실행 옵션</h3>
+  <p><b>무엇이 바뀌었는가:</b></p>
+  <ul>
+    <li><b>Django 카탈로그 캐시 (<code>backend/api/atlas_views.py</code>)</b>: 정적 시드 데이터인 <code>/api/atlas/catalog/clusters/</code>(13 MB)·<code>/extended/</code>(3.6 MB)를 매번 ORM+JSON 재직렬화+즉석 gzip 하던 구조를, DB JSON 문자열 직조립 + UTF-8/gzip 사전 압축 인메모리 캐시(<code>_CATALOG_CACHE</code>) + <code>ETag</code>/<code>Cache-Control</code>/<code>304 Not Modified</code>로 교체했습니다.</li>
+    <li><b>Vite 벤더 청크 분리 (<code>frontend/vite.config.js</code>)</b>: <code>node_modules</code>의 외부 라이브러리만 <code>vendor-three</code> · <code>vendor-vue</code> · <code>vendor-astro</code> 청크로 분리해 중간 품질 전환과 무관하게 브라우저 캐시 재사용성을 높였습니다.</li>
+    <li><b>개발 서버 메모리 절감 (<code>scripts/dev.mjs</code>)</b>: <code>--low-mem</code> 플래그를 추가해 Django <code>runserver --noreload</code>로 실행, 파일 감시용 중복 Python 프로세스 상주 메모리를 없앴습니다.</li>
+  </ul>
+</section>
+
+<details id="chg-files">
+  <summary>변경 · 추가된 주요 파일 목록 보기 (<code>master @ 015cdfa</code> 대비 PC 최적화 · 문서화)</summary>
+  <p><code>git diff master --stat</code> 기준 주요 변경 및 신규 파일 목록:</p>
+<pre><code>[수정된 파일 - 백엔드 / 실행 스크립트 / 빌드 / 문서]
+ M README.md                           (기존 master 형식 유지 · 시연 데모 아래 8대 모드 순수 사용 가이드 링크 연결 · 최적화 내용 제거)
+ M backend/api/atlas_views.py          (카탈로그 인메모리 gzip/ETag/304 캐시)
+ M frontend/vite.config.js             (vendor-three, vendor-vue, vendor-astro 청크 분리)
+ M scripts/dev.mjs                     (--low-mem 옵션으로 Django --noreload 지원)
+
+[수정된 파일 - 프런트엔드 데이터 / 상태 / UI]
+ M frontend/src/App.vue
+ M frontend/src/components/AppSettings.vue
+ M frontend/src/components/CodexModel.vue
+ M frontend/src/components/ModeSwitch.vue
+ M frontend/src/components/ObservationGlobe.vue
+ M frontend/src/data/modePreparation.js
+ M frontend/src/data/preferences.js
+ M frontend/src/data/startup.js
+ M frontend/src/data/viewMode.js
+ M frontend/src/views/GenesisView.vue
+ M frontend/src/views/OdysseyView.vue  (CSS 1인칭 콕핏 5분할 HUD + 비행 메뉴 토글)
+ M frontend/src/views/SandboxView.vue
+
+[수정된 파일 - 프런트엔드 3D 장면 / 유니버스 극한 / 오디세이 / 샌드박스 / 제네시스 / 크로니클 / 천구]
+ M frontend/src/scene/asteroidBelt.js
+ M frontend/src/scene/astronomicalBody.js
+ M frontend/src/scene/atlasSky.js
+ M frontend/src/scene/chronicle/slideStage.js
+ M frontend/src/scene/chronicle/stageScene.js
+ M frontend/src/scene/cometTail.js
+ M frontend/src/scene/cosmicLayer.js
+ M frontend/src/scene/deepFieldSky.js
+ M frontend/src/scene/genesisCosmos.js
+ M frontend/src/scene/genesisDisk.js
+ M frontend/src/scene/genesisGalaxy.js
+ M frontend/src/scene/genesisScene.js
+ M frontend/src/scene/milkyWay.js
+ M frontend/src/scene/nearbyLayer.js
+ M frontend/src/scene/odyssey/bodyAppearance.js
+ M frontend/src/scene/odyssey/cockpit.js
+ M frontend/src/scene/odyssey/flightSpace.js
+ M frontend/src/scene/odyssey/odysseyScene.js
+ M frontend/src/scene/odyssey/shipExterior.js
+ M frontend/src/scene/odyssey/terrain/cubeSphere.js
+ M frontend/src/scene/odyssey/terrain/terrain.worker.js
+ M frontend/src/scene/odyssey/terrainTile.js
+ M frontend/src/scene/orbitPath.js
+ M frontend/src/scene/planetaryRings.js
+ M frontend/src/scene/sandbox/collisionTheater.js
+ M frontend/src/scene/sandbox/gasStream.js
+ M frontend/src/scene/sandbox/impactEffects.js
+ M frontend/src/scene/sandbox/planetTextures.js
+ M frontend/src/scene/sandbox/ringEffects.js
+ M frontend/src/scene/sandbox/scene.js
+ M frontend/src/scene/skyHorizonTerrain.js
+ M frontend/src/scene/skyNebulaVolumes.js
+ M frontend/src/scene/solarScene.js
+ M frontend/src/scene/spacecraftModel.js
+ M frontend/src/scene/stellarSystemLayer.js
+ M frontend/src/scene/textureBitmaps.js
+ M frontend/src/scene/viewTransitions.js
+ M frontend/src/style.css
+
+[신규 추가 파일]
+ ?? backend/api/test_atlas_catalog_cache.py       (카탈로그 캐시 · ETag · 304 테스트 3건)
+ ?? frontend/public/assets/1k/*.webp              (1K WebP 사전 압축 텍스처 20종, 총 1.28 MB)
+ ?? frontend/src/data/lowTextures.json            (원본 경로 -> 1K WebP 매핑 테이블)
+ ?? frontend/src/scene/odyssey/cockpitProjection.js (하이브리드 3D 콕핏 matrix3d 원근 투영 계산)
+ ?? frontend/src/scene/outerMoonBatch.js          (거대 행성 외곽 소위성 GPU 인스턴싱 배치)
+ ?? frontend/tests/unit/cockpitProjection.test.js (cockpitProjection 정밀도 단위 테스트 3건)
+ ?? frontend/tests/unit/terrainPatch.test.js      (grid:16 / rocks:false 단위 테스트 1건)
+ ?? docs/modes/*.md                               (최적화 내용 제거 · 순수 모드별 상세 사용법·기능 가이드 8종)
+ ?? docs/super-low-optimization/                  (이 보고서와 검증 스크린샷)</code></pre>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="code-diffs">4. 주요 코드 변화 상세 (Before → After) 와 변화 이유</h2>
+<p>아래는 <code>master @ 015cdfa</code>와 현재 브랜치의 실제 <code>git diff</code>에서 핵심 부분만 발췌한 것입니다. <span class="diff-del-inline">빨간 줄(-)</span>은 원본(master), <span class="diff-add-inline">초록 줄(+)</span>은 변경 후이며, <code>...</code>는 지면상 생략한 부분입니다. 전체 변경은 <code>git diff master</code>로 확인할 수 있고, 변경된 코드에는 같은 이유를 한국어 주석으로도 달아 두었습니다.</p>
+<h3 id="cd-preset">4.1 품질 프리셋 · 자동 감지 · DPR 상한 · 모드 전환 시 VRAM 회수</h3>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/data/preferences.js</code></div>
+<p><b>무엇이 바뀌었나:</b> super-low 프리셋 추가, RAM 기반 기기 사양 자동 감지, 저사양 판별 헬퍼, 텍스처 상한·DPR 상한을 품질별로 분기, 오디세이 1인칭 콕핏 표시 설정(<code>odysseyCockpit: "3d" | "css"</code>) 추가.</p>
+<p><b>왜 바꿨나:</b> fps를 0(VSync 동기화)으로 둔 이유: 60Hz 화면에 45FPS 소프트웨어 제한을 걸면 16.7ms/33.3ms가 번갈아 나와 지터(정지 시 40.1 FPS)가 생깁니다. bloom 0은 후처리 EffectComposer 자체를 만들지 않기 위함, DPR 상한 1.25는 고배율 디스플레이의 픽셀 부하 폭증을 막기 위함입니다.</p>
+<p><b>효과:</b> 저사양 환경에서 균일 60 FPS, 오디세이 정지 시 40→60 FPS.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-hunk">@@ qualityPresets &amp; defaults @@</span>
+<span class="diff-add">+  "super-low": { resolution: 0.55, fps: 0, nebula: "super-low", clusterDensity: 25, bloom: 0 },</span>
+<span class="diff-ctx">   low: { resolution: 0.65, fps: 0, nebula: "low", clusterDensity: 50, bloom: 60 },</span>
+<span class="diff-add">+  odysseyCockpit: "3d",</span>
+<span class="diff-hunk">@@ 신규: RAM 기반 기기 사양 자동 감지 @@</span>
+<span class="diff-add">+function detectDefaultQuality() {</span>
+<span class="diff-add">+  const mem = Number(globalThis.navigator?.deviceMemory) || 0;</span>
+<span class="diff-add">+  if (mem &gt; 0 &amp;&amp; mem &lt;= 4) return "super-low";</span>
+<span class="diff-add">+  if (mem &gt; 0 &amp;&amp; mem &lt;= 8) return "low";</span>
+<span class="diff-add">+  return "balanced";</span>
+<span class="diff-add">+}</span>
+<span class="diff-del">-  quality: "balanced", ...qualityPresets.balanced,</span>
+<span class="diff-add">+  quality: initialQuality, ...qualityPresets[initialQuality],</span>
+<span class="diff-hunk">@@ textureMaxWidth / renderPixelRatio @@</span>
+<span class="diff-del">-  const width = { low: 2048, balanced: 4096, high: 8192 }[preferences.quality] ?? 4096;</span>
+<span class="diff-del">-  return gpuSafeMode.value ? Math.min(width, 1024) : width;</span>
+<span class="diff-add">+  const width = { "super-low": 1024, low: 2048, balanced: 4096, high: 8192 }[preferences.quality] ?? 4096;</span>
+<span class="diff-add">+  if (!gpuSafeMode.value) return width;</span>
+<span class="diff-add">+  return isSuperLowQuality() ? 512 : Math.min(width, 1024);</span>
+<span class="diff-del">-  return Math.min(globalThis.devicePixelRatio || 1, maximum) * preferences.resolution * (gpuSafeMode.value ? 0.75 : 1);</span>
+<span class="diff-add">+  const cap = Math.min(maximum, isSuperLowQuality() ? 1.25 : Infinity);</span>
+<span class="diff-add">+  return Math.min(globalThis.devicePixelRatio || 1, cap) * preferences.resolution * (gpuSafeMode.value ? 0.75 : 1);</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/data/viewMode.js · startup.js · modePreparation.js · App.vue</code></div>
+<p><b>무엇이 바뀌었나:</b> 저사양에서 무거운 3D 모드로 들어가기 직전 숨은 플라네타리움 천구를 즉시 해제하고, 시작 시 전 모드 일괄 로딩 대신 모드 휠 hover 때 필요한 모드만 준비. low-fx 클래스를 low·super-low 모두에 적용.</p>
+<p><b>왜 바꿨나:</b> 보이지 않는 천구 WebGL 컨텍스트가 VRAM을 계속 붙잡아 2GB(GTX 960M)를 넘기면 Context Lost가 났습니다. 일괄 선로딩은 첫 화면까지의 시간과 RAM을 크게 늘렸습니다.</p>
+<p><b>효과:</b> Context Lost 1→0건, 콜드 부팅 48.8초→28.4초.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-hunk">--- viewMode.js</span>
+<span class="diff-add">+const HEAVY_3D_MODES = new Set(["odyssey", "genesis", "sandbox", "chronicle"]);</span>
+<span class="diff-ctx"> function commitView(next, point) {</span>
+<span class="diff-add">+  if (isLowQuality() &amp;&amp; HEAVY_3D_MODES.has(next)) releaseAtlasNow();</span>
+<span class="diff-hunk">--- startup.js (continueStartupAfterUniverse)</span>
+<span class="diff-add">+  if (isSuperLowQuality()) {</span>
+<span class="diff-add">+    modesPrepared = true; modeStartup = null;</span>
+<span class="diff-add">+    startup.stage = READY_STAGE.key;</span>
+<span class="diff-add">+    completeStartup();</span>
+<span class="diff-add">+    return;            // 모드별 준비는 hover/클릭 시점에 수행</span>
+<span class="diff-add">+  }</span>
+<span class="diff-hunk">--- App.vue</span>
+<span class="diff-del">-  document.documentElement.classList.toggle("low-fx", preferences.quality === "low");</span>
+<span class="diff-add">+  document.documentElement.classList.toggle("low-fx", isLowQuality());</span></code></pre></details>
+</div>
+<h3 id="cd-webp">4.2 1K WebP 자동 대체 · ImageBitmap LRU 캐시</h3>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/textureBitmaps.js (+ lowTextures.json, public/assets/1k/*.webp)</code></div>
+<p><b>무엇이 바뀌었나:</b> 텍스처 상한이 1024 이하이면 8K JPG 경로를 사전 압축한 1K WebP 경로로 바꿔 요청하고, LRU 상한을 넘겨도 close()를 부르지 않고 참조만 해제해 기존 행성·위성 텍스처 소실을 방지.</p>
+<p><b>왜 바꿨나:</b> 8K JPG는 받는 순간 수십 MB, 디코딩 시 CPU·RAM 피크(장당 200~530ms 멈춤)가 생깁니다. 한편 퇴출 시 ImageBitmap.close()를 호출하면 다른 씬에 바인딩된 행성 텍스처까지 검게 비워지므로 참조만 내려 GC에 맡겼습니다.</p>
+<p><b>효과:</b> 텍스처 전송량 81.29MB→1.28MB(-98.4%), 8K 요청 0건, 행성 텍스처 누락 0건.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-add">+import lowTextures from "../data/lowTextures.json";</span>
+<span class="diff-add">+export function resolveTexturePath(path, maxWidth = textureMaxWidth()) {</span>
+<span class="diff-add">+  if (!path) return path;</span>
+<span class="diff-add">+  const normalized = path.startsWith("/") ? path : `/${path}`;</span>
+<span class="diff-add">+  if (maxWidth &lt;= 1024 &amp;&amp; Object.hasOwn(lowTextures, normalized)) return lowTextures[normalized];</span>
+<span class="diff-add">+  return path;</span>
+<span class="diff-add">+}</span>
+<span class="diff-ctx"> export function textureImage(path, maxWidth = 4096) {</span>
+<span class="diff-del">-  const key = `${path}|${maxWidth}`;</span>
+<span class="diff-del">-  if (!bitmaps.has(key)) { ...디코딩 후 bitmaps.set(key, ...) }</span>
+<span class="diff-del">-  return bitmaps.get(key);</span>
+<span class="diff-add">+  const sourcePath = resolveTexturePath(path, maxWidth);</span>
+<span class="diff-add">+  const key = `${sourcePath}|${maxWidth}`;</span>
+<span class="diff-add">+  if (bitmaps.has(key)) {                       // LRU: 꺼내서 맨 뒤로</span>
+<span class="diff-add">+    const existing = bitmaps.get(key); bitmaps.delete(key); bitmaps.set(key, existing); return existing;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+  ...</span>
+<span class="diff-add">+  bitmaps.set(key, promise);</span>
+<span class="diff-add">+  enforceBitmapLimit(isSuperLowQuality() ? 8 : 40);   // 사용 중인 텍스처 보호를 위해 close() 없이 참조만 해제</span>
+<span class="diff-add">+  return promise;</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/sandbox/planetTextures.js · stellarSystemLayer.js · CodexModel.vue · ObservationGlobe.vue</code></div>
+<p><b>무엇이 바뀌었나:</b> 각 모듈이 텍스처를 직접 불러올 때도 resolveTexturePath()를 거치게 하고, super-low에서는 9개 행성 8K 프리워밍을 생략.</p>
+<p><b>왜 바꿨나:</b> 한 곳이라도 원본 경로를 쓰면 8K가 다시 내려와 최적화가 무너집니다.</p>
+<p><b>효과:</b> 전 모드 8K JPG 요청 0건.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-  return textureImage(path, PLANET_TEXTURE_WIDTH);</span>
+<span class="diff-add">+  return textureImage(path, Math.min(PLANET_TEXTURE_WIDTH, textureMaxWidth()));</span>
+<span class="diff-del">-if (typeof window !== "undefined") {</span>
+<span class="diff-add">+if (typeof window !== "undefined" &amp;&amp; !isSuperLowQuality()) {   // 초저사양은 필요한 천체만 지연 로드</span>
+<span class="diff-del">-  new TextureLoader().load(assetUrl(props.entry.record.textureSrc), ...</span>
+<span class="diff-add">+  new TextureLoader().load(assetUrl(resolveTexturePath(props.entry.record.textureSrc)), ...</span></code></pre></details>
+</div>
+<h3 id="cd-odyssey">4.3 오디세이 지형 · 지연 생성 · 하이브리드 3D / CSS 콕핏</h3>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/odyssey/terrain/cubeSphere.js · terrain.worker.js · terrainTile.js</code></div>
+<p><b>무엇이 바뀌었나:</b> 지형 패치 격자 크기(grid)와 바위 생성 여부를 옵션화하고, super-low에서 16×16·바위 없음·프레임당 업로드 1장·분할 거리 0.5배·최소 칸 16m 적용. 착륙 높이 보간도 node.grid 기준으로 일치.</p>
+<p><b>왜 바꿨나:</b> 고정 32×32 패치와 288개 바위(InstancedMesh)가 저공 비행 삼각형의 대부분이었습니다. 격자와 보간이 어긋나면 착륙 높이가 틀어지므로 grid를 노드에 기록해 보간합니다.</p>
+<p><b>효과:</b> 삼각형 265,722→69,882(-73.7%), 25ms 초과 스파이크 250→7건.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-export function buildPatch(field, { face, level, ix, iy }, textured = true) {</span>
+<span class="diff-add">+export function buildPatch(field, { face, level, ix, iy }, textured = true, options = {}) {</span>
+<span class="diff-del">-  const N = GRID;</span>
+<span class="diff-add">+  const requestedGrid = Number.isInteger(options.grid) &amp;&amp; options.grid &gt;= 4 ? options.grid : GRID;</span>
+<span class="diff-add">+  const N = requestedGrid % 2 === 0 ? requestedGrid : requestedGrid + 1;</span>
+<span class="diff-add">+  const enableRocks = options.rocks !== false;</span>
+<span class="diff-del">-  if (patchMetres &lt; 900 &amp;&amp; preset.rocks !== false &amp;&amp; ...) {</span>
+<span class="diff-add">+  if (enableRocks &amp;&amp; patchMetres &lt; 900 &amp;&amp; preset.rocks !== false &amp;&amp; ...) {</span>
+<span class="diff-hunk">--- terrainTile.js</span>
+<span class="diff-add">+const patchGrid = isSuperLowQuality() ? 16 : GRID;</span>
+<span class="diff-add">+const rocksEnabled = !isSuperLowQuality();</span>
+<span class="diff-del">-const splitFactor = () =&gt; (lowQuality() ? 0.8 : 1.3);</span>
+<span class="diff-add">+const splitFactor = () =&gt; (isSuperLowQuality() ? 0.5 : (lowQuality() ? 0.8 : 1.3));</span>
+<span class="diff-del">-const finestCell = () =&gt; (preferences.quality === "low" ? 8 : 2);</span>
+<span class="diff-add">+const finestCell = () =&gt; (isSuperLowQuality() ? 16 : (lowQuality() ? 8 : 2));</span>
+<span class="diff-add">+const maxUploads = isSuperLowQuality() ? 1 : 2;      // 프레임당 GPU 업로드 상한</span>
+<span class="diff-add">+if (worker) worker.postMessage({ type: "dispose", key });  // dispose 시 워커 고도맵 해제</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/odyssey/flightSpace.js · bodyAppearance.js</code></div>
+<p><b>무엇이 바뀌었나:</b> 지형(terrain)과 비구형 천체 모델을 진입 즉시 만들지 않고 가까워질 때 지연 생성, 구 LOD·구름 껍질 세그먼트 축소, 배경 하늘 1K 제한, 종료 시 캐시 해제.</p>
+<p><b>왜 바꿨나:</b> 진입만 해도 고체 천체 전부의 지형 워커·고도맵·GLB가 만들어져 JS 힙 642MiB, VRAM 1.6GB까지 올랐습니다.</p>
+<p><b>효과:</b> 벤치 후 JS 힙 642→446.8MiB, 피크 VRAM 1,602→314MiB.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-      terrain: hasSolidSurface(body) ? createTerrain(body, () =&gt; material.map) : null,</span>
+<span class="diff-add">+      hasSolid: hasSolidSurface(body),</span>
+<span class="diff-add">+      terrain: null,                       // 필요 시 ensureTerrain()</span>
+<span class="diff-add">+const ensureTerrain = (entry) =&gt; {</span>
+<span class="diff-add">+  if (!entry.hasSolid || entry.terrain || disposed) return entry.terrain;</span>
+<span class="diff-add">+  entry.terrain = createTerrain(entry.body, () =&gt; entry.mesh.material.map);</span>
+<span class="diff-add">+  return entry.terrain;</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+if (!entry.terrain &amp;&amp; shipOffset.length() &lt;= entry.body.radius * 1.65) ensureTerrain(entry);</span>
+<span class="diff-del">-    { geometry: new SphereGeometry(1, 96, 64), minAngle: 0.01 },</span>
+<span class="diff-del">-    { geometry: new SphereGeometry(1, 256, 160), minAngle: 0.08 },</span>
+<span class="diff-add">+    { geometry: new SphereGeometry(1, 48, 32), minAngle: 0.01 },      // super-low LOD</span>
+<span class="diff-add">+    { geometry: new SphereGeometry(1, 64, 48), minAngle: 0.08 },</span>
+<span class="diff-add">+if (isSuperLowQuality()) clearOdysseyBodyCache();   // dispose</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/odyssey/cockpitProjection.js · cockpit.js · shipExterior.js · odysseyScene.js · views/OdysseyView.vue</code></div>
+<p><b>무엇이 바뀌었나:</b> 3D 조종석의 5개 사각 계기판(<code>Info · Speed · Destination · Range · Music</code>)을 단색 무광 <code>MeshBasicMaterial</code>로 두고, <code>cockpitProjection.js</code>의 <code>matrix3d</code> 원근 투영으로 원본 해상도 HTML 패널을 베젤 안에 정확히 겹쳐 렌더링(하이브리드 3D). <code>GaugeL/R</code>는 <code>generateMipmaps = false</code> · <code>LinearFilter</code> 유지, <code>odysseyScene.js</code>는 <code>projKey</code>로 변경 없을 때 DOM 쓰기를 생략하며, 중앙 <code>.ps-dest</code>는 투명 배경 + 상단 60% 안전 영역(<code>.ps-dest-safe</code>)으로 중앙 3D 돔을 가리지 않게 처리.</p>
+<p><b>왜 바꿨나:</b> <code>super-low</code> 저해상도 WebGL 버퍼(<code>704×396</code>)에 텍스트를 텍스처로 그리면 밉맵·해상도 한계로 흐릿해졌고, 중앙 <code>Destination</code> HTML 패널에 불투명 배경을 두면 3D 항법구 돔이 가려졌기 때문입니다.</p>
+<p><b>효과:</b> 매 프레임 5개 캔버스 재그리기·GPU 업로드 0회, 투영 오차 <code>&lt; 1e-3 px</code>, 고선명 텍스트 및 중앙 3D 돔 완전 노출, CSS 모드 5패널 오버레이 유지.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-hunk">--- cockpitProjection.js (신규)</span>
+<span class="diff-add">+export function extractUvCorners(geometry) { /* 4개 UV 모서리(좌상/우상/우하/좌하) 로컬 좌표 추출 */ }</span>
+<span class="diff-add">+export function computeQuadMatrix3d(corners, w, h) { /* 호모그래피 → CSS matrix3d(.toFixed(10) 정밀도) */ }</span>
+<span class="diff-hunk">--- cockpit.js</span>
+<span class="diff-del">-// 5개 사각 계기판에 매 프레임 CanvasTexture 재그리기 + GPU 업로드</span>
+<span class="diff-add">+const baseColor = name === "Destination" ? 0x091926 : 0x061420;</span>
+<span class="diff-add">+mesh.material = new THREE.MeshBasicMaterial({ color: baseColor });</span>
+<span class="diff-add">+texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter; // GaugeL / GaugeR</span>
+<span class="diff-hunk">--- shipExterior.js &amp; odysseyScene.js</span>
+<span class="diff-add">+get camera() { return activeCamera; } // 외부 투영 카메라 노출</span>
+<span class="diff-add">+if (projKey !== lastProjKey) { lastProjKey = projKey; onCockpitScreens?.(screens); }</span>
+<span class="diff-hunk">--- OdysseyView.vue</span>
+<span class="diff-add">+.projected-screen.ps-dest { background: transparent; }</span>
+<span class="diff-add">+.ps-dest-safe { height: 60%; } /* 중앙 3D navball 돔 위쪽에만 텍스트 배치 */</span></code></pre></details>
+</div>
+<h3 id="cd-others">4.4 유니버스 극한 환경 · 샌드박스/제네시스/플라네타리움/지구본</h3>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/orbitPath.js · outerMoonBatch.js · astronomicalBody.js · solarScene.js · spacecraftModel.js · asteroidBelt.js (유니버스 극한 환경 1·2차)</code></div>
+<p><b>무엇이 바뀌었나:</b> 1차에서 정적 타원 GPU 궤도 트레일과 <code>OuterMoonBatch</code>를 도입했고, 2차에서 배경 은하 48,000개 포인트 정적 큐브맵 굽기(<code>solarSkyEnvironment</code>), <code>spacecraftModel.updateLod()</code>를 라벨 가시성 분기 밖으로 이동해 <code>full</code> 고착 버그 수정, <code>distantProxyGeometry()</code> 20면 프록시, <code>skipWorldMatrix</code> + <code>IcosahedronGeometry(1,0)</code> + <code>zIndex</code> 500단계 양자화, 소행성대·카이퍼벨트 GPU 정점 셰이더 공전, 오르트구름 <code>logdepthbuf_fragment</code> 제거, 정점 셰이더 <code>uMoonState</code> 숨김 위성 조기 컬링을 적용했습니다.</p>
+<p><b>왜 바꿨나:</b> 목성·토성 근접 동시 시야 + 전체 천체 표시 + x3~x5 배속 시 <code>low</code>에서 우주선 <code>full</code> 고착(103만 삼각형), <code>super-low</code>에서 배경 은하 오버드로우(약 10 ms)·DOM <code>z-index</code> 쓰래싱·~3,000개 행렬 순회·소행성대 30Hz CPU 루프·프록시 생성 프리징이 병목이었기 때문입니다.</p>
+<p><b>효과:</b> 1차 <code>solar_wide 14.2→49.6 FPS</code> · <code>conjunction_closeup 12.0→60.0 FPS</code>, 2차(전체 천체·목성+토성 동시) <code>super-low x5 31.0→52.4 FPS</code> · <code>low x3 19.9→34.4 FPS</code> (삼각형 -90%, <code>full</code> 고착 11→0개).</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-hunk">--- orbitPath.js &amp; outerMoonBatch.js</span>
+<span class="diff-add">+  material.customProgramCacheKey = () =&gt; "kepler-orbit-trail"; // aUnit + uHead 프래그먼트 감쇠</span>
+<span class="diff-add">+  // outerMoonBatch: segments 24/32, 정점 셰이더 uMoonState 조회 + 숨김 위성 gl_Position = vec4(2.0)</span>
+<span class="diff-hunk">--- solarScene.js (배경 은하 큐브맵 1회 굽기 + 드래그/호버 최적화)</span>
+<span class="diff-add">+  this.solarSkyEnvironment = new WebGLCubeRenderTarget(Math.min(cubeSize, 1024));</span>
+<span class="diff-add">+  skyCamera.update(this.renderer, virtual); // 48,000개 스프라이트 매 프레임 렌더 제거</span>
+<span class="diff-add">+  if (!this.cosmicActive &amp;&amp; trackHover) { /* 드래그 중 레이캐스트 생략 · 호버 60ms 스로틀 */ }</span>
+<span class="diff-hunk">--- spacecraftModel.js &amp; astronomicalBody.js</span>
+<span class="diff-add">+  if (grid &lt;= FAR_GRID || isLowQuality()) return distantProxyGeometry(template); // 20면 경량 프록시</span>
+<span class="diff-add">+  const sharedOuterMoonGeometry = new IcosahedronGeometry(1, 0); // 140면 → 20면</span>
+<span class="diff-add">+  if (this.batchedOuterMoon) this.root.skipWorldMatrix = true; // ~3,000노드 행렬 순회 생략</span>
+<span class="diff-add">+  if (this.spacecraftModel &amp;&amp; this.body.visible) { /* 라벨 opacity 분기 밖에서 항상 LOD 갱신 */ }</span>
+<span class="diff-add">+  const zIndex = String(Math.round(500 * (1 - Math.min(1, depth)))); // DOM z-index 버킷 양자화</span>
+<span class="diff-hunk">--- asteroidBelt.js</span>
+<span class="diff-add">+  material.customProgramCacheKey = () =&gt; "gpu-asteroid-belt"; // 30Hz CPU cos/sin·버퍼 업로드 제거</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/solarScene.js (유니버스)</code></div>
+<p><b>무엇이 바뀌었나:</b> MSAA 해제, 인공물 GLB(약 25MB)·스튜디오 환경맵 선로딩 생략, 확장 카탈로그/성간 레이어 대기 생략, 환경 큐브맵 해상도 품질별(512~4096, super-low는 8비트), bloom 0이면 EffectComposer 미생성, 실행 중 품질 전환 감지.</p>
+<p><b>왜 바꿨나:</b> 4096 HalfFloat 큐브맵 하나가 약 768MB VRAM이었고, 숨은 인공물 GLB와 확장 카탈로그가 부팅을 막고 있었습니다.</p>
+<p><b>효과:</b> 유니버스 삼각형 111,395→23,532(-78.9%), 버퍼 93.9→19.4MiB, JS 힙 629→287MiB.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-      antialias: true,</span>
+<span class="diff-add">+      antialias: !isSuperLowQuality(),</span>
+<span class="diff-del">-    this.modelTemplates = await loadSpacecraftTemplates(solarSystemData.real, manager);</span>
+<span class="diff-add">+    this.modelTemplates = superLow ? new Map() : await loadSpacecraftTemplates(solarSystemData.real, manager);</span>
+<span class="diff-del">-    this.environment = new WebGLCubeRenderTarget(4096);</span>
+<span class="diff-del">-    this.environment.texture.type = HalfFloatType;</span>
+<span class="diff-add">+    const cubeSize = { "super-low": 512, low: 1024, balanced: 2048, high: 4096 }[preferences.quality] ?? 2048;</span>
+<span class="diff-add">+    this.environment = new WebGLCubeRenderTarget(cubeSize);</span>
+<span class="diff-add">+    this.environment.texture.type = isSuperLowQuality() ? THREE.UnsignedByteType : HalfFloatType;</span>
+<span class="diff-del">-    if (!this.root) return;</span>
+<span class="diff-add">+    if (!this.root || preferences.bloom &lt;= 0) return;</span>
+<span class="diff-del">-    return { low: 0, balanced: 2, high: 8 }[preferences.quality] ?? 2;</span>
+<span class="diff-add">+    if (!this.renderer.capabilities.isWebGL2 || isLowQuality()) return 0;</span>
+<span class="diff-add">+    return { balanced: 2, high: 8 }[preferences.quality] ?? 2;</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/cosmicLayer.js · milkyWay.js · deepFieldSky.js · asteroidBelt.js · nearbyLayer.js · stellarSystemLayer.js</code></div>
+<p><b>무엇이 바뀌었나:</b> 배경 입자·성운 레이마칭 샘플 수를 품질별로 줄임(은하수·소행성대 30%, 딥필드 800, 성운 14~24샘플).</p>
+<p><b>왜 바꿨나:</b> 점 수와 프래그먼트 셰이더 샘플 수가 GPU 시간의 대부분이라 시각 영향이 적은 배경부터 줄였습니다.</p>
+<p><b>효과:</b> 유니버스 GPU 5.7ms, 드로콜 27.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-add">+  const densityScale = isSuperLowQuality() ? 0.3 : isLowQuality() ? 0.6 : 1;   // cosmicLayer</span>
+<span class="diff-del">-  for (let i = 0; i &lt; style.count; i++) {                                    // milkyWay</span>
+<span class="diff-add">+  const count = isSuperLowQuality() ? Math.max(60, Math.round(style.count * 0.3)) : style.count;</span>
+<span class="diff-add">+  for (let n = 0; n &lt; count; n++) { const i = count === style.count ? n : Math.floor(n * style.count / count);</span>
+<span class="diff-del">-const BAKED_NEBULA_SAMPLES = { low: 44, medium: 72, high: 104 };               // nearbyLayer</span>
+<span class="diff-add">+const BAKED_NEBULA_SAMPLES = { "super-low": 24, low: 44, medium: 72, high: 104 };</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/sandbox/scene.js 외 sandbox 효과 4종</code></div>
+<p><b>무엇이 바뀌었나:</b> 중력 우물 격자 360→96분할, MSAA 해제, 구·링 세그먼트 축소, anisotropy 1, 궤적 stride 3, 충돌·가스·고리 입자 수 축소.</p>
+<p><b>왜 바꿨나:</b> 격자 하나가 259,200삼각형이라 샌드박스 총 552,962삼각형의 대부분을 차지했습니다.</p>
+<p><b>효과:</b> 샌드박스 삼각형 552,962→47,906(-91.3%).</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-  const grid = new THREE.Mesh(new THREE.PlaneGeometry(2, 2, 360, 360).rotateX(-Math.PI / 2), gridMaterial);</span>
+<span class="diff-add">+  const gridSegments = isSuperLowQuality() ? 96 : (isLowQuality() ? 180 : 360);</span>
+<span class="diff-add">+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(2, 2, gridSegments, gridSegments).rotateX(-Math.PI / 2), gridMaterial);</span>
+<span class="diff-del">-  new THREE.WebGLRenderer({ alpha: true, antialias: true })</span>
+<span class="diff-add">+  new THREE.WebGLRenderer({ alpha: true, antialias: !isLowQuality() })</span>
+<span class="diff-del">-          const stride = preferences.quality === "low" ? 2 : 1;</span>
+<span class="diff-add">+          const stride = isSuperLowQuality() ? 3 : (isLowQuality() ? 2 : 1);</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/genesisScene.js · genesisCosmos.js · genesisDisk.js · genesisGalaxy.js</code></div>
+<p><b>무엇이 바뀌었나:</b> 입자 수 축소(약 35~50%), 항성·껍질 구 세그먼트 절반, 점 크기 1.18배 보정, 다른 자유 장면으로 바꿀 때 이전 장면 즉시 dispose.</p>
+<p><b>왜 바꿨나:</b> 장면을 오갈 때마다 최대 28,800개 입자 장면이 해제되지 않고 쌓였습니다. 입자 수가 줄어 흐려지지 않게 점 크기를 보정했습니다.</p>
+<p><b>효과:</b> 제네시스 삼각형 1,286·점 4,000, JS 힙 419MiB.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-add">+  const count = superLow ? 4000 : COUNT;                       // genesisCosmos</span>
+<span class="diff-add">+  u.uPix.value = pixelRatio * (superLow ? 1.18 : 1);         // 점 크기 보정</span>
+<span class="diff-add">+      if (isSuperLowQuality()) {                             // genesisScene: 다른 자유 장면 즉시 해제</span>
+<span class="diff-add">+        for (const k of Object.keys(free)) { if (k === spec.kind) continue; free[k].mod.dispose(); delete free[k]; }</span>
+<span class="diff-add">+      }</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/components/ObservationGlobe.vue (관측지 지구본)</code></div>
+<p><b>무엇이 바뀌었나:</b> tick()의 무한 requestAnimationFrame 루프를 requestRender()/draw() 온디맨드로 교체하고, 모든 입력 이벤트에서 1프레임만 예약. 언마운트 때 forceContextLoss().</p>
+<p><b>왜 바꿨나:</b> 정지해 있어도 매 프레임 60회씩 같은 그림을 그려 GPU를 낭비했습니다.</p>
+<p><b>효과:</b> 대기 1.5초 drawElements 0회, 드래그 중 160회.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-function tick() {</span>
+<span class="diff-del">-  if (disposed) return;</span>
+<span class="diff-del">-  frame = requestAnimationFrame(tick);</span>
+<span class="diff-add">+function requestRender() {</span>
+<span class="diff-add">+  if (disposed || renderPending || !renderer) return;</span>
+<span class="diff-add">+  renderPending = true;</span>
+<span class="diff-add">+  frame = requestAnimationFrame(draw);</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+function draw() {</span>
+<span class="diff-add">+  renderPending = false; frame = 0;</span>
+<span class="diff-ctx">   ...</span>
+<span class="diff-ctx">   renderer.render(scene, camera);</span>
+<span class="diff-add">+  if (Math.abs(gridFade - gridTarget) &gt; 0.005 || drag.mode !== null) requestRender();   // 필요한 동안만 이어서</span>
+<span class="diff-ctx"> }</span>
+<span class="diff-del">-  tick();</span>
+<span class="diff-add">+  requestRender();  // onMounted</span>
+<span class="diff-add">+    renderer.forceContextLoss?.();   // onBeforeUnmount</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/src/scene/atlasSky.js · skyHorizonTerrain.js · skyNebulaVolumes.js · chronicle/stageScene.js · slideStage.js</code></div>
+<p><b>무엇이 바뀌었나:</b> 천구 유휴 보존(3초→90초), 오리온 성운 40→20샘플, 지평선 능선 정점 절반, 성운 샘플 동적(16/28/48), 크로니클 무대 MSAA 해제·1K WebP·anisotropy 1, 슬라이드 썸네일 960/1280px 제한.</p>
+<p><b>왜 바꿨나:</b> 비 3D 화면을 잠깐 오갈 때마다 천구를 다시 로딩(최대 6~11초)하면 사용자 불편이 큽니다. 유휴 보존으로 반복 로딩을 막고, 무거운 3D 모드 진입 시에는 viewMode.js가 즉시 해제합니다.</p>
+<p><b>효과:</b> 플라네타리움 첫 진입 6,125ms→재진입 1,242ms.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-const RELEASE_DELAY_MS = 3000;</span>
+<span class="diff-add">+const RELEASE_DELAY_MS = 90000;</span>
+<span class="diff-add">+export function releaseAtlasNow() { clearTimeout(releaseTimer); atlasVisible = false; if (!frame) return; releaseAtlas(); }</span>
+<span class="diff-del">-        mesh.material.uniforms.uSampleCount.value = 40;</span>
+<span class="diff-add">+        mesh.material.uniforms.uSampleCount.value = isSuperLowQuality() ? 20 : 40;</span>
+<span class="diff-add">+    const step = isSuperLowQuality() ? 2 : 1;                 // skyHorizonTerrain</span>
+<span class="diff-add">+    const segs = HORIZON_SEGMENTS / step;</span>
+<span class="diff-add">+  const sampleCount = () =&gt; (isSuperLowQuality() ? 16 : isLowQuality() ? 28 : 48);   // skyNebulaVolumes</span></code></pre></details>
+</div>
+<h3 id="cd-backend">4.5 백엔드 카탈로그 캐시 · Vite 청크 분리 · dev.mjs</h3>
+<div class="diff-card">
+<div class="diff-file"><code>backend/api/atlas_views.py (+ test_atlas_catalog_cache.py)</code></div>
+<p><b>무엇이 바뀌었나:</b> ORM으로 행을 읽어 JSON 재직렬화하던 구조를, DB의 payload JSON 문자열을 직접 이어 붙여 gzip까지 사전 압축한 뒤 프로세스 메모리에 보관하고 ETag/304로 응답하도록 변경.</p>
+<p><b>왜 바꿨나:</b> 13MB 카탈로그를 요청마다 파싱·직렬화·압축하면 3.5~4초가 걸렸습니다. 시드 digest와 행 수를 캐시 키에 넣어 데이터가 바뀌면 자동으로 새 ETag가 생성됩니다.</p>
+<p><b>효과:</b> clusters 4,008ms→128ms(캐시)→4.84ms(304), extended 2,347→43→8.4ms.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-@gzip_page</span>
+<span class="diff-ctx"> @require_GET</span>
+<span class="diff-ctx"> def catalog(request, section=None):</span>
+<span class="diff-del">-    data = {kind: [] for kind in kinds}</span>
+<span class="diff-del">-    for kind, group, payload in AtlasCatalogRow.objects.filter(kind__in=kinds)....iterator():</span>
+<span class="diff-del">-        data[kind].append([group, payload])</span>
+<span class="diff-del">-    return JsonResponse(data)</span>
+<span class="diff-add">+    versions = dict(AtlasSeedVersion.objects.filter(kind__in=kinds).values_list("kind", "digest"))</span>
+<span class="diff-add">+    row_count = AtlasCatalogRow.objects.filter(kind__in=kinds).count()</span>
+<span class="diff-add">+    cache_key = (section or "all", tuple(sorted(versions.items())), row_count)</span>
+<span class="diff-add">+    entry = _CATALOG_CACHE.get(cache_key)</span>
+<span class="diff-add">+    if entry is None:</span>
+<span class="diff-add">+        raw_bytes, gz_bytes = _build_catalog_payload(kinds)     # raw SQL 조립 + gzip 사전 압축</span>
+<span class="diff-add">+        entry = (etag, raw_bytes, gz_bytes); _CATALOG_CACHE[cache_key] = entry</span>
+<span class="diff-add">+    if _etag_matches(request.headers.get("If-None-Match", ""), etag):</span>
+<span class="diff-add">+        return HttpResponseNotModified(...)                     # 본문 없이 304</span>
+<span class="diff-add">+    if "gzip" in accept_encoding: response = HttpResponse(gz_bytes, ...); response["Content-Encoding"] = "gzip"</span></code></pre></details>
+</div>
+<div class="diff-card">
+<div class="diff-file"><code>frontend/vite.config.js · scripts/dev.mjs</code></div>
+<p><b>무엇이 바뀌었나:</b> three·vue·astronomy-engine을 별도 벤더 청크로 분리, dev.mjs에 --low-mem(Django --noreload) 옵션 추가.</p>
+<p><b>왜 바꿨나:</b> 라이브러리는 거의 바뀌지 않아 따로 캐시되면 재방문 때 다시 받지 않습니다. Django 자동 재시작 감시는 상주 Python 프로세스를 하나 더 띄웁니다.</p>
+<p><b>효과:</b> vendor-three 755kB(gzip 192kB), vendor-vue 106kB, vendor-astro 105kB.</p>
+<details><summary>코드 변화 보기 (Before → After)</summary><pre class="diff-pre"><code><span class="diff-del">-  build: { assetsDir: "_app" },</span>
+<span class="diff-add">+  build: {</span>
+<span class="diff-add">+    assetsDir: "_app",</span>
+<span class="diff-add">+    rollupOptions: { output: { manualChunks(id) {</span>
+<span class="diff-add">+      if (!id.includes("node_modules")) return;</span>
+<span class="diff-add">+      if (/node_modules[\\/](three|three-stdlib|postprocessing)[\\/]/.test(id)) return "vendor-three";</span>
+<span class="diff-add">+      if (/node_modules[\\/](vue|vue-router|@vue)[\\/]/.test(id)) return "vendor-vue";</span>
+<span class="diff-add">+      if (/node_modules[\\/]astronomy-engine[\\/]/.test(id)) return "vendor-astro";</span>
+<span class="diff-add">+    } } },</span>
+<span class="diff-add">+  },</span>
+<span class="diff-hunk">--- scripts/dev.mjs</span>
+<span class="diff-add">+const LOW_MEM = args.includes("--low-mem");</span>
+<span class="diff-del">-    args: ["manage.py", "runserver", `${HOST}:${API_PORT}`],</span>
+<span class="diff-add">+    args: ["manage.py", "runserver", ...(LOW_MEM ? ["--noreload"] : []), `${HOST}:${API_PORT}`],</span></code></pre></details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="metrics">5. 변경 전 vs 변경 후 실측 수치 비교</h2>
+<p>기본 수치는 같은 실사용 PC(<code>i7-6700HQ · RAM 7.89 GB · NVIDIA GTX 960M 2,048 MiB D3D11</code>, <b>Webex + Discord + VS Code + Chrome 동시 실행</b>)에서 측정했으며, 유니버스 2차(목성·토성 근접 동시 시야) 실측은 Edge 헤드리스 Playwright(<code>Intel HD Graphics 530 · D3D11 ANGLE WebGL 2.0</code>)에서 직접 측정한 값입니다.</p>
+
+<h3 id="m-assets">5.1 에셋 용량 · 부팅 · 유니버스 1차 최적화 (Step 1 → Step 2b)</h3>
+<table>
+  <tr><th>측정 항목</th><th>최적화 초기 (Step 1)</th><th>1K WebP + 워커 + 성간 경량화 후 (Step 2b)</th><th>변화</th></tr>
+  <tr><td>행성·배경 텍스처 파일 크기 합계</td><td class="num"><code>81.29 MB</code> (15개 JPG)</td><td class="num"><b><code>1.28 MB</code></b> (20개 1K WebP)</td><td><b>-98.4%</b> (Step 2b 8K 요청 <code>0건</code>)</td></tr>
+  <tr><td>콜드 부팅 시간 (초기 로딩 완료)</td><td class="num"><code>48,773 ms</code> (48.8초)</td><td class="num"><b><code>28,425 ms</code></b> (워름 <code>15,793 ms</code>)</td><td><b>-41.7%</b> (워름 -67.6%)</td></tr>
+  <tr><td>유니버스 GPU 텍스처 / 지오메트리 버퍼</td><td class="num"><code>163장</code> / <code>93.9 MiB</code></td><td class="num"><b><code>41장</code> / <code>19.4 MiB</code></b></td><td>버퍼 메모리 <b>-79.3%</b></td></tr>
+  <tr><td>유니버스 삼각형 수 (초기 / 복귀)</td><td class="num"><code>111,395</code> / <code>222,766</code></td><td class="num"><b><code>60,588</code></b> / <code>58,668</code></td><td><b>-45.6% ~ -73.7%</b></td></tr>
+  <tr><td>유니버스 JS 힙</td><td class="num"><code>629.1 MiB</code> (복귀 <code>764.4</code>)</td><td class="num"><b><code>287 MiB</code></b> (복귀 <code>326.3</code>)</td><td><b>-54.4%</b></td></tr>
+  <tr><td>플라네타리움 재진입 시간</td><td class="num">—</td><td class="num">첫 진입 <code>6,125 ms</code> → 재진입 <b><code>1,242 ms</code></b></td><td>재로딩 알림 없음</td></tr>
+  <tr><td>WebGL 오류 및 Context Lost</td><td class="num"><code>Shader Error 1281/1282</code>, <code>Context Lost 1</code>, 오디세이 컨텍스트 생성 실패</td><td class="num"><b>모두 <code>0건</code></b></td><td>크래시 완전 해소</td></tr>
+</table>
+
+<h3 id="m-odyssey">5.2 오디세이 디버그 모드 &amp; 5단계 스터터 벤치마크 (Step 5 → Step 6)</h3>
+<p>초저사양 저해상도(<code>580×268</code> 렌더 버퍼 · <code>super-low</code>) 기준 프로젝트 자체 벤치마크(<code>window.__odyssey.debug.startBenchmark("mars")</code>)로 오디세이 추가 최적화 전(<code>step5</code>)과 후(<code>step6</code>)를 비교했습니다.</p>
+<table>
+  <tr><th>구간 / 지표</th><th>최적화 전 (Step 5)</th><th>최적화 후 (Step 6)</th><th>변화 / 의미</th></tr>
+  <tr>
+    <td><b>정지 상태 (아틀라스 비행장)</b></td>
+    <td><code>40.1 FPS</code> · 1% Low <code>13.3</code><br>p95/p99 <code>50 / 66.6 ms</code></td>
+    <td><b><code>60 FPS</code> · 1% Low <code>59.5</code></b><br>p95/p99 <b><code>16.8 / 16.8 ms</code></b></td>
+    <td><code>fps: 45→0</code>으로 60Hz 지터 완전 제거</td>
+  </tr>
+  <tr>
+    <td><b>정지 시 삼각형 / 바위 / JS 힙</b></td>
+    <td>삼각형 <code>265,722</code> · 바위 <code>288</code><br>벤치 후 JS 힙 <code>642 MiB</code></td>
+    <td>삼각형 <b><code>69,882</code></b> · 바위 <code>0</code><br>벤치 후 JS 힙 <b><code>446.8 MiB</code></b></td>
+    <td>삼각형 <b>-73.7%</b> · 힙 <b>-195.2 MiB</b></td>
+  </tr>
+  <tr>
+    <td><b>화성 저공 비행 (300 m/s, 80 m)</b></td>
+    <td><code>40 fps</code> · 1% <code>14</code> · p95 <code>50 ms</code> · 최악 <code>83 ms</code> · GPU <code>13.57 ms</code></td>
+    <td><b><code>58 fps</code></b> · 1% <code>13.9</code> · p95 <b><code>16.8 ms</code></b> · 최악 <code>200 ms</code> · GPU <b><code>10.88 ms</code></b></td>
+    <td>평균·p95 60Hz 회복 (초반 단발 스파이크 1회 잔존)</td>
+  </tr>
+  <tr>
+    <td><b>화성 착륙 둘러보기</b></td>
+    <td><code>58 fps</code> · 1% <code>22</code> · 최악 <code>50 ms</code></td>
+    <td><b><code>60 fps</code> · 1% <code>59.3</code></b> · 최악 <b><code>16.9 ms</code></b> · GPU <code>7.47 ms</code></td>
+    <td>스터터 완전 해소</td>
+  </tr>
+  <tr>
+    <td><b>화성 3인칭 저공</b></td>
+    <td><code>60 fps</code> · 1% <code>59</code> · 최악 <code>17 ms</code></td>
+    <td><b><code>60 fps</code> · 1% <code>59.3</code></b> · 최악 <b><code>16.9 ms</code></b> · GPU <code>8.29 ms</code></td>
+    <td>완벽한 60 FPS 유지</td>
+  </tr>
+  <tr>
+    <td><b>화성 궤도 (400 km)</b></td>
+    <td><code>43 fps</code> · 1% <code>20</code> · 최악 <code>50 ms</code> · GPU <code>12.09 ms</code></td>
+    <td><b><code>60 fps</code> · 1% <code>59.3</code></b> · 최악 <b><code>16.9 ms</code></b> · GPU <b><code>9.79 ms</code></b></td>
+    <td>스터터 완전 해소</td>
+  </tr>
+  <tr>
+    <td><b>이오 저공 비행</b></td>
+    <td><code>40 fps</code> · 1% <code>15</code> · p95 <code>50 ms</code> · 최악 <code>67 ms</code> · GPU <code>12.05 ms</code></td>
+    <td><b><code>59.9 fps</code> · 1% <code>49.6</code></b> · p95 <b><code>16.8 ms</code></b> · 최악 <code>33.4 ms</code> · GPU <code>10.68 ms</code></td>
+    <td>1% Low <b>+231%</b> 상승</td>
+  </tr>
+  <tr>
+    <td><b>25 ms 초과 스파이크 총 건수</b></td>
+    <td class="num"><code>250건</code></td>
+    <td class="num"><b><code>7건</code></b></td>
+    <td><b>-97.2%</b> (Context Lost <code>0</code>)</td>
+  </tr>
+</table>
+
+<div class="grid3">
+  <figure><a class="zoom" href="screenshots/step5_03_odyssey_debug_panel.png"><img src="screenshots/step5_03_odyssey_debug_panel.png" alt="최적화 전 오디세이 디버그 패널: 40.1 FPS 및 주황색 프레임 지연 막대"></a>
+    <figcaption><span class="t">최적화 전 (Step 5)</span><code>fps: 45</code> 지터 때문에 <code>40.1 FPS · 1% Low 13.3</code>, 주황 지연 막대가 교차합니다.</figcaption></figure>
+  <figure><a class="zoom" href="screenshots/step6_02_debug_panel.png"><img src="screenshots/step6_02_debug_panel.png" alt="최적화 후 오디세이 디버그 패널: 60 FPS 및 균일한 파란색 막대"></a>
+    <figcaption><span class="t">최적화 후 (Step 6 · 아틀라스 비행장)</span>전 구간 <b>파란색 <code>16.7 ms</code></b> 균일 막대(<code>60 FPS · 1% Low 59.5</code>)를 유지합니다.</figcaption></figure>
+  <figure><a class="zoom" href="screenshots/step6_03_mars_lowfly.png"><img src="screenshots/step6_03_mars_lowfly.png" alt="최적화 후 화성 저공 비행 중 디버그 패널"></a>
+    <figcaption><span class="t">최적화 후 (Step 6 · 화성 저공 비행)</span><code>GRID 16×16</code>으로 경량화한 상태에서도 지평선과 조종석이 자연스럽게 유지되며 <code>59.5 FPS</code>(<code>CPU 1.5 ms</code>)로 비행합니다.</figcaption></figure>
+</div>
+
+<h3 id="m-other-modes">5.3 유니버스(극한 환경 1·2차) · 샌드박스 · 제네시스 · 지구본 실측</h3>
+<table>
+  <tr><th>모드 (<code>super-low</code>)</th><th>최적화 전 기준 / 문제점</th><th>최적화 후 실측</th><th>비고</th></tr>
+  <tr>
+    <td><b>유니버스</b> (<code>DEV · 유니버스</code>)</td>
+    <td>초기 삼각형 <code>111,395</code> · 버퍼 <code>93.9 MiB</code></td>
+    <td>현재 프레임 <code>16.7 ms</code> (10초 평균 <code>53.1 FPS</code>) · GPU <code>5.7 ms</code><br><b>드로콜 <code>27</code> · 삼각형 <code>23,532</code></b> · JS 힙 <code>468.4 MiB</code></td>
+    <td>삼각형 초기 대비 <b>-78.9%</b> · <code>Context Lost 0</code></td>
+  </tr>
+  <tr>
+    <td><b>유니버스 극한 환경 1차</b><br>(목성·토성 근접 · 전체 위성 · <code>x5</code> 배속)</td>
+    <td><code>solar_wide</code> <code>14.2 FPS</code>(드로콜 <code>820</code>)<br><code>conjunction_closeup</code> <code>12.0 FPS</code>(드로콜 <code>849</code>)</td>
+    <td><code>solar_wide</code> <b><code>49.6 FPS</code></b>(드로콜 <b><code>47</code></b>)<br><code>conjunction_closeup</code> <b><code>60.0 FPS</code></b>(1% Low <code>59.3</code>, 드로콜 <b><code>84</code></b>)</td>
+    <td><code>OuterMoonBatch</code> + GPU 궤도 트레일 · 오류 <code>0건</code></td>
+  </tr>
+  <tr>
+    <td><b>유니버스 극한 환경 2차</b><br>(목성·토성 동시 시야 · 전체 천체 표시 · <code>x3~x5</code>)</td>
+    <td><code>super-low x5</code>: <code>31.0 FPS</code> (<code>32.2 ms</code>, p95 <code>52.7 ms</code>)<br>삼각형 <code>136,750</code> · 궤도선 <code>24,114</code> · 포인트 <code>19,200</code><br><code>low x3</code>: <code>19.9 FPS</code> (<code>50.2 ms</code>, max <code>80.1 ms</code>)<br>삼각형 <code>1,036,681</code> · 드로콜 <code>603</code> · <code>full</code> 고착 <code>11개</code></td>
+    <td><code>super-low x5</code>: <b><code>52.4 FPS</code></b> (<b><code>19.1 ms</code></b>, p95 <code>27.9 ms</code>)<br>삼각형 <b><code>61,022</code></b> · 궤도선 <b><code>14,167</code></b> · 포인트 <b><code>1,500</code></b><br><code>mw 5.53→0.99 ms</code> · <code>labels 5.40→1.27 ms</code><br><code>low x3</code>: <b><code>34.4 FPS</code></b> (<b><code>29.1 ms</code></b>, max <code>45.6 ms</code>)<br>삼각형 <b><code>103,628</code></b> · 드로콜 <b><code>129</code></b> · <code>full</code> 고착 <b><code>0개</code></b> · 포인트 <b><code>2,500</code></b></td>
+    <td><code>super-low</code> <b>+69%</b> · <code>low</code> <b>+73%</b><br>삼각형 <b>-55% / -90%</b> · 오류 <code>0건</code><br>(Edge 헤드리스 Intel HD 530 실측)</td>
+  </tr>
+  <tr>
+    <td><b>샌드박스</b> (<code>DEV · 샌드박스</code>)</td>
+    <td><code>360×360</code> 격자 고정 → 총 <b><code>552,962</code> 삼각형</b> · MSAA 강제</td>
+    <td>현재 프레임 <code>16.6 ms</code> (전환 직후 평균 <code>42.5 FPS</code>)<br><b>CPU <code>1.3 ms</code> · GPU <code>0.7 ms</code> · 삼각형 <code>47,906</code></b> · 버퍼 <code>0.8 MiB</code></td>
+    <td>삼각형 <b>-91.3%</b> · 버퍼 <code>7.8 → 0.8 MiB</code></td>
+  </tr>
+  <tr>
+    <td><b>제네시스</b> (<code>DEV · 제네시스</code>)</td>
+    <td>자유 장면 고정 입자 최대 <code>28,800개</code> · 장면 미해제 누적</td>
+    <td>현재 프레임 <code>16.7 ms</code> (전환 직후 평균 <code>54.3 FPS</code>)<br><b>CPU <code>1 ms</code> · GPU <code>0.3 ms</code> · 삼각형 <code>1,286</code> · 점 <code>4,000</code></b> · 버퍼 <code>0.2 MiB</code></td>
+    <td>JS 힙 <code>419.1 MiB</code> (가장 가벼움)</td>
+  </tr>
+  <tr>
+    <td><b>관측지 지구본</b> (<code>ObservationGlobe</code>)</td>
+    <td>가만히 있어도 <b>매 프레임 60 FPS 무한 렌더링</b></td>
+    <td><b>대기 1.5초 동안 WebGL <code>drawElements</code> <code>0회</code></b><br>드래그 조작 시 <b><code>160회</code></b> 즉시 온디맨드 렌더</td>
+    <td>대기 중 GPU 낭비 <b>100% 제거</b></td>
+  </tr>
+  <tr>
+    <td><b>플래너 · 크로니클</b></td>
+    <td>크로니클 3D 전환 시 8K 직접 로드</td>
+    <td>플래너 정상 진입 · 크로니클 <code>16.6 ms</code>(준비 <code>691.9 ms</code>, 135 임무)</td>
+    <td>8K JPG 요청 <code>0건</code> · <code>Context Lost 0</code></td>
+  </tr>
+</table>
+
+<div class="grid2">
+  <figure><a class="zoom" href="screenshots/step7_01_universe.png"><img src="screenshots/step7_01_universe.png" alt="Step 7 유니버스 디버그 패널"></a>
+    <figcaption><span class="t">유니버스 (`DEV · 유니버스`)</span>유니버스 <code>드로콜 27 · 삼각형 23,532 · GPU 5.7 ms</code>로 가볍게 유지됩니다.</figcaption></figure>
+  <figure><a class="zoom" href="screenshots/step7_02_sandbox.png"><img src="screenshots/step7_02_sandbox.png" alt="Step 7 샌드박스 디버그 패널"></a>
+    <figcaption><span class="t">샌드박스 (`DEV · 샌드박스`)</span><code>96×96</code> 격자로 줄인 뒤에도 격자 선은 선명하며 <code>CPU 1.3 ms · GPU 0.7 ms</code>, 파란 60 FPS 막대가 이어집니다.</figcaption></figure>
+  <figure><a class="zoom" href="screenshots/step7_03_genesis.png"><img src="screenshots/step7_03_genesis.png" alt="Step 7 제네시스 디버그 패널"></a>
+    <figcaption><span class="t">제네시스 (`DEV · 제네시스`)</span>입자 축소 및 장면 해제 적용 후 <code>CPU 0.3~1 ms · GPU 0.3 ms</code>로 파란 60 FPS선을 유지합니다.</figcaption></figure>
+  <figure><a class="zoom" href="screenshots/step7_04_globe.png"><img src="screenshots/step7_04_globe.png" alt="Step 7 플라네타리움 관측 조건 지구본"></a>
+    <figcaption><span class="t">관측지 지구본 (플라네타리움 → 관측 조건)</span>조작 시 즉시 <code>160회</code> 그려지고, 멈추면 GPU 드로우가 <code>0회</code>로 정지합니다.</figcaption></figure>
+</div>
+
+<h3 id="m-api">5.4 백엔드 카탈로그 API 속도 &amp; Vite 빌드 · 중간 품질 전환 (Step 8)</h3>
+<table>
+  <tr><th>엔드포인트 / 항목</th><th>최적화 전 (디버그 실측)</th><th>1차 (콜드)</th><th>2차 (서버 인메모리 캐시)</th><th>3차 (<code>If-None-Match</code> 304)</th></tr>
+  <tr>
+    <td><code>/api/atlas/catalog/clusters/</code> (<code>13.09 MB</code>)</td>
+    <td class="num"><code>3,569.6 ~ 4,008.6 ms</code></td>
+    <td class="num"><code>1,355.52 ms</code></td>
+    <td class="num"><b><code>128.19 ms</code></b> (약 31× 단축)</td>
+    <td class="num"><b><code>4.84 ms</code></b></td>
+  </tr>
+  <tr>
+    <td><code>/api/atlas/catalog/extended/</code> (<code>3.59 MB</code>)</td>
+    <td class="num"><code>717 ~ 2,346.9 ms</code></td>
+    <td class="num"><code>319.43 ms</code></td>
+    <td class="num"><b><code>43.62 ms</code></b></td>
+    <td class="num"><b><code>8.44 ms</code></b></td>
+  </tr>
+</table>
+<ul>
+  <li><b>Chrome 디버그 패널 API 시간:</b> 초기 <code>clusters 944.8 ms · extended 254.8 ms</code>, 페이지 재로딩 시 <code>clusters 397.4 ms · extended 522.8 ms</code>(브라우저 파싱 포함, 기존 4초대 대비 대폭 감소).</li>
+  <li><b>실행 중 품질 프리셋 전환 검증 (<code>super-low → balanced → low → super-low</code>):</b> 전환 중 콘솔/페이지 에러 <b><code>0건</code></b>, <code>Context Lost: 0</code>.</li>
+  <li><b>Vite 프로덕션 빌드 벤더 청크 (<code>npm run build</code>):</b> <code>vendor-astro</code> (<code>104.97 kB</code> / gzip <code>43.23 kB</code>), <code>vendor-vue</code> (<code>106.13 kB</code> / gzip <code>40.78 kB</code>), <code>vendor-three</code> (<code>755.53 kB</code> / gzip <code>192.51 kB</code>) 분리 완료, <b>CSS minifier 경고 0건</b>.</li>
+</ul>
+
+<h3 id="m-pc">5.5 Windows 작업 관리자 PC 자원 변화 (Step 5 → Step 6 → Step 7)</h3>
+<p>Webex(화상회의) · Discord · VS Code가 모두 켜진 상태에서 Python 백엔드 + Chrome 3D 테스트를 동시에 돌렸을 때의 하드웨어 수치 요약입니다.</p>
+<table>
+  <tr><th>PC 성능 지표 (물리 RAM <code>7.89 GB</code> · VRAM <code>2,048 MiB</code>)</th><th>Step 5 (오디세이 최적화 전, 62샘플)</th><th>Step 6 (오디세이 최적화 후, 34샘플)</th><th>Step 7 (전 모드 순회, 21샘플)</th></tr>
+  <tr><td><b>CPU 사용률</b> (최소 / 평균 / 최대)</td><td class="num"><code>6%</code> / <code>40.74%</code> / <code>100%</code></td><td class="num"><code>19%</code> / <code>46.47%</code> / <code>93%</code></td><td class="num"><code>9%</code> / <b><code>39.86%</code></b> / <code>74%</code></td></tr>
+  <tr><td><b>물리 RAM 사용 / 가용 최소</b></td><td class="num">평균 <code>6.67 GB</code> (여유 최소 <code>0.29 GB</code>)</td><td class="num">평균 <code>7.22 GB</code> (여유 최소 <code>0.39 GB</code>)</td><td class="num">평균 <code>7.23 GB</code> (여유 최소 <code>0.39 GB</code>)</td></tr>
+  <tr><td><b>가상메모리 커밋 최대</b> (<code>18.89 GB</code> 한도)</td><td class="num"><code>17.32 GB</code></td><td class="num"><b><code>14.71 GB</code></b></td><td class="num"><code>15.71 GB</code></td></tr>
+  <tr><td><b>디스크 페이징 (<code>Pages/sec</code> 평균 / 최대)</b></td><td class="num"><code>3,119.08</code> / <code>21,802</code></td><td class="num"><code>3,342.97</code> / <code>60,808</code></td><td class="num"><b><code>1,445.81</code> / <code>9,990</code></b></td></tr>
+  <tr><td><b>GTX 960M VRAM (평균 / 최대)</b></td><td class="num"><code>321.5</code> / <b><code>1,602 MiB</code></b></td><td class="num"><b><code>161.59</code> / <code>314 MiB</code> (-80.4%)</b></td><td class="num"><code>325.62</code> / <code>860 MiB</code></td></tr>
+  <tr><td><b>GPU 코어 사용률 (평균 / 최대)</b></td><td class="num"><code>21.82%</code> / <code>55%</code></td><td class="num"><code>32.79%</code> / <code>66%</code></td><td class="num"><b><code>11.38%</code> / <code>28%</code></b></td></tr>
+  <tr><td><b>Chrome / Python 작업 세트 (평균 / 최대 MB)</b></td><td class="num">Chrome <code>2,032 / 3,072</code><br>Python <code>123.5 / 163</code></td><td class="num">Chrome <code>2,407 / 2,824</code><br>Python <code>125.8 / 177</code></td><td class="num">Chrome <b><code>2,330 / 2,639</code></b><br>Python <code>130.3 / 139</code></td></tr>
+</table>
+<div class="note warn">
+  <b>남은 단발 스파이크의 물리적 이유 (정직한 진단):</b> Step 6 화성 저공 비행 초반 <code>200 ms</code> 스파이크 1건은 JS 메인 스레드 정체(<code>longTasks: []</code>)가 아니라, <code>7.89 GB</code> 물리 RAM에 Chrome + Webex + Discord + VS Code가 공존해 가용 RAM이 <code>0.39 GB</code>까지 떨어질 때 발생한 Windows 디스크 스왑(<code>Pages/sec</code>)과 D3D11 WebGL 지형 버퍼 동기화 영향입니다. 코드 GPU 부하는 이미 2 GB 한도의 15%(<code>314 MiB</code>)로 안전권입니다.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="gallery">6. 오디세이 하이브리드 3D/CSS 콕핏 &amp; 유니버스 목성·토성 근접 검증 갤러리</h2>
+<p><code>1280×720</code> 데스크톱 환경에서 Edge 헤드리스 Playwright(<code>super-low</code>) 실구동으로 확인한 검증 화면입니다 (<code>pageErrors: 0</code>, <code>consoleErrors: 0</code>, <code>Context Lost: 0</code>).</p>
+<div class="grid2">
+  <figure><a class="zoom" href="screenshots/odyssey_cockpit_3d.png"><img src="screenshots/odyssey_cockpit_3d.png" alt="오디세이 하이브리드 3D 조종석 (원근 투영 고선명 HTML · 중앙 돔 회피)"></a>
+    <figcaption><span class="t">① 하이브리드 3D 조종석 (<code>odysseyCockpit: "3d"</code>)</span>5개 사각 계기판 텍스트를 <code>matrix3d</code> 원근 투영 HTML로 3D 베젤 안에 선명하게 띄우고, 중앙 <code>Destination</code> 패널을 투명 처리해 3D 항법구(navball) 돔을 가리지 않도록 수정했습니다.</figcaption></figure>
+  <figure><a class="zoom" href="screenshots/odyssey_cockpit_css.png"><img src="screenshots/odyssey_cockpit_css.png" alt="오디세이 CSS HUD 오버레이 모드"></a>
+    <figcaption><span class="t">② CSS HUD 오버레이 (초선명 · <code>odysseyCockpit: "css"</code>)</span>3D 조종석 렌더·캔버스 업로드를 생략하고 하단에 5분할 초선명 HTML/CSS 계기판(<code>TARGET · SPEED · DESTINATION · ALTITUDE · RADAR</code>)을 표시합니다.</figcaption></figure>
+</div>
+<figure><a class="zoom" href="screenshots/universe_jupiter_saturn_x5.png"><img src="screenshots/universe_jupiter_saturn_x5.png" alt="유니버스 목성·토성 근접 동시 시야 전체 천체 표시 5배속 검증 화면"></a>
+  <figcaption><span class="t">③ 유니버스 목성·토성 근접 동시 시야 (<code>전체 천체 표시</code> · <code>x5</code> 배속 · <code>super-low</code>)</span>목성과 갈릴레이·외곽 위성(107개), 그 뒤편의 고리 달린 토성과 외곽 위성(276개) 궤도 트레일, 정적 큐브맵으로 구운 배경 은하수가 함께 선명하게 표시되며 <code>52.4 FPS</code> · 오류 <code>0건</code>으로 동작합니다.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="closing">7. 최종 테스트 · 의도적으로 제외한 항목 · 병합 가이드</h2>
+
+<h3>7.1 최종 자동 테스트 통과 기록</h3>
+<table>
+  <tr><th>검사 대상</th><th>실행 명령</th><th>최종 결과</th></tr>
+  <tr><td>프런트엔드 단위 테스트 전체</td><td><code>node ./node_modules/vitest/vitest.mjs run</code> (<code>frontend/</code>)</td><td><span class="badge b-ok">통과</span> <b>74개 파일, 484개 테스트 모두 통과</b> (<code>cockpitProjection.test.js</code> 3/3 포함 · 실패/스킵 0)</td></tr>
+  <tr><td>백엔드 카탈로그 캐시 테스트</td><td><code>python manage.py test api.test_atlas_catalog_cache</code> (<code>backend/</code>)</td><td><span class="badge b-ok">통과</span> <b>3/3 테스트 통과</b> (<code>0.084s</code>)</td></tr>
+  <tr><td>프로덕션 빌드 + CSS 검사</td><td><code>npm.cmd run build</code> (<code>frontend/</code>)</td><td><span class="badge b-ok">통과</span> 1,167개 모듈 빌드 성공 · 벤더 청크 3종 분리 · CSS 경고 <b>0건</b></td></tr>
+  <tr><td>오디세이 1인칭 콕핏 실구동 (하이브리드 3D ↔ CSS)</td><td>Playwright Edge 헤드리스 (<code>1280×720</code>, <code>super-low</code>)</td><td><span class="badge b-ok">통과</span> <code>5/5</code> 패널 원근 투영 · 중앙 3D 돔 노출 · 오류/<code>Context Lost</code> <b>0건</b></td></tr>
+  <tr><td>유니버스 목성·토성 근접 실구동 (<code>전체 천체 표시 · x3~x5</code>)</td><td>Playwright Edge 헤드리스 (<code>super-low / low</code>)</td><td><span class="badge b-ok">통과</span> <code>super-low x5 52.4 FPS</code> · <code>low x3 34.4 FPS</code> · <code>full</code> 고착 <code>0개</code> · 오류 <b>0건</b></td></tr>
+</table>
+
+<h3>7.2 의도적으로 제외(보류)한 추가 최적화와 그 이유</h3>
+<p>성능 수치는 더 깎을 수 있었지만, 아래 3가지는 <b>체감 서비스 퀄리티 저하·반복 로딩·팀 병합 충돌 위험</b>을 막기 위해 의도적으로 적용하지 않았습니다.</p>
+<ul>
+  <li><b>다른 모드 진입 시 <code>&lt;SolarView&gt;</code> WebGL 언마운트 / 플라네타리움 iframe 해제</b>: 160~250 MiB의 RAM을 추가로 비울 수 있으나, 모드를 오갈 때마다 재로딩(최대 6~11초)이 반복되어 “잦은 로딩으로 사용자 불편 금지” 원칙에 어긋납니다.</li>
+  <li><b>대형 3D GLB(<code>tiangong 18 MB</code>, <code>iss 12.7 MB</code> 등) · 성운 PNG · MP3 일괄 재압축</b>: 모델 수동 검수(UV/노멀/애니메이션 확인)가 필요하고 대용량 바이너리 Diff가 쌓여 <code>master</code> 병합 리스크가 큽니다.</li>
+  <li><b><code>clusters</code> 13 MB JSON의 저사양 동적 부분 수신(<code>?density=25</code>)</b>: 중간에 품질을 <code>super-low → high</code>로 올릴 때 나머지 75% 성단을 재요청/병합하는 복잡도가 커지므로 서버 캐싱(<code>128 ms / 4.84 ms</code>)으로 안전하게 해결했습니다.</li>
+</ul>
+
+<h3>7.3 <code>master</code> 병합 전 체크리스트</h3>
+<ol>
+  <li>현재 모든 변경은 브랜치 <code>feature/super-low-mode</code>에 보관되어 있으며, 모바일 관련 변경 사항은 모두 원복/삭제하고 PC 최적화 및 문서만 남겼습니다.</li>
+  <li>커밋 시 <code>frontend/public/assets/1k/*.webp</code>(20개, <code>1.28 MB</code>), <code>frontend/src/scene/outerMoonBatch.js</code>, <code>frontend/src/scene/odyssey/cockpitProjection.js</code>, <code>frontend/tests/unit/cockpitProjection.test.js</code>, <code>backend/api/test_atlas_catalog_cache.py</code>, <code>frontend/tests/unit/terrainPatch.test.js</code>, <code>docs/modes/*.md</code>, <code>README.md</code>, <code>docs/super-low-optimization/</code>이 함께 포함되는지 확인하세요.</li>
+  <li><code>frontend/dist/</code>는 <code>.gitignore</code> 대상이므로 커밋되지 않습니다. 필요하면 배포 환경에서 <code>npm run build</code>로 빌드하세요.</li>
+</ol>
+
+<footer class="record" id="record">
+  <h2>8. 측정 환경 및 문서 기준</h2>
+  <ul>
+    <li><b>기준 브랜치 · 베이스:</b> <code>feature/super-low-mode</code> (베이스 <code>master @ 015cdfa</code>)</li>
+    <li><b>실측 PC 사양:</b> Windows (64비트), CPU <code>Intel Core i7-6700HQ</code> (4코어/8스레드), RAM <code>7.89 GB</code>, GPU <code>NVIDIA GeForce GTX 960M (2,048 MiB VRAM)</code> · 유니버스 2차 목성·토성 근접 실측은 Edge 헤드리스 Playwright <code>Intel HD Graphics 530</code> D3D11 ANGLE WebGL 2.0 경로</li>
+    <li><b>동시 실행 조건:</b> 실제 사용 조건과 동일하게 <code>Webex</code>(<code>CiscoCollabHost</code>) + <code>Discord</code> + <code>VS Code</code>가 실행 중인 상태에서 측정</li>
+    <li><b>검증 날짜:</b> 2026-12-11 ~ 2026-12-20</li>
+    <li><b>주의:</b> 이 문서의 수치는 모두 실제 <code>vite</code> + Django 로컬 서버(<code>--low-mem --no-open</code>), Chromium 실구동, <code>Vitest</code>, Django <code>manage.py test</code>, Windows Performance Counter 출력값을 그대로 옮긴 것입니다.</li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>

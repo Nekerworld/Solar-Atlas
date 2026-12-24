@@ -1,0 +1,155 @@
+{
+  "asset": "kourou_ela1",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 9544,
+  "references": [
+    "https://www.esa.int/ESA_Multimedia/Images/2003/05/Ariane_L01_ready_for_launch",
+    "https://www.esa.int/ESA_Multimedia/Images/2011/02/Spectacular_view_of_Ariane_from_top_of_launch_platform_1979",
+    "https://www.esa.int/ESA_Multimedia/Images/2003/05/Ariane_1_V14",
+    "https://www.esa.int/esapub/bulletin/bullet79/dalmau79.htm",
+    "https://www.iesf.fr/offres/doc_inline_src/752/Centre_Spatial_Guyane.pdf#page=7"
+  ],
+  "reference_dimensions_m": {
+    "rocket_height": 47.4,
+    "apron_y": -8.42,
+    "deck_y": -1.65,
+    "mast_top_y": 39.6,
+    "mast_width_at_foot": 3.83,
+    "mast_width_at_head": 1.88,
+    "arm_pivot_y": [
+      23.1,
+      29.7
+    ],
+    "gantry_roof_y": 52.89
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_gltf_m": [
+        4.28,
+        23.1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 68,
+      "default_deg": 68,
+      "angles": "Absolute from modelled connected pose. Estimated."
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_gltf_m": [
+        4.28,
+        29.7,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -85,
+      "default_deg": -85,
+      "angles": "Absolute from modelled connected pose. Estimated."
+    },
+    "mst": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "origin_basis_gltf_m": [
+        0,
+        -1.55,
+        0
+      ],
+      "origin_gltf_m": [
+        0,
+        -1.55,
+        -40
+      ],
+      "service_m": 0,
+      "parked_m": 40,
+      "default_m": 40,
+      "distance_estimated": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "kourou_ela1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_deck": {
+      "parent": "kourou_ela1",
+      "origin": [
+        0,
+        -1.649999976158142,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "kourou_ela1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "kourou_ela1",
+      "origin": [
+        0,
+        -1.5499999523162842,
+        -40
+      ]
+    },
+    "service_arm_0": {
+      "parent": "kourou_ela1",
+      "origin": [
+        4.28000020980835,
+        23.100000381469727,
+        0
+      ]
+    },
+    "service_arm_1": {
+      "parent": "kourou_ela1",
+      "origin": [
+        4.28000020980835,
+        29.700000762939453,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "kourou_ela1",
+      "origin": [
+        6.21999979019165,
+        -1.649999976158142,
+        0
+      ]
+    },
+    "kourou_ela1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "1979 L01 launch configuration, used for Giotto V14 as well. Low-angle reference: user collage, middle-right panel. Black mast taper, two visible arm levels and edge railings are scaled to the 47.4 m airframe. Their exact dimensions and hinge detail are estimated.",
+    "The modern tower in the lower-left panel is a colour and cladding cue. IESF records demolition of the Ariane-era gantry; identity of the distant modern tower is unconfirmed. Gantry section, undercarriage, colour placement, travel and park orientation are estimates.",
+    "Deck footprint, duct and retaining geometry, mount/shoes, umbilical piping, red hinge accents and road grade are estimates. Outer retaining walls reach the same lowest Y as the duct floor. Default arms are swung clear. No as-built bearings are implied."
+  ],
+  "ground_y_m": -10.0,
+  "apron_y_m": -8.42,
+  "vehicle_asset": "library/early_missions/ariane_1.glb"
+}

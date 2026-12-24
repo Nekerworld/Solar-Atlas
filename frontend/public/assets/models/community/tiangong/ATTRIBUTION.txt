@@ -7,3 +7,6 @@ Texture: original flag base-color image; other surfaces use source PBR materials
 Original archive SHA-256: 58363f779689bcf3ab9b8ea8c5be824dcc5235558f076a77a138e4149e5f3b7a
 
 2026-10-22 appearance adjustment: ISS-inspired desaturated charcoal solar cells, muted bronze panel frames and warm off-white/silver hull. Metalness/roughness tuned to ISS material ranges; removed white hull emissive factor. Original geometry, UVs and flag texture unchanged. ISS texture atlases are not reused because their UV layout differs.
+
+Additional runtime derivative: tiangong.glb uses glTF Transform simplify (meshoptimizer target ratio 0.19, error 0.012). 249,267 triangles counted across mesh instances. Original credit and CC BY 4.0 apply.
+Static meshes were joined by compatible material for rendering (21 draw primitives).

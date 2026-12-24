@@ -1,0 +1,24 @@
+{
+  "boundsWgs84": {
+    "west": -86,
+    "south": 24,
+    "east": -76,
+    "north": 34
+  },
+  "day": {
+    "source": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+    "layer": "BlueMarble_ShadedRelief",
+    "credit": "NASA EOSDIS GIBS / NASA Earth Observatory"
+  },
+  "night": {
+    "source": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+    "product": "NASA Earth Observatory Black Marble 2012 Color B1, 500 m",
+    "cropPixels": [
+      960,
+      13440,
+      3360,
+      15840
+    ],
+    "credit": "NASA Earth Observatory / NOAA NGDC / Suomi NPP VIIRS"
+  }
+}

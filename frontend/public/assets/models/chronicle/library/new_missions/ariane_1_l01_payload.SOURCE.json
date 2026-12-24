@@ -1,0 +1,67 @@
+{
+  "asset": "ariane_1_l01_payload",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 952,
+  "references": [
+    "https://historicalarchives.esa.int/press-kits-first-ariane-flights-0",
+    "https://www.ariane.group/en/news/the-genesis-of-ariane-1-and-the-start-of-a-fabulous-space-journey-for-europe/",
+    "https://conference.sdo.esoc.esa.int/proceedings/isdrw02/paper/10/ISDRW02-paper10.pdf#page=5",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/1979-1984.pdf#page=554"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      2.2,
+      2.2,
+      2.2
+    ],
+    "model_envelope_xyz": [
+      2.2,
+      2.2,
+      2.2
+    ],
+    "published": {
+      "capsule_kg": 217,
+      "ballast_kg": 1385,
+      "manufacturer_total_kg": 1645,
+      "dimensions": "unverified; legacy envelope retained"
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "ballast": {
+      "parent": "instrumented_test_payload",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "technological_capsule": {
+      "parent": "instrumented_test_payload",
+      "origin": [
+        0,
+        1.4800000190734863,
+        0
+      ]
+    },
+    "instrumented_test_payload": {
+      "parent": "Ariane_1_L01_payload",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Ariane_1_L01_payload": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Simple cylindrical CAT instrumented test payload. ESOC paper identifies 217 kg capsule plus 1385 kg ballast; manufacturer quotes 1645 kg launch mass. Original 2.2 m envelope retained. Relative heights, transition seam, chamfers, surface finish and orientation of ballast/capsule estimated from function, no flight exterior photo available.",
+  "photo_reference": null
+}

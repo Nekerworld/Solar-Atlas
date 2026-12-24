@@ -6,7 +6,7 @@
 // 같은 빛 계산으로 함께 어두워진다. 원판 둘레에는 노이즈로 만든 산맥 지평선(horizon.js)을 세운다.
 // 천구 엔진의 three를 쓰기 위해 c.three로만 만든다.
 
-import {placeHorizon} from './horizon.js'
+import {placeHorizon, setHorizonPalette} from './horizon.js'
 
 // 텍스처 한 장(이어 붙여도 이음매가 없다)이 덮는 땅의 한 변(m)
 const TILE_METERS = 0.8
@@ -116,13 +116,14 @@ function plainMaterial(m) {
   }
 }
 
-/** 지구 표면의 지도를 평균색 한 점으로 바꾼다(지도가 다시 설정되어도 그리기 전에 바꾼다). */
-export function plainGround(c) {
+/** 관측 천체 표면의 지도를 평균색 한 점으로 바꾼다(지도가 다시 설정되어도 그리기 전에 바꾼다). */
+export function plainGround(c, body = 'earth') {
   const T = c.three
   groundTile()
   groundPixel ??= pixel(T, new Uint8Array([...mean.srgb, 255]), true)
   noLights ??= pixel(T, new Uint8Array([0, 0, 0, 255]), false)
-  c.scene.objects.earth?.traverse((o) => {
+  const planet = c.scene.objects[body] || c.scene.objects.earth
+  planet?.traverse((o) => {
     if (o.name !== 'planet surface' || !o.material || o.userData.plainGround) {
       return
     }
@@ -183,9 +184,21 @@ function patchMaterial(c) {
  */
 export function placeGroundPatch(c, site, axes) {
   const T = c.three
-  const earth = c.scene.objects.earth
+  const bodyName = site.body || 'earth'
+  const earth = c.scene.objects[bodyName] || c.scene.objects.earth
   if (!earth) {
     return
+  }
+  // 대기·지면 색: 달(무대기·회색), 화성(얇은 대기·적갈색), 그 외는 보도블록 평균색 유지.
+  setHorizonPalette(bodyName)
+  if (bodyName === 'moon') {
+    mean.srgb = [120, 120, 118]
+    mean.linear = mean.srgb.map(toLinear)
+  } else if (bodyName === 'mars') {
+    mean.srgb = [140, 78, 48]
+    mean.linear = mean.srgb.map(toLinear)
+  } else {
+    setHorizonPalette('earth')
   }
   let patch = earth.userData.groundPatch
   if (!patch) {
@@ -205,6 +218,29 @@ export function placeGroundPatch(c, site, axes) {
 }
 
 let sunVector = null
+let observerPos = null
+/** @type {{body: string, lat: number, lon: number, alt?: number}|null} */
+let observerSite = null
+
+/**
+ * 현재 서 있는 관측 지점. 하늘 밝기(태양 고도)는 이 천체 기준이다.
+ *
+ * @param {{body?: string, lat: number, lon: number, alt?: number}|null} site
+ */
+export function setObserverSite(site) {
+  observerSite = site
+    ? { body: site.body || "earth", lat: site.lat, lon: site.lon, alt: site.alt ?? 0 }
+    : null
+}
+
+/** 구면 천체 고정 좌표계에서의 지평축(+Y 북극). */
+function surfaceAxes(T, lat, lon) {
+  const p = lat * Math.PI / 180
+  const l = lon * Math.PI / 180
+  return {
+    up: new T.Vector3(Math.cos(p) * Math.cos(l), Math.sin(p), -Math.cos(p) * Math.sin(l)),
+  }
+}
 
 /** 태양 고도(도)에서의 표시 밝기(로그로 이어 붙인다). */
 function skylightDisplay(altitudeDeg) {
@@ -231,8 +267,9 @@ function skylightDisplay(altitudeDeg) {
  */
 export function updateGroundLight(c, up) {
   const altitude = sunAltitude(c, up)
-  const patch = c.scene.objects.earth?.userData.groundPatch
-  if (altitude === null || !patch) {
+  const bodyName = observerSite?.body || "earth"
+  const patch = c.scene.objects[bodyName]?.userData.groundPatch
+  if (altitude === null || !patch?.material?.userData?.uSkylight) {
     return
   }
   const exposure = c.ui.renderer.toneMappingExposure
@@ -240,25 +277,43 @@ export function updateGroundLight(c, up) {
 }
 
 /**
- * 관측 지점에서 본 태양 고도(도). 땅 조각이 아직 없으면 null.
+ * 현재 관측 천체 표면에서 본 태양 고도(도).
+ * 금성처럼 자전이 느린 천체에서도 지구 낮밤이 아니라, 그 천체에서 태양이 떠 있는지로 밝기를 정한다.
  *
  * @param {object} c 천구 엔진
- * @param {object} [up] 관측 지점의 위 방향(천체 고정 좌표계). 없으면 땅 조각 위치에서 구한다
+ * @param {object} [up] 관측 지점의 위 방향(천체 고정 좌표계)
  * @returns {?number}
  */
 function sunAltitude(c, up) {
-  const earth = c.scene.objects.earth
-  const patch = earth?.userData.groundPatch
+  const T = c.three
+  const bodyName = observerSite?.body || "earth"
+  const body = c.scene.objects[bodyName]
   const world = c.scene.worldGroup
-  if (!patch || !world) {
+  if (!body || !world) {
     return null
   }
-  sunVector ??= new c.three.Vector3()
-  // 태양은 월드 그룹의 원점에 있다. 지구 좌표계로 옮겨 관측 지점에서 본 방향을 구한다.
+  sunVector ??= new T.Vector3()
+  observerPos ??= new T.Vector3()
+  // 태양은 월드 그룹의 원점. 관측 천체 좌표계로 옮겨 표면 지점에서 본 방향을 구한다.
   world.getWorldPosition(sunVector)
-  earth.worldToLocal(sunVector)
-  sunVector.sub(patch.position).normalize()
-  const zenith = up ?? patch.position.clone().normalize()
+  body.worldToLocal(sunVector)
+
+  const patch = body.userData.groundPatch
+  let zenith = up
+  if (patch) {
+    observerPos.copy(patch.position)
+    zenith ??= patch.position.clone().normalize()
+  } else if (observerSite && Number.isFinite(observerSite.lat) && Number.isFinite(observerSite.lon)
+      && body.props?.radius?.scalar) {
+    const axes = surfaceAxes(T, observerSite.lat, observerSite.lon)
+    const radius = body.props.radius.scalar + (observerSite.alt || 0)
+    observerPos.copy(axes.up).multiplyScalar(radius)
+    zenith ??= axes.up
+  } else {
+    return null
+  }
+
+  sunVector.sub(observerPos).normalize()
   return Math.asin(Math.max(-1, Math.min(1, sunVector.dot(zenith)))) * 180 / Math.PI
 }
 

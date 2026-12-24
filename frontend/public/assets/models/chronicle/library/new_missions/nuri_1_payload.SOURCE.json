@@ -1,0 +1,55 @@
+{
+  "asset": "nuri_1_payload",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12,
+  "references": [
+    "https://www.kari.re.kr/kor/article/ATCL87374b48c/15323",
+    "https://space.skyrocket.de/doc_sdat/nuri-test-payload.htm"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      2.1400001,
+      1.2900349,
+      2.1400001
+    ],
+    "model_envelope_xyz": [
+      2.1399999,
+      1.29,
+      2.1399999
+    ],
+    "published": {
+      "mass_kg": 1500,
+      "dimensions": "unverified; legacy envelope retained"
+    }
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "attach_payload": {
+      "parent": "payload_simulator",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "payload_simulator": {
+      "parent": "Nuri_1_Payload",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Nuri_1_Payload": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Inert 1.5 t box-shaped mass simulator. Corrected legacy cylindrical shape to a square block at 45 degrees, preserving original radial envelope and height. Exact block proportions, orientation and metallic finish estimated. No active subsystems.",
+  "photo_reference": null
+}

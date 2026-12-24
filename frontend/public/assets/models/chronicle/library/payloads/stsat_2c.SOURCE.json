@@ -1,0 +1,120 @@
+{
+  "asset": "STSAT-2C Naro Science Satellite",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8244,
+  "references": [
+    "https://satrec.kaist.ac.kr/03_06.php",
+    "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/sts2_reflector.html"
+  ],
+  "reference_dimensions_m": {
+    "published_xyz_in_model_axes": [
+      0.759,
+      1.134,
+      0.906
+    ],
+    "model_axes_gltf": [
+      "width",
+      "up",
+      "depth"
+    ],
+    "adapter_diameter_estimate": 0.616
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -90,
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 90,
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "stsat_2c",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "antenna_0": {
+      "parent": "bus",
+      "origin": [
+        -0.25,
+        0.8550000190734863,
+        -0.08299999684095383
+      ]
+    },
+    "antenna_1": {
+      "parent": "bus",
+      "origin": [
+        0.25,
+        0.8550000190734863,
+        -0.08299999684095383
+      ]
+    },
+    "array_0": {
+      "parent": "bus",
+      "origin": [
+        -0.4320000112056732,
+        0.43700000643730164,
+        0.2370000034570694
+      ]
+    },
+    "array_1": {
+      "parent": "bus",
+      "origin": [
+        0.4320000112056732,
+        0.43700000643730164,
+        0.2370000034570694
+      ]
+    },
+    "retroreflector": {
+      "parent": "bus",
+      "origin": [
+        0.1420000046491623,
+        0.8550000190734863,
+        0.1080000028014183
+      ]
+    },
+    "bus": {
+      "parent": "stsat_2c",
+      "origin": [
+        0,
+        0.11299999803304672,
+        0
+      ]
+    },
+    "launch_adapter": {
+      "parent": "stsat_2c",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stsat_2c": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Launch pose. User photograph shows the two extended, split-faced wings; their flight hinge positions, folded latch geometry, hidden-face finish, cell counts and antenna routing are estimates.",
+  "asset_state": "stowed",
+  "photo_reference": "User contact sheet 1, middle right."
+}

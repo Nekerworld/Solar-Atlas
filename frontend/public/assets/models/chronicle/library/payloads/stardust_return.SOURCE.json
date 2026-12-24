@@ -1,0 +1,82 @@
+{
+  "asset": "stardust_return",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10444,
+  "references": [
+    "https://ntrs.nasa.gov/api/citations/20080013470/downloads/20080013470.pdf#page=3",
+    "https://science.nasa.gov/photojournal/sample-return-capsule/",
+    "https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Asdu.src&version=1.3"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      0.81,
+      0.32,
+      0.81
+    ],
+    "langley_max_diameter": 0.811,
+    "langley_height": 0.499
+  },
+  "articulation": {
+    "heatshield": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "closed_deg": 0,
+      "open_deg": 95
+    }
+  },
+  "nodes_local_gltf_m": {
+    "sample_tray": {
+      "parent": "backshell",
+      "origin": [
+        0,
+        -0.005482971668243408,
+        0
+      ]
+    },
+    "backshell": {
+      "parent": "Sample return blunt cone",
+      "origin": [
+        0,
+        0.1814829707145691,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": "Sample return blunt cone",
+      "origin": [
+        0,
+        0.1814829707145691,
+        -0.40400001406669617
+      ]
+    },
+    "Sample return blunt cone": {
+      "parent": "return_capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "return_capsule": {
+      "parent": "stardust",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stardust": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Closed shell for capsule-release. Charcoal finish and one pale round marker from the recovery photo, smooth flight configuration without loose parachute lines or local scorching. Langley section compressed axially to retain the 0.32 m scene height. Estimate: marker size and azimuth, pre-entry shades, hinge geometry, 95 degree display angle and recessed collector tile layout. Interior and collector simplified."
+}

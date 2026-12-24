@@ -1,0 +1,136 @@
+{
+  "asset": "LC-39B · Space Shuttle era",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14672,
+  "references": [
+    "https://www3.nasa.gov/centers/kennedy/pdf/168440main_LC39-06.pdf",
+    "https://ntrs.nasa.gov/api/citations/20050172128/downloads/20050172128.pdf#page=56"
+  ],
+  "reference_dimensions_m": {
+    "mlp_length": 48.768,
+    "mlp_width": 41.148,
+    "mlp_height": 7.62,
+    "pad_grade_y": -8.1,
+    "trench_floor_y": -16.2,
+    "trench_width": 17.6784,
+    "fss_mast_tip_y": 91.44,
+    "fss_actual_height_above_grade": 105.7656,
+    "rss_actual_room_length": 31.0896,
+    "rss_actual_width": 15.24,
+    "rss_actual_height": 39.624,
+    "rss_actual_rotation_radius": 48.768
+  },
+  "articulation": {
+    "orbiter_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "extended_deg": 0,
+      "retracted_deg": 77.4
+    },
+    "gox_vent_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "extended_deg": 0,
+      "retracted_deg": 77.4,
+      "hood": "raised"
+    },
+    "rss": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "service_deg": -91,
+      "reference_travel_deg": 120,
+      "required_arm_pose_deg": {
+        "orbiter_access_arm": 0,
+        "gox_vent_arm": 0
+      }
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "LC39B",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "gox_vent_arm": {
+      "parent": "fss",
+      "origin": [
+        -6.096000671386719,
+        55.20000076293945,
+        2.9600000381469727
+      ]
+    },
+    "orbiter_access_arm": {
+      "parent": "fss",
+      "origin": [
+        -6.096000671386719,
+        40.099998474121094,
+        2.940000057220459
+      ]
+    },
+    "rss": {
+      "parent": "fss",
+      "origin": [
+        6.096000671386719,
+        0,
+        6.0960001945495605
+      ]
+    },
+    "fss": {
+      "parent": "LC39B",
+      "origin": [
+        19.700000762939453,
+        0,
+        -8.5
+      ]
+    },
+    "mlp": {
+      "parent": "LC39B",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pad": {
+      "parent": "LC39B",
+      "origin": [
+        0,
+        -8.100000381469727,
+        0
+      ]
+    },
+    "LC39B": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Legacy attachment, nominal world extents, pad translation and existing pivots are retained. +Y is up, FSS on +X; surveyed azimuth is not applied.",
+    "Estimated in the legacy envelope: shortened/lowered tower and floor spacing at the mast interface, RSS bridge and rail offsets, shuttle exhaust aperture trims, deflectors, road layout and slidewire routing.",
+    "Estimated details and finishes: lattice, stair and pipe layout, service room ribs, doors, lights omitted, hardstand tones and structural paint intensity. STS-1 finish follows the reddish FSS visible in the supplied aerial view.",
+    "RSS is exported rolled back for launch. Ground rail and bogie are shortened to the modeled hardstand. The published 120 degree swing and 160 ft radius describe the real structure; the model follows its own displayed stop positions.",
+    "Model pose sequence: keep both arms at their exported 0 degree pose during RSS motion. With the RSS rolled back, rotate the arms to their retracted angles for launch. Other simultaneous poses can intersect.",
+    "Published OAA and GOX lengths differ from the model because existing pivots and shuttle placement constrain the visible spans. The hydrogen intertank arm and the separate GOX hood lift are omitted. The modeled GOX hood is already raised.",
+    "Platform top is the vehicle origin at Y=0. Reference pad grade Y=-8.1 m; outer concrete skirts extend to trench floor Y=-16.2 m. Use that lowest height for the surrounding app ground.",
+    "Shuttle and external tank are separate mission assets. The STS-1 comparison uses the existing Columbia with the white ET."
+  ],
+  "provided_photo": "docs/codex/chronicle-models/handoff/photos/d4_lc39_mech.jpg"
+}

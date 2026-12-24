@@ -1,0 +1,46 @@
+{
+  "asset": "minerva_ii1",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7876,
+  "references": [
+    "https://www.hayabusa2.jaxa.jp/topics/20180919/",
+    "https://www.isas.jaxa.jp/topics/001995.html"
+  ],
+  "reference_dimensions_m": {
+    "body_diameter": 0.18,
+    "body_height": 0.07,
+    "rover_count": 2
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "rover_1": {
+      "parent": "minerva_ii1",
+      "origin": [
+        -0.14499999582767487,
+        0,
+        0
+      ]
+    },
+    "rover_2": {
+      "parent": "minerva_ii1",
+      "origin": [
+        0.14499999582767487,
+        0,
+        0
+      ]
+    },
+    "minerva_ii1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Ground Y=0, hopping bodies without wheels. Rover-1A has four camera apertures and Rover-1B three. Estimated cell subdivisions, camera and sensor positions, frame coating, underside and projections."
+  ],
+  "photo_reference": "docs/codex/chronicle-models/handoff/photos/d5_small.jpg"
+}

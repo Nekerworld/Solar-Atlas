@@ -1,0 +1,248 @@
+{
+  "asset": "Chandrayaan-3 Pragyan rover, deployed",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7124,
+  "references": [
+    "https://www.isro.gov.in/Chandrayaan3_Details.html",
+    "https://surveyofindia.gov.in/documents/circulars/document-69599-T-1200_merged.pdf#page=25"
+  ],
+  "reference_dimensions_m": {
+    "deployed_envelope_xyz": [
+      1.07532,
+      0.759954,
+      0.871397
+    ],
+    "published_rover": [
+      0.917,
+      0.75,
+      0.397
+    ]
+  },
+  "articulation": {
+    "wheel_spin_l_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "min_deg": 0,
+      "max_deg": 360
+    },
+    "wheel_spin_l_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "min_deg": 0,
+      "max_deg": 360
+    },
+    "wheel_spin_l_2": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "min_deg": 0,
+      "max_deg": 360
+    },
+    "wheel_spin_r_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "min_deg": 0,
+      "max_deg": 360
+    },
+    "wheel_spin_r_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "min_deg": 0,
+      "max_deg": 360
+    },
+    "wheel_spin_r_2": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "min_deg": 0,
+      "max_deg": 360
+    },
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "retracted_deg": -90,
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "bus",
+      "origin": [
+        0.30300000309944153,
+        0.48399999737739563,
+        0
+      ]
+    },
+    "bogie_l": {
+      "parent": "rocker_l",
+      "origin": [
+        0.1599999964237213,
+        -0.09400001168251038,
+        0
+      ]
+    },
+    "rocker_l": {
+      "parent": "bus",
+      "origin": [
+        0.03500000014901161,
+        0.328000009059906,
+        0.27399998903274536
+      ]
+    },
+    "bogie_r": {
+      "parent": "rocker_r",
+      "origin": [
+        0.1599999964237213,
+        -0.09400001168251038,
+        0
+      ]
+    },
+    "rocker_r": {
+      "parent": "bus",
+      "origin": [
+        0.03500000014901161,
+        0.328000009059906,
+        -0.27399998903274536
+      ]
+    },
+    "bus": {
+      "parent": "Pragyan",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wheel_spin_r_0": {
+      "parent": "wheel_1_0",
+      "origin": [
+        0,
+        0,
+        -0.1474599987268448
+      ]
+    },
+    "wheel_1_0": {
+      "parent": "Pragyan",
+      "origin": [
+        -0.4002000093460083,
+        -0.009999999776482582,
+        -0.37700000405311584
+      ]
+    },
+    "wheel_spin_r_1": {
+      "parent": "wheel_1_1",
+      "origin": [
+        0,
+        0,
+        -0.1474599987268448
+      ]
+    },
+    "wheel_1_1": {
+      "parent": "Pragyan",
+      "origin": [
+        0,
+        -0.009999999776482582,
+        -0.37700000405311584
+      ]
+    },
+    "wheel_spin_r_2": {
+      "parent": "wheel_1_2",
+      "origin": [
+        0,
+        0,
+        -0.1474599987268448
+      ]
+    },
+    "wheel_1_2": {
+      "parent": "Pragyan",
+      "origin": [
+        0.4002000093460083,
+        -0.009999999776482582,
+        -0.37700000405311584
+      ]
+    },
+    "wheel_spin_l_0": {
+      "parent": "wheel_-1_0",
+      "origin": [
+        0,
+        0,
+        -0.1474599987268448
+      ]
+    },
+    "wheel_-1_0": {
+      "parent": "Pragyan",
+      "origin": [
+        -0.4002000093460083,
+        -0.009999999776482582,
+        0.37700000405311584
+      ]
+    },
+    "wheel_spin_l_1": {
+      "parent": "wheel_-1_1",
+      "origin": [
+        0,
+        0,
+        -0.1474599987268448
+      ]
+    },
+    "wheel_-1_1": {
+      "parent": "Pragyan",
+      "origin": [
+        0,
+        -0.009999999776482582,
+        0.37700000405311584
+      ]
+    },
+    "wheel_spin_l_2": {
+      "parent": "wheel_-1_2",
+      "origin": [
+        0,
+        0,
+        -0.1474599987268448
+      ]
+    },
+    "wheel_-1_2": {
+      "parent": "Pragyan",
+      "origin": [
+        0.4002000093460083,
+        -0.009999999776482582,
+        0.37700000405311584
+      ]
+    },
+    "Pragyan": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "The deployed exterior preserves the prior Chronicle envelope and semantic node origins. Published dimensions are listed separately when available.",
+    "Angles use local glTF axes, relative to the exported rest pose. The exported pose uses fully deployed wheels or feet on Y=0.",
+    "Mechanical travel and clearances are estimates for this representation.",
+    "Estimated folded panel clearance, rocker and bogie profiles, foil seams, small deck instruments and wheel tread details. Suspension links are shown at level ride height."
+  ],
+  "ground_y_m": 0
+}

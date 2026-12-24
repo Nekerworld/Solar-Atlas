@@ -1,0 +1,28 @@
+{
+  "bounds": "Longitude west, latitude south, longitude east, latitude north in degrees. Cross-date-line mosaics use a continuous longitude interval.",
+  "Earth": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+    "day": "BlueMarble_ShadedRelief",
+    "night": "VIIRS_Night_Lights, 2012-01-01",
+    "credit": "NASA EOSDIS GIBS, NASA Earth Observatory, NOAA and Suomi NPP VIIRS",
+    "resolution": "2400 × 2400 regional image"
+  },
+  "Moon": {
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map",
+    "day": "LROC_WAC",
+    "credit": "NASA LRO, Arizona State University LROC Team, USGS Astrogeology",
+    "resolution": "1800 × 1800 regional image"
+  },
+  "Mars": {
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map",
+    "day": "MDIM21_color",
+    "credit": "NASA Viking Orbiter, USGS Astrogeology",
+    "resolution": "1800 × 1800 regional image"
+  },
+  "Venus": {
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map",
+    "day": "MAGELLAN_color",
+    "credit": "NASA Magellan, USGS Astrogeology",
+    "resolution": "1800 × 1800 regional image, colorized radar mosaic"
+  }
+}

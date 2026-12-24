@@ -3,7 +3,9 @@
 // Satellite a/e/i/node/peri/period: rounded JPL mean elements:
 // https://ssd.jpl.nasa.gov/sats/elem/ (JUP365, SAT441/SAT415, URA182, NEP097/105, PLU060).
 // Radii are spherical visual approximations, including irregular moons.
+import outerMoons from "./outerMoonCatalog.json";
 import { spacecraftMarker } from "./spacecraftSnapshots";
+import { explorationOuterRingRadius, explorationRingRadius, isRingSystemMoon } from "./ringScale";
 
 const AU = 149597870.7;
 // name, Korean label, a[km], e, i[deg], node[deg], peri[deg], P[days], radius[km]
@@ -77,17 +79,27 @@ function addMoons(sun, actual) {
   for (const [parentName, rows] of Object.entries(moons)) {
     const parent = sun.satellites.find(b => b.name === parentName);
     const sorted = [...rows].sort((a,b) => a[2]-b[2]);
+    const outerRing = !actual && parentName === 'Neptune'
+      ? explorationOuterRingRadius(parentName, parent.radius)
+      : 0;
     for (const [index,row] of rows.entries()) {
       const [name,label,a,e,i,node,peri,period,radius] = row;
       const rank = sorted.findIndex(r => r[0] === name);
-      const base = Math.max(parent.radius * 1.8, (parent.ring?.outerRadius || 0)*2+16000);
+      const base = Math.max(parent.radius * 1.8, (parent.ring?.outerRadius || 0)*2+16000, outerRing ? outerRing + 6000 : 0);
       // Spread close inner moons so exaggerated spheres do not occupy one orbit.
       const displayA = base + rank*9000 + Math.log(a/sorted[0][2])*parent.radius*.7;
       const displayR = 550 + Math.sqrt(radius/2634.1)*3800;
-      const safeA = Math.max(displayA, (parent.radius+displayR+12000)/(1-e));
-      parent.satellites.push(sphere(name,label,'moon',actual?radius:displayR,
+      const inRingSystem = !actual && isRingSystemMoon(parentName, a * (1 - e));
+      // Map both apsides through the same radial scale as the rings.
+      const near = inRingSystem ? explorationRingRadius(parentName, a * (1 - e), parent.radius) : 0;
+      const far = inRingSystem ? explorationRingRadius(parentName, a * (1 + e), parent.radius) : 0;
+      const minimumPeriapsis = Math.max(parent.radius + 12000, outerRing + 2000) + displayR;
+      const safeA = inRingSystem ? (near + far) / 2 : Math.max(displayA, minimumPeriapsis / (1-e));
+      const displayE = inRingSystem ? (far - near) / (far + near) : e;
+      const moonRadius = actual ? radius : inRingSystem ? Math.max(40, radius * 1.8) : displayR;
+      parent.satellites.push(sphere(name,label,'moon',moonRadius,
         moonColors[index%moonColors.length], {radius:actual?a:safeA,
-          rotationPeriod:period, eccentricity:e, inclination:i, ascendingNode:node,
+          rotationPeriod:period, eccentricity:displayE, inclination:i, ascendingNode:node,
           argumentOfPeriapsis:peri,
           referencePole:name==='Nereid'?undefined:moonPoles[name] || poles[parentName]},
         { parentName, parentDisplayName:parent.displayName || ({Jupiter:'목성',Saturn:'토성',Uranus:'천왕성',Neptune:'해왕성',Pluto:'명왕성'})[parentName],
@@ -97,6 +109,45 @@ function addMoons(sun, actual) {
     }
   }
 }
+// JPL discovery and mean-element tables. S/2025 U1 and S/2009 S1
+// use circular approximations based on their published discovery distances.
+function addOuterMoons(sun, actual) {
+  for (const [parentName, rows] of Object.entries(outerMoons)) {
+    const parent = sun.satellites.find(body => body.name === parentName);
+    const parentLabel = { Jupiter: "목성", Saturn: "토성", Uranus: "천왕성", Neptune: "해왕성", Pluto: "명왕성" }[parentName];
+    const ringOuterRadius = parentName === "Saturn" ? parent.ring.outerRadius * 2 :
+      parentName === "Pluto" ? 0 : explorationOuterRingRadius(parentName, parent.radius);
+    const innerRadius = Math.max(parent.radius * 2, ringOuterRadius + 6000);
+    for (const [name, label, designation, year, a, e, i, node, peri, period, radius, frame, epoch] of rows) {
+      const orbitSource = epoch ? "https://ssd.jpl.nasa.gov/sats/elem/" :
+        name === "S2009S1" ? "https://arxiv.org/abs/0912.3489" :
+        "https://science.nasa.gov/blogs/webb/2025/08/19/new-moon-discovered-orbiting-uranus-using-nasas-webb-telescope/";
+      const markerRadius = radius ?? 1;
+      const displayRadius = 250 + Math.sqrt(markerRadius) * 55;
+      const inSaturnRing = parentName === "Saturn" && a * (1 - e) <= 139826;
+      const inRing = !actual && (inSaturnRing || isRingSystemMoon(parentName, a * (1 - e)));
+      const scaleRingDistance = distance => inSaturnRing ? distance * ringOuterRadius / 139826 :
+        explorationRingRadius(parentName, distance, parent.radius);
+      const near = inRing ? scaleRingDistance(a * (1 - e)) : 0;
+      const far = inRing ? scaleRingDistance(a * (1 + e)) : 0;
+      const displayA = inRing ? (near + far) / 2 : Math.max(innerRadius + Math.log1p(a / 30000) * parent.radius,
+        (innerRadius + displayRadius) / (1 - e));
+      const referencePole = Array.isArray(frame) ? frame : frame === "equatorial" ? poles[parentName] : undefined;
+      parent.satellites.push(sphere(name, label, "moon", actual ? markerRadius : inRing ? Math.max(40, markerRadius * 1.8) : displayRadius, 0xadb5c4,
+        { radius: actual ? a : displayA, rotationPeriod: period, eccentricity: inRing ? (far - near) / (far + near) : e, inclination: i,
+          ascendingNode: node, argumentOfPeriapsis: peri, referencePole },
+        { parentName, parentDisplayName: parentLabel, designation, aliases: designation ? designation.split(" = ") : [],
+          addedOuterMoon: true, physicalRadiusKm: radius, orbitSource, orbitReferenceEpoch: epoch,
+          description: `${parentLabel}의 자연위성으로, ${year}년에 발견됐다.`,
+          referenceNote: [
+            epoch ? "JPL 평균 궤도 요소 · 위상은 시각화용" : "보고된 공전 거리·주기 기반 원형 근사 · 위상은 시각화용",
+            radius == null ? "반경 자료 없음 · 실제 크기 모드에서는 1 km 마커로 표시" : !epoch ? (name === "S2009S1" ? "반경은 카시니 관측 기반 추정치" : "반경은 반사율을 가정한 추정치") : "",
+          ].filter(Boolean).join(" · "),
+        }));
+    }
+  }
+}
+
 // Rounded historical/reference shapes. Not current osculating elements.
 // https://ssd.jpl.nasa.gov/sb/elem_tables.html
 const comets = [
@@ -115,7 +166,7 @@ function addComets(sun, actual) {
   }
 }
 function addArtifacts(sun, actual) {
-  const modelFiles = { ISS:'community/iss/scene.gltf', Tiangong:'community/tiangong/scene.gltf', Hubble:'community/hubble/hubble.glb', JamesWebb:'community/webb/scene.gltf',
+  const modelFiles = { ISS:'community/iss/scene.gltf', Tiangong:'community/tiangong/tiangong.glb', Hubble:'community/hubble/hubble.glb', JamesWebb:'community/webb/scene.gltf',
     Juno:'community/juno/scene.gltf', Voyager1:'community/voyager/scene.gltf', Voyager2:'community/voyager/scene.gltf', NewHorizons:'new-horizons.glb' };
   const modelFor = name => modelFiles[name] ? {modelSrc:'/assets/models/'+modelFiles[name]} : {};
   const earth = sun.satellites.find(b=>b.name==='Earth');
@@ -168,7 +219,7 @@ function region(name,label,shape,actual,inner,outer,displayInner,displayOuter,ex
     kind:'particle_region',distribution:shape,staticPopulation:true,
     innerRadius:actual?inner*AU:displayInner, outerRadius:actual?outer*AU:displayOuter,
     particleScale:1, particleRadius:(actual?outer*AU:displayOuter)*.0009,
-    particleCount:shape==='shell'?3500:2400, labelAngle:shape==='shell'?1.2:2.7,
+    particleCount:2400, labelAngle:2.7,
     referenceNote:'분포 범위를 나타내는 입자 도식 · 개별 천체 크기/위치 아님', ...extra });
 }
 export function appendCatalogExpansion(sun, actual) {
@@ -177,13 +228,16 @@ export function appendCatalogExpansion(sun, actual) {
   for (const [name, pole] of Object.entries(poles)) {
     sun.satellites.find(body => body.name === name).equatorialPole = [...pole];
   }
-  addMoons(sun,actual); addComets(sun,actual); addArtifacts(sun,actual);
+  addMoons(sun,actual); addOuterMoons(sun,actual); addComets(sun,actual); addArtifacts(sun,actual);
   sun.satellites.push(sphere('Sedna','세드나','dwarf',actual?500:5400,0xc27156,
     {radius:actual?506*AU:45000000,eccentricity:.85,inclination:11.93,
       ascendingNode:144.5,argumentOfPeriapsis:311.5,rotationPeriod:11400*365.25},
     {aliases:['90377 Sedna'],referenceNote:'왜소행성 후보 · 고정 근사 궤도'}));
   sun.satellites.push(region('KuiperBelt','카이퍼벨트','belt',actual,30,55,4200000,8500000,
     {aliases:['카이퍼 벨트','Kuiper belt'],thickness:.18,seed:27182}));
-  sun.satellites.push(region('OortCloud','오르트구름','shell',actual,2000,100000,190000000,320000000,
-    {aliases:['오르트 구름','Oort cloud'],seed:31415}));
+  const oortInnerAU = 2000, oortOuterAU = 100000;
+  sun.satellites.push(region('OortCloud','오르트구름','oort-cloud',actual,oortInnerAU,oortOuterAU,85000000,320000000,
+    {aliases:['오르트 구름','Oort cloud'],seed:31415,particleCount:20000,labelAngle:1.2,
+      oortInnerAU,oortOuterAU,compressedRadius:!actual,
+      referenceNote:'장주기 혜성과 역학 연구에 기반한 추정 분포 · 납작한 안쪽 구름에서 성긴 구형 외곽으로 전이'}));
 }

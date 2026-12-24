@@ -1,6 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { createRenderer, defineComponent, h, nextTick, ref } from "vue";
-vi.mock("../../src/api/chat",()=>({CHAT_STORAGE_KEY:"chat-test",sendChat:vi.fn(),loadConversation:vi.fn(),loadConversationTurns:vi.fn(),
+vi.mock("../../src/api/chat",()=>({CHAT_STORAGE_KEY:"chat-test",chatStorageKey:()=>"chat-test",sendChat:vi.fn(),loadConversation:vi.fn(),loadConversationTurns:vi.fn(),
  ChatError:class extends Error {constructor(message,options={}){super(message);Object.assign(this,options);}}}));
 import { sendChat, loadConversation, loadConversationTurns } from "../../src/api/chat";
 import { useChatSession } from "../../src/composables/useChatSession";
@@ -117,5 +117,16 @@ describe("conversation state and recovery",()=>{
    const s=setup();await s.switchMode(true);s.state.draft="목성 초안";
    release({id,item_id:"Q319",mode:"global"});await settle();
    expect(s.state.mode).toBe("item");expect(s.state.draft).toBe("목성 초안");expect(s.state.turns).toHaveLength(0);
+ });
+ it("rewind hides the chosen question and everything after it",async()=>{
+   sendChat.mockImplementation(async p=>({...result,item_id:p.item_id,mode:p.mode,conversation_id:p.conversation_id || id}));
+   const s=setup();await settle();
+   s.state.draft="첫 질문";await s.submit();s.state.draft="둘째 질문";await s.submit();s.state.draft="셋째 질문";await s.submit();
+   expect(s.state.turns).toHaveLength(3);
+   expect(s.state.turns[2].finishedAt).toBeTruthy();
+   const [,second,third]=s.state.turns;
+   expect(s.rewind(second)).toBe(true);
+   expect(s.state.turns.map(row=>row.question)).toEqual(["첫 질문"]);
+   expect(s.active.value.hiddenRequests).toEqual([second.requestId,third.requestId]);
  });
 });

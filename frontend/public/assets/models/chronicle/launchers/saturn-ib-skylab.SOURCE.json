@@ -1,0 +1,429 @@
+{
+  "asset": "Saturn IB SA-206 / Skylab 2, 1973",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 39506,
+  "references": [
+    "https://ntrs.nasa.gov/api/citations/19740021163/downloads/19740021163.pdf",
+    "https://ntrs.nasa.gov/api/citations/19730025087/downloads/19730025087.pdf#page=215",
+    "https://www.nasa.gov/history/50-years-ago-three-months-until-skylab-americas-first-space-station/",
+    "https://www.nasa.gov/history/50-years-ago-launch-of-skylab-4-the-final-mission-to-skylab/",
+    "https://commons.wikimedia.org/wiki/File:Saturn_IB_SA-206_Launch.jpg",
+    "https://commons.wikimedia.org/wiki/File:Apollo-Soyuz_Test_Project,_Saturn_IB_with_boilerplate.jpg",
+    "https://commons.wikimedia.org/wiki/File:SL-2_during_second_rollout.jpg"
+  ],
+  "reference_dimensions_m": {
+    "overall": 68.1192186,
+    "fin_span": 12.40536,
+    "tail_diameter": 6.94,
+    "outer_tank_diameter": 1.778,
+    "center_tank_diameter": 2.667,
+    "s_ivb_diameter": 6.604,
+    "holddown": 1.4731999999999998,
+    "stage_sep": 30.1448216,
+    "iu_base": 42.23661859999999,
+    "sla_base": 43.15101859999999,
+    "sla_hinge": 45.2452486,
+    "csm_sep": 51.6584946,
+    "cm_sep": 56.1716936
+  },
+  "articulation": {
+    "stage1": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "action": "separate"
+    },
+    "stage2": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "action": "separate"
+    },
+    "payload": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate"
+    },
+    "command_module": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate"
+    },
+    "les": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate"
+    },
+    "engine_0": {
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "limit_deg": 8,
+      "mode": "per axis"
+    },
+    "engine_1": {
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "limit_deg": 8,
+      "mode": "per axis"
+    },
+    "engine_2": {
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "limit_deg": 8,
+      "mode": "per axis"
+    },
+    "engine_3": {
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "limit_deg": 8,
+      "mode": "per axis"
+    },
+    "j2": {
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "limit_deg": 7,
+      "mode": "per axis after staging"
+    },
+    "ullage_0": {
+      "action": "jettison",
+      "axis": [
+        0.714473,
+        0,
+        -0.699663
+      ]
+    },
+    "ullage_1": {
+      "action": "jettison",
+      "axis": [
+        -0.963163,
+        0,
+        -0.26892
+      ]
+    },
+    "ullage_2": {
+      "action": "jettison",
+      "axis": [
+        0.24869,
+        0,
+        0.968583
+      ]
+    },
+    "sla_0": {
+      "axis": [
+        -0.7071068,
+        0,
+        -0.7071068
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 45,
+      "action": "open then release if jettisonable"
+    },
+    "sla_1": {
+      "axis": [
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 45,
+      "action": "open then release if jettisonable"
+    },
+    "sla_2": {
+      "axis": [
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 45,
+      "action": "open then release if jettisonable"
+    },
+    "sla_3": {
+      "axis": [
+        0.7071068,
+        0,
+        -0.7071068
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 45,
+      "action": "open then release if jettisonable"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "sla_0": {
+      "parent": "adapter",
+      "origin": [
+        2.1283915042877197,
+        2.094226837158203,
+        -2.1283915042877197
+      ]
+    },
+    "sla_1": {
+      "parent": "adapter",
+      "origin": [
+        -2.1283915042877197,
+        2.094226837158203,
+        -2.1283915042877197
+      ]
+    },
+    "sla_2": {
+      "parent": "adapter",
+      "origin": [
+        -2.1283915042877197,
+        2.094226837158203,
+        2.1283915042877197
+      ]
+    },
+    "sla_3": {
+      "parent": "adapter",
+      "origin": [
+        2.1283915042877197,
+        2.094226837158203,
+        2.1283915042877197
+      ]
+    },
+    "adapter": {
+      "parent": "saturn_ib_skylab",
+      "origin": [
+        0,
+        43.15102005004883,
+        0
+      ]
+    },
+    "les": {
+      "parent": "saturn_ib_skylab",
+      "origin": [
+        0,
+        56.19169235229492,
+        0
+      ]
+    },
+    "command_module": {
+      "parent": "payload",
+      "origin": [
+        0,
+        4.5131988525390625,
+        0
+      ]
+    },
+    "payload": {
+      "parent": "saturn_ib_skylab",
+      "origin": [
+        0,
+        51.65849304199219,
+        0
+      ]
+    },
+    "engine_0": {
+      "parent": "stage1",
+      "origin": [
+        2.4130001068115234,
+        2.5399999618530273,
+        0
+      ]
+    },
+    "engine_1": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        2.5399999618530273,
+        -2.4130001068115234
+      ]
+    },
+    "engine_2": {
+      "parent": "stage1",
+      "origin": [
+        -2.4130001068115234,
+        2.5399999618530273,
+        0
+      ]
+    },
+    "engine_3": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        2.5399999618530273,
+        2.4130001068115234
+      ]
+    },
+    "engine_4": {
+      "parent": "stage1",
+      "origin": [
+        0.5747364163398743,
+        2.5399999618530273,
+        -0.5747364163398743
+      ]
+    },
+    "engine_5": {
+      "parent": "stage1",
+      "origin": [
+        -0.5747364163398743,
+        2.5399999618530273,
+        -0.5747364163398743
+      ]
+    },
+    "engine_6": {
+      "parent": "stage1",
+      "origin": [
+        -0.5747364163398743,
+        2.5399999618530273,
+        0.5747364163398743
+      ]
+    },
+    "engine_7": {
+      "parent": "stage1",
+      "origin": [
+        0.5747364163398743,
+        2.5399999618530273,
+        0.5747364163398743
+      ]
+    },
+    "interstage12": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        24.442522048950195,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "saturn_ib_skylab",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "iu": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        12.091796875,
+        0
+      ]
+    },
+    "j2": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -2.5564327239990234,
+        0
+      ]
+    },
+    "ullage_0": {
+      "parent": "stage2",
+      "origin": [
+        2.400628089904785,
+        -0.13482093811035156,
+        -2.3508689403533936
+      ]
+    },
+    "ullage_1": {
+      "parent": "stage2",
+      "origin": [
+        -3.2362263202667236,
+        -0.13482093811035156,
+        -0.9035705924034119
+      ]
+    },
+    "ullage_2": {
+      "parent": "stage2",
+      "origin": [
+        0.8355979919433594,
+        -0.13482093811035156,
+        3.254439353942871
+      ]
+    },
+    "stage2": {
+      "parent": "saturn_ib_skylab",
+      "origin": [
+        0,
+        30.144821166992188,
+        0
+      ]
+    },
+    "saturn_ib_skylab": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "MSFC-MAN-206 figs 1-1, 4-8 and sections IV, V, IX. Station datum near H-1 rims. All outer tanks white from SA-206. The eight fins carry the launch loads at station 58.",
+    "Skylab 2 baseline also represents Skylab 3 and 4. Interstage travels with stage1. Keep adapter with stage2. LES includes boost cover. CSM and SPS already in payload. No lunar module.",
+    "SLA shown closed. Open to 45 degrees for retained panels or continue with jettison for releasable panels. Local pivot positions and axes in glTF. H-1 and J-2 limits apply separately about both axes, relative to installed attitude.",
+    "Fin planform, panel seams, lettering and flags, engine contours and plumbing, radiator and antenna details and LES framework are approximations. Internals, individual flag stars, fasteners and ablative blankets omitted."
+  ],
+  "paint_evidence": [
+    "SA-206 launch and SL-2 rollout show long black interstage panels above a white collar, a white gap, then a dark band below the S-IVB tank. The continuous band, four equal black sectors on the full circumference and exact heights are inferred from visible portions.",
+    "Flame obscures much of the SA-206 tail. One dark bay ending at a fin and its facing skin are modeled. Width, azimuth and white unseen surfaces are estimates. SA-210 VAB is a secondary reference for white fins and small white IU marks, not proof of the SA-206 reverse side or marker spacing.",
+    "Original 32 x 256 paint strip generated in Blender. Reference photographs are not embedded."
+  ]
+}

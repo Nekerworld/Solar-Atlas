@@ -1,0 +1,172 @@
+{
+  "asset": "Viking entry, descent and landing",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 15000,
+  "references": [
+    "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf#page=97",
+    "https://ntrs.nasa.gov/api/citations/19750002913",
+    "https://ntrs.nasa.gov/api/citations/19750013235/downloads/19750013235.pdf#page=40"
+  ],
+  "reference_dimensions_m": {
+    "aeroshell_diameter": 3.5,
+    "sphere_cone_half_angle_deg": 70,
+    "aeroshell_rim_y": 0.536,
+    "backshell_crown_y": 1.566,
+    "lander_mount_y": 0.584,
+    "lander_deck_diameter": 2.58,
+    "chute_nominal_diameter": 16.15,
+    "chute_inflated_outer_diameter_approx": 11.74,
+    "suspension_length_approx": 27.4,
+    "bioshield_diameter": 3.7,
+    "bioshield_height": 1.9,
+    "mortar_diameter": 0.38
+  },
+  "articulation": {
+    "heatshield": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "mode": "jettison"
+    },
+    "backshell": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "mode": "separate_after_heatshield"
+    },
+    "lander_stowed": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "mode": "separate_then_swap_lander"
+    },
+    "chute": {
+      "stowed_scale": [
+        0,
+        0,
+        0
+      ],
+      "deployed_scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "bioshield_cap": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "mode": "jettison"
+    },
+    "bioshield_base": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "mode": "release_with_orbiter"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_chute": {
+      "parent": "backshell",
+      "origin": [
+        0,
+        1.0299999713897705,
+        0
+      ]
+    },
+    "backshell": {
+      "parent": null,
+      "origin": [
+        0,
+        0.5360000133514404,
+        0
+      ]
+    },
+    "attach_orbiter": {
+      "parent": "bioshield_base",
+      "origin": [
+        0,
+        -0.7419999837875366,
+        0
+      ]
+    },
+    "bioshield_base": {
+      "parent": null,
+      "origin": [
+        0,
+        0.574999988079071,
+        0
+      ]
+    },
+    "bioshield_cap": {
+      "parent": null,
+      "origin": [
+        0,
+        0.574999988079071,
+        0
+      ]
+    },
+    "bridle": {
+      "parent": "chute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "chute": {
+      "parent": null,
+      "origin": [
+        0,
+        1.565999984741211,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": null,
+      "origin": [
+        0,
+        0.5360000133514404,
+        0
+      ]
+    },
+    "lander_stowed": {
+      "parent": null,
+      "origin": [
+        0,
+        0.5839999914169312,
+        0
+      ]
+    }
+  },
+  "notes": "Metres, glTF +Y up. Assembled rest pose. Independent chute root, at the attach_chute datum, ships at zero scale and deploys at unit scale. The chute's local zero is the suspension convergence point. The bridle follows chute. The lander's legs and solar wings are baked folded.",
+  "existing_interfaces": {
+    "landed_asset": "library/early_missions/viking_lander.glb",
+    "landed_ground_y": -0.256,
+    "landed_origin_in_edl_rest_pose_y": 0.62,
+    "companion_asset": "library/early_missions/viking_orbiter.glb",
+    "companion_origin_y": -0.167,
+    "companion_rotation_about_x_deg": 180,
+    "overlapping_companion_cruise": null
+  },
+  "supplied_photo_references": [
+    "viking_phoenix.jpg"
+  ],
+  "approximations": {
+    "bioshield": "Estimated coat, stay strips, latches and adapter/ejector geometry. Cap profile follows supplied section; seam and lower adapter height are estimated.",
+    "entry": "Estimated backshell silhouette and RCS fairing details. The reinforcement pattern is based on the supplied inside view; exact count, spacing and materials are estimated.",
+    "lander_stowed": "Estimated equipment, folded leg linkage shape and attachment shoes. The deck circumradius matches the existing lander; switch meshes at release.",
+    "chute": "Estimated plain light cloth for flight, along with inflated profile, projected diameter and vent/slot sizes. The 48 gores and 27.4 m lines use the BLDT test reference."
+  }
+}

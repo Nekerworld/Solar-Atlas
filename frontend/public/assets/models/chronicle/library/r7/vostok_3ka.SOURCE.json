@@ -1,0 +1,376 @@
+{
+  "model": "Vostok_3KA",
+  "triangles": 8940,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4408pt2.pdf#page=422",
+    "https://strategic.mit.edu/docs/SM-43-Do-S-2011.pdf#page=55"
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "notes": "Exterior reference model. Fine fittings and markings are simplified.",
+  "recovery": {
+    "detach_node": "return_capsule",
+    "hatch_node": "port_hatch",
+    "ejection_altitude_m": 7000,
+    "ejection_package": "ejection_package",
+    "seat": "ejection_seat",
+    "pilot": "cosmonaut",
+    "pilot_chute": "personal_parachute",
+    "notes": "Simplified seated SK-1 suit depiction, with independently detachable pilot and chair. Personal canopy diameter, hatch clearance and equipment detail are approximations."
+  },
+  "articulation": {},
+  "added_node_origins_m": {
+    "Exterior detail - 0004 - Multilayer insulation stitching": {
+      "parent": "Conical instrument compartment",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_main": {
+      "parent": "return_capsule",
+      "origin": [
+        0,
+        1.1499998569488525,
+        0
+      ]
+    },
+    "Boot": {
+      "parent": "cosmonaut",
+      "origin": [
+        -0.13500000536441803,
+        -0.0549999475479126,
+        0.4789999723434448
+      ]
+    },
+    "Boot.001": {
+      "parent": "cosmonaut",
+      "origin": [
+        0.13500000536441803,
+        -0.0549999475479126,
+        0.4789999723434448
+      ]
+    },
+    "Glove": {
+      "parent": "cosmonaut",
+      "origin": [
+        -0.18000000715255737,
+        0.3999999761581421,
+        0.4099999666213989
+      ]
+    },
+    "Glove.001": {
+      "parent": "cosmonaut",
+      "origin": [
+        0.18000000715255737,
+        0.3999999761581421,
+        0.4099999666213989
+      ]
+    },
+    "Helmet face plate": {
+      "parent": "cosmonaut",
+      "origin": [
+        0,
+        0.880000114440918,
+        0.2580000162124634
+      ]
+    },
+    "Off-white pressure helmet": {
+      "parent": "cosmonaut",
+      "origin": [
+        0,
+        0.880000114440918,
+        0.12999999523162842
+      ]
+    },
+    "personal_parachute_fabric": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_00": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_01": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_02": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_03": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_04": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_05": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_06": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_07": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_08": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_09": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_10": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute_line_11": {
+      "parent": "personal_parachute",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "personal_parachute": {
+      "parent": "cosmonaut",
+      "origin": [
+        0,
+        0.7000000476837158,
+        -0.009999990463256836
+      ]
+    },
+    "Pressure suit Forearm": {
+      "parent": "cosmonaut",
+      "origin": [
+        -0.24500000476837158,
+        0.4500000476837158,
+        0.2250000238418579
+      ]
+    },
+    "Pressure suit Forearm.001": {
+      "parent": "cosmonaut",
+      "origin": [
+        0.24500000476837158,
+        0.4500000476837158,
+        0.2250000238418579
+      ]
+    },
+    "Pressure suit Shin": {
+      "parent": "cosmonaut",
+      "origin": [
+        -0.12999999523162842,
+        0.24000000953674316,
+        0.42100000381469727
+      ]
+    },
+    "Pressure suit Shin.001": {
+      "parent": "cosmonaut",
+      "origin": [
+        0.12999999523162842,
+        0.24000000953674316,
+        0.42100000381469727
+      ]
+    },
+    "Pressure suit Thigh": {
+      "parent": "cosmonaut",
+      "origin": [
+        -0.12200000137090683,
+        0.2799999713897705,
+        0.12999999523162842
+      ]
+    },
+    "Pressure suit Thigh.001": {
+      "parent": "cosmonaut",
+      "origin": [
+        0.12200000137090683,
+        0.2799999713897705,
+        0.12999999523162842
+      ]
+    },
+    "Pressure suit torso": {
+      "parent": "cosmonaut",
+      "origin": [
+        0,
+        0.5199999809265137,
+        0.11500000953674316
+      ]
+    },
+    "Pressure suit Upper arm": {
+      "parent": "cosmonaut",
+      "origin": [
+        -0.18000000715255737,
+        0.7000000476837158,
+        0.12000000476837158
+      ]
+    },
+    "Pressure suit Upper arm.001": {
+      "parent": "cosmonaut",
+      "origin": [
+        0.18000000715255737,
+        0.7000000476837158,
+        0.12000000476837158
+      ]
+    },
+    "cosmonaut": {
+      "parent": "ejection_package",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Ejection seat back": {
+      "parent": "ejection_seat",
+      "origin": [
+        0,
+        0.46000003814697266,
+        -0.10000002384185791
+      ]
+    },
+    "Ejection seat frame": {
+      "parent": "ejection_seat",
+      "origin": [
+        -0.25,
+        0.08000004291534424,
+        -0.07999998331069946
+      ]
+    },
+    "Ejection seat frame.001": {
+      "parent": "ejection_seat",
+      "origin": [
+        0.25,
+        0.08000004291534424,
+        -0.07999998331069946
+      ]
+    },
+    "Ejection seat headrest": {
+      "parent": "ejection_seat",
+      "origin": [
+        0,
+        0.9300000667572021,
+        -0.09500002861022949
+      ]
+    },
+    "Ejection seat pan": {
+      "parent": "ejection_seat",
+      "origin": [
+        0,
+        0.0700000524520874,
+        0.12999999523162842
+      ]
+    },
+    "Seat harness strap": {
+      "parent": "ejection_seat",
+      "origin": [
+        -0.1599999964237213,
+        0.5299999713897705,
+        0.0059999823570251465
+      ]
+    },
+    "Seat harness strap.001": {
+      "parent": "ejection_seat",
+      "origin": [
+        0.1599999964237213,
+        0.5299999713897705,
+        0.0059999823570251465
+      ]
+    },
+    "ejection_seat": {
+      "parent": "ejection_package",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ejection_package": {
+      "parent": "return_capsule",
+      "origin": [
+        0,
+        0.2999999523162842,
+        0.8999999761581421
+      ]
+    },
+    "Exterior detail - 0005 - Aperture bezel and optical hardware": {
+      "parent": "Docking flange and dark hatch",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Exterior detail - 0019 - Thermal protection and panel seams": {
+      "parent": "Spherical return capsule",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "return_capsule": {
+      "parent": "vostok",
+      "origin": [
+        0,
+        1.2599999904632568,
+        0
+      ]
+    }
+  }
+}

@@ -1,4 +1,9 @@
 import { AstroTime, Equator, EquatorFromVector, Horizon, Observer, Rotation_EQJ_EQD, RotateVector, Spherical, VectorFromSphere } from "astronomy-engine";
+import constellationData from "./constellationStars.json";
+import { clusters, compactObjects, nearbySystems, nebulae, SOLAR_SYSTEM_ID } from "./universeCatalog";
+import { cosmicGalaxies } from "./cosmicCatalog";
+import { ref } from "vue";
+import { koreanStellarName } from "./stellarNames";
 
 // 지상 천구의 천체 탐색·검색 목록. 태양·달·행성(명왕성 포함)은 astronomy-engine으로 그때그때 위치를
 // 구하고, 별과 별자리는 아래의 좌표(J2000, 도·시)로 시선을 돌릴 방향만 구한다.
@@ -12,15 +17,27 @@ export const SKY_CATEGORIES = [
   { key: "planet", label: "행성" },
   { key: "bright", label: "별" },
   { key: "constellation", label: "별자리" },
-  { key: "satellite", label: "위성" },
-  { key: "dwarf", label: "왜소행성" },
-  { key: "asteroid", label: "소행성" },
-  { key: "comet", label: "혜성" },
-  { key: "craft", label: "탐사선" },
+  // 탐색 막대에는 '기타' 하나로 묶고, 그 안에서 분류를 고른다(other: true)
+  { key: "cluster", label: "성단", other: true },
+  { key: "nebula", label: "성운", other: true },
+  { key: "galaxy", label: "은하", other: true },
+  { key: "system", label: "항성계", other: true },
+  { key: "compact", label: "특수천체", other: true },
+  { key: "satellite", label: "위성", other: true },
+  { key: "dwarf", label: "왜소행성", other: true },
+  { key: "asteroid", label: "소행성", other: true },
+  { key: "comet", label: "혜성", other: true },
+  { key: "craft", label: "탐사선", other: true },
 ];
 
 const body = (id, ko, en, engine, category, aliases = []) => ({ id, ko, en, engine, category, aliases });
-const star = (en, ko, ra, dec, aliases = []) => ({ id: `star:${en}`, ko, en, raDeg: ra, dec, category: "bright", aliases });
+// 겉보기등급(V 대역). 변광성은 평균값이다
+const STAR_MAGNITUDES = { Sirius: -1.46, Canopus: -0.74, Arcturus: -0.05, Vega: 0.03, Capella: 0.08, Rigel: 0.13, Procyon: 0.34,
+  Betelgeuse: 0.5, Achernar: 0.46, Hadar: 0.61, Altair: 0.76, Aldebaran: 0.86, Spica: 0.97, Antares: 0.96, Pollux: 1.14, Fomalhaut: 1.16,
+  Deneb: 1.25, Regulus: 1.4, Bellatrix: 1.64, Mintaka: 2.23, Alnilam: 1.69, Alnitak: 1.77, Saiph: 2.09, Castor: 1.58, Dubhe: 1.79,
+  Merak: 2.37, Phecda: 2.44, Megrez: 3.31, Alioth: 1.77, Mizar: 2.04, Alkaid: 1.86, Polaris: 1.98, "Sigma Octantis": 5.47, Acrux: 0.76 };
+const star = (en, ko, ra, dec, aliases = []) =>
+  ({ id: `star:${en}`, ko, en, raDeg: ra, dec, category: "bright", aliases, magnitude: STAR_MAGNITUDES[en] });
 const constellation = (en, ko, raHours, dec, aliases = []) =>
   ({ id: `con:${en}`, ko, en, raDeg: raHours * 15, dec, category: "constellation", aliases });
 
@@ -67,7 +84,18 @@ export const SKY_OBJECTS = [
   star("Alioth", "알리오트", 193.507, 55.960, ["북두칠성"]),
   star("Mizar", "미자르", 200.981, 54.925, ["북두칠성"]),
   star("Alkaid", "알카이드", 206.885, 49.313, ["북두칠성"]),
-  star("Polaris", "북극성", 37.954, 89.264, ["북극성"]),
+  star("Polaris", "북극성(폴라리스)", 37.954, 89.264, ["북극성(폴라리스)", "북극성"]),
+  star("Sigma Octantis", "남극성(시그마 옥탄티스)", 317.2, -88.956, ["남극성", "σ Oct", "Polaris Australis"]),
+  star("Acrux", "아크룩스", 186.65, -63.099, ["남십자자리 알파", "Alpha Crucis"]),
+  // 성운·은하: 시선 이동용 중심 좌표(J2000).
+  { id: "nebula:m42", ko: "오리온 성운", en: "Orion Nebula", raDeg: 83.8208, dec: -5.3908, category: "nebula", aliases: ["M42", "NGC 1976"] },
+  { id: "nebula:helix", ko: "나선 성운", en: "Helix Nebula", raDeg: 337.411, dec: -20.837, category: "nebula", aliases: ["NGC 7293"] },
+  { id: "nebula:crab", ko: "게 성운", en: "Crab Nebula", raDeg: 83.633, dec: 22.014, category: "nebula", aliases: ["M1", "NGC 1952"] },
+  { id: "nebula:horsehead", ko: "말머리 성운", en: "Horsehead Nebula", raDeg: 85.246, dec: -2.459, category: "nebula", aliases: ["B 33"] },
+  { id: "galaxy:andromeda", ko: "안드로메다은하", en: "Andromeda Galaxy", raDeg: 10.6847, dec: 41.2687, category: "galaxy", aliases: ["M31", "NGC 224", "안드로메다 은하"] },
+  { id: "galaxy:lmc", ko: "대마젤란운", en: "Large Magellanic Cloud", raDeg: 80.894, dec: -69.756, category: "galaxy", aliases: ["LMC"] },
+  { id: "galaxy:smc", ko: "소마젤란운", en: "Small Magellanic Cloud", raDeg: 13.158, dec: -72.800, category: "galaxy", aliases: ["SMC"] },
+  { id: "galaxy:milkyway", ko: "우리은하(은하수)", en: "Milky Way", raDeg: 266.4, dec: -28.9, category: "galaxy", aliases: ["은하수", "Milky Way band"] },
 
   // IAU 88개 별자리(뱀자리는 머리·꼬리 두 영역이라 89개). 이름은 천구 엔진의 이름과 같고(표시 토글이 이 이름으로 맞춰진다),
   // 좌표는 경계선(sky/constellationBounds.json) 안쪽의 중심이다. 가나다순.
@@ -129,7 +157,7 @@ export const SKY_OBJECTS = [
   constellation("Lupus", "이리자리", 15.32, -42.4, ["Lup"]),
   constellation("Indus", "인디언자리", 21.48, -58.5, ["Ind"]),
   constellation("Canis Minor", "작은개자리", 7.63, 5.9, ["CMi"]),
-  constellation("Ursa Minor", "작은곰자리", 15.04, 76.7, ["UMi","북극성"]),
+  constellation("Ursa Minor", "작은곰자리", 15.04, 76.7, ["UMi","북극성(폴라리스)"]),
   constellation("Leo Minor", "작은사자자리", 10.36, 33.5, ["LMi"]),
   constellation("Scorpius", "전갈자리", 16.76, -32.1, ["Sco","황도 12궁"]),
   constellation("Ara", "제단자리", 17.34, -54.3, ["Ara"]),
@@ -162,6 +190,182 @@ export const SKY_OBJECTS = [
   constellation("Taurus", "황소자리", 4.41, 17.1, ["Tau","황도 12궁"]),
 ];
 
+const curatedStars = new Map(SKY_OBJECTS.filter(object => object.category === "bright").map(object => [object.en, object]));
+for (const [hip, raDeg, dec, , , names] of constellationData.stars) {
+  const identifier = `HIP ${hip}`;
+  const curated = names.map(name => curatedStars.get(name)).find(Boolean);
+  if (curated) {
+    curated.aliases = [...new Set([...curated.aliases, identifier, ...names])];
+  } else {
+    const name = names[0] ?? identifier;
+    SKY_OBJECTS.push({
+      id: `hip:${hip}`, ko: koreanStellarName(name), en: name, raDeg, dec,
+      category: "bright", searchOnly: true, aliases: [identifier, ...names],
+    });
+  }
+}
+for (const cluster of clusters) {
+  SKY_OBJECTS.push({
+    id: cluster.id, ko: cluster.displayName, en: cluster.name, raDeg: cluster.raDeg,
+    dec: cluster.decDeg, category: "cluster", aliases: cluster.aliases ?? [],
+  });
+}
+
+// 유니버스에 있는 천체를 '기타'에 더한다: 성운 전체(3D 모형이 있는 성운은 천구에서 확대하면 모형이 보인다),
+// 우주 지도의 은하, 태양계 근처 항성계, 이름이 붙은 특수천체(펄서·블랙홀 등).
+const skyIds = new Set(SKY_OBJECTS.map(object => object.id));
+const nebulaById = new Map(nebulae.map(nebula => [nebula.id, nebula]));
+const addUniverseObject = object => {
+  if (skyIds.has(object.id) || !Number.isFinite(object.raDeg) || !Number.isFinite(object.dec)) return;
+  skyIds.add(object.id);
+  SKY_OBJECTS.push(object);
+};
+for (const object of SKY_OBJECTS) {
+  const nebula = object.category === "nebula" && nebulaById.get(object.id);
+  if (nebula?.model) object.model = nebula.model;
+}
+for (const nebula of nebulae) {
+  const parent = nebulaById.get(nebula.parentId);
+  // 복합체 안의 '기타' 묶음처럼 홀로 읽히지 않는 이름은 상위 복합체 이름을 붙인다
+  const ko = nebula.displayName === "기타" && parent ? `${parent.displayName} 기타` : nebula.displayName ?? nebula.name;
+  addUniverseObject({
+    id: nebula.id, ko, en: nebula.name, raDeg: nebula.raDeg, dec: nebula.decDeg, category: "nebula",
+    aliases: nebula.aliases ?? [], ...(nebula.model && { model: nebula.model }),
+  });
+}
+// 이미 있는 은하(안드로메다·마젤란운)는 같은 천체로 본다
+const SAME_GALAXY = { "cosmic:m31": "galaxy:andromeda", "cosmic:lmc": "galaxy:lmc", "cosmic:smc": "galaxy:smc" };
+for (const galaxy of cosmicGalaxies) {
+  if (SAME_GALAXY[galaxy.id]) continue;
+  const en = galaxy.name.match(/\(([^)]+)\)/)?.[1];
+  addUniverseObject({
+    id: galaxy.id, ko: galaxy.name, en: en ?? galaxy.name, raDeg: galaxy.ra, dec: galaxy.dec, category: "galaxy",
+    aliases: en ? [en] : [],
+  });
+}
+for (const system of nearbySystems) {
+  if (system.id === SOLAR_SYSTEM_ID) continue;
+  addUniverseObject({
+    id: system.id, ko: system.displayName ?? system.name, en: system.name, raDeg: system.raDeg, dec: system.decDeg,
+    category: "system", aliases: [system.representative, ...(system.aliases ?? [])].filter(Boolean),
+  });
+}
+/** 목록이 바뀔 때마다 올라가는 번호(특수천체는 유니버스의 확장 카탈로그가 늦게 온다). */
+export const skyCatalogVersion = ref(0);
+
+/** 이름이 붙은 특수천체(펄서·블랙홀 등)를 더한다. 확장 카탈로그를 받은 뒤 다시 불러도 된다. */
+export function syncSkyUniverseObjects() {
+  const before = SKY_OBJECTS.length;
+  for (const object of compactObjects) {
+    if (!object.label) continue;
+    addUniverseObject({
+      id: object.id, ko: object.label, en: object.name, raDeg: object.ra, dec: object.dec, category: "compact",
+      aliases: [object.name, object.classification].filter(Boolean),
+    });
+  }
+  if (SKY_OBJECTS.length !== before) skyCatalogVersion.value += 1;
+}
+syncSkyUniverseObjects();
+
+const bayerLetters = [
+  ["ALF", "α", "알파"], ["BET", "β", "베타"], ["GAM", "γ", "감마"], ["DEL", "δ", "델타"],
+  ["EPS", "ε", "엡실론"], ["ZET", "ζ", "제타"], ["ETA", "η", "에타"], ["TET", "θ", "세타"],
+  ["IOT", "ι", "이오타"], ["KAP", "κ", "카파"], ["LAM", "λ", "람다"], ["MU", "μ", "뮤"],
+  ["NU", "ν", "뉴"], ["XI", "ξ", "크시"], ["OMI", "ο", "오미크론"], ["PI", "π", "파이"],
+  ["RHO", "ρ", "로"], ["SIG", "σ", "시그마"], ["TAU", "τ", "타우"], ["UPS", "υ", "입실론"],
+  ["PHI", "φ", "파이"], ["CHI", "χ", "카이"], ["PSI", "ψ", "프사이"], ["OME", "ω", "오메가"],
+];
+const bayerByCode = new Map(bayerLetters.map(([code, symbol, korean], order) => [code, { symbol, korean, order }]));
+const constellationNames = new Map(SKY_OBJECTS.filter(body => body.category === "constellation").map(body => [body.en, body]));
+const constellationMembers = new Map();
+
+function bayerDesignation(names, abbreviation) {
+  if (!abbreviation) return undefined;
+  for (const alias of names) {
+    const match = /^([A-Z]{2,3})(\d*) ([A-Z]{3})$/i.exec(alias);
+    if (!match || match[3].toLowerCase() !== abbreviation.toLowerCase()) continue;
+    const letter = bayerByCode.get(match[1].toUpperCase());
+    if (!letter) continue;
+    const sequence = Number(match[2]);
+    const suffix = sequence ? String(sequence).replace(/\d/g, digit => "⁰¹²³⁴⁵⁶⁷⁸⁹"[digit]) : "";
+    return { ...letter, sequence, suffix, designation: `${letter.symbol}${suffix} ${abbreviation}` };
+  }
+}
+
+for (const [hip, raDeg, dec, , , names, groups, existingId] of constellationData.stars) {
+  const identifier = `HIP ${hip}`;
+  const name = names[0] ?? identifier;
+  const translated = names.map(alias => curatedStars.get(alias)?.ko).find(Boolean)
+    ?? names.find(alias => /[가-힣]/.test(alias)) ?? koreanStellarName(name);
+  for (const group of groups) {
+    const constellation = constellationNames.get(group);
+    const abbreviation = constellation?.aliases[0];
+    const bayer = bayerDesignation(names, abbreviation);
+    const hasProperName = !bayer || !bayerDesignation([name], abbreviation);
+    const label = hasProperName ? translated : `${constellation.ko} ${bayer.korean}${bayer.suffix}`;
+    const secondary = hasProperName && label !== name ? name : bayer?.designation ?? identifier;
+    const member = { hip, raDeg, dec, label, secondary, identifier, bayer, universeId: existingId ?? `star:hip:${hip}` };
+    if (!constellationMembers.has(group)) constellationMembers.set(group, []);
+    constellationMembers.get(group).push(member);
+  }
+}
+for (const members of constellationMembers.values()) {
+  members.sort((a, b) => (a.bayer?.order ?? bayerLetters.length) - (b.bayer?.order ?? bayerLetters.length)
+    || (a.bayer?.sequence ?? 0) - (b.bayer?.sequence ?? 0));
+}
+
+export function skyConstellationMembers(name) {
+  return constellationMembers.get(name) ?? [];
+}
+
+export function constellationCenter(members) {
+  const rad = Math.PI / 180;
+  let x = 0, y = 0, z = 0;
+  for (const { raDeg, dec } of members) {
+    const ra = raDeg * rad;
+    const latitude = dec * rad;
+    x += Math.cos(latitude) * Math.cos(ra);
+    y += Math.cos(latitude) * Math.sin(ra);
+    z += Math.sin(latitude);
+  }
+  return {
+    category: "constellation",
+    raDeg: (Math.atan2(y, x) / rad + 360) % 360,
+    dec: Math.atan2(z, Math.hypot(x, y)) / rad,
+  };
+}
+
+export function constellationFrame(members, site, aspect, locateMember = member => locateSkyObject(member, site)) {
+  const rad = Math.PI / 180;
+  const directions = [];
+  for (const member of members) {
+    const position = locateMember(member);
+    if (!position) continue;
+    const { azimuth, altitude } = position;
+    const az = azimuth * rad;
+    const alt = altitude * rad;
+    directions.push([Math.sin(az) * Math.cos(alt), Math.sin(alt), Math.cos(az) * Math.cos(alt)]);
+  }
+  if (!directions.length) return null;
+  const center = directions.reduce(([x, y, z], point) => [x + point[0], y + point[1], z + point[2]], [0, 0, 0]);
+  const az = Math.atan2(center[0], center[2]);
+  const alt = Math.max(-89 * rad, Math.min(89 * rad, Math.atan2(center[1], Math.hypot(center[0], center[2]))));
+  const right = [Math.cos(az), 0, -Math.sin(az)];
+  const forward = [Math.sin(az) * Math.cos(alt), Math.sin(alt), Math.cos(az) * Math.cos(alt)];
+  const up = [-Math.sin(az) * Math.sin(alt), Math.cos(alt), -Math.cos(az) * Math.sin(alt)];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let extent = 0;
+  for (const direction of directions) {
+    const depth = dot(direction, forward);
+    if (depth <= 0) { extent = Infinity; break; }
+    extent = Math.max(extent, Math.abs(dot(direction, up)) / depth, Math.abs(dot(direction, right)) / (depth * aspect));
+  }
+  return {
+    azimuth: (az / rad + 360) % 360, altitude: alt / rad,
+    fov: Math.min(100, Math.max(8, 2 * Math.atan(extent / 0.76) / rad)),
+  };
+}
+
 const COMPASS = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"];
 
 /** @returns {string} 방위각의 8방위 이름 */
@@ -188,6 +392,7 @@ export function locateSkyObject(object, { date, latitude, longitude, elevation =
   const observer = new Observer(latitude, longitude, elevation);
   let ra;
   let dec;
+  let distanceAu;
   if (object.equatorialAt) {
     const equatorial = object.equatorialAt(date);
     if (!equatorial) return null;
@@ -196,11 +401,12 @@ export function locateSkyObject(object, { date, latitude, longitude, elevation =
     const equator = Equator(object.engine, date, observer, true, true);
     ra = equator.ra;
     dec = equator.dec;
+    distanceAu = equator.dist;
   } else {
     ({ ra, dec } = j2000ToDate(object.raDeg / 15, object.dec, date));
   }
   const horizon = Horizon(date, observer, ra, dec, "normal");
-  return { azimuth: horizon.azimuth, altitude: horizon.altitude };
+  return { azimuth: horizon.azimuth, altitude: horizon.altitude, ra, dec, distanceAu };
 }
 
 /**

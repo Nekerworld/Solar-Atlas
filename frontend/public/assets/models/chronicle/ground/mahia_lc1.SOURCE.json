@@ -1,0 +1,116 @@
+{
+  "asset": "Māhia LC-1 · Electron Still Testing (2018)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 5119,
+  "references": [
+    "https://rocketlabcorp.com/missions/launches/still-testing/",
+    "https://rocketlabcorp.com/assets/Uploads/MED17-003-Launch-Media-Kit-Flight-two-StillTesting3.pdf"
+  ],
+  "reference_dimensions_m": {
+    "electron_hangar_height": 18.0,
+    "mount_width_photo_estimate": 7.2,
+    "strongback_top_photo_estimate": 16.2,
+    "collar_center_photo_estimate": 12.5,
+    "mast_height_estimate": 15.04
+  },
+  "articulation": {
+    "strongback": {
+      "pivot_gltf_m": [
+        4.22,
+        -2.04,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "erected_deg": 0,
+      "launch_retracted_deg": 18,
+      "default_deg": 0,
+      "notes": "Estimated launch withdrawal range."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "mahia_lc1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hangar": {
+      "parent": "mahia_lc1",
+      "origin": [
+        0,
+        0,
+        -6.5
+      ]
+    },
+    "headland": {
+      "parent": "mahia_lc1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "mahia_lc1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "perimeter_fence_and_mast": {
+      "parent": "mahia_lc1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "mahia_lc1",
+      "origin": [
+        4.21999979019165,
+        -2.0399999618530273,
+        0
+      ]
+    },
+    "strongback_bearings": {
+      "parent": "mahia_lc1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "utility_buildings": {
+      "parent": "mahia_lc1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mahia_lc1": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "첨부 mahia_omelek.jpg의 좌하단을 높이 기준으로, 위쪽 두 컷을 지형·부지 배치 기준으로 사용. 부재는 검은 기립 장치, 짙은 회색 발사 받침, 흰 마스트, 낮은 회색 건물로 구분.",
+    "추정: 삼각 단면의 깊이와 후면 보강재, 고리 열린 쪽과 간극, 기립 장치 철수 각도, 받침 안쪽, 건물 후면 및 마스트의 실제 높이·부지 방위.",
+    "추정: 풀밭 경사와 절벽 높이 및 평면, 단순화한 외곽 펜스와 진입로. GLB 최저 Y까지 절벽과 부지 측벽이 이어진다. 바다는 장면 배경에 맡긴다."
+  ],
+  "ground_y_m": -15.0,
+  "apron_y_m": -2.7
+}

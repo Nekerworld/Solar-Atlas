@@ -1,0 +1,177 @@
+{
+  "asset": "Sriharikota_FLP",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 13656,
+  "references": [
+    "https://www.isro.gov.in/mission_ASTROSAT_Gallery.html",
+    "https://www.isro.gov.in/launchservices.html",
+    "https://www.isro.gov.in/media_isro/pdf/Publications/Brochures/pslv_c1_publication.pdf#page=6"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -8.7,
+    "vehicle_attach_y": 0,
+    "apron_surface_y": -5.65,
+    "mobile_service_tower_height": 75,
+    "fixed_tower_height_estimated": 59.7
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 81,
+      "retracted_deg": 0
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 81,
+      "retracted_deg": 0
+    },
+    "crew_access_arm": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "rest_deg": 0,
+      "connected_deg": 81,
+      "retracted_deg": 0
+    },
+    "mst": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "parked_m": 0,
+      "integration_m": 42
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "flame_trench": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        -24,
+        -5.650000095367432,
+        28
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        -22,
+        -5.650000095367432,
+        -30
+      ]
+    },
+    "lightning_tower_2": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        34,
+        -5.650000095367432,
+        -30
+      ]
+    },
+    "mst": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        53,
+        -5.650000095367432,
+        -2
+      ]
+    },
+    "mst_railway": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        35.099998474121094,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        10,
+        0
+      ]
+    },
+    "service_arm_1": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        23,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "Sriharikota_FLP",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "Sriharikota_FLP": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "ISRO shows vehicle integration on-pad and the service enclosure withdrawn for launch. Estimated: three perimeter masts, white-gray mast finish and height, exact gantry cladding, park position and rail directions, fixed tower platforms, trench geometry and arm angles.",
+  "model": "Sriharikota_FLP",
+  "reference_photo": "https://www.isro.gov.in/mission_ASTROSAT_Gallery.html",
+  "ground_y": -8.7
+}

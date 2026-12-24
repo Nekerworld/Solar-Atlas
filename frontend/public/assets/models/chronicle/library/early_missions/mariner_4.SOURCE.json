@@ -1,0 +1,147 @@
+{
+  "asset": "Mariner 4 (1964 cruise)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11304,
+  "references": [
+    "https://nssdc.gsfc.nasa.gov/planetary/mars/m4spec.html",
+    "https://www.nasa.gov/history/55-years-ago-mariner-4-first-to-explore-mars/",
+    "https://ntrs.nasa.gov/api/citations/19680016782/downloads/19680016782.pdf",
+    "https://ntrs.nasa.gov/api/citations/19660017576/downloads/19660017576.pdf"
+  ],
+  "reference_dimensions_m": {
+    "deployed_span": 6.88,
+    "height": 2.89,
+    "hga_major": 1.1684,
+    "hga_minor": 0.53848,
+    "bus_diameter_approx": 1.27,
+    "solar_area": 6.3
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0
+    },
+    "array_2": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0
+    },
+    "array_3": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 0
+    },
+    "hga": {
+      "fixed": true
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Mariner_4",
+      "origin": [
+        -0.5968999862670898,
+        0.25760000944137573,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Mariner_4",
+      "origin": [
+        0.5968999862670898,
+        0.25760000944137573,
+        0
+      ]
+    },
+    "array_2": {
+      "parent": "Mariner_4",
+      "origin": [
+        0,
+        0.33000001311302185,
+        0.5968999862670898
+      ]
+    },
+    "array_3": {
+      "parent": "Mariner_4",
+      "origin": [
+        0,
+        0.33000001311302185,
+        -0.5968999862670898
+      ]
+    },
+    "tv_camera": {
+      "parent": "bus",
+      "origin": [
+        0.3199999928474426,
+        0.014999999664723873,
+        0.23999999463558197
+      ]
+    },
+    "bus": {
+      "parent": "Mariner_4",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "Mariner_4",
+      "origin": [
+        0,
+        0.5400000214576721,
+        0
+      ]
+    },
+    "low_gain_antenna": {
+      "parent": "Mariner_4",
+      "origin": [
+        0,
+        1.2400000095367432,
+        0
+      ]
+    },
+    "magnetometer_boom": {
+      "parent": "Mariner_4",
+      "origin": [
+        0.3700000047683716,
+        0.4300000071525574,
+        -0.28999999165534973
+      ]
+    },
+    "Mariner_4": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "User-supplied spacecraft photos and schematic. Fixed cruise configuration; arrays retain original pivots and rotations, launch folds are not modeled. HGA rigidly mounted per JPL.",
+    "Estimated: body bay-by-bay finish, camera/jet placement, support and vane shape/angle, cell grid (representative, not 28224 distinct cells), antenna mast fittings and magnetometer location."
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "asset": "Hayabusa2 sample-return spacecraft, deployed cruise/sample configuration",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14974,
+  "references": [
+    "https://www.isas.jaxa.jp/en/missions/spacecraft/past/hayabusa.html",
+    "https://www.isas.jaxa.jp/visit/pdf/en/Hayabusa2_1_2.pdf",
+    "https://darts.isas.jaxa.jp/en/missions/hayabusa2",
+    "https://nanohana01.isas.jaxa.jp/en/enjoy/material/factsheet/FactSheet_en_v2.31s.pdf#page=42",
+    "https://planetary.jp/hayabusa2/data_summary/pdf/model_data_v1.pdf#page=11",
+    "https://edu.jaxa.jp/contents/other/spaceinf/hayabusa/about/apparatus.html",
+    "https://www.isas.jaxa.jp/j/enterp/missions/hayabusa/fun/papercraft.shtml",
+    "https://jpn.nec.com/ad/cosmos/qa/index.html"
+  ],
+  "reference_dimensions_m": {
+    "body": [
+      1.6,
+      1.53,
+      1.25
+    ],
+    "deployed_span": 5.98,
+    "solar_paddle_chord": 4.228,
+    "solar_paddle_width": 1.36,
+    "sampler_horn_extension_estimate": 1.0
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "return_capsule": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "action": "separate"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "Hayabusa2",
+      "origin": [
+        -0.7519999742507935,
+        0.699999988079071,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "Hayabusa2",
+      "origin": [
+        0.7519999742507935,
+        0.699999988079071,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "Hayabusa2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga_ka_band": {
+      "parent": "Hayabusa2",
+      "origin": [
+        0.3700000047683716,
+        1.309999942779541,
+        0
+      ]
+    },
+    "hga_x_band": {
+      "parent": "Hayabusa2",
+      "origin": [
+        -0.3700000047683716,
+        1.309999942779541,
+        0
+      ]
+    },
+    "return_capsule": {
+      "parent": "Hayabusa2",
+      "origin": [
+        -0.3100000023841858,
+        0.8999999761581421,
+        0.7749999761581421
+      ]
+    },
+    "sampler_horn": {
+      "parent": "Hayabusa2",
+      "origin": [
+        0.05000000074505806,
+        0,
+        0.11999999731779099
+      ]
+    },
+    "Hayabusa2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Original root, bus, array and HGA frames preserved; spacecraft bus base remains Y=0. Newly represented horn extends below that datum.",
+    "HGA fixed to spacecraft; capsule is a separate detachable node. Solar paddles shown deployed. Tracking range is a geometric clearance estimate, not verified operational limits.",
+    "User reference collage and JAXA diagrams established main silhouettes, gold blanket, silver/dark antennas and panel counts. JAXA ion-engine photo establishes four engines in a square for Hayabusa2. Estimated: exact seams, folds, cell pitch, radiator and camera placements, engine mounting dimensions and small fittings; horn and capsule profile/position approximate."
+  ],
+  "solar_paddle_folding": {
+    "deployed_layout": "H-shaped; three leaves side by side perpendicular to each support stalk",
+    "stowage": "The two outer leaves fold at their seams parallel to the support stalk toward a compact stack against the central leaf; the support assembly stows against the spacecraft side.",
+    "fold_geometry": "Estimated fold order and hardware clearance; folded state and independent leaf animation are not modeled.",
+    "array_frames": "Original array_N pivot and local +Y tracking axis retained."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "asset": "Tanegashima Yoshinobu LP2 (H-IIA)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7904,
+  "references": [
+    "https://global.jaxa.jp/countdown/f11/presskit/tnsc_guide_e.pdf#page=14",
+    "docs/codex/chronicle-models/handoff/photos/d4_jp_cn_ela2.jpg"
+  ],
+  "reference_dimensions_m": {
+    "lightning_tower_height": 74.5,
+    "mobile_launcher_height": 65.5,
+    "mobile_launcher_width": 22,
+    "mobile_launcher_depth": 21
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "Tanegashima_Yoshinobu",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "lightning_tower_0": {
+      "parent": "Tanegashima_Yoshinobu",
+      "origin": [
+        -21.799999237060547,
+        -8.442756652832031,
+        15.899999618530273
+      ]
+    },
+    "lightning_tower_1": {
+      "parent": "Tanegashima_Yoshinobu",
+      "origin": [
+        21.799999237060547,
+        -8.442756652832031,
+        -14.899999618530273
+      ]
+    },
+    "mobile_launcher": {
+      "parent": "Tanegashima_Yoshinobu",
+      "origin": [
+        0,
+        -1.149999976158142,
+        0
+      ]
+    },
+    "crew_access_arm": {
+      "parent": "tower",
+      "origin": [
+        -2.6000003814697266,
+        42.900001525878906,
+        0
+      ]
+    },
+    "umbilical_mast_0": {
+      "parent": "tower",
+      "origin": [
+        -4.599999904632568,
+        -1.149999976158142,
+        0
+      ]
+    },
+    "umbilical_mast_1": {
+      "parent": "tower",
+      "origin": [
+        -4.599999904632568,
+        -1.149999976158142,
+        6.900000095367432
+      ]
+    },
+    "tower": {
+      "parent": "Tanegashima_Yoshinobu",
+      "origin": [
+        12,
+        0,
+        -2
+      ]
+    },
+    "Tanegashima_Yoshinobu": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Final launch configuration after the transport dollies leave.",
+    "The legacy crew_access_arm pivot is retained as an empty. The H-IIA does not use a crew walkway.",
+    "Estimated: tower spacing, bracing and color-band boundaries; exact placement of the twin mast uprights, exposed piping and platforms; deck underside, support stools, trench profile and site orientation."
+  ],
+  "model": "Tanegashima_Yoshinobu",
+  "ground_y_m": -8.7,
+  "apron_y_m": -5.9
+}

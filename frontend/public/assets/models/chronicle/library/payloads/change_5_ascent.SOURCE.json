@@ -1,0 +1,81 @@
+{
+  "asset": "change_5_ascent",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 7572,
+  "references": [
+    "https://doi.org/10.3390/aerospace10120992",
+    "https://www.xinhuanet.com/politics/2020-12/06/c_1126826816.htm",
+    "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810747/content.html",
+    "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10546977/content.html"
+  ],
+  "reference_dimensions_m": {
+    "legacy_envelope_xyz": [
+      1.36,
+      1.0795,
+      1.16
+    ],
+    "sample_container_diameter": 0.18,
+    "sample_container_length": 0.26
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "Ascent vehicle foil-wrapped bus": {
+      "parent": "ascender",
+      "origin": [
+        0,
+        0.4099999964237213,
+        0
+      ]
+    },
+    "Docking receptacle": {
+      "parent": "ascender",
+      "origin": [
+        0,
+        0.8619999885559082,
+        0
+      ]
+    },
+    "Sample transfer housing": {
+      "parent": "ascender",
+      "origin": [
+        0.3799999952316284,
+        0.8769999742507935,
+        0.36000001430511475
+      ]
+    },
+    "Thruster bell": {
+      "parent": "thruster",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "thruster": {
+      "parent": "ascender",
+      "origin": [
+        0,
+        0.029999999329447746,
+        0
+      ]
+    },
+    "ascender": {
+      "parent": "change_5_ascent",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "change_5_ascent": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Chang’e 5/6 share the exterior. Three passive capture bars around an open sample-transfer channel and one downward main bell. The bell is fixed. Estimate: outer bus chamfers, blanket color boundaries and folds, the underside and nozzle contour, capture-bar scale, cover/optics positions and their local finish. No deployable wings are represented."
+}

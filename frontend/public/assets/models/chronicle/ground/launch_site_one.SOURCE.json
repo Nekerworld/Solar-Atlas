@@ -1,0 +1,110 @@
+{
+  "asset": "Launch Site One · New Shepard development flights (2015)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8292,
+  "references": [
+    "https://www.blueorigin.com/news/first-developmental-test-flight-of-new-shepard",
+    "https://www.youtube.com/watch?v=9pillaOxGCo",
+    "https://aiaa.org/docs/default-source/uploadedfiles/publications/aerospace-america-december-2015.pdf#page=57",
+    "https://www.faa.gov/about/office_org/headquarters_offices/ast/media/Blue_Origin_Supplemental_EA_and_FONSI.pdf#page=19",
+    "https://www.blueorigin.com/news/first-human-flight-updates"
+  ],
+  "reference_dimensions_m": {
+    "new_shepard_hangar_top": 17.93,
+    "apron_side_estimate": 54,
+    "access_tower_height_estimate": 17.96,
+    "bridge_deck_above_vehicle_origin_estimate": 14.83
+  },
+  "articulation": {
+    "service_arm_0": {
+      "pivot_gltf_m": [
+        4.33,
+        14.73,
+        0.055
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": -90,
+      "default_deg": 0,
+      "notes": "2015 hinge, bridge layout and throw estimated."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "access_tower": {
+      "parent": "launch_site_one",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "launch_site_one",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bridge_bearing": {
+      "parent": "launch_site_one",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "launch_site_one",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cryogenic_utility_area": {
+      "parent": "launch_site_one",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "launch_site_one",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "launch_site_one",
+      "origin": [
+        4.329999923706055,
+        14.729999542236328,
+        0.054999999701976776
+      ]
+    },
+    "launch_site_one": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "2015 발사 자료의 낮은 발사 받침과 개방형 접근탑, FAA 2014 보완평가 표 2-5의 발사체급 탑 높이, LOx/LH2 지상 탱크 수(초기 계획 1+2)와 배관 및 콘크리트 방호벽에 근거.",
+    "추정: 콘크리트 장부와 발사 받침 윤곽·도색·노즐 개구부, 탑의 치수·재질·가새 방향·계단 배치, 탑승교 폭·형태·경첩·가동 범위와 발사장 방위. 2015년 탑승교 세부는 확인되지 않았다.",
+    "추정: 탱크의 외형·도색·현장 위치, 방호벽의 폭·높이, 노출 배관 및 말단 장비 배치. FAA 계획에 있는 발사장 원형 도로는 이 국소 모델의 범위 밖.",
+    "현재 격납고 New Shepard 모델에 맞춘 조립 간극. 이 모델의 노즐은 attach_vehicle 아래로 0.08 m 돌출하며 받침 개구부 안에서 비접촉 상태다."
+  ],
+  "ground_y_m": -1.25
+}

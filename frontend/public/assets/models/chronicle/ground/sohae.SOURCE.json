@@ -1,0 +1,273 @@
+{
+  "asset": "Sohae 2012 Unha-3 launch pad",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 11952,
+  "references": [
+    "User-provided collage sohae_taurus.jpg, upper-left two panels",
+    "https://www.38north.org/2012/12/nhansen121912/",
+    "https://apimagesblog.com/blog/2016/02/05/north-korea-rockets-photo-gallery"
+  ],
+  "reference_dimensions_m": {
+    "compatible_rocket_height": 30.0,
+    "apron_xy_blender": [
+      58,
+      42
+    ],
+    "lattice_roof_above_apron": 37.45,
+    "lattice_foot_width": 8.84,
+    "lattice_roof_width": 7.36,
+    "work_platform_lower_decks": [
+      7.6,
+      14.9,
+      22.25,
+      29.2
+    ],
+    "trench_visual_depth": 2.8
+  },
+  "articulation": {
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        7.6,
+        3.28
+      ]
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        7.6,
+        -3.28
+      ]
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        14.9,
+        3.28
+      ]
+    },
+    "service_arm_3": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        14.9,
+        -3.28
+      ]
+    },
+    "service_arm_4": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        22.25,
+        3.28
+      ]
+    },
+    "service_arm_5": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        22.25,
+        -3.28
+      ]
+    },
+    "service_arm_6": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": 79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        29.2,
+        3.28
+      ]
+    },
+    "service_arm_7": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "retracted_deg": -79,
+      "export_pose": "deployed",
+      "origin_gltf_m": [
+        4.47,
+        29.2,
+        -3.28
+      ]
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "sohae",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "sohae",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fixed_tower": {
+      "parent": "sohae",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mobile_launch_mount": {
+      "parent": "sohae",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "roof_crane": {
+      "parent": "sohae",
+      "origin": [
+        9.699999809265137,
+        35.119998931884766,
+        -0.6499999761581421
+      ]
+    },
+    "service_arm_0": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        7.599999904632568,
+        3.2799999713897705
+      ]
+    },
+    "service_arm_1": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        7.599999904632568,
+        -3.2799999713897705
+      ]
+    },
+    "service_arm_2": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        14.899999618530273,
+        3.2799999713897705
+      ]
+    },
+    "service_arm_3": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        14.899999618530273,
+        -3.2799999713897705
+      ]
+    },
+    "service_arm_4": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        22.25,
+        3.2799999713897705
+      ]
+    },
+    "service_arm_5": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        22.25,
+        -3.2799999713897705
+      ]
+    },
+    "service_arm_6": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        29.200000762939453,
+        3.2799999713897705
+      ]
+    },
+    "service_arm_7": {
+      "parent": "sohae",
+      "origin": [
+        4.46999979019165,
+        29.200000762939453,
+        -3.2799999713897705
+      ]
+    },
+    "sohae": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Visual exterior for December 2012 with April press photographs used for proportions. No markings.",
+  "ground_y_m": -5.45,
+  "apron_y_m": -2.65,
+  "estimates": [
+    "Photo-scaled tower profile, palette, deck elevations, two decks per modeled group, rear stairs and bracing.",
+    "Wing splits, hinge mechanics and travel are approximations for animation.",
+    "Mobile stand skin and track termination, cropped concrete extent and trench profile/depth are approximations.",
+    "Roof crane boom details, parked direction and apron joints are approximations. Scene axes are local."
+  ]
+}

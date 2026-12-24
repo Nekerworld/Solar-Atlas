@@ -69,4 +69,22 @@ describe("Discovery card presentation",()=>{
   const saved=JSON.parse(JSON.stringify({response_mode:"discovery",answer:"조건 결과",cards:[{item_id:"Q193",name:"토성",reason:"짧은 이유",evidence_ids:["D0_C1"]}],sources:[source("D0_C1")]}));
   expect(presentAnswer(saved).cards[0].itemId).toBe("Q193");
  });
+ it("keeps overview sections and numbers facts after statement citations", () => {
+   const source = (id) => ({ evidence_id: id, url: "https://ko.wikipedia.org/?curid=1", title: "포보스", document_id: "kowiki:1" });
+   const result = presentAnswer({ coverage: "sufficient", display_answer: "포보스는 위성이에요.\n\n표면은 어두워요.",
+     statements: [{ text: "포보스는 위성이에요.", evidence_ids: ["C1"], section: "개요" }, { text: "표면은 어두워요.", evidence_ids: ["C2"], section: "표면과 구조" }],
+     facts: [{ label: "크기", value: "27 × 22 × 18 km", evidence_ids: ["M1"] }, { label: "근거 없음", value: "1", evidence_ids: ["X9"] }],
+     sources: [source("C1"), source("C2"), source("M1")] });
+   expect(result.parts.filter(part => part.section).map(part => part.section)).toEqual(["개요", "표면과 구조"]);
+   expect(result.facts).toEqual([{ label: "크기", value: "27 × 22 × 18 km", citations: [{ evidenceId: "M1", number: 3 }] }]);
+ });
+ it("shows code calculations as a source and keeps only NASA image cards",()=>{
+   const result=presentAnswer({coverage:"sufficient",statements:[{text:"화성에서는 약 22.7 kg이에요.",evidence_ids:["K1"]}],
+     sources:[{evidence_id:"K1",kind:"calculation",title:"아틀라스 계산",url:"",section:"화성 몸무게",quote:"화성 몸무게 = 22.7 kg (계산식: 60*mars_g/earth_g)"}],
+     images:[{title:"Mars",thumb:"https://images-assets.nasa.gov/image/a/a~small.jpg",url:"https://images.nasa.gov/details/a",date:"2020-01-01",credit:"JPL"},
+       {title:"x",thumb:"https://evil.example/x.jpg",url:"https://images.nasa.gov/details/b"}]});
+   expect(result.parts[0].citations).toEqual([{evidenceId:"K1",number:1}]);
+   expect(result.documents[0]).toMatchObject({calculation:true,title:"아틀라스 계산 (코드 실행)"});
+   expect(result.images.map(image=>image.title)).toEqual(["Mars"]);
+ });
 });

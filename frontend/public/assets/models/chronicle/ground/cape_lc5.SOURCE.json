@@ -1,0 +1,145 @@
+{
+  "asset": "Cape Canaveral LC-5 | Freedom 7 (1961)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 17092,
+  "references": [
+    "https://ccspacemuseum.org/artifacts/launch-complex-26-gantry/",
+    "https://ccspacemuseum.org/wp-content/uploads/displays/LC26gantry/Cape_Canaveral_Noble_Endeavor_v1.5.2.pdf",
+    "https://npgallery.nps.gov/GetAsset/f95698b5-48ae-43ef-b7f1-3115c82be286#page=5",
+    "https://www.nasa.gov/history/SP-4001/p2b.htm",
+    "https://www.nasa.gov/mission/mercury-redstone-3-freedom-7/"
+  ],
+  "reference_dimensions_m": {
+    "gantry_height_above_apron": 34.0614,
+    "lc26_blueprint_height": 34.0614,
+    "lc5_140_ft_historical_record": 42.672,
+    "model_work_deck_y": [
+      7.7,
+      10.6,
+      13.7,
+      16.2,
+      19.0
+    ],
+    "estimated_rail_gauge": 5.6,
+    "estimated_gantry_travel": 8.5,
+    "estimated_launch_table_outside_diameter": 2.7,
+    "launch_table_throat_diameter": 1.3,
+    "rocket_glb_height": 25.4,
+    "apron_y": -1.25,
+    "runtime_ground_y": -1.55
+  },
+  "articulation": {
+    "mst": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "service_m": 0,
+      "parked_m": 8.5,
+      "default_m": 8.5,
+      "service_offset_from_file_m": [
+        -8.5,
+        0,
+        0
+      ],
+      "origin_reference": "parked position"
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "default_deg": 0,
+      "parked_deg": 0,
+      "service_deg": -20.4,
+      "notes": "Rotate the mobile egress boom about its base toward the capsule after the gantry is parked."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "apron": {
+      "parent": "cape_lc5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "cape_lc5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "gantry_track": {
+      "parent": "cape_lc5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "cape_lc5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mst": {
+      "parent": "cape_lc5",
+      "origin": [
+        12.399999618530273,
+        -1.0099999904632568,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "tower",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "cape_lc5",
+      "origin": [
+        20,
+        -0.6000000238418579,
+        7.199999809265137
+      ]
+    },
+    "utilities": {
+      "parent": "cape_lc5",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cape_lc5": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Separate launcher placed at attach_vehicle (0,0,0). +X gantry park direction; default launch configuration. Open steel table with four support shoes and above-grade exhaust deflector. Five movable work platforms are represented at mission-specific working heights.",
+  "ground_y_m": -1.55,
+  "apron_y_m": -1.25,
+  "estimated_or_simplified": {
+    "photo": "User-provided lc5_lc26.jpg, top three LC-5, bottom three LC-26.",
+    "gantry": "Estimate: girder section sizes, rear bracing, lift cars, crane, work deck elevations and plan, tracks and travel. LC-26 blueprint gives 111 ft 9 in. LC-5 140 ft record differs from supplied photo proportions; near-twin LC-26 height used as an estimate for LC-5. Colors of visible LC-5 teal/orange and LC-26 white cladding/red steel follow supplied photos; hidden sides, upper panel arrangement and saturation estimated.",
+    "civil": "Estimate: apron boundaries, rail orientation/geographic bearing, table height/legs, shoe sizes, blast deflector and cableway routing; existing vehicle geometry governs clearance.",
+    "utilities": "Estimate: equipment placement, pump/utility buildings, light and line details.",
+    "arm": "Estimate: cherry-picker linkage, cage size, wheeled undercarriage, pivot and sweep; shape follows LC-5 center photo."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "asset": "Herschel flight observatory",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14384,
+  "references": [
+    "https://www.esa.int/Science_Exploration/Space_Science/Herschel/Vital_stats",
+    "https://www.esa.int/ESA_Multimedia/Images/2007/09/Herschel_s_solar_array_and_sunshade",
+    "https://www.esa.int/articles/about-us/directorates/science/herschel/herschel-spacecraft-assembly-complete",
+    "https://www.oan.es/hifi/documents/ao/herschel_om.pdf#page=10",
+    "https://courses.edx.org/asset-v1%3ADelftX%2BAEASM1x%2B1T2022%2Btype%40asset%2Bblock/Ariane5_Users-Manual_October2016_Red.pdf#page=208"
+  ],
+  "reference_dimensions_m": {
+    "observatory_height_approx": 7.5,
+    "observatory_width_approx": 4,
+    "primary_mirror_diameter": 3.5,
+    "upper_sunshade_height": 7.504,
+    "upper_sunshade_circumscribed_diameter": 4.03214,
+    "ariane5_upper_usable_diameter": 4.48
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "service_module": {
+      "parent": "Herschel",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sunshade": {
+      "parent": "Herschel",
+      "origin": [
+        0,
+        0.2199999988079071,
+        2.009999990463257
+      ]
+    },
+    "secondary_mirror": {
+      "parent": "primary_mirror",
+      "origin": [
+        0,
+        1.3399996757507324,
+        0
+      ]
+    },
+    "primary_mirror": {
+      "parent": "telescope",
+      "origin": [
+        0,
+        3.880000114440918,
+        0
+      ]
+    },
+    "telescope": {
+      "parent": "Herschel",
+      "origin": [
+        0,
+        0.9200000166893005,
+        0
+      ]
+    },
+    "Herschel": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Flight state, cryostat cover open and omitted; the fixed side solar array also functions as the sunshade.",
+    "Flight envelope retains the original Herschel–Planck stack dimensions and the 3.5 m primary. The cryostat/shade stack is compressed vertically.",
+    "Estimated: shade facets and brackets, foil seams, cell pitch, service bay panels, antenna mounts, and mirror support cross sections."
+  ]
+}

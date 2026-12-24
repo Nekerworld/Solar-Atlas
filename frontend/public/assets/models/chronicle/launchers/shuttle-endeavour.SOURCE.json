@@ -1,0 +1,800 @@
+{
+  "asset": "shuttle-endeavour",
+  "orbiter": "OV-105",
+  "missions": [
+    "STS-61",
+    "STS-88",
+    "STS-97",
+    "STS-130",
+    "STS-134"
+  ],
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "derived_from": "launchers/shuttle-atlantis.glb (Solar Atlas project). Original node identifiers retained, including the root and empty lettering anchors.",
+  "reference_dimensions_m": {
+    "orbiter_length": 37.24,
+    "orbiter_wingspan": 23.83,
+    "payload_bay_length": 18.288,
+    "payload_bay_diameter": 4.572,
+    "external_tank_length": 46.9392,
+    "srb_length": 45.44568
+  },
+  "references": [
+    "https://www.nasa.gov/reference/the-space-shuttle/",
+    "https://ntrs.nasa.gov/api/citations/19940023701/downloads/19940023701.pdf#page=21",
+    "https://ntrs.nasa.gov/api/citations/19930012924/downloads/19930012924.pdf#page=3",
+    "https://www.nasa.gov/reference/b-52/",
+    "https://www.nasa.gov/wp-content/uploads/2015/09/emblems-of-exploration-tagged.pdf#page=110",
+    "https://escholarship.org/content/qt1tt282fs/qt1tt282fs_noSplash_8ff4a7707b38ad44242354e0153e7ad5.pdf#page=20",
+    "https://www.collectspace.com/ubb/Forum30/HTML/000238.html",
+    "https://axmpaperspacescalemodels.com/wp-content/uploads/2018/04/Space-Shuttle-External-Markings.pdf#page=30",
+    "https://www.nasa.gov/gallery/sts-126/",
+    "https://www.nasa.gov/gallery/sts-134/",
+    "https://www.nasa.gov/image-article/endeavours-close-up/",
+    "https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/shuttle_pk/pk/Flight_047_STS-049_Press_Kit.pdf#page=37"
+  ],
+  "articulation": {
+    "wheel_nose_L": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "wheel_nose_R": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "gear_nose": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 90,
+      "note": "Forward trunnion. Deployed tire contact plane is glTF local Z = -3.98 m."
+    },
+    "gear_door_nose_L": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "gear_door_nose_R": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "wheel_main_L0": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "wheel_main_L1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "gear_main_L": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 90,
+      "note": "Forward trunnion. Deployed tire contact plane is glTF local Z = -3.98 m."
+    },
+    "gear_door_main_L": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "wheel_main_R0": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "wheel_main_R1": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 360,
+      "note": "continuous rolling"
+    },
+    "gear_main_R": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 90,
+      "note": "Forward trunnion. Deployed tire contact plane is glTF local Z = -3.98 m."
+    },
+    "gear_door_main_R": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -88,
+      "note": "Outboard hinge on the lower thermal surface."
+    },
+    "body_flap": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 22,
+      "note": "Forward transverse hinge. Deflection shown is a landing pose."
+    },
+    "elevon_L_hinge": {
+      "axis": [
+        -0.999317,
+        0.036959,
+        -0.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 20,
+      "note": "Visible leading edge; child rest offset preserves existing local and world transforms."
+    },
+    "rudder_L_hinge": {
+      "axis": [
+        0,
+        -0.378,
+        0.926
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -45
+    },
+    "elevon_R_hinge": {
+      "axis": [
+        0.999317,
+        0.036959,
+        -0.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 20,
+      "note": "Visible leading edge; child rest offset preserves existing local and world transforms."
+    },
+    "rudder_R_hinge": {
+      "axis": [
+        0,
+        -0.378,
+        0.926
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 45
+    },
+    "bay_door_L": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -100
+    },
+    "bay_door_R": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 100
+    },
+    "rms_shoulder_pitch": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -67.61
+    },
+    "drag_chute": {
+      "retracted_scale": 0,
+      "deployed_scale": 1,
+      "note": "Hide drag_chute_stowed on ejection. Keep drag_chute_housing visible."
+    }
+  },
+  "added_node_origins_m": {
+    "attach_pad": {
+      "parent": "Space Shuttle Atlantis",
+      "origin": [
+        0,
+        0,
+        -7.119999885559082
+      ]
+    },
+    "attach_et_aft": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        3.9000000953674316,
+        -1.8550001382827759
+      ]
+    },
+    "attach_et_forward.001": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        29,
+        -1.8550001382827759
+      ]
+    },
+    "engine_srb": {
+      "parent": "booster_0",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "booster_0": {
+      "parent": "Space Shuttle Atlantis",
+      "origin": [
+        -6.130000114440918,
+        0,
+        -7.119999885559082
+      ]
+    },
+    "attach_et_aft.001": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        3.9000000953674316,
+        -1.8550001382827759
+      ]
+    },
+    "attach_et_forward.002": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        29,
+        -1.8550001382827759
+      ]
+    },
+    "engine_srb.001": {
+      "parent": "booster_1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "booster_1": {
+      "parent": "Space Shuttle Atlantis",
+      "origin": [
+        6.130000114440918,
+        0,
+        -7.119999885559082
+      ]
+    },
+    "attach_srb_L_aft": {
+      "parent": "et",
+      "origin": [
+        -4.119999885559082,
+        4.720000267028809,
+        0
+      ]
+    },
+    "attach_srb_L_forward": {
+      "parent": "et",
+      "origin": [
+        -4.119999885559082,
+        25.10000228881836,
+        0
+      ]
+    },
+    "attach_srb_R_aft": {
+      "parent": "et",
+      "origin": [
+        4.119999885559082,
+        4.720000267028809,
+        0
+      ]
+    },
+    "attach_srb_R_forward": {
+      "parent": "et",
+      "origin": [
+        4.119999885559082,
+        25.10000228881836,
+        0
+      ]
+    },
+    "et": {
+      "parent": "Space Shuttle Atlantis",
+      "origin": [
+        0,
+        9.050000190734863,
+        -7.119999885559082
+      ]
+    },
+    "attach_et_aft_L": {
+      "parent": "orbiter",
+      "origin": [
+        -1.659999966621399,
+        4.619999885559082,
+        -1.559999942779541
+      ]
+    },
+    "attach_et_aft_R": {
+      "parent": "orbiter",
+      "origin": [
+        1.659999966621399,
+        4.619999885559082,
+        -1.559999942779541
+      ]
+    },
+    "attach_et_forward": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        27.719999313354492,
+        -2
+      ]
+    },
+    "attach_payload": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        17.964000701904297,
+        0.3400000035762787
+      ]
+    },
+    "bay_door_L": {
+      "parent": "orbiter",
+      "origin": [
+        -2.315000057220459,
+        8.819999694824219,
+        0.3400000035762787
+      ]
+    },
+    "bay_door_R": {
+      "parent": "orbiter",
+      "origin": [
+        2.315000057220459,
+        8.819999694824219,
+        0.3400000035762787
+      ]
+    },
+    "body_flap": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        2.3400001525878906,
+        -1.9500000476837158
+      ]
+    },
+    "drag_chute": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        3.020000457763672,
+        1.440000057220459
+      ]
+    },
+    "drag_chute_housing": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drag_chute_stowed": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        3.2200002670288086,
+        1.440000057220459
+      ]
+    },
+    "engine_0": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0.9800000190734863
+      ]
+    },
+    "engine_1": {
+      "parent": "orbiter",
+      "origin": [
+        -1.3899999856948853,
+        0,
+        -1.2400000095367432
+      ]
+    },
+    "engine_2": {
+      "parent": "orbiter",
+      "origin": [
+        1.3899999856948853,
+        0,
+        -1.2400000095367432
+      ]
+    },
+    "engine_oms_L": {
+      "parent": "orbiter",
+      "origin": [
+        -1.7000000476837158,
+        2.1999998092651367,
+        1.6100000143051147
+      ]
+    },
+    "engine_oms_R": {
+      "parent": "orbiter",
+      "origin": [
+        1.7000000476837158,
+        2.1999998092651367,
+        1.6100000143051147
+      ]
+    },
+    "gear_door_main_L": {
+      "parent": "orbiter",
+      "origin": [
+        -4.139999866485596,
+        12,
+        -0.1899999976158142
+      ]
+    },
+    "gear_door_main_R": {
+      "parent": "orbiter",
+      "origin": [
+        4.139999866485596,
+        12,
+        -0.1899999976158142
+      ]
+    },
+    "gear_door_nose_L": {
+      "parent": "orbiter",
+      "origin": [
+        -0.5899999737739563,
+        29.899999618530273,
+        -1.8372877836227417
+      ]
+    },
+    "gear_door_nose_R": {
+      "parent": "orbiter",
+      "origin": [
+        0.5899999737739563,
+        29.899999618530273,
+        -1.8372615575790405
+      ]
+    },
+    "wheel_main_L0": {
+      "parent": "gear_main_L",
+      "origin": [
+        -0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "wheel_main_L1": {
+      "parent": "gear_main_L",
+      "origin": [
+        0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "gear_main_L": {
+      "parent": "orbiter",
+      "origin": [
+        -3.450000047683716,
+        12,
+        -0.03500000014901161
+      ]
+    },
+    "wheel_main_R0": {
+      "parent": "gear_main_R",
+      "origin": [
+        -0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "wheel_main_R1": {
+      "parent": "gear_main_R",
+      "origin": [
+        0.309999942779541,
+        -3.3799991607666016,
+        -0.3200000822544098
+      ]
+    },
+    "gear_main_R": {
+      "parent": "orbiter",
+      "origin": [
+        3.450000047683716,
+        12,
+        -0.03500000014901161
+      ]
+    },
+    "wheel_nose_L": {
+      "parent": "gear_nose",
+      "origin": [
+        -0.27000001072883606,
+        -2.4153289794921875,
+        -0.040000081062316895
+      ]
+    },
+    "wheel_nose_R": {
+      "parent": "gear_nose",
+      "origin": [
+        0.27000001072883606,
+        -2.4153289794921875,
+        -0.040000081062316895
+      ]
+    },
+    "gear_nose": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        29.899999618530273,
+        -1.1582720279693604
+      ]
+    },
+    "payload": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        17.964000701904297,
+        0.3400000035762787
+      ]
+    },
+    "attach_grapple": {
+      "parent": "rms_wrist",
+      "origin": [
+        0,
+        -0.7099990844726562,
+        0
+      ]
+    },
+    "rms_wrist": {
+      "parent": "rms_elbow",
+      "origin": [
+        0,
+        -6.5,
+        0
+      ]
+    },
+    "rms_elbow": {
+      "parent": "rms_shoulder_pitch",
+      "origin": [
+        0,
+        -6.100000381469727,
+        0
+      ]
+    },
+    "rms_shoulder_pitch": {
+      "parent": "rms_shoulder_yaw",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "rms_shoulder_yaw": {
+      "parent": "rms",
+      "origin": [
+        0,
+        0,
+        0.14000000059604645
+      ]
+    },
+    "rms": {
+      "parent": "orbiter",
+      "origin": [
+        -1.9850000143051147,
+        26.378000259399414,
+        0.20000000298023224
+      ]
+    },
+    "rudder_L": {
+      "parent": "rudder_L_hinge_rest_offset",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "rudder_L_hinge_rest_offset": {
+      "parent": "rudder_L_hinge",
+      "origin": [
+        0,
+        -5.180000305175781,
+        -0.949999988079071
+      ]
+    },
+    "rudder_L_hinge": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "rudder_R": {
+      "parent": "rudder_R_hinge_rest_offset",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "rudder_R_hinge_rest_offset": {
+      "parent": "rudder_R_hinge",
+      "origin": [
+        0,
+        -5.180000305175781,
+        -0.949999988079071
+      ]
+    },
+    "rudder_R_hinge": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        5.180000305175781,
+        0.949999988079071
+      ]
+    },
+    "elevon_L": {
+      "parent": "elevon_L_hinge_rest_offset",
+      "origin": [
+        0,
+        5.960000038146973,
+        0
+      ]
+    },
+    "elevon_L_hinge_rest_offset": {
+      "parent": "elevon_L_hinge",
+      "origin": [
+        4.519999980926514,
+        -6.020000457763672,
+        -0.04500000178813934
+      ]
+    },
+    "elevon_L_hinge": {
+      "parent": "wing_L",
+      "origin": [
+        -4.519999980926514,
+        6.020000457763672,
+        0.04500000178813934
+      ]
+    },
+    "wing_L": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "elevon_R": {
+      "parent": "elevon_R_hinge_rest_offset",
+      "origin": [
+        0,
+        5.960000038146973,
+        0
+      ]
+    },
+    "elevon_R_hinge_rest_offset": {
+      "parent": "elevon_R_hinge",
+      "origin": [
+        -4.519999980926514,
+        -6.020000457763672,
+        -0.04500000178813934
+      ]
+    },
+    "elevon_R_hinge": {
+      "parent": "wing_R",
+      "origin": [
+        4.519999980926514,
+        6.020000457763672,
+        0.04500000178813934
+      ]
+    },
+    "wing_R": {
+      "parent": "orbiter",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "orbiter": {
+      "parent": "Space Shuttle Atlantis",
+      "origin": [
+        0,
+        8.100000381469727,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Built by scripts/blender/chronicle/shuttle.py. Metres, glTF +Y forward, +Z dorsal. Stack origin at SRB base height. Doors closed, gear folded. Swing doors before gear.",
+    "Open wells are cut through the lower skins. Panel colours are assigned to the skin instead of overlapping sheets. Well profiles, door returns, hatch, linkage clearances, lettering positions and TPS boundaries are approximations. Individual tiles and textile stitching are omitted.",
+    "Hide drag_chute_housing and drag_chute_stowed for flights before 1992, which had no drag chute.",
+    "The asymmetric dark patches on the port wing represent late-service tile replacements. The insignia is a simplified original construction."
+  ],
+  "triangles": 44505,
+  "integration": {
+    "orbiter_origin_m": [
+      0,
+      8.1,
+      0
+    ],
+    "stack_height_m": 55.9892,
+    "gear_wells": [
+      "nose_gear_well",
+      "main_gear_well_l",
+      "main_gear_well_r"
+    ],
+    "overlay_correction": "Skip liftOverlays. Cockpit black thermal surround and Tank foam seam primitives carry extras.lifted.",
+    "rudder": "split_rudder_skin_l and _r are fitted and carry their own tile border. Skip fitShuttleRudder and the runtime tile strips."
+  },
+  "markings": {
+    "name": "Baked: hull_name_l, hull_name_r and starboard_name (starboard_usa on STS-1).",
+    "early": [
+      "Orbiter port wing painted flag canton",
+      "Orbiter port wing painted flag stripes",
+      "Orbiter port wing painted flag stars",
+      "Wing identification",
+      "Wing identification.001"
+    ],
+    "late": [
+      "port_insignia",
+      "starboard_flag"
+    ],
+    "default": "late",
+    "configuration": "Set the scale of one group to 1 and the other to 0. Early layout to 1998, late layout after."
+  }
+}

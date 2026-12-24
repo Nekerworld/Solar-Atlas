@@ -1,0 +1,257 @@
+{
+  "asset": "Gagarin's Start, Baikonur Site 1, R-7 family launch pad",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 21950,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4408pt2.pdf#page=422",
+    "https://web.astronomicalheritage.net/show-entity?identity=82&idsubentity=1",
+    "https://www.russianspaceweb.com/baikonur_r7_1.html",
+    "https://www.nasa.gov/image-article/soyuz-launch-pad-baikonur-cosmodrome/",
+    "https://www.nasa.gov/image-article/expedition-47-soyuz-raising/",
+    "https://www.esa.int/ESA_Multimedia/Images/2011/05/Soyuz_launch_pad_and_support_arms"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -3.54,
+    "deck_top_y": -3.54,
+    "attach_vehicle_y": 0,
+    "trench_floor_y": -48.54,
+    "trench_depth": 45,
+    "reported_full_complex_length": 250,
+    "reported_full_complex_width": 100,
+    "modelled_site_width": 90,
+    "modelled_site_length": 104,
+    "retained_deck_width": 24,
+    "retained_deck_length": 26,
+    "assumed_exhaust_aperture_diameter": 11.0,
+    "retained_support_hinge_y": -2.5999999046325684
+  },
+  "articulation": {
+    "support_arm_0": {
+      "axis": [
+        -0.7071067811865476,
+        0,
+        -0.7071067811865476
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "starts_s": 0.2,
+      "ends_s": 3.2
+    },
+    "support_arm_1": {
+      "axis": [
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "starts_s": 0.2,
+      "ends_s": 3.2
+    },
+    "support_arm_2": {
+      "axis": [
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "starts_s": 0.2,
+      "ends_s": 3.2
+    },
+    "support_arm_3": {
+      "axis": [
+        0.7071067811865476,
+        0,
+        -0.7071067811865476
+      ],
+      "closed_deg": 0,
+      "open_deg": 52,
+      "starts_s": 0.2,
+      "ends_s": 3.2
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cable_mast_0": {
+      "parent": "gagarin_start",
+      "origin": [
+        -6.5,
+        -2,
+        -4
+      ]
+    },
+    "cable_mast_1": {
+      "parent": "gagarin_start",
+      "origin": [
+        6.5,
+        -2,
+        -4
+      ]
+    },
+    "hinge_bearing_0": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hinge_bearing_1": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hinge_bearing_2": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hinge_bearing_3": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "launch_deck": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "outlying_mast_0": {
+      "parent": "gagarin_start",
+      "origin": [
+        -38,
+        -3.5399999618530273,
+        18
+      ]
+    },
+    "outlying_mast_1": {
+      "parent": "gagarin_start",
+      "origin": [
+        39,
+        -3.5399999618530273,
+        16
+      ]
+    },
+    "outlying_mast_2": {
+      "parent": "gagarin_start",
+      "origin": [
+        -34,
+        -3.5399999618530273,
+        -25
+      ]
+    },
+    "outlying_mast_3": {
+      "parent": "gagarin_start",
+      "origin": [
+        33,
+        -3.5399999618530273,
+        -26
+      ]
+    },
+    "service_gantry_west": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "support_arm_0": {
+      "parent": "gagarin_start",
+      "origin": [
+        5.020458221435547,
+        -2.5999999046325684,
+        -5.020458221435547
+      ]
+    },
+    "support_arm_1": {
+      "parent": "gagarin_start",
+      "origin": [
+        -5.020458221435547,
+        -2.5999999046325684,
+        -5.020458221435547
+      ]
+    },
+    "support_arm_2": {
+      "parent": "gagarin_start",
+      "origin": [
+        -5.020458221435547,
+        -2.5999999046325684,
+        5.020458221435547
+      ]
+    },
+    "support_arm_3": {
+      "parent": "gagarin_start",
+      "origin": [
+        5.020458221435547,
+        -2.5999999046325684,
+        5.020458221435547
+      ]
+    },
+    "tower": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "trench_service_gallery": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "trench_terrain": {
+      "parent": "gagarin_start",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "gagarin_start": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Original exterior geometry. User-supplied d3_soyuz_gag.jpg bottom row supplied the silhouettes and appearance of the structures, lined trench and service galleries. Modern Soyuz photos inform shared Site 1 geometry, with early-period fittings and colours approximate.",
+    "Estimated geometry by area: cropped trench length and width, bank cross-sections, outlet orientation, deck opening and level splits, cladding and maintenance bay below the deck, mast heads and base hardware, service gantry steps and openings, remote tower heights and locations. Underground chambers and most furnishings are omitted.",
+    "Estimated finish by area: exact shades and weathering of olive structural steel, blackened liners, concrete joints and wall courses, rail and mast colours, apron paving and soil. The attached colour photos only cover the later Soyuz-era views.",
+    "Original vehicle datum, 24 x 26 m deck footprint and hinge/mast frames retained. Bare launch deck and neighbouring steppe top are Y = -3.54 m. Trench floor and outer skirts reach Y = -48.54 m. The app keeps its flat ground at Y = -3.54 m and draws the steppe material (top and outer skirts) as a depth-only mask. The old Trench_wall hide targets are obsolete.",
+    "Service towers are baked in a partly spread pose. Umbilical masts are fixed. 0 degrees is the arms' closed position. The four independent lower hinge frames follow the existing app rig."
+  ],
+  "trench_outlet_gltf_direction": [
+    0,
+    0,
+    1
+  ]
+}

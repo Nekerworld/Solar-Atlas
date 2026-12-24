@@ -16,7 +16,7 @@ describe("logarithmic observation distance", () => {
     expect(zoomDistance(-1,1,100)).toBe(1);
     expect(zoomDistance(2,1,100)).toBe(100);
   });
-  it("starts with moons and regions enabled among toggleable categories", () => {
-    expect(DEFAULT_CATEGORY_VISIBILITY).toEqual({moon:true,region:true,comet:false,artifact:false,dwarf:false});
+  it("starts with moons, dwarf planets and regions enabled among toggleable categories", () => {
+    expect(DEFAULT_CATEGORY_VISIBILITY).toEqual({moon:true,region:true,comet:false,artifact:false,dwarf:true});
   });
 });

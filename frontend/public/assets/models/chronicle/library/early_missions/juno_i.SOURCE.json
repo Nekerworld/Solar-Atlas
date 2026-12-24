@@ -1,0 +1,78 @@
+{
+  "asset": "Juno I (Explorer 1)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 18660,
+  "references": [
+    "https://www.nasa.gov/history/mercury-redstone-launch-vehicle/",
+    "https://www.nasa.gov/wp-content/uploads/2023/02/SP-4201.pdf",
+    "https://ntrs.nasa.gov/api/citations/20160014630/downloads/20160014630.pdf",
+    "https://mail.enginehistory.org/Rockets/RPE04/RPE04-1.shtml",
+    "docs/codex/chronicle-models/handoff/photos/rk_redstone.jpg",
+    "https://www.nasa.gov/history/sputnik/expinfo.html"
+  ],
+  "reference_dimensions_m": {
+    "height_with_explorer_1": 20.91,
+    "body_diameter": 1.778,
+    "fin_span": 3.6576,
+    "tail_height": 2.8255,
+    "spin_tub_base": 17.8,
+    "spin_tub_diameter_estimate_range": [
+      0.74,
+      0.78
+    ],
+    "payload_height": 18.88
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "payload": {
+      "parent": "Juno_I",
+      "origin": [
+        0,
+        18.8799991607666,
+        0
+      ]
+    },
+    "engine_s0_0": {
+      "parent": "stage1",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "stage1": {
+      "parent": "Juno_I",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine_s1_0": {
+      "parent": "stage2",
+      "origin": [
+        0,
+        -0.5499992370605469,
+        0
+      ]
+    },
+    "stage2": {
+      "parent": "Juno_I",
+      "origin": [
+        0,
+        17.799999237060547,
+        0
+      ]
+    },
+    "Juno_I": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Fairingless Juno I. Spin tub with 11 outer and 3 inner solid motors; detailed underside of cluster estimated. Annular V marking, raceway, band heights and hidden azimuths estimated. Explorer 1 asset includes fourth stage and is mounted on +Y."
+}

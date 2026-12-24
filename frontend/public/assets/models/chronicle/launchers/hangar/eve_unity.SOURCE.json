@@ -1,0 +1,200 @@
+{
+  "asset": "eve_unity",
+  "author": "Solar Atlas project",
+  "license": "Original meshes; no third-party mesh or texture embedded.",
+  "references": [
+    "https://www.americaspace.com/2021/07/11/virgin-galactic-completes-first-fully-crewed-flight-to-edge-of-space/",
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Structures+Group+Chairman+Factual+Report-Master.PDF&ID=40429967#page=3",
+    "https://www.gq-magazine.co.uk/article/virgin-galactic-land-rover-astronaut-edition"
+  ],
+  "recovery": {
+    "runway": "ground/spaceport-america-runway-34.glb",
+    "vehicle_node": "VSS_Unity",
+    "contact_plane_gltf_y_m": -1.98,
+    "notes": "Three gear pivots, nose skid and two main wheels. Local chassis geometry and deployment angle approximated."
+  },
+  "articulation": {
+    "gear_nose_skid": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -87
+    },
+    "gear_main_L": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -87
+    },
+    "gear_main_R": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": -87
+    }
+  },
+  "triangles": 12080,
+  "added_node_origins_m": {
+    "Unity gear diagonal brace.001": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -0.3962690830230713,
+        -0.10941094160079956
+      ]
+    },
+    "Unity landing oleo.001": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -0.0543593168258667,
+        -0.7391679883003235
+      ]
+    },
+    "Unity strut housing.001": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Unity tire": {
+      "parent": "wheel_L",
+      "origin": [
+        -0.09500002861022949,
+        0,
+        0
+      ]
+    },
+    "Unity wheel hub": {
+      "parent": "wheel_L",
+      "origin": [
+        -0.0989999771118164,
+        0,
+        0
+      ]
+    },
+    "wheel_L": {
+      "parent": "gear_main_L",
+      "origin": [
+        0,
+        -0.1045372486114502,
+        -1.4214768409729004
+      ]
+    },
+    "gear_main_L": {
+      "parent": "VSS_Unity",
+      "origin": [
+        -0.7300000190734863,
+        -0.25999993085861206,
+        -0.6600000262260437
+      ]
+    },
+    "Unity gear diagonal brace.002": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -0.3962690830230713,
+        -0.10941094160079956
+      ]
+    },
+    "Unity landing oleo.002": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -0.0543593168258667,
+        -0.7391679883003235
+      ]
+    },
+    "Unity strut housing.002": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Unity tire.001": {
+      "parent": "wheel_R",
+      "origin": [
+        -0.09500002861022949,
+        0,
+        0
+      ]
+    },
+    "Unity wheel hub.001": {
+      "parent": "wheel_R",
+      "origin": [
+        -0.0989999771118164,
+        0,
+        0
+      ]
+    },
+    "wheel_R": {
+      "parent": "gear_main_R",
+      "origin": [
+        0,
+        -0.1045372486114502,
+        -1.4214768409729004
+      ]
+    },
+    "gear_main_R": {
+      "parent": "VSS_Unity",
+      "origin": [
+        0.7300000190734863,
+        -0.25999993085861206,
+        -0.6600000262260437
+      ]
+    },
+    "Unity curved nose skid shoe": {
+      "parent": "gear_nose_skid",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Unity gear diagonal brace": {
+      "parent": "gear_nose_skid",
+      "origin": [
+        0,
+        -0.3962690830230713,
+        -0.10941076278686523
+      ]
+    },
+    "Unity landing oleo": {
+      "parent": "gear_nose_skid",
+      "origin": [
+        0,
+        -0.062387704849243164,
+        -0.8923578262329102
+      ]
+    },
+    "Unity strut housing": {
+      "parent": "gear_nose_skid",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "gear_nose_skid": {
+      "parent": "VSS_Unity",
+      "origin": [
+        0,
+        -0.25999993085861206,
+        5.099999904632568
+      ]
+    }
+  }
+}

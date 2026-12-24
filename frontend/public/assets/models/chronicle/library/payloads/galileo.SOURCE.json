@@ -1,0 +1,162 @@
+{
+  "asset": "galileo",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14634,
+  "references": [
+    "https://science.nasa.gov/mission/galileo/",
+    "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf#page=17",
+    "https://www.jpl.nasa.gov/news/galileo-unfurl-its-16-foot-antenna/",
+    "https://ntrs.nasa.gov/api/citations/19990078738/downloads/19990078738.pdf#page=7",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4231.pdf#page=196"
+  ],
+  "reference_dimensions_m": {
+    "orbiter_height": 5.3,
+    "magnetometer_boom": 11,
+    "nominal_hga_diameter": 4.8,
+    "probe_diameter": 1.27,
+    "probe_height": 0.91
+  },
+  "articulation": {},
+  "nodes_local_gltf_m": {
+    "backshell": {
+      "parent": "atmospheric_probe",
+      "origin": [
+        0,
+        0.3650000989437103,
+        0
+      ]
+    },
+    "descent_module": {
+      "parent": "atmospheric_probe",
+      "origin": [
+        0,
+        0.2199999839067459,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": "atmospheric_probe",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "atmospheric_probe": {
+      "parent": "galileo",
+      "origin": [
+        0,
+        0.9200000166893005,
+        -0.9200000166893005
+      ]
+    },
+    "bus": {
+      "parent": "galileo",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "failed_high_gain_antenna": {
+      "parent": "galileo",
+      "origin": [
+        0,
+        2.0399999618530273,
+        0
+      ]
+    },
+    "ius_interface": {
+      "parent": "galileo",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "magnetometer_boom": {
+      "parent": "galileo",
+      "origin": [
+        0.800000011920929,
+        1.5199999809265137,
+        0.3700000047683716
+      ]
+    },
+    "probe_relay_antenna": {
+      "parent": "galileo",
+      "origin": [
+        -0.5799999833106995,
+        0.8899999856948853,
+        0.6700000166893005
+      ]
+    },
+    "rtg_0": {
+      "parent": "galileo",
+      "origin": [
+        -1.2200000286102295,
+        1.3899999856948853,
+        0
+      ]
+    },
+    "rtg_1": {
+      "parent": "galileo",
+      "origin": [
+        1.2200000286102295,
+        1.3899999856948853,
+        0
+      ]
+    },
+    "scan_platform": {
+      "parent": "galileo",
+      "origin": [
+        0.6200000047683716,
+        0.6800000071525574,
+        0.4000000059604645
+      ]
+    },
+    "sunshade": {
+      "parent": "galileo",
+      "origin": [
+        0,
+        2.0199999809265137,
+        0
+      ]
+    },
+    "galileo": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "User-supplied photo collage; external panel contours, rear blanket folds, RTG fin thickness and support placement, relay details, stowed mesh folds, and entry shell exterior and descent instruments are estimated. Original mission envelope (probe 1.42 x .75 m) is retained for scene compatibility. The tour and cruise variants approximate the asymmetric failed deployment with three adjacent restrained ribs; exactly 35.3 degrees for the opposite rib. Probe remains attached on cruise and launch; tour omits it. No hinge animation is prescribed for HGA: launch and failed deployment are separate files. Entry heatshield, backshell and descent module have independent separation nodes.",
+  "separation": {
+    "heatshield": {
+      "axis_probe_local_gltf": [
+        0,
+        -1,
+        0
+      ],
+      "travel_m": 1.0
+    },
+    "backshell": {
+      "axis_probe_local_gltf": [
+        0,
+        1,
+        0
+      ],
+      "travel_m": 1.0
+    },
+    "atmospheric_probe": {
+      "axis_parent_gltf": [
+        0,
+        0,
+        -1
+      ],
+      "travel_m": 2.0
+    }
+  }
+}

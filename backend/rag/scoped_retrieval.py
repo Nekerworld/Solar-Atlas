@@ -1,10 +1,33 @@
 """Balanced multi-item retrieval and unfiltered global Chroma search."""
 import math
+from pathlib import Path
+import json
 import re
+import time
+from threading import Lock
 from .timing import timed
 
 
+_catalog_lock = Lock()
+_catalog_cache = {}
+
+
+GENERAL_TOPIC = "topic:general"
+
 def catalog_for(config, store):
+    if config.model != "text-embedding-3-large":
+        return _load_catalog(config, store)
+    key = (config.data_dir, config.chroma_dir, config.metadata_collection)
+    with _catalog_lock:
+        cached = _catalog_cache.get(key)
+        if cached and time.monotonic() - cached[0] < 60:
+            return cached[1]
+        catalog = _load_catalog(config, store)
+        _catalog_cache[key] = (time.monotonic(), catalog)
+        return catalog
+
+
+def _load_catalog(config, store):
     from .dataset import read_json
     items = read_json(config.data_dir / "celestial_objects.json")
     catalog = {item["id"]: {"id": item["id"], "name": item["name_ko"],
@@ -15,19 +38,35 @@ def catalog_for(config, store):
         if isinstance(aliases, dict):
             names.extend(name for values in aliases.values() if isinstance(values, list) for name in values if isinstance(name, str))
         catalog[item["id"]]["aliases"] = [name for name in names if name]
-    stored = store.profiles.get(include=["metadatas"])
-    for key, metadata in zip(stored["ids"], stored["metadatas"]):
-        catalog.setdefault(key, {"id": key, "name": (metadata or {}).get("name_ko", key), "type": ""})
-        catalog[key]["indexed"] = True
+    offset = 0
+    while True:
+        stored = store.profiles.get(include=["metadatas"], limit=4000, offset=offset)
+        for key, metadata in zip(stored["ids"], stored["metadatas"]):
+            metadata = metadata or {}
+            catalog.setdefault(key, {"id": key, "name": metadata.get("name_ko", key),
+                                     "type": metadata.get("type", ""),
+                                     "aliases": json.loads(metadata.get("aliases_json") or "[]")})
+            catalog[key]["indexed"] = True
+        offset += len(stored["ids"])
+        if len(stored["ids"]) < 4000:
+            break
+    # 카탈로그에 없는 대상(예: 카시오페이아 A)을 위키백과에서 수집할 때 붙이는 공용 항목.
+    # 없으면 검색 계획의 item_id가 카탈로그 밖이라 검색이 버려졌다.
+    catalog.setdefault(GENERAL_TOPIC, {"id": GENERAL_TOPIC, "name": "카탈로그 밖 천문·우주 주제",
+                                       "type": "topic", "aliases": [], "indexed": True})
+    # 나무위키 문서(rag.namu_index): 앱 천체가 아닌 문서는 `namu:<id>`로 색인되어 있다.
+    # 카탈로그에 있어야 검색 결과에서 근거 후보로 남는다(카탈로그 밖 item_id 조각은 버린다).
+    namu = Path(config.chroma_dir) / "namu_catalog.json"
+    if namu.is_file():
+        for row in json.loads(namu.read_text(encoding="utf-8")):
+            catalog.setdefault(row["id"], {"id": row["id"], "name": row["name"], "type": row.get("type", ""),
+                                           "aliases": row.get("aliases", []), "indexed": True})
     return catalog
 
 
 @timed("retrieve.scoped")
 def retrieve_scoped(store, embeddings, catalog, observed_id, question, targets=None, top_k=12):
     ids = list(dict.fromkeys(targets or []))
-    profile_rows = store.profiles.get(ids=ids, include=["documents", "metadatas"]) if ids else store.profiles.get(include=["documents", "metadatas"])
-    profiles = [{"text": text, "metadata": meta} for text, meta in
-                zip(profile_rows["documents"], profile_rows["metadatas"]) if text and meta]
     chunks = []
     def query(where, limit):
         count = len(store.documents.get(where=where, include=[])["ids"]) if where else store.documents.count()
@@ -61,9 +100,14 @@ def retrieve_scoped(store, embeddings, catalog, observed_id, question, targets=N
             chunks.extend(query({"item_id": item}, per_item))
     else:
         chunks = query(None, min(top_k, 20))
-        # Include only owners of relevant results, plus observed context, in prompt.
-        owners = {chunk["metadata"]["item_id"] for chunk in chunks}
-        profiles = [p for p in profiles if p["metadata"].get("item_id") in owners]
+    owners = ids or list(dict.fromkeys(chunk["metadata"]["item_id"] for chunk in chunks))
+    if observed_id and observed_id in catalog and observed_id not in owners:
+        owners = [*owners, observed_id]
+    profiles = []
+    if owners:
+        profile_rows = store.profiles.get(ids=owners, include=["documents", "metadatas"])
+        profiles = [{"text": text, "metadata": meta} for text, meta in
+                    zip(profile_rows["documents"], profile_rows["metadatas"]) if text and meta]
     for rank, chunk in enumerate(chunks, 1):
         chunk["rank"] = rank
     context_ids = ids or list(dict.fromkeys(chunk["metadata"]["item_id"] for chunk in chunks))

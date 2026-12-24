@@ -1,0 +1,137 @@
+{
+  "asset": "MESSENGER",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 10732,
+  "references": [
+    "https://www.jhuapl.edu/sites/default/files/2023-03/MESSENGER_Launch_Press_Kit.pdf#page=29",
+    "https://tfaws.nasa.gov/TFAWS12/Proceedings/TFAWS2012-PT-003.pdf#page=3",
+    "https://cdaweb.gsfc.nasa.gov/misc/NotesM.html"
+  ],
+  "reference_dimensions_m": {
+    "bus": [
+      1.42,
+      1.85,
+      1.27
+    ],
+    "shade": [
+      2.0,
+      2.5
+    ],
+    "panel": [
+      1.65,
+      1.5
+    ],
+    "magnetometer_boom": 3.6
+  },
+  "articulation": {
+    "array_0": {
+      "axis": [
+        0.0,
+        -0.997559,
+        -0.0698288
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0.0,
+        0.997559,
+        0.0698288
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "hga": {
+      "state": "fixed"
+    },
+    "hga_antisun": {
+      "state": "fixed"
+    },
+    "magnetometer_boom": {
+      "state": "deployed",
+      "hinge_travel": "unverified"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "messenger",
+      "origin": [
+        -0.8694999814033508,
+        0.7111999988555908,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "messenger",
+      "origin": [
+        0.8694999814033508,
+        0.7111999988555908,
+        0
+      ]
+    },
+    "bus": {
+      "parent": "messenger",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hga": {
+      "parent": "messenger",
+      "origin": [
+        0,
+        1.350000023841858,
+        0
+      ]
+    },
+    "hga_antisun": {
+      "parent": "messenger",
+      "origin": [
+        0,
+        1.649999976158142,
+        -0.6800000071525574
+      ]
+    },
+    "magnetometer_boom": {
+      "parent": "messenger",
+      "origin": [
+        0.33000001311302185,
+        1.1699999570846558,
+        -0.7099999785423279
+      ]
+    },
+    "sunshade": {
+      "parent": "messenger",
+      "origin": [
+        0,
+        0.05999999865889549,
+        0.10999999940395355
+      ]
+    },
+    "messenger": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Deployed Mercury-orbit exterior. Legacy HGA pivot now owns the fixed Sun-facing array area.",
+  "mission": "MESSENGER Mercury orbiter",
+  "estimated_details": {
+    "shade": "추정: exact curvature, textile seams and attachment brackets.",
+    "arrays": "추정: row pitch, drive arms and rear finish.",
+    "bus": "추정: blanket coverage, radiator boundaries, detailed optics and thruster geometry.",
+    "antennas_and_boom": "추정: radome sizes, aft radiators on the antenna deck, boom inclination and sensor housing."
+  }
+}

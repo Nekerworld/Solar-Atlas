@@ -1,0 +1,305 @@
+{
+  "asset": "progress_m",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12878,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4225.pdf#page=192",
+    "https://www.lib.cas.cz/space.40/1997/014A.HTM",
+    "https://www.nasa.gov/history/SP-4225/nasa5/nasa5.htm",
+    "https://historycollection.jsc.nasa.gov/history/shuttle-mir/references/documents/mirheritage.pdf#page=119"
+  ],
+  "reference_dimensions_m": {
+    "length_docked": 7.23,
+    "body_diameter": 2.72,
+    "solar_span": 10.6,
+    "solar_chord": 1.62,
+    "dock_flange_diameter": 0.96
+  },
+  "articulation": {
+    "docking_probe": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "docked_m": 0,
+      "approach_m": 0.36
+    },
+    "kurs_tracking_antenna": {
+      "state": "deployed",
+      "travel": "unverified"
+    },
+    "kurs_range_antenna": {
+      "state": "deployed",
+      "travel": "unverified"
+    },
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "stowed_deg": -82,
+      "deployed_deg": 0
+    },
+    "array_0_panel_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 180,
+      "deployed_deg": 0
+    },
+    "array_0_panel_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -180,
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "stowed_deg": 82,
+      "deployed_deg": 0
+    },
+    "array_1_panel_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -180,
+      "deployed_deg": 0
+    },
+    "array_1_panel_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 180,
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "refueling_module": {
+      "parent": "cargo_module",
+      "origin": [
+        0,
+        -1.090000033378601,
+        0
+      ]
+    },
+    "cargo_module": {
+      "parent": "Progress_MS",
+      "origin": [
+        0,
+        2.180000066757202,
+        0
+      ]
+    },
+    "cargo_hold": {
+      "parent": "orbital_module",
+      "origin": [
+        0,
+        -0.9900002479553223,
+        0
+      ]
+    },
+    "docking_probe": {
+      "parent": "dock",
+      "origin": [
+        0,
+        -0.11999988555908203,
+        0
+      ]
+    },
+    "dock": {
+      "parent": "orbital_module",
+      "origin": [
+        0,
+        1.760000228881836,
+        0
+      ]
+    },
+    "kurs_range_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        -1.0176589488983154,
+        0.6399998664855957,
+        -0.6545763611793518
+      ]
+    },
+    "kurs_tracking_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        0.9777132868766785,
+        0.5899996757507324,
+        0.7128651738166809
+      ]
+    },
+    "rendezvous_whip_0": {
+      "parent": "orbital_module",
+      "origin": [
+        0.7700372934341431,
+        1.239999771118164,
+        -0.12426820397377014
+      ]
+    },
+    "rendezvous_whip_1": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.7591755986213684,
+        1.239999771118164,
+        -0.17903180420398712
+      ]
+    },
+    "rendezvous_whip_2": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.17203710973262787,
+        1.239999771118164,
+        0.7607911825180054
+      ]
+    },
+    "toru_camera": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.10108333081007004,
+        1.1599998474121094,
+        0.8439680933952332
+      ]
+    },
+    "orbital_module": {
+      "parent": "Progress_MS",
+      "origin": [
+        0,
+        4.050000190734863,
+        0
+      ]
+    },
+    "array_0_panel_2": {
+      "parent": "array_0_panel_1",
+      "origin": [
+        -1.2133333683013916,
+        0,
+        -0.14000000059604645
+      ]
+    },
+    "array_0_panel_1": {
+      "parent": "array_0_panel_0",
+      "origin": [
+        -1.213333249092102,
+        0,
+        0.14000000059604645
+      ]
+    },
+    "array_0_panel_0": {
+      "parent": "array_0",
+      "origin": [
+        -0.07000009715557098,
+        0.3400000035762787,
+        0.8399999141693115
+      ]
+    },
+    "array_0": {
+      "parent": "service_module",
+      "origin": [
+        -1.3200000524520874,
+        1.1200000047683716,
+        0
+      ]
+    },
+    "array_1_panel_2": {
+      "parent": "array_1_panel_1",
+      "origin": [
+        1.2133333683013916,
+        0,
+        -0.14000000059604645
+      ]
+    },
+    "array_1_panel_1": {
+      "parent": "array_1_panel_0",
+      "origin": [
+        1.213333249092102,
+        0,
+        0.14000000059604645
+      ]
+    },
+    "array_1_panel_0": {
+      "parent": "array_1",
+      "origin": [
+        0.07000009715557098,
+        0.3400000035762787,
+        0.8399999141693115
+      ]
+    },
+    "array_1": {
+      "parent": "service_module",
+      "origin": [
+        1.3200000524520874,
+        1.1200000047683716,
+        0
+      ]
+    },
+    "service_module": {
+      "parent": "Progress_MS",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Progress_MS": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Original exterior, with simplified hatches, nozzles, electrical fittings and no markings. MS mating face and node pivots retained; metric aft structure extends below root Y=0. Rendezvous antenna nodes carry deployed geometry; hinge travel is unverified. Legacy cargo_module contains refueling_module; the actual GO is cargo_hold under orbital_module.",
+  "mission": "Progress M-34",
+  "estimated_details": {
+    "cargo and refueling": "추정: GO taper, OKD shell steps, hose route, pale panel and dark cover colors.",
+    "wings": "추정: 1.62 m chord, three leaves per wing, folded angles, purple-blue cell tone and grid.",
+    "Kurs and TORU": "추정: antenna and camera mounts are based on family hardware; M-34 azimuths and exposed fittings are unverified."
+  },
+  "photo_review": {
+    "references": [
+      "User-provided Soyuz TM flight composites: STS-71 forward and TM-32 forward/aft views.",
+      "Other variants use TM photos only for the requested family-level features."
+    ],
+    "radiator_axial_span_m": 0.7,
+    "details": "White aft radiator, gold rear wing grid and Kurs reflectors."
+  },
+  "docking": {
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "face_center_m": [
+      0,
+      5.81000042,
+      0
+    ],
+    "baseline": "progress_ms.glb",
+    "probe_default": "docked",
+    "approach_probe_extension_m": 0.36
+  },
+  "array_configuration": {
+    "leaves_per_wing": 3,
+    "default": "deployed",
+    "sequence": "Fold intermediate hinges together, then fold the wing root. Unfold in reverse."
+  }
+}

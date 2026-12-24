@@ -1,0 +1,178 @@
+{
+  "asset": "Luna 17 KT descent stage",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14076,
+  "references": [
+    "https://www.laspace.ru/en/activities/projects/luna-17/",
+    "https://www.nasa.gov/wp-content/uploads/static/history/SP-4408pt2.pdf#page=32",
+    "https://lroc.im-ldi.com/images/402"
+  ],
+  "reference_dimensions_m": {
+    "sphere_diameter": 0.88,
+    "deck_height_estimate": 0.94,
+    "wheel_tread_center_spacing": 1.865,
+    "rover_wheel_outer_width": 2.00998,
+    "ramp_reach_estimate": 3.11,
+    "foot_contact_y": 0
+  },
+  "articulation": {
+    "leg_0": {
+      "axis": [
+        0.707107,
+        0,
+        0.707107
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 136
+    },
+    "leg_1": {
+      "axis": [
+        0.707107,
+        0,
+        -0.707107
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 136
+    },
+    "leg_2": {
+      "axis": [
+        -0.707107,
+        0,
+        -0.707107
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 136
+    },
+    "leg_3": {
+      "axis": [
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 136
+    },
+    "rover_ramp_0": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 112
+    },
+    "rover_ramp_1": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 112
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_rover": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.9409999847412109,
+        0
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.05000000074505806,
+        0
+      ]
+    },
+    "descent_engine": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.5799999833106995,
+        0
+      ]
+    },
+    "launch_interface": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.05000000074505806,
+        0
+      ]
+    },
+    "leg_0": {
+      "parent": "lander",
+      "origin": [
+        1.058538794517517,
+        0.6200000047683716,
+        -1.058538794517517
+      ]
+    },
+    "leg_1": {
+      "parent": "lander",
+      "origin": [
+        -1.058538794517517,
+        0.6200000047683716,
+        -1.058538794517517
+      ]
+    },
+    "leg_2": {
+      "parent": "lander",
+      "origin": [
+        -1.058538794517517,
+        0.6200000047683716,
+        1.058538794517517
+      ]
+    },
+    "leg_3": {
+      "parent": "lander",
+      "origin": [
+        1.058538794517517,
+        0.6200000047683716,
+        1.058538794517517
+      ]
+    },
+    "rover_ramp_0": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.9399999976158142,
+        -1.0399999618530273
+      ]
+    },
+    "rover_ramp_1": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.9399999976158142,
+        1.0399999618530273
+      ]
+    },
+    "lander": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Shipped in the landed pose, with the rover supplied separately. Both ramp nodes articulate about their inner edges; deploy with a seated rover. Estimates: KT structure and finish, ramp rail/grid/pin dimensions, leg hinges, engine finish and routing, launch interface. No jettisonable pre-descent tanks are included.",
+  "attachment": {
+    "launch": "attach_vehicle",
+    "launch_plane_y": 0.05,
+    "rover": "attach_rover",
+    "rover_asset": "library/payloads/lunokhod_1.glb",
+    "rover_wheel_contact_y": -0.001,
+    "drive_axis": [
+      0,
+      0,
+      1
+    ]
+  }
+}

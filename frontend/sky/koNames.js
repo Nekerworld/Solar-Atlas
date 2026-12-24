@@ -1,3 +1,4 @@
+import { lunarNames } from "./moonNames.js";
 // 천구에 그려지는 이름(별자리·고유 이름 별·별 번호·천체)을 한국어로 바꾸는 표.
 // 천구 엔진의 이름표는 영어만 가지므로, 글자를 그리거나 재는 순간(entry.js)에 이 표로 바꿔 쓴다.
 // 표에 없는 이름(카탈로그 번호 등)은 그대로 둔다.
@@ -44,7 +45,7 @@ const GREEK = {
 
 // 고유 이름 별(영어 → 한국어). 아랍어·라틴어에서 온 이름은 소리 나는 대로 적는다.
 const STARS = {
-  Sol: "태양", "Tau Ceti": "타우 세티", Polaris: "북극성", Aldebaran: "알데바란", Rigel: "리겔",
+  Sol: "태양", "Tau Ceti": "타우 세티", Polaris: "북극성(폴라리스)", Aldebaran: "알데바란", Rigel: "리겔",
   Bellatrix: "벨라트릭스", Betelgeuse: "베텔게우스", Canopus: "카노푸스", Sirius: "시리우스", Procyon: "프로키온",
   Regulus: "레굴루스", Denebola: "데네볼라", Spica: "스피카", Arcturus: "아크투루스",
   "Proxima Centauri": "프록시마 센타우리", Antares: "안타레스", Arrakis: "아라키스", Vega: "베가",
@@ -178,7 +179,7 @@ export function koName(text) {
   const cached = cache.get(text);
   if (cached !== undefined) return cached;
   const clean = text.replace(/\r/g, "").trim();
-  const ko = (clean && derive(clean)) || text;
+  const ko = (clean && (derive(clean) || (Object.hasOwn(lunarNames, clean) ? lunarNames[clean] : null))) || text;
   cache.set(text, ko);
   return ko;
 }

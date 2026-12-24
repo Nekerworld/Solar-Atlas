@@ -7,7 +7,7 @@ import { orbitPoint, solveEccentricAnomaly } from "./orbitalMotion";
 import { projectedDiameterFraction, smoothVisibility } from "./detailVisibility";
 
 const AU = 149597870.7;
-const SEGMENTS = 64;
+const SEGMENTS = 32;
 // A tunable visual activity law, not a prediction of apparent magnitude.
 // Physical heliocentric AU is used in BOTH real and compressed display modes.
 export function cometActivity(distanceAU) {
@@ -93,6 +93,7 @@ export class CometTail {
   elapsed=0;
   inverse=new Matrix4();
   sunPosition=new Vector3();
+  worldPos=new Vector3();
   cameraLocal=new Vector3();
   cameraUp=new Vector3();
   antiSun=new Vector3();
@@ -137,6 +138,18 @@ export class CometTail {
     this.group.visible=this.activity>.0005;
     if (!this.group.visible) return;
 
+    const maximumLength=actualScale ? .12*AU : Math.min(450000,Math.max(data.radius*60,data.orbit.radius*.1));
+    const length=maximumLength*Math.pow(this.activity,.55);
+    this.worldPos.setFromMatrixPosition(this.host.matrixWorld);
+    const worldDist=this.worldPos.distanceTo(camera.position);
+    const projected=projectedDiameterFraction(length*.5,worldDist,camera.fov);
+    const lod=smoothVisibility(projected,.002,.015);
+    const brightness=Math.pow(this.activity,.65)*lod;
+    if (brightness<=.0005) {
+      this.group.visible=false;
+      return;
+    }
+
     // Geometry is local to the nucleus; derive sunlight/view directions in that
     // same frame. This remains correct if parent transforms later change.
     this.inverse.copy(this.host.matrixWorld).invert();
@@ -152,14 +165,6 @@ export class CometTail {
     this.backward.subVectors(this.previousPoint,this.nextPoint).normalize();
     this.backward.addScaledVector(this.antiSun,-this.backward.dot(this.antiSun));
     if (this.backward.lengthSq()>1e-12) this.backward.normalize();
-
-    const maximumLength=actualScale ? .12*AU : Math.min(450000,Math.max(data.radius*60,data.orbit.radius*.1));
-    const length=maximumLength*Math.pow(this.activity,.55);
-    const projected=projectedDiameterFraction(length*.5,this.cameraLocal.length(),camera.fov);
-    const lod=smoothVisibility(projected,.002,.015);
-    const brightness=Math.pow(this.activity,.65)*lod;
-    this.group.visible=brightness>.0005;
-    if (!this.group.visible) return;
 
     this.updateRibbon(this.ion,length,0,data.radius,brightness*.8);
     this.updateRibbon(this.dust,length*.72,length*.25,data.radius,brightness*.62);

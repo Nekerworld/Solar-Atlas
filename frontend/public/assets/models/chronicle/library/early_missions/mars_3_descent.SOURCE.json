@@ -1,0 +1,219 @@
+{
+  "asset": "Mars 3 entry, parachute and landing assembly",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14004,
+  "references": [
+    "https://www.lpi.usra.edu/vexag/russian_plan_miss.pdf#page=71",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4515.pdf#page=41",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4515.pdf#page=51",
+    "https://www.jpl.nasa.gov/images/pia16920-could-this-be-the-mars-soviet-3-lander/",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/1971.pdf#page=348"
+  ],
+  "reference_dimensions_m": {
+    "heatshield_diameter": 2.9,
+    "nominal_capsule_diameter": 1.2,
+    "design_cone_angle_deg": 120,
+    "existing_lander_sphere_center_y": 0.44,
+    "existing_lander_open_width": 2.44,
+    "published_spread_chute_diameter": 11,
+    "inflated_chute_diameter_approx": 8.84
+  },
+  "articulation": {
+    "shell_bottom": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "translation_m": [
+        0,
+        2.5
+      ]
+    },
+    "shell_top": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "translation_m": [
+        0,
+        1.4
+      ],
+      "requires": "retrorocket_clear"
+    },
+    "retrorocket": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "translation_m": [
+        0,
+        1.8
+      ],
+      "carries": "chute"
+    },
+    "chute": {
+      "rest_scale": [
+        0,
+        0,
+        0
+      ],
+      "deployed_scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "petal_0": {
+      "axis": [
+        -0.0,
+        0,
+        -1.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 100,
+      "requires": "shells_and_retrorocket_clear"
+    },
+    "petal_1": {
+      "axis": [
+        -1.0,
+        0,
+        -0.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 100,
+      "requires": "shells_and_retrorocket_clear"
+    },
+    "petal_2": {
+      "axis": [
+        -0.0,
+        0,
+        1.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 100,
+      "requires": "shells_and_retrorocket_clear"
+    },
+    "petal_3": {
+      "axis": [
+        1.0,
+        0,
+        0.0
+      ],
+      "retracted_deg": 0,
+      "deployed_deg": 100,
+      "requires": "shells_and_retrorocket_clear"
+    }
+  },
+  "nodes_local_gltf_m": {
+    "chute": {
+      "parent": null,
+      "origin": [
+        0,
+        1.5440000295639038,
+        0
+      ]
+    },
+    "attach_lander": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "petal_0": {
+      "parent": "lander",
+      "origin": [
+        0.5099999904632568,
+        0.16300000250339508,
+        0
+      ]
+    },
+    "petal_1": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.16300000250339508,
+        -0.5099999904632568
+      ]
+    },
+    "petal_2": {
+      "parent": "lander",
+      "origin": [
+        -0.5099999904632568,
+        0.16300000250339508,
+        0
+      ]
+    },
+    "petal_3": {
+      "parent": "lander",
+      "origin": [
+        0,
+        0.16300000250339508,
+        0.5099999904632568
+      ]
+    },
+    "lander": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "attach_chute": {
+      "parent": "retrorocket",
+      "origin": [
+        0,
+        0.4320000410079956,
+        0
+      ]
+    },
+    "retrorocket": {
+      "parent": null,
+      "origin": [
+        0,
+        1.1119999885559082,
+        0
+      ]
+    },
+    "heatshield": {
+      "parent": "shell_bottom",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "shell_bottom": {
+      "parent": null,
+      "origin": [
+        0,
+        0.1899999976158142,
+        0
+      ]
+    },
+    "shell_top": {
+      "parent": null,
+      "origin": [
+        0,
+        0.9629999995231628,
+        0
+      ]
+    }
+  },
+  "notes": "shell_bottom is the detachable braking cone, with all shield geometry under heatshield. Animate either pivot for the cone. The retrorocket represents the parachute/instrument assembly and its terminal engine; carry chute with it on separation. The cover shell_top is retained over the capsule until final descent/landing. Open the petals after the cone, cover and rocket clear, or swap lander for the existing deployed mesh at attach_lander.",
+  "supplied_photo_references": [
+    "mars3_stsat_osiris.jpg (top pair)"
+  ],
+  "approximations": {
+    "shield": "추정: back finish, rib and mount layout. The photograph supports the pale inner bowl and ochre rim. Adopted the 2.9 m mission-catalog diameter; the development study cites a 3.2 m cone and a 120-degree vertex angle.",
+    "capsule": "추정: closed petal seam width, hinge geometry, capsule cover depth, instrument fit and the visualization rotation limit. Cover and capsule have separate pivots.",
+    "retro": "추정: external shape, casing finish, nozzle count and placement. The terminal engine and its instrument module are combined in one movable assembly.",
+    "chute": "추정: inflated span and crown, seams, cords, and cloth color. JPL gives 11 m fully spread on the surface. Perminov cites a 140 m² main in the design study. Auxiliary chute, reefing, and terminal chain payout are omitted."
+  }
+}

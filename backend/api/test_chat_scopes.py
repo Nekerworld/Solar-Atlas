@@ -56,8 +56,14 @@ class ChatScopeTests(TestCase):
         history = self.service.answer.call_args.kwargs["history"]
         self.assertEqual(len(history), 1)
         self.assertEqual(history[0]["observed_item_id"], "Q2")
+        from django.contrib.auth import get_user_model
+        from rest_framework_simplejwt.tokens import AccessToken
+        user = get_user_model().objects.create_user("lister", password="pw-not-real-123")
+        Conversation.objects.update(owner=user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {AccessToken.for_user(user)}")
         response = self.client.get("/api/conversations/", {"mode": "item", "item_id": "Q2"})
         self.assertEqual([row["id"] for row in response.data["results"]], [earth.data["conversation_id"]])
+        self.client.credentials()
         self.assertNotEqual(global_chat.data["conversation_id"], earth.data["conversation_id"])
         self.assertNotEqual(earth.data["conversation_id"], mars.data["conversation_id"])
 

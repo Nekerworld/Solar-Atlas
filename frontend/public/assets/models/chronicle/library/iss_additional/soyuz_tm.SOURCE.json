@@ -1,0 +1,360 @@
+{
+  "asset": "soyuz_tm",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14720,
+  "references": [
+    "https://www.nasa.gov/wp-content/uploads/2023/06/expedition11-presskit.pdf#page=18",
+    "https://apod.nasa.gov/rjn/apod/ap960928.html",
+    "https://www.russianspaceweb.com/iss-soyuz-tm31.html"
+  ],
+  "reference_dimensions_m": {
+    "length_docked": 7.2,
+    "body_diameter": 2.7,
+    "solar_span": 10.7,
+    "solar_chord": 2.35,
+    "dock_flange_diameter": 0.96
+  },
+  "articulation": {
+    "heatshield": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "action": "separate"
+    },
+    "descent_module": {
+      "action": "retain_for_entry"
+    },
+    "orbital_module": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "action": "separate"
+    },
+    "service_module": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "action": "separate"
+    },
+    "docking_probe": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "docked_m": 0,
+      "approach_m": 0.36
+    },
+    "kurs_tracking_antenna": {
+      "state": "deployed",
+      "travel": "unverified"
+    },
+    "kurs_range_antenna": {
+      "state": "deployed",
+      "travel": "unverified"
+    },
+    "aft_kurs_antenna": {
+      "state": "deployed",
+      "travel": "unverified"
+    },
+    "array_0": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "stowed_deg": -82,
+      "deployed_deg": 0
+    },
+    "array_0_panel_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 180,
+      "deployed_deg": 0
+    },
+    "array_0_panel_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -180,
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "stowed_deg": 82,
+      "deployed_deg": 0
+    },
+    "array_1_panel_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": -180,
+      "deployed_deg": 0
+    },
+    "array_1_panel_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "stowed_deg": 180,
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "heatshield": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        -1.0500000715255737,
+        0
+      ]
+    },
+    "periscope": {
+      "parent": "descent_module",
+      "origin": [
+        0,
+        -0.5800000429153442,
+        1.0049999952316284
+      ]
+    },
+    "descent_module": {
+      "parent": "Soyuz_MS",
+      "origin": [
+        0,
+        2.180000066757202,
+        0
+      ]
+    },
+    "docking_probe": {
+      "parent": "dock",
+      "origin": [
+        0,
+        -0.11999988555908203,
+        0
+      ]
+    },
+    "dock": {
+      "parent": "orbital_module",
+      "origin": [
+        0,
+        1.760000228881836,
+        0
+      ]
+    },
+    "docking_camera": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.10108333081007004,
+        1.1599998474121094,
+        0.8439680933952332
+      ]
+    },
+    "kurs_range_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.33298826217651367,
+        0.6399998664855957,
+        -0.9746890664100647
+      ]
+    },
+    "kurs_tracking_antenna": {
+      "parent": "orbital_module",
+      "origin": [
+        0.3442648649215698,
+        0.5899996757507324,
+        0.9707634449005127
+      ]
+    },
+    "rendezvous_whip_0": {
+      "parent": "orbital_module",
+      "origin": [
+        0.7700372934341431,
+        1.239999771118164,
+        -0.12426820397377014
+      ]
+    },
+    "rendezvous_whip_1": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.7591755986213684,
+        1.239999771118164,
+        -0.17903180420398712
+      ]
+    },
+    "rendezvous_whip_2": {
+      "parent": "orbital_module",
+      "origin": [
+        -0.17203710973262787,
+        1.239999771118164,
+        0.7607911825180054
+      ]
+    },
+    "orbital_module": {
+      "parent": "Soyuz_MS",
+      "origin": [
+        0,
+        4.050000190734863,
+        0
+      ]
+    },
+    "aft_kurs_antenna": {
+      "parent": "service_module",
+      "origin": [
+        0.5512247681617737,
+        -0.8399999737739563,
+        -1.1993962526321411
+      ]
+    },
+    "array_0_tip_antenna": {
+      "parent": "array_0_panel_2",
+      "origin": [
+        -1.1619995832443237,
+        1.1299999952316284,
+        0.06999999284744263
+      ]
+    },
+    "array_0_panel_2": {
+      "parent": "array_0_panel_1",
+      "origin": [
+        -1.2299997806549072,
+        0,
+        -0.14000000059604645
+      ]
+    },
+    "array_0_panel_1": {
+      "parent": "array_0_panel_0",
+      "origin": [
+        -1.2300001382827759,
+        0,
+        0.14000000059604645
+      ]
+    },
+    "array_0_panel_0": {
+      "parent": "array_0",
+      "origin": [
+        -0.07000011205673218,
+        0.3400000035762787,
+        0.9299998879432678
+      ]
+    },
+    "array_0": {
+      "parent": "service_module",
+      "origin": [
+        -1.3200000524520874,
+        1.1200000047683716,
+        0
+      ]
+    },
+    "array_1_tip_antenna": {
+      "parent": "array_1_panel_2",
+      "origin": [
+        1.1619995832443237,
+        1.1299999952316284,
+        0.06999999284744263
+      ]
+    },
+    "array_1_panel_2": {
+      "parent": "array_1_panel_1",
+      "origin": [
+        1.2299997806549072,
+        0,
+        -0.14000000059604645
+      ]
+    },
+    "array_1_panel_1": {
+      "parent": "array_1_panel_0",
+      "origin": [
+        1.2300001382827759,
+        0,
+        0.14000000059604645
+      ]
+    },
+    "array_1_panel_0": {
+      "parent": "array_1",
+      "origin": [
+        0.07000011205673218,
+        0.3400000035762787,
+        0.9299998879432678
+      ]
+    },
+    "array_1": {
+      "parent": "service_module",
+      "origin": [
+        1.3200000524520874,
+        1.1200000047683716,
+        0
+      ]
+    },
+    "service_module": {
+      "parent": "Soyuz_MS",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Soyuz_MS": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": "Original exterior, with simplified hatches, nozzles, electrical fittings and no markings. MS mating face and node pivots retained; metric aft structure extends below root Y=0. Rendezvous antenna nodes carry deployed geometry; hinge travel is unverified. Hide orbital_module and service_module when showing only the return vehicle.",
+  "mission": "Soyuz TM-31",
+  "estimated_details": {
+    "blankets": "추정: wrinkle amplitude, seam spacing and exact gray tone for TM-31.",
+    "wings": "추정: 2.35 m chord, hinge positions, cell pitch and folded hinge angles.",
+    "Kurs and VSK": "추정: dish diameters, mast azimuths and VSK housing contour.",
+    "aft and wing details": "추정: radiator band width, engine shield cutout and wingtip antenna layout."
+  },
+  "photo_review": {
+    "references": [
+      "User-provided Soyuz TM flight composites: STS-71 forward and TM-32 forward/aft views.",
+      "Other variants use TM photos only for the requested family-level features."
+    ],
+    "radiator_axial_span_m": 0.7,
+    "details": "TM: white aft radiator ring, forward/aft Kurs reflectors, rear wing grids and tip antennas, wrinkled gray insulation, dark aft deck and white engine cover."
+  },
+  "docking": {
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "face_center_m": [
+      0,
+      5.81000042,
+      0
+    ],
+    "baseline": "soyuz_ms.glb",
+    "probe_default": "docked",
+    "approach_probe_extension_m": 0.36
+  },
+  "array_configuration": {
+    "leaves_per_wing": 3,
+    "default": "deployed",
+    "sequence": "Fold intermediate hinges together, then fold the wing root. Unfold in reverse."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "asset": "kourou_ela2",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 12856,
+  "references": [
+    "https://www.esa.int/ESA_Multimedia/Images/2001/06/ELA_2_launch_complex_at_Europe_s_spaceport_in_Kourou_French_Guyana",
+    "https://www.esa.int/ESA_Multimedia/Images/1998/01/First_roll-out_at_ELA-2_launch_complex2",
+    "https://videotheque.cnes.fr/index.php?id_doc=25275&id_panier=&rang=1&urlaction=doc",
+    "https://europeanspaceflight.com/wp-content/uploads/2023/03/reference-13-download.pdf#page=75"
+  ],
+  "reference_dimensions_m": {
+    "ground_y": -4.575,
+    "attach_vehicle_y": 0,
+    "legacy_umbilical_x": -8.65,
+    "legacy_gantry_x": 31,
+    "apron_y": -2.03,
+    "mobile_gantry_width": 20,
+    "reference_mobile_gantry_height": 80,
+    "model_gantry_top_y": 62.000256
+  },
+  "articulation": {
+    "umbilical_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "umbilical_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    },
+    "umbilical_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "connected_deg": 0,
+      "retracted_deg": 90
+    }
+  },
+  "nodes_local_gltf_m": {
+    "umbilical_0": {
+      "parent": "ariane_fixed_umbilical",
+      "origin": [
+        3.739999771118164,
+        26.200000762939453,
+        1.850000023841858
+      ]
+    },
+    "umbilical_1": {
+      "parent": "ariane_fixed_umbilical",
+      "origin": [
+        3.739999771118164,
+        34.900001525878906,
+        1.850000023841858
+      ]
+    },
+    "umbilical_2": {
+      "parent": "ariane_fixed_umbilical",
+      "origin": [
+        3.739999771118164,
+        42.099998474121094,
+        1.850000023841858
+      ]
+    },
+    "ariane_fixed_umbilical": {
+      "parent": "kourou_ela2",
+      "origin": [
+        -8.649999618530273,
+        0,
+        -2.200000047683716
+      ]
+    },
+    "attach_vehicle": {
+      "parent": "kourou_ela2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "kourou_ela2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mobile_launch_platform": {
+      "parent": "kourou_ela2",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "weather_roof": {
+      "parent": "parked_mobile_gantry",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "parked_mobile_gantry": {
+      "parent": "kourou_ela2",
+      "origin": [
+        31,
+        0,
+        0
+      ]
+    },
+    "kourou_ela2": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Reference mosaic: d4_jp_cn_ela2.jpg, bottom centre. Parked tall broad gantry and slimmer fixed tower are separate, with the shape and height constrained by the legacy scene envelope. The historical technical reference gives an 80 m mobile gantry; the model retains the old 62 m top datum.",
+    "Estimated: weather cladding segmentation, late Ariane 4 tower finishes, upper boom positions/length and rotation, exact railing layout, dual duct cross-sections and simplified straight channel runs, rail routing outside the pad. The moving booms are exposed in the connected pose with visual clearance."
+  ]
+}

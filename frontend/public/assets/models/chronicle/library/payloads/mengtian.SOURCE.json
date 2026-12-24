@@ -1,0 +1,151 @@
+{
+  "asset": "Tiangong Mengtian laboratory, 2022 on orbit",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 14852,
+  "references": [
+    "https://www.cmse.gov.cn/fxrw/mengtian/mtjj/202211/t20221106_51275.html",
+    "https://www.cmse.gov.cn/fxrw/mengtian/mtjj/202211/t20221106_51270.html",
+    "https://news.mydrivers.com/1/869/869006.htm"
+  ],
+  "reference_dimensions_m": {
+    "length": 17.88,
+    "hull_diameter": 4.2,
+    "cargo_airlock_diameter": 2.2,
+    "cargo_door_width": 1.2,
+    "solar_wing_length_approx": 23
+  },
+  "articulation": {
+    "cargo_door": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "closed_deg": 0,
+      "open_deg": 75
+    },
+    "platform_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": -90
+    },
+    "platform_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "deployed_deg": 0,
+      "stowed_deg": 90
+    },
+    "array_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    },
+    "array_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "tracking_deg": [
+        -180,
+        180
+      ],
+      "deployed_deg": 0
+    }
+  },
+  "nodes_local_gltf_m": {
+    "array_0": {
+      "parent": "mengtian",
+      "origin": [
+        -1.5800000429153442,
+        16.739999771118164,
+        0
+      ]
+    },
+    "array_1": {
+      "parent": "mengtian",
+      "origin": [
+        1.5800000429153442,
+        16.739999771118164,
+        0
+      ]
+    },
+    "cargo_door": {
+      "parent": "cargo_airlock",
+      "origin": [
+        0,
+        1.6200008392333984,
+        0
+      ]
+    },
+    "cargo_airlock": {
+      "parent": "mengtian",
+      "origin": [
+        0,
+        10.399999618530273,
+        0
+      ]
+    },
+    "fixed_platform": {
+      "parent": "mengtian",
+      "origin": [
+        0,
+        12.020000457763672,
+        -1.7200000286102295
+      ]
+    },
+    "platform_0": {
+      "parent": "mengtian",
+      "origin": [
+        -2,
+        12.020000457763672,
+        0.9599999785423279
+      ]
+    },
+    "platform_1": {
+      "parent": "mengtian",
+      "origin": [
+        2,
+        12.020000457763672,
+        0.9599999785423279
+      ]
+    },
+    "port_dock": {
+      "parent": "mengtian",
+      "origin": [
+        0,
+        0.07000000029802322,
+        0
+      ]
+    },
+    "mengtian": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Same mating and array frames as Wentian. Entire module extends along +Y from the docking end. Local axes and angles relative to exported rotations. Both experiment platforms and solar wings deployed, cargo door closed.",
+    "Approximate 138 square metres per wing is the nominal envelope. Wing reach follows the CMS figure of 23 m, longer than the existing Wentian asset and different from the secondary report of 27 m. The exported arrays turn about their own tracking axes. Blanket folding and module-axis tracking are omitted.",
+    "Estimated geometry: bay boundaries, carrier frame, hinge and rail dimensions, deck fold angles, 37 socket positions, hatch travel, nozzle pattern and handrail locations.",
+    "Estimated finishes: blanket and seam pattern, radiator locations and tones, socket and hatch finishes, and blue cell fields on both faces. The open hatch shows a shallow recess. Transfer equipment, relocation mechanism, insignia and wiring are omitted."
+  ]
+}

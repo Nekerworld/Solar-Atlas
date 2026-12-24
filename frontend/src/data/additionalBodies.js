@@ -16,7 +16,7 @@ export function illustrativeDistance(sun, distanceAU) {
     const [x1,y1]=anchors[index-1], [x2,y2]=anchors[index];
     if (distanceAU<=x2) return y1+(y2-y1)*(distanceAU-x1)/(x2-x1);
   }
-  // Compress long-period comet aphelia while leaving the existing Oort shell intact.
+  // Compress long-period comet aphelia for the illustrative scale.
   return anchors.at(-1)[1]+8000000*Math.log1p((distanceAU-55)/50);
 }
 

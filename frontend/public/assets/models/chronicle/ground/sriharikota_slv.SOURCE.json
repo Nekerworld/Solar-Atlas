@@ -1,0 +1,186 @@
+{
+  "asset": "Sriharikota SLV-3E2 launch pad, Rohini RS-1 (1980)",
+  "author": "Solar Atlas project",
+  "license": "Original exterior meshes.",
+  "triangles": 8624,
+  "references": [
+    "https://www.isro.gov.in/mission_SLV_3E2.html",
+    "https://jigyasa.iirs.gov.in/Upload_Record/pdf/2022081808544_SLV_3E2_Rohini_Satellite_RS_1.pdf#page=1",
+    "https://dspace.rri.res.in/server/api/core/bitstreams/61fec3d4-b308-4481-aa6b-436bca30d2ed/content#page=54",
+    "https://indiaspaceweek.org/static/document/SLV_3E1_Rohini_Technology_Payload_RTP_Mission.pdf#page=1",
+    "https://www.isro.gov.in/media_isro/pdf/Schemes/merchandising_catalogue_high-res.pdf#page=17"
+  ],
+  "reference_dimensions_m": {
+    "vehicle_height": 22,
+    "tower_height_above_grade_estimated": 22.28,
+    "tower_base_width_x_estimated": 3.15,
+    "tower_top_width_x_estimated": 2.56,
+    "service_deck_heights_about_attach_estimated": [
+      5.4,
+      12.3,
+      18.1
+    ],
+    "main_apron_estimated": [
+      21,
+      31
+    ]
+  },
+  "articulation": {
+    "strongback": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "upright_deg": 0,
+      "retracted_deg": 78,
+      "reference": "추정. Model articulation, measured from the exported upright pose."
+    },
+    "mst": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "coupled_m": 0,
+      "parked_m": 10,
+      "reference": "추정. Park the MST before tilting the mast."
+    },
+    "service_arm_0": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "extended_deg": 0,
+      "retracted_deg": 85,
+      "reference": "추정. Fold arms before moving the MST."
+    },
+    "service_arm_1": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "extended_deg": 0,
+      "retracted_deg": 85,
+      "reference": "추정. Fold arms before moving the MST."
+    },
+    "service_arm_2": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "extended_deg": 0,
+      "retracted_deg": 85,
+      "reference": "추정. Fold arms before moving the MST."
+    }
+  },
+  "nodes_local_gltf_m": {
+    "attach_vehicle": {
+      "parent": "sriharikota_slv",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "coastal_palms": {
+      "parent": "sriharikota_slv",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "concrete_apron": {
+      "parent": "sriharikota_slv",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "strongback": {
+      "parent": "launch_mount",
+      "origin": [
+        1.6200000047683716,
+        -0.5899999737739563,
+        0
+      ]
+    },
+    "launch_mount": {
+      "parent": "sriharikota_slv",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pad_grade": {
+      "parent": "sriharikota_slv",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "service_arm_0": {
+      "parent": "mst",
+      "origin": [
+        -1.554999828338623,
+        6.75,
+        0.8899999856948853
+      ]
+    },
+    "service_arm_1": {
+      "parent": "mst",
+      "origin": [
+        -1.554999828338623,
+        13.65000057220459,
+        0.8899999856948853
+      ]
+    },
+    "service_arm_2": {
+      "parent": "mst",
+      "origin": [
+        -1.364999771118164,
+        19.450000762939453,
+        0.8899999856948853
+      ]
+    },
+    "mst": {
+      "parent": "tower",
+      "origin": [
+        4.324999809265137,
+        -1.350000023841858,
+        0
+      ]
+    },
+    "tower": {
+      "parent": "sriharikota_slv",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sriharikota_slv": {
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "1980 E2 archive establishes the side lattice silhouette; a 1979 E1 photo documents an inclined lattice support in the SLV program.",
+    "추정: mobile behavior of the 1980 tower, its stepped width, exact green paint, bracing, rail spacing/travel, three walkway arms and their heights.",
+    "추정: taper, contact blocks and retraction of the separate mast; table, civil footprint and vegetation placement.",
+    "Model +X is the tower side. Geographic orientation was not established. The flat grade is the mesh minimum."
+  ],
+  "ground_y_m": -1.65,
+  "rocket_glb": "launchers/hangar/slv_3.glb"
+}

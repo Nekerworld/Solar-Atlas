@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
+from datetime import timedelta
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -19,21 +21,69 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-c&q)$#0a1^-&gzgk@19#a!!grp&v7i-plo6a!r^b92+3#89*8*'
+# 보안 설정은 환경 변수(또는 저장소 루트 .env)에서 읽는다. 이미 설정된 프로세스 환경변수가 우선한다.
+try:
+    from dotenv import load_dotenv
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+    load_dotenv(BASE_DIR.parent / ".env", override=False)
+except ImportError:  # python-dotenv가 없으면 프로세스 환경변수만 쓴다
+    pass
 
-ALLOWED_HOSTS = []
+
+def _module_available(name):
+    from importlib.util import find_spec
+
+    return find_spec(name) is not None
+
+
+def _env_list(name, default=()):
+    value = os.getenv(name)
+    return [item.strip() for item in value.split(",") if item.strip()] if value else list(default)
+
+
+# 운영: DJANGO_SECRET_KEY를 설정하면 DEBUG는 기본으로 꺼진다(DJANGO_DEBUG=1일 때만 켬).
+# 개발: 키를 설정하지 않은 로컬에서는 개발용 키와 DEBUG로 그대로 실행된다.
+# 개발용 키는 DEBUG일 때만 허용되므로, 운영 서버가 공개된 키로 세션·서명을 만들 수 없다.
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "")
+DEBUG = (os.getenv("DJANGO_DEBUG") or ("0" if SECRET_KEY else "1")) == "1"
+if not SECRET_KEY:
+    if not DEBUG:
+        from django.core.exceptions import ImproperlyConfigured
+
+        raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is off.")
+    SECRET_KEY = "django-insecure-local-development-only"
+
+ALLOWED_HOSTS = _env_list("DJANGO_ALLOWED_HOSTS", ["localhost", "127.0.0.1"] if DEBUG else [])
+# Railway: 서비스 공개 도메인(RAILWAY_PUBLIC_DOMAIN)과 헬스체크 요청의 Host(healthcheck.railway.app)를 받는다.
+if os.getenv("RAILWAY_ENVIRONMENT"):
+    for host in (os.getenv("RAILWAY_PUBLIC_DOMAIN", ""), "healthcheck.railway.app"):
+        if host and host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(host)
+
+# 배포 데이터 폴더. 운영에서는 Railway Volume 경로(예: /data)를 SOLAR_DATA_DIR로 준다.
+# 이 폴더에 Chroma 색인(chroma_db/), 도감 DB(codex.sqlite3), 사용자 업로드(media/)를 둔다.
+# 큰 데이터는 Git이 아니라 비공개 저장소에서 받는다(python manage.py fetch_deploy_data).
+SOLAR_DATA_DIR = Path(os.environ["SOLAR_DATA_DIR"]) if os.getenv("SOLAR_DATA_DIR") else None
+
+# HTTPS 뒤에서 운영할 때의 기본 보안 헤더
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    # HSTS는 HTTPS가 확실히 준비된 도메인에서만 켠다(한 번 켜면 브라우저가 그 기간 동안 HTTP 접속을 거부한다)
+    SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_HSTS_SECONDS") or "0")
 
 
 # Application definition
 
 INSTALLED_APPS = [
     'rest_framework',
+    'rest_framework_simplejwt.token_blacklist',
+    'community',
     'corsheaders',
     'api',
+    'planner',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -45,9 +95,13 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # 운영 정적 파일(관리자 화면 CSS/JS)을 gunicorn이 직접 서빙한다. 로컬에 whitenoise가 없으면 건너뛴다.
+    *(['whitenoise.middleware.WhiteNoiseMiddleware'] if _module_available('whitenoise') else []),
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
+    # 설정창에서 넣은 키(헤더)를 이 요청 동안만 쓴다
+    'config.request_keys.RequestKeysMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -81,8 +135,18 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        # 동시 쓰기: 기본(DEFERRED) 트랜잭션은 읽기 잠금을 쓰기 잠금으로 올리다 곧바로 "database is locked"로 실패한다
+        # (로그인 직후 계정 기록 여러 키를 한꺼번에 올릴 때 500). 처음부터 쓰기 잠금을 잡고, 잠겨 있으면 기다린다.
+        'OPTIONS': {'transaction_mode': 'IMMEDIATE', 'timeout': 20},
     }
 }
+# 운영: DATABASE_URL(Railway Postgres가 넣어 주는 값)이 있으면 그 DB를 쓴다. 로컬은 위 SQLite 그대로다.
+if os.getenv("DATABASE_URL"):
+    import dj_database_url
+
+    DATABASES['default'] = dj_database_url.parse(
+        os.environ["DATABASE_URL"], conn_max_age=600, conn_health_checks=True,
+    )
 
 
 # Password validation
@@ -108,10 +172,17 @@ AUTH_PASSWORD_VALIDATORS = [
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
+from corsheaders.defaults import default_headers
+
+CORS_ALLOW_HEADERS = (*default_headers, "x-solar-llm-key", "x-solar-maps-key", "x-solar-jev-key", "x-atlas-profile", "x-atlas-client")
+# 갱신 토큰을 HttpOnly 쿠키로 주고받으므로(community/auth.py) 허용 목록의 출처에만 쿠키를 함께 보낸다
+CORS_ALLOW_CREDENTIALS = True
+# 프런트엔드 주소. 운영 도메인은 DJANGO_CORS_ORIGINS(쉼표로 구분)로 넣는다.
+CORS_ALLOWED_ORIGINS = _env_list("DJANGO_CORS_ORIGINS", ["http://localhost:5173", "http://127.0.0.1:5173"])
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+# 개발 중에는 Vite가 5173이 차 있으면 5174 등 다른 포트를 쓰므로 로컬 포트를 모두 허용한다
+if DEBUG:
+    CORS_ALLOWED_ORIGIN_REGEXES = [r"^http://(localhost|127\.0\.0\.1):\d+$"]
 
 LANGUAGE_CODE = "ko-kr"
 
@@ -125,7 +196,47 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+MEDIA_ROOT = Path(os.getenv('DJANGO_MEDIA_ROOT') or (SOLAR_DATA_DIR / 'media' if SOLAR_DATA_DIR else BASE_DIR / 'media'))
+if _module_available('whitenoise') and not DEBUG:
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+    }
+
+# 도감 카탈로그 DB(Git LFS 파일). 운영에서는 데이터 폴더로 받은 파일을 쓴다.
+CODEX_DB_PATH = Path(os.getenv("CODEX_DB_PATH") or (
+    SOLAR_DATA_DIR / "codex.sqlite3" if SOLAR_DATA_DIR else BASE_DIR.parent / "catalog" / "codex" / "codex.sqlite3"))
+MEDIA_URL = '/media/'
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    'ROTATE_REFRESH_TOKENS': True,
+    'BLACKLIST_AFTER_ROTATION': True,
+}
+
+# 갱신 토큰 쿠키. 로컬(127.0.0.1:5173 → :8000)은 같은 사이트라 Lax로 충분하다.
+# 프런트와 API가 다른 도메인(예: github.io ↔ api.example.com)이면 DJANGO_COOKIE_SAMESITE=None으로 두고 HTTPS가 필요하다.
+COMMUNITY_COOKIE_SAMESITE = os.getenv("DJANGO_COOKIE_SAMESITE") or "Lax"
+COMMUNITY_COOKIE_SECURE = (not DEBUG) or COMMUNITY_COOKIE_SAMESITE == "None"
+
+# 요청 본문 상한. 사진은 5MB까지 받고(community/views.py), 장면 JSON(최대 300KB)을 더한 여유를 둔다.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+COMMUNITY_MAX_UPLOAD_BYTES = 6 * 1024 * 1024
+
+REST_FRAMEWORK = {
+    # 요청 제한(throttle)이 사용자 IP를 구분하려면 앞단 프록시 수를 알아야 한다. Railway는 1(DJANGO_NUM_PROXIES=1).
+    'NUM_PROXIES': int(os.getenv("DJANGO_NUM_PROXIES") or "0"),
+    'DEFAULT_THROTTLE_RATES': {
+        'community_login': '10/minute', 'community_signup': '5/hour',
+        'community_upload': '20/hour', 'community_report': '20/hour',
+        # 한 아이디에 대한 로그인 시도(여러 IP에서 오는 대입 공격), 토큰 갱신, 검색
+        'community_login_user': '20/hour', 'community_refresh': '60/minute', 'community_search': '60/minute',
+    },
+}
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -133,12 +244,13 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Local RAG index. Paths are independent of the shell's working directory.
-# Keep GMS_KEY only in crawling/.env (or the process environment).
+# GMS_KEY는 저장소 루트 .env(또는 프로세스 환경변수)에서만 읽는다. 플래너와 같은 파일이다.
 RAG_INDEX = {
     "data_dir": BASE_DIR.parent / "crawling" / "data" / "solar_v1" / "processed",
-    "chroma_dir": BASE_DIR / "chroma_db",
-    "env_file": BASE_DIR.parent / "crawling" / ".env",
-    "model": "text-embedding-3-large",
+    # gemini-embedding-2 색인. 이전 OpenAI 임베딩 색인(chroma_db)과는 벡터를 섞을 수 없어 폴더를 나눴다.
+    "chroma_dir": BASE_DIR / "chroma_db_gemini",
+    "env_file": BASE_DIR.parent / ".env",
+    "model": "gemini-embedding-2",
     "dimensions": 3072,
     "chunk_size": 1000,
     "chunk_overlap": 150,
@@ -146,16 +258,37 @@ RAG_INDEX = {
     "metadata_collection": "celestial_metadata",
     "document_collection": "external_documents",
 }
+universe_index_override = os.getenv("RAG_UNIVERSE_INDEX_DIR") or (
+    str(SOLAR_DATA_DIR / "chroma_db") if SOLAR_DATA_DIR else None)
+universe_index_dir = BASE_DIR / "chroma_db_universe_openai_v1"
+if universe_index_override or (universe_index_dir / "ready.json").is_file():
+    RAG_INDEX.update(chroma_dir=Path(universe_index_override) if universe_index_override else universe_index_dir,
+                     model="text-embedding-3-large")
+elif not (RAG_INDEX["chroma_dir"] / "chroma.sqlite3").is_file() and (BASE_DIR / "chroma_db" / "chroma.sqlite3").is_file():
+    # 색인 폴더는 .gitignore라 컴퓨터마다 만들어야 한다. gemini 색인이 없는 컴퓨터에서는 아틀라스가 모든 질문에
+    # rag_failed(502)로 실패했다. 예전 OpenAI 색인(chroma_db, text-embedding-3-large)이 있으면 그것을 쓴다.
+    RAG_INDEX.update(chroma_dir=BASE_DIR / "chroma_db", model="text-embedding-3-large")
+
+# 질문 중 위키 문서를 모아 색인에 더한다(rag/collection.py). 색인과 같은 Volume에 둬야 재배포 뒤에도 둘이 맞는다.
+if SOLAR_DATA_DIR:
+    RAG_RUNTIME_DIR = SOLAR_DATA_DIR / "rag_runtime"
 
 # Execution limits, independent of question wording or astronomical properties.
 RAG_AGENT_MAX_SEARCHES = 2
 RAG_AGENT_MAX_DECISIONS = 4
 RAG_AGENT_TIME_BUDGET = 90
 
-# Per chat request: at most two Sol calls, no Sol transport/JSON retries.
-# Set 0 to keep every stage on Luna. Interim messages remain on Luna.
-RAG_SOL_MAX_CALLS = 2
+# 모델은 claude-haiku-5-5로 고정한다(rag/gms.py). 상위 모델 승급 설정은 없다.
 
 # Bound condition discovery payloads and model batches.
 RAG_DISCOVERY_CANDIDATES = 24
 RAG_DISCOVERY_BATCH_SIZE = 8
+
+# 운영 로그는 표준 출력으로 보낸다(Railway 로그 화면). 5xx는 django.request가 스택과 함께 남긴다.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": os.getenv("DJANGO_LOG_LEVEL") or "WARNING"},
+    "loggers": {"django.request": {"handlers": ["console"], "level": "ERROR", "propagate": False}},
+}
