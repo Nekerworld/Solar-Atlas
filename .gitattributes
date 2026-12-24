@@ -1,2 +1,11 @@
 /catalog/codex/codex.sqlite3 filter=lfs diff=lfs merge=lfs -text
 *.sh text eol=lf
+
+# GitHub 언어 비율에서 직접 쓴 코드가 아닌 것을 뺀다.
+# 크롤링·RAG 자료, 에셋, 천구 엔진 번들(Cesium 포함), 문서용 HTML
+/crawling/data/** linguist-detectable=false
+/backend/rag_runtime/** linguist-detectable=false
+/frontend/public/assets/** linguist-detectable=false
+/frontend/public/sky/** linguist-detectable=false
+/data/** linguist-detectable=false
+/docs/** linguist-detectable=false
